@@ -1,0 +1,115 @@
+package fr.rhodless.uhc.game.scenario.configuration.floatant;
+
+import fr.rhodless.bukkit.menu.Button;
+import fr.rhodless.bukkit.menu.Menu;
+import fr.rhodless.bukkit.menu.button.BackButton;
+import fr.rhodless.bukkit.menu.button.DisplayButton;
+import fr.rhodless.bukkit.util.item.ItemBuilder;
+import lombok.RequiredArgsConstructor;
+import org.bukkit.ChatColor;
+import org.bukkit.DyeColor;
+import org.bukkit.Material;
+import org.bukkit.block.banner.Pattern;
+import org.bukkit.block.banner.PatternType;
+import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.ClickType;
+import org.bukkit.inventory.ItemStack;
+
+import java.text.DecimalFormat;
+import java.util.HashMap;
+import java.util.Map;
+
+@RequiredArgsConstructor
+public class FloatConfigurationMenu extends Menu {
+    public static final DecimalFormat FORMAT = new DecimalFormat("#.#");
+
+    private final Menu oldMenu;
+    private final FloatConfiguration floatConfiguration;
+
+    @Override
+    public Map<Integer, Button> getButtons(Player player) {
+        Map<Integer, Button> buttons = new HashMap<>();
+
+        FloatConfigurationType type = floatConfiguration.getType();
+        buttons.put(10, new RemoveValue(DyeColor.RED, ChatColor.RED, -type.getMax()));
+        buttons.put(11, new RemoveValue(DyeColor.ORANGE, ChatColor.GOLD, -type.getNormal()));
+        buttons.put(12, new RemoveValue(DyeColor.YELLOW, ChatColor.YELLOW, -type.getMin()));
+
+        buttons.put(13, new DisplayButton(floatConfiguration.toItemStack()));
+
+        buttons.put(14, new AddValue(DyeColor.LIGHT_BLUE, ChatColor.AQUA, type.getMin()));
+        buttons.put(15, new AddValue(DyeColor.LIME, ChatColor.GREEN, type.getNormal()));
+        buttons.put(16, new AddValue(DyeColor.GREEN, ChatColor.DARK_GREEN, type.getMax()));
+
+        if (oldMenu != null) {
+            buttons.put(22, new BackButton(oldMenu));
+        }
+
+        return buttons;
+    }
+
+    @Override
+    public String getTitle(Player paramPlayer) {
+        return floatConfiguration.getName();
+    }
+
+    @RequiredArgsConstructor
+    private class RemoveValue extends Button {
+        private final DyeColor color;
+        private final ChatColor chatColor;
+        private final float value;
+
+        @Override
+        public ItemStack getItem(Player p0) {
+            return new ItemBuilder(Material.BANNER).setBannerColor(color)
+                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_MIDDLE))
+                    .addBannerPattern(new Pattern(color, PatternType.BORDER))
+                    .setName(chatColor.toString() + FORMAT.format(value))
+                    .hideItemFlags()
+                    .toItemStack();
+        }
+
+        @Override
+        public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
+            if (floatConfiguration.getValue() + value <= floatConfiguration.minValue()) {
+                playFail(player);
+                floatConfiguration.setValue(floatConfiguration.minValue());
+                return;
+            }
+
+            floatConfiguration.setValue((floatConfiguration.getValue() + value));
+        }
+    }
+
+    @RequiredArgsConstructor
+    private class AddValue extends Button {
+        private final DyeColor color;
+        private final ChatColor chatColor;
+        private final float value;
+
+        @Override
+        public ItemStack getItem(Player p0) {
+            return new ItemBuilder(Material.BANNER).setBannerColor(color)
+                    // basic cross
+                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_MIDDLE))
+                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_CENTER))
+                    .addBannerPattern(new Pattern(color, PatternType.BORDER))
+                    .addBannerPattern(new Pattern(color, PatternType.STRIPE_TOP))
+                    .addBannerPattern(new Pattern(color, PatternType.STRIPE_BOTTOM))
+                    .setName(chatColor + "+" + FORMAT.format(value))
+                    .hideItemFlags()
+                    .toItemStack();
+        }
+
+        @Override
+        public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
+            if (floatConfiguration.getValue() + value > floatConfiguration.maxValue()) {
+                playFail(player);
+                floatConfiguration.setValue(floatConfiguration.maxValue());
+                return;
+            }
+
+            floatConfiguration.setValue((floatConfiguration.getValue() + value));
+        }
+    }
+}

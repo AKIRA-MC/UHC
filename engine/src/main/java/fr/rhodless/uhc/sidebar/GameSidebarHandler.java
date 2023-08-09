@@ -1,0 +1,55 @@
+package fr.rhodless.uhc.sidebar;
+
+import fr.rhodless.bukkit.BukkitAPI;
+import fr.rhodless.bukkit.scoreboard.sidebar.Sidebar;
+import fr.rhodless.bukkit.scoreboard.sidebar.SidebarAddon;
+import fr.rhodless.bukkit.scoreboard.sidebar.SidebarPriority;
+import fr.rhodless.bukkit.scoreboard.sidebar.addons.SeparatorSidebarAddon;
+import fr.rhodless.uhc.GameAPI;
+import fr.rhodless.uhc.GameEngine;
+import fr.rhodless.uhc.sidebar.addons.BorderInfoAddon;
+import fr.rhodless.uhc.sidebar.addons.GameInfoAddon;
+import fr.rhodless.uhc.sidebar.addons.LobbyInfoAddon;
+import fr.rhodless.uhc.sidebar.addons.PlayerStatsAddon;
+import org.bukkit.Bukkit;
+import org.bukkit.World;
+
+
+public class GameSidebarHandler {
+    private final GameEngine gameEngine;
+
+    public GameSidebarHandler(GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
+
+        World lobbyWorld = GameAPI.getGameHandler().getLobbyWorld();
+        Sidebar lobbySidebar = BukkitAPI.getScoreboardHandler().getSidebar(lobbyWorld);
+        lobbySidebar.registerAddon(new LobbyInfoAddon(gameEngine), SidebarPriority.FIRST);
+    }
+
+    public void registerGameSidebar() {
+        Sidebar uhcSidebar = BukkitAPI.getScoreboardHandler().getSidebar(GameAPI.getWorldHandler().getGameWorld());
+        uhcSidebar.unregisterAddon(gameEngine);
+
+        uhcSidebar.registerAddon(new GameInfoAddon(gameEngine), SidebarPriority.FIRST);
+        uhcSidebar.registerAddon(new SeparatorSidebarAddon(gameEngine), SidebarPriority.TOP);
+
+        uhcSidebar.registerAddon(new PlayerStatsAddon(gameEngine), SidebarPriority.NORMAL);
+        SidebarAddon moduleAddon = GameAPI.getModuleHandler().getCurrentModule().getModuleAddon();
+        if (moduleAddon != null) {
+            uhcSidebar.registerAddon(moduleAddon, SidebarPriority.NORMAL);
+        }
+
+        uhcSidebar.registerAddon(new SeparatorSidebarAddon(gameEngine), SidebarPriority.BOTTOM);
+        uhcSidebar.registerAddon(new BorderInfoAddon(gameEngine), SidebarPriority.LAST);
+
+        for (World world : Bukkit.getWorlds()) {
+            BukkitAPI.getScoreboardHandler().setSidebarMirror(gameEngine.getWorldHandler().getGameWorld(), world);
+        }
+    }
+
+    public void updateTitle() {
+        Sidebar lobbySidebar = BukkitAPI.getScoreboardHandler().getSidebar(GameAPI.getGameHandler().getLobbyWorld());
+
+        lobbySidebar.updateTitle(GameAPI.getModuleHandler().getCurrentModule().getColoredName());
+    }
+}
