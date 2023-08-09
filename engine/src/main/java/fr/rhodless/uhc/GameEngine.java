@@ -1,5 +1,6 @@
 package fr.rhodless.uhc;
 
+import fr.rhodless.bukkit.BukkitAPI;
 import fr.rhodless.bukkit.BukkitEngine;
 import fr.rhodless.bukkit.command.EngineCommandHandler;
 import fr.rhodless.shared.API;
@@ -64,7 +65,7 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
         this.getServer().getPluginManager().registerEvents(new ItemListener(this), this);
 
         API.getServerHandler().setServerUpdater(new GameServerUpdater(this));
-        ClientAPI.getInstance().getProtocolHandler().sendPacket(new QueueCreatePacket(API.getServerHandler().getServerId(Bukkit.getPort())));
+        BukkitAPI.getSchedulerHandler().runTaskLater(() -> ClientAPI.getInstance().getProtocolHandler().sendPacket(new QueueCreatePacket(API.getServerHandler().getServerId(Bukkit.getPort()))), 20L);
     }
 
     @Override
