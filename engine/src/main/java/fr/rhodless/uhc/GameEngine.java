@@ -66,7 +66,6 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
         this.getServer().getPluginManager().registerEvents(new ItemListener(this), this);
 
         API.getServerHandler().setServerUpdater(new GameServerUpdater(this));
-        BukkitAPI.getSchedulerHandler().runTaskLater(() -> ClientAPI.getInstance().getProtocolHandler().sendPacket(new QueueCreatePacket(API.getServerHandler().getServerId(Bukkit.getPort()))), 20L);
     }
 
     @Override

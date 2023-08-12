@@ -2,11 +2,15 @@ package fr.rhodless.uhc.listeners;
 
 import fr.rhodless.bukkit.util.chat.CC;
 import fr.rhodless.bukkit.util.nms.Title;
+import fr.rhodless.shared.API;
+import fr.rhodless.shared.ClientAPI;
+import fr.rhodless.shared.server.protocol.queue.QueueCreatePacket;
 import fr.rhodless.uhc.GameAPI;
 import fr.rhodless.uhc.game.EngineGameHandler;
 import fr.rhodless.uhc.game.state.GameState;
 import fr.rhodless.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -49,6 +53,7 @@ public class WaitingListener implements Listener {
             player.sendMessage("§6§l┃ §fGroupes : §e/group");
             player.sendMessage(" ");
 
+            ClientAPI.getInstance().getProtocolHandler().sendPacket(new QueueCreatePacket(API.getServerHandler().getServerId(Bukkit.getPort())));
         } else {
             GameProfile hostProfile = gameHandler.getPlugin().getProfileHandler().getProfile(gameHandler.getHost());
             if (hostProfile == null) {
