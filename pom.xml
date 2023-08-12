@@ -28,13 +28,19 @@
         </dependency>
         <dependency>
             <groupId>fr.rhodless</groupId>
-            <artifactId>bukkit-api</artifactId>
+            <artifactId>shared-api</artifactId>
             <version>1.0.0</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>fr.rhodless</groupId>
-            <artifactId>shared-api</artifactId>
+            <artifactId>shared-client</artifactId>
+            <version>1.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>fr.rhodless</groupId>
+            <artifactId>bukkit-api</artifactId>
             <version>1.0.0</version>
             <scope>provided</scope>
         </dependency>
