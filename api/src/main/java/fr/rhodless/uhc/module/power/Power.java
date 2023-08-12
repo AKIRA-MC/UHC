@@ -131,8 +131,7 @@ public abstract class Power implements Listener {
             return false;
         }
 
-        if (this instanceof ItemPower) {
-            ItemPower itemPower = (ItemPower) this;
+        if (this instanceof ItemPower itemPower) {
             if (itemPower.doesntWorkWhileSneaking() && player.isSneaking()) {
                 return false;
             }
@@ -164,7 +163,8 @@ public abstract class Power implements Listener {
         return true;
     }
 
-    protected <T> List<T> of(T... elements) {
+    @SafeVarargs
+    protected final <T> List<T> of(T... elements) {
         return Arrays.asList(elements);
     }
 

@@ -105,7 +105,7 @@ public class EngineWinHandler implements WinHandler {
         Bukkit.broadcastMessage(" §e▪ §fInformations");
         Bukkit.broadcastMessage("    §8§l┃ §7Camp : §fVictoire du camp " + winners.getColor() + winners.getName());
         Bukkit.broadcastMessage("    §8§l┃ §7Durée : §a" + TimeUtil.niceTimeOM(GameAPI.getGameHandler().getDuration()));
-        Bukkit.broadcastMessage("    §8§l┃ §7Joueurs    : §a" + GameAPI.getGameHandler().getPlayers().size() + " §fsur §a" + validProfiles.size());
+        Bukkit.broadcastMessage("    §8§l┃ §7Joueurs : §a" + GameAPI.getGameHandler().getPlayers().size() + " §fsur §a" + validProfiles.size());
         Bukkit.broadcastMessage(" ");
         Bukkit.broadcastMessage(" §e▪ §fCamps");
         campHoverText.forEach((camp, text) -> {

@@ -1,7 +1,7 @@
 package fr.rhodless.uhc.module;
 
 import fr.rhodless.bukkit.scoreboard.sidebar.SidebarAddon;
-import fr.rhodless.shared.server.bukkit.uhc.UHCGameMode;
+import fr.rhodless.shared.server.bukkit.impl.uhc.UHCGameMode;
 import fr.rhodless.uhc.module.camp.Camp;
 import fr.rhodless.uhc.module.role.QuickRoleInfo;
 import fr.rhodless.uhc.profile.info.GameProfile;

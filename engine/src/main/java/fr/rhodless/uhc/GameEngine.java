@@ -14,6 +14,7 @@ import fr.rhodless.uhc.listeners.ItemListener;
 import fr.rhodless.uhc.module.EngineModuleHandler;
 import fr.rhodless.uhc.module.Module;
 import fr.rhodless.uhc.npc.EngineAttackNPCHandler;
+import fr.rhodless.uhc.overrider.GameSubCommandOverrider;
 import fr.rhodless.uhc.profile.EngineGameProfileHandler;
 import fr.rhodless.uhc.saves.EngineSavedConfigurationHandler;
 import fr.rhodless.uhc.sidebar.GameSidebarHandler;
@@ -66,7 +67,7 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
 
     @Override
     public void onDisable() {
-        API.getServerHandler().removeServer(API.getServerHandler().getServerId(Bukkit.getPort()));
+        API.getServerHandler().removeServer(Bukkit.getPort());
     }
 
     private void registerHandlers() {
@@ -97,6 +98,7 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
         commandHandler.registerCommands(new DuelCommand(this));
         commandHandler.registerCommands(new HelpCommand(this));
 
+        commandHandler.registerSubCommandOverrider(new GameSubCommandOverrider(this));
         this.getServer().getScheduler().runTaskLater(this, () -> {
             try {
                 Module module = this.moduleHandler.getCurrentModule();

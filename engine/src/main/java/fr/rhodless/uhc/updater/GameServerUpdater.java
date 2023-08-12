@@ -5,7 +5,7 @@ import fr.rhodless.shared.server.ServerData;
 import fr.rhodless.shared.server.ServerType;
 import fr.rhodless.shared.server.ServerUpdater;
 import fr.rhodless.shared.server.bukkit.BukkitServerType;
-import fr.rhodless.shared.server.bukkit.uhc.UHCStatus;
+import fr.rhodless.shared.server.bukkit.impl.uhc.UHCStatus;
 import fr.rhodless.uhc.GameEngine;
 import fr.rhodless.uhc.game.EngineGameHandler;
 import fr.rhodless.uhc.game.GameHandler;
@@ -17,6 +17,8 @@ import fr.rhodless.uhc.profile.info.GameProfile;
 import fr.rhodless.uhc.world.WorldHandler;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
+
+import java.util.ArrayList;
 
 @RequiredArgsConstructor
 public class GameServerUpdater implements ServerUpdater {
@@ -53,7 +55,8 @@ public class GameServerUpdater implements ServerUpdater {
                 gameState == GameState.WAITING ? gameConfiguration.getTimers().getPvPTimer() : Timers.PVP.getCustomTimer().getTimer(),
                 gameState == GameState.WAITING ? gameConfiguration.getTimers().getBorderTimer() : Timers.BORDER.getCustomTimer().getTimer(),
                 gameState == GameState.WAITING ? gameConfiguration.getBorder().getInitialBorder() : (int) worldHandler.getGameWorld().getWorldBorder().getSize() / 2,
-                gameHandler.getGameConfiguration().isWhitelist()
+                gameHandler.getGameConfiguration().isWhitelist(),
+                new ArrayList<>(gameHandler.getWhitelistedPlayers())
         );
     }
 
