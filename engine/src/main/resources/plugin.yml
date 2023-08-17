@@ -1,8 +1,8 @@
 main: fr.rhodless.uhc.GameEngine
-name: UHC-Core
+name: UHCEngine
 version: ${project.version}
 api-version: 1.8.8
 author: Rhodless
 depend:
   - Citizens
-  - Bukkit-Engine
+  - BukkitEngine

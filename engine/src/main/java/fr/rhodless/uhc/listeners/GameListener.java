@@ -72,18 +72,6 @@ public class GameListener implements Listener {
     private final GameHandler gameHandler;
 
     @EventHandler
-    public void onPing(ServerListPingEvent event) {
-        String status = switch (gameHandler.getGameState()) {
-            case WAITING -> "Attente de l'Host...";
-            case PLAYING -> "Game en cours...";
-            case FINISHED -> "Game terminée...";
-        };
-        event.setMotd("§6§lJUJUTSU KAISEN UHC §7[1.2] §8» §e" + status + "\n" +
-                "§9§lDiscord §8» §f.gg/jjk-uhc §8┃ §a§lDoc §8» §fjjk.rhodless.fr"
-        );
-    }
-
-    @EventHandler
     public void onHitCooldownDamage(EntityDamageEvent event) {
         Entity entity = event.getEntity();
 

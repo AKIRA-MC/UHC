@@ -6,7 +6,6 @@ import fr.rhodless.bukkit.hologram.HologramBuilder;
 import fr.rhodless.bukkit.hologram.line.TextLine;
 import fr.rhodless.uhc.GameAPI;
 import fr.rhodless.uhc.GameEngine;
-import fr.rhodless.uhc.events.other.ServerTickEvent;
 import fr.rhodless.uhc.profile.info.GameProfile;
 import lombok.Getter;
 import lombok.Setter;
