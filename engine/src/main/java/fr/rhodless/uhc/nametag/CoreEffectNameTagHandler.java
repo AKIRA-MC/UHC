@@ -1,6 +1,7 @@
 package fr.rhodless.uhc.nametag;
 
 import fr.rhodless.bukkit.BukkitAPI;
+import fr.rhodless.bukkit.event.ServerTickEvent;
 import fr.rhodless.bukkit.hologram.Hologram;
 import fr.rhodless.bukkit.hologram.HologramBuilder;
 import fr.rhodless.bukkit.hologram.line.TextLine;

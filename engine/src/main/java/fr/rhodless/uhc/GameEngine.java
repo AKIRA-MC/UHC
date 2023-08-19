@@ -5,6 +5,7 @@ import fr.rhodless.bukkit.BukkitEngine;
 import fr.rhodless.bukkit.command.EngineCommandHandler;
 import fr.rhodless.shared.API;
 import fr.rhodless.shared.ClientAPI;
+import fr.rhodless.shared.server.ServerHandler;
 import fr.rhodless.shared.server.protocol.queue.QueueCreatePacket;
 import fr.rhodless.uhc.actionbar.EngineActionBarHandler;
 import fr.rhodless.uhc.command.*;
@@ -70,7 +71,10 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
 
     @Override
     public void onDisable() {
-        API.getServerHandler().removeServer(Bukkit.getPort());
+        ServerHandler serverHandler = API.getServerHandler();
+
+        serverHandler.removeServer(Bukkit.getPort());
+        serverHandler.setStopped(true);
     }
 
     private void registerHandlers() {
