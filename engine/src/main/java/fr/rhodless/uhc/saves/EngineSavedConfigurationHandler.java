@@ -50,7 +50,7 @@ public class EngineSavedConfigurationHandler implements SavedConfigurationHandle
 
     @Override
     public void saveConfiguration(SavedConfiguration configuration) {
-        savedCollection.saveConfiguration(configuration.getId(), configuration).subscribe();
+        savedCollection.saveConfiguration(configuration).subscribe();
         this.savedConfigurations.add((EngineSavedConfiguration) configuration);
         ClientAPI.getInstance().getProtocolHandler().sendPacket(new SavedCreatePacket((EngineSavedConfiguration) configuration));
     }
