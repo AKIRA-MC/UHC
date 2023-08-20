@@ -2,29 +2,17 @@ package fr.rhodless.uhc.saves;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.mongodb.client.model.Filters;
 import fr.rhodless.shared.ClientAPI;
 import fr.rhodless.shared.mongo.collections.SavedCollection;
 import fr.rhodless.uhc.GameAPI;
-import fr.rhodless.uhc.game.config.GameConfiguration;
 import fr.rhodless.uhc.GameEngine;
-import fr.rhodless.uhc.game.config.EngineGameConfiguration;
 import fr.rhodless.uhc.saves.protocol.packet.SavedCreatePacket;
 import fr.rhodless.uhc.saves.protocol.packet.SavedDeletePacket;
 import fr.rhodless.uhc.saves.protocol.packet.SavedUpdatePacket;
 import lombok.Getter;
 import lombok.SneakyThrows;
-import org.json.simple.JSONObject;
-import org.json.simple.parser.JSONParser;
 
-import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.Reader;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 
 /*
  * This file is part of UHC.
@@ -92,8 +80,19 @@ public class EngineSavedConfigurationHandler implements SavedConfigurationHandle
         return getSavedConfiguration(configuration.getId()) != null;
     }
 
-    public List<SavedConfiguration> getSavedConfigurations() {
-        return new ArrayList<>(savedConfigurations);
+    @Override
+    public Collection<SavedConfiguration> getSavedConfigurations() {
+        return Collections.unmodifiableCollection(savedConfigurations);
     }
 
+    @Override
+    public void addSavedConfiguration(SavedConfiguration savedConfiguration) {
+        this.savedConfigurations.removeIf(config -> config.getId().equals(savedConfiguration.getId()));
+        this.savedConfigurations.add((EngineSavedConfiguration) savedConfiguration);
+    }
+
+    @Override
+    public void removeSavedConfiguration(String id) {
+        this.savedConfigurations.removeIf(config -> config.getId().equals(id));
+    }
 }

@@ -12,8 +12,8 @@ public class SavedUpdateListener implements PacketListener {
     @IncomingPacketHandler
     public void onReceive(SavedUpdatePacket packet) {
         EngineSavedConfigurationHandler savedConfigurationHandler = GameEngine.getInstance().getSavedConfigurationHandler();
-        savedConfigurationHandler.getSavedConfigurations().removeIf(savedConfiguration -> savedConfiguration.getId().equals(packet.getId()));
-        savedConfigurationHandler.getSavedConfigurations().add(packet.getSavedConfiguration());
+
+        savedConfigurationHandler.addSavedConfiguration(packet.getSavedConfiguration());
     }
 
 }

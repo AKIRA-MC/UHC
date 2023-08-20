@@ -42,6 +42,11 @@ public class SavedConfigurationMenu extends PaginatedMenu {
     }
 
     @Override
+    public int getGlassColor() {
+        return 5;
+    }
+
+    @Override
     public Map<Integer, Button> getGlobalButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
@@ -106,9 +111,9 @@ public class SavedConfigurationMenu extends PaginatedMenu {
             List<String> lore = Arrays.asList(
                     "",
                     "§8Informations :",
-                    "§8▎ §fAuteur : §a" + ClientAPI.getInstance().getProfileHandler().getProfile(savedConfiguration.getAuthorId()).getName(),
-                    "§8▎ §fCréation : §a" + TimeUtil.niceTimeOM(savedConfiguration.getCreatedAt()),
-                    "§8▎ §fDernière modification : §a" + TimeUtil.niceTimeOM(savedConfiguration.getLastUpdate()),
+                    "§8▎ §fAuteur : §a" + ClientAPI.getInstance().getProfileHandler().getUsername(savedConfiguration.getAuthorId()),
+                    "§8▎ §fCréation : §a" + TimeUtil.formatDate(savedConfiguration.getCreatedAt()),
+                    "§8▎ §fDernière modification : §a" + TimeUtil.formatDate(savedConfiguration.getLastUpdate()),
                     "§8▎ §fPublique : §a" + (savedConfiguration.isPublicConfiguration() ? "Oui" : "Non"),
                     "",
                     "§8Configuration :",

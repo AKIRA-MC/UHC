@@ -1,5 +1,6 @@
 package fr.rhodless.uhc.saves;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
 
@@ -17,7 +18,11 @@ public interface SavedConfigurationHandler {
      *
      * @return la liste des configurations sauvegardées
      */
-    List<SavedConfiguration> getSavedConfigurations();
+    Collection<SavedConfiguration> getSavedConfigurations();
+
+    void addSavedConfiguration(SavedConfiguration configuration);
+
+    void removeSavedConfiguration(String id);
 
     /**
      * Permet de sauvegarder une configuration.

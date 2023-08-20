@@ -9,7 +9,7 @@ public class SavedCreateListener implements PacketListener {
 
     @IncomingPacketHandler
     public void onReceive(SavedCreatePacket packet){
-        GameEngine.getInstance().getSavedConfigurationHandler().getSavedConfigurations().add(packet.getSavedConfiguration());
+        GameEngine.getInstance().getSavedConfigurationHandler().addSavedConfiguration(packet.getSavedConfiguration());
     }
 
 }

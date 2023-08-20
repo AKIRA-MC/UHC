@@ -4,6 +4,7 @@ import com.google.common.base.Strings;
 import fr.rhodless.bukkit.util.particle.ParticleEffect;
 import fr.rhodless.uhc.GameAPI;
 import net.minecraft.server.v1_8_R3.*;
+import org.apache.commons.lang.ArrayUtils;
 import org.bukkit.Material;
 import org.bukkit.*;
 import org.bukkit.block.Block;
@@ -392,5 +393,32 @@ public class GlobalUtils {
             }
         }
         return nearest;
+    }
+
+    public static Block getNearestYBlock(Location location, int radius, Material... materials) {
+        for (int i = radius; i > -radius; i--) {
+            Location blockLocation = location.clone().add(0, i, 0);
+            Material type = blockLocation.getBlock().getType();
+            if (isValidBlock(type) && ArrayUtils.contains(materials, type)) {
+                return blockLocation.getBlock();
+            }
+        }
+
+        return null;
+    }
+
+    public static boolean isValidBlock(Material material) {
+        return material != Material.AIR
+                && material != Material.WATER && material != Material.STATIONARY_WATER
+                && material != Material.LAVA && material != Material.STATIONARY_LAVA
+                && material != Material.LONG_GRASS && material != Material.DEAD_BUSH
+                && material != Material.YELLOW_FLOWER && material != Material.RED_ROSE
+                && material != Material.BROWN_MUSHROOM && material != Material.RED_MUSHROOM
+                && material != Material.SAPLING && material != Material.VINE
+                && material != Material.CROPS && material != Material.CARROT
+                && material != Material.POTATO && material != Material.NETHER_WARTS
+                && material != Material.COCOA && material != Material.SUGAR_CANE_BLOCK
+                && material != Material.CACTUS && material != Material.PUMPKIN_STEM
+                && material != Material.MELON_STEM && material != Material.WATER_LILY;
     }
 }

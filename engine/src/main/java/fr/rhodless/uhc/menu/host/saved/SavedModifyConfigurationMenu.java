@@ -4,6 +4,8 @@ import fr.rhodless.bukkit.BukkitAPI;
 import fr.rhodless.bukkit.menu.Button;
 import fr.rhodless.bukkit.menu.Menu;
 import fr.rhodless.bukkit.menu.button.AnvilButton;
+import fr.rhodless.bukkit.menu.button.BackButton;
+import fr.rhodless.bukkit.menu.defaults.GlassMenu;
 import fr.rhodless.bukkit.menu.pagination.small.SmallPaginatedMenu;
 import fr.rhodless.bukkit.util.chat.CC;
 import fr.rhodless.bukkit.util.item.ItemBuilder;
@@ -24,29 +26,43 @@ import java.util.Map;
 
 @Getter
 @RequiredArgsConstructor
-public class SavedModifyConfigurationMenu extends SmallPaginatedMenu {
+public class SavedModifyConfigurationMenu extends GlassMenu {
 
     private final SavedConfiguration savedConfiguration;
     private final Menu oldMenu;
 
     @Override
-    public String getPrePaginatedTitle(Player player) {
+    public String getTitle(Player player) {
         return savedConfiguration.getName();
     }
 
     @Override
-    public Map<Integer, Button> getAllPagesButtons(Player player) {
+    public int getGlassColor() {
+        return 6;
+    }
+
+    @Override
+    public int getSize() {
+        return 3 * 9;
+    }
+
+    @Override
+    public Map<Integer, Button> getAllButtons(Player player) {
 
         Map<Integer, Button> buttons = new HashMap<>();
 
-        buttons.put(0, new ChangeNameButton(savedConfiguration, oldMenu));
-        buttons.put(1, new SaveGameConfigurationButton(savedConfiguration));
+        buttons.put(11, new ChangeNameButton(savedConfiguration, oldMenu));
+        buttons.put(12, new SaveGameConfigurationButton(savedConfiguration));
 
         Profile profile = ClientAPI.getInstance().getProfileHandler().getProfile(player.getUniqueId());
         ProfileGrant grant = profile.getRanks().getActiveGrant();
 
         if (grant.getRank().isAdministrator()) {
-            buttons.put(2, new SwitchPublicButton(savedConfiguration));
+            buttons.put(13, new SwitchPublicButton(savedConfiguration));
+        }
+
+        if (oldMenu != null) {
+            buttons.put(22, new BackButton(oldMenu));
         }
 
         return buttons;
@@ -60,17 +76,13 @@ public class SavedModifyConfigurationMenu extends SmallPaginatedMenu {
     private static class ChangeNameButton extends AnvilButton {
 
         public ChangeNameButton(SavedConfiguration savedConfiguration, Menu oldMenu) {
-            super(
-                    new ItemBuilder(Material.PAPER)
-                            .setName("§e§lChanger le nom")
-                            .setLore(
-                                    "§fPermet de changer le §anom§f de la configuration",
-                                    " ",
-                                    "§7Nom actuel: §e" + savedConfiguration.getName(),
-                                    " ",
-                                    "§7Cliquez pour changer le nom de la configuration")
-                            .toItemStack()
-                    ,
+            super(new ItemBuilder(Material.PAPER).setName("§e§lChanger le nom").setLore(
+                            "§fPermet de changer le §anom§f de la configuration",
+                            " ",
+                            "§7Nom actuel: §e" + savedConfiguration.getName(),
+                            " ",
+                            "§7Cliquez pour changer le nom de la configuration"
+                    ).toItemStack(),
                     "Changer le nom",
                     savedConfiguration.getName(),
                     (player, text) -> {
@@ -78,11 +90,6 @@ public class SavedModifyConfigurationMenu extends SmallPaginatedMenu {
                         player.sendMessage(CC.prefix("§aLe nom de la configuration a été changé en §e" + text + "§a."));
                         BukkitAPI.getMenuHandler().openMenu(player, new SavedModifyConfigurationMenu(savedConfiguration, oldMenu));
                     });
-        }
-
-        @Override
-        public boolean shouldUpdate(Player player, ClickType clickType) {
-            return true;
         }
     }
 

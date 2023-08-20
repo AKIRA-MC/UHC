@@ -20,9 +20,9 @@ public interface SavedConfiguration {
 
     void setPublicConfiguration(boolean publicConfiguration);
 
-    Long getCreatedAt();
+    long getCreatedAt();
 
-    Long getLastUpdate();
+    long getLastUpdate();
 
     void setLastUpdate(long lastUpdate);
 

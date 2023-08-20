@@ -26,7 +26,6 @@ public class EngineGameConfiguration implements GameConfiguration {
     private transient final EngineGameHandler gameHandler;
     private UUID uniqueId = UUID.randomUUID();
 
-    private String moduleName = GameAPI.getModuleHandler().getCurrentModule().getName();
     private boolean whitelist = true;
     private String name = "UHC";
     private int slots = 30;

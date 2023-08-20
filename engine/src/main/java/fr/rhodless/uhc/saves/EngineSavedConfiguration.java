@@ -19,7 +19,7 @@ public class EngineSavedConfiguration implements SavedConfiguration {
 
     private final UUID authorId;
 
-    private String name;
+    private String name = GameAPI.getGameHandler().getGameConfiguration().getName();
 
     private String module;
 
