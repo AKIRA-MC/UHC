@@ -1,6 +1,7 @@
 package fr.rhodless.uhc.saves;
 
 import fr.rhodless.uhc.game.config.GameConfiguration;
+import org.bukkit.Material;
 
 import java.util.UUID;
 
@@ -15,6 +16,10 @@ public interface SavedConfiguration {
     void setName(String name);
 
     String getModule();
+
+    Material getIcon();
+
+    void setIcon(Material icon);
 
     boolean isPublicConfiguration();
 

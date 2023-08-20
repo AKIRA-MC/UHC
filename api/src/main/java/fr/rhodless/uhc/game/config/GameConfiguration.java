@@ -1,6 +1,7 @@
 package fr.rhodless.uhc.game.config;
 
 import fr.rhodless.uhc.game.config.list.*;
+import fr.rhodless.uhc.game.scenario.Scenario;
 import fr.rhodless.uhc.module.camp.Camp;
 import fr.rhodless.uhc.module.role.QuickRoleInfo;
 
@@ -132,6 +133,7 @@ public interface GameConfiguration {
      * @return la liste des rôles activés pour la partie
      */
     List<QuickRoleInfo> getEnabledRoles();
+
 
     void addEnabledRole(QuickRoleInfo quickRoleInfo);
 
