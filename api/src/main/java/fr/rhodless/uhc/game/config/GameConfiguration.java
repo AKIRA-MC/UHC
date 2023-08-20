@@ -133,6 +133,10 @@ public interface GameConfiguration {
      */
     List<QuickRoleInfo> getEnabledRoles();
 
+    void addEnabledRole(QuickRoleInfo quickRoleInfo);
+
+    void removeEnabledRole(QuickRoleInfo quickRoleInfo);
+
     /**
      * Permet de récupérer la liste des rôles activés pour la partie appartenant au camp donné.
      *

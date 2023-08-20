@@ -81,9 +81,9 @@ public class EditRolesCamp extends PaginatedMenu {
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
             if (clickType == ClickType.LEFT) {
-                GameAPI.getGameHandler().getGameConfiguration().getEnabledRoles().add(role);
+                GameAPI.getGameHandler().getGameConfiguration().addEnabledRole(role);
             } else if (clickType == ClickType.RIGHT) {
-                GameAPI.getGameHandler().getGameConfiguration().getEnabledRoles().remove(role);
+                GameAPI.getGameHandler().getGameConfiguration().removeEnabledRole(role);
             }
         }
 

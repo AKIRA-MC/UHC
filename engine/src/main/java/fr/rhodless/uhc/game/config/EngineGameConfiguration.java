@@ -1,5 +1,6 @@
 package fr.rhodless.uhc.game.config;
 
+import fr.rhodless.uhc.GameAPI;
 import fr.rhodless.uhc.module.camp.Camp;
 import fr.rhodless.uhc.module.role.QuickRoleInfo;
 import fr.rhodless.uhc.game.EngineGameHandler;
@@ -31,7 +32,8 @@ public class EngineGameConfiguration implements GameConfiguration {
     private boolean spectator = true;
     private boolean hiddenComposition = false;
     private int groups = 5;
-    private transient List<QuickRoleInfo> enabledRoles = new ArrayList<>();
+    private transient List<QuickRoleInfo> enabledRoles;
+    private List<String> enabledStringRoles = new ArrayList<>();
 
     private final EngineConfigurationBorder border = new EngineConfigurationBorder();
     private final EngineConfigurationEnchantments enchantments = new EngineConfigurationEnchantments();
@@ -48,9 +50,25 @@ public class EngineGameConfiguration implements GameConfiguration {
     public List<QuickRoleInfo> getEnabledRoles() {
         if (this.enabledRoles == null) {
             this.enabledRoles = new ArrayList<>();
+
+            for (String enabledStringRole : enabledStringRoles) {
+                GameAPI.getModuleHandler().getCurrentModule().getRoles().stream()
+                        .filter(qRI -> qRI.getName().equals(enabledStringRole))
+                        .findFirst().ifPresent(qRI -> this.enabledRoles.add(qRI));
+            }
         }
 
         return this.enabledRoles;
+    }
+
+    public void addEnabledRole(QuickRoleInfo quickRoleInfo) {
+        this.enabledRoles.add(quickRoleInfo);
+        this.enabledStringRoles.add(quickRoleInfo.getName());
+    }
+
+    public void removeEnabledRole(QuickRoleInfo quickRoleInfo) {
+        this.enabledRoles.remove(quickRoleInfo);
+        this.enabledStringRoles.remove(quickRoleInfo.getName());
     }
 
     @Override
