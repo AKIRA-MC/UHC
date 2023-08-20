@@ -51,7 +51,19 @@
         </dependency>
         <dependency>
             <groupId>fr.rhodless</groupId>
+            <artifactId>akira-uhc</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>fr.rhodless</groupId>
             <artifactId>bukkit-engine</artifactId>
+            <version>1.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>fr.rhodless</groupId>
+            <artifactId>injector</artifactId>
+            <classifier>jar-with-dependencies</classifier>
             <version>1.0.0</version>
             <scope>provided</scope>
         </dependency>

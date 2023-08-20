@@ -1,8 +1,7 @@
 package fr.rhodless.uhc.saves;
 
-import fr.rhodless.uhc.game.config.GameConfiguration;
-
 import java.util.List;
+import java.util.UUID;
 
 /*
  * This file is part of UHC.
@@ -18,28 +17,32 @@ public interface SavedConfigurationHandler {
      *
      * @return la liste des configurations sauvegardées
      */
-    List<GameConfiguration> getSavedConfigurations();
+    List<SavedConfiguration> getSavedConfigurations();
 
     /**
      * Permet de sauvegarder une configuration.
      *
      * @param configuration la configuration à sauvegarder
      */
-    void saveConfiguration(GameConfiguration configuration);
+    void saveConfiguration(SavedConfiguration configuration);
 
     /**
      * Permet de supprimer une configuration.
      *
      * @param configuration la configuration à supprimer
      */
-    void deleteConfiguration(GameConfiguration configuration);
+    void deleteConfiguration(SavedConfiguration configuration);
 
     /**
      * Permet de charger une configuration.
      *
      * @param configuration la configuration à charger
      */
-    void loadConfiguration(GameConfiguration configuration);
+    void loadConfiguration(SavedConfiguration configuration);
+
+    void updateConfiguration(SavedConfiguration configuration);
+
+    SavedConfiguration getSavedConfiguration(String id);
 
     /**
      * Permet de vérifier si une configuration existe.
@@ -48,5 +51,5 @@ public interface SavedConfigurationHandler {
      * @param configuration la configuration à vérifier
      * @return true si la configuration existe
      */
-    boolean exists(GameConfiguration configuration);
+    boolean exists(SavedConfiguration configuration);
 }

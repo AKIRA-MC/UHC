@@ -5,6 +5,7 @@ import fr.rhodless.bukkit.BukkitEngine;
 import fr.rhodless.bukkit.command.EngineCommandHandler;
 import fr.rhodless.shared.API;
 import fr.rhodless.shared.ClientAPI;
+import fr.rhodless.shared.protocol.ProtocolHandler;
 import fr.rhodless.shared.server.ServerHandler;
 import fr.rhodless.shared.server.protocol.queue.QueueCreatePacket;
 import fr.rhodless.uhc.actionbar.EngineActionBarHandler;
@@ -21,6 +22,13 @@ import fr.rhodless.uhc.npc.EngineAttackNPCHandler;
 import fr.rhodless.uhc.overrider.GameSubCommandOverrider;
 import fr.rhodless.uhc.profile.EngineGameProfileHandler;
 import fr.rhodless.uhc.saves.EngineSavedConfigurationHandler;
+import fr.rhodless.uhc.saves.SavedConfiguration;
+import fr.rhodless.uhc.saves.protocol.listener.SavedCreateListener;
+import fr.rhodless.uhc.saves.protocol.listener.SavedDeleteListener;
+import fr.rhodless.uhc.saves.protocol.listener.SavedUpdateListener;
+import fr.rhodless.uhc.saves.protocol.packet.SavedCreatePacket;
+import fr.rhodless.uhc.saves.protocol.packet.SavedDeletePacket;
+import fr.rhodless.uhc.saves.protocol.packet.SavedUpdatePacket;
 import fr.rhodless.uhc.sidebar.GameSidebarHandler;
 import fr.rhodless.uhc.task.PlayersCheckTask;
 import fr.rhodless.uhc.updater.GameServerUpdater;
@@ -60,6 +68,7 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
 
         this.registerHandlers();
         this.registerCommands();
+        this.registerProtocol();
 
         new PlayersCheckTask(this);
 
@@ -128,6 +137,13 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
                 this.getServer().shutdown();
             }
         }, 5L);
+    }
+
+    private void registerProtocol() {
+        ProtocolHandler protocolHandler = ClientAPI.getInstance().getProtocolHandler();
+        protocolHandler.registerAdapter(SavedUpdatePacket.class, new SavedUpdateListener());
+        protocolHandler.registerAdapter(SavedCreatePacket.class, new SavedCreateListener());
+        protocolHandler.registerAdapter(SavedDeletePacket.class, new SavedDeleteListener());
     }
 
     @Override

@@ -2,10 +2,16 @@ package fr.rhodless.uhc.saves;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.mongodb.client.model.Filters;
+import fr.rhodless.shared.ClientAPI;
+import fr.rhodless.shared.mongo.collections.SavedCollection;
 import fr.rhodless.uhc.GameAPI;
 import fr.rhodless.uhc.game.config.GameConfiguration;
 import fr.rhodless.uhc.GameEngine;
 import fr.rhodless.uhc.game.config.EngineGameConfiguration;
+import fr.rhodless.uhc.saves.protocol.packet.SavedCreatePacket;
+import fr.rhodless.uhc.saves.protocol.packet.SavedDeletePacket;
+import fr.rhodless.uhc.saves.protocol.packet.SavedUpdatePacket;
 import lombok.Getter;
 import lombok.SneakyThrows;
 import org.json.simple.JSONObject;
@@ -17,6 +23,8 @@ import java.io.FileWriter;
 import java.io.Reader;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 
 /*
  * This file is part of UHC.
@@ -31,72 +39,61 @@ public class EngineSavedConfigurationHandler implements SavedConfigurationHandle
     private final GameEngine plugin;
     private final Gson gson = new GsonBuilder().create();
 
-    private final List<EngineGameConfiguration> savedConfigurations = new ArrayList<>();
+    private final List<EngineSavedConfiguration> savedConfigurations = new ArrayList<>();
+    private final SavedCollection savedCollection = ClientAPI.getInstance().getMongoHandler().getSavedCollection();
 
     @SneakyThrows
     public EngineSavedConfigurationHandler(GameEngine plugin) {
         this.plugin = plugin;
-
-        /*File file = new File(GameAPI.getPlugin().getDataFolder().getAbsolutePath() + "/configs");
-        if (!file.exists() || !file.isDirectory()) {
-            file.mkdir();
-        }
-
-        // only accept json files
-        File[] foundFiles = file.listFiles(pathname -> pathname.getName().endsWith(".json"));
-        if (foundFiles == null) return;
-
-        for (File files : foundFiles) {
-            JSONParser parser = new JSONParser();
-            Reader reader = new FileReader(files);
-
-            JSONObject jsonObject = (JSONObject) parser.parse(reader);
-            EngineGameConfiguration config = gson.fromJson(jsonObject.toJSONString(), EngineGameConfiguration.class);
-            this.savedConfigurations.add(config);
-        }*/
+        savedCollection.findAll(EngineSavedConfiguration.class).subscribe(savedConfigurations::add);
     }
 
     @Override
-    @SneakyThrows
-    public void saveConfiguration(GameConfiguration configuration) {
-        File file = new File(GameAPI.getPlugin().getDataFolder().getAbsolutePath() + "/configs/" + configuration.getUniqueId() + ".json");
-        file.createNewFile();
-
-        EngineGameConfiguration config = (EngineGameConfiguration) configuration;
-        FileWriter writer = new FileWriter(file);
-        writer.write(gson.toJson(config));
-        writer.close();
-
-        this.savedConfigurations.add(config);
+    public void saveConfiguration(SavedConfiguration configuration) {
+        savedCollection.saveConfiguration(configuration.getId(), configuration).subscribe();
+        this.savedConfigurations.add((EngineSavedConfiguration) configuration);
+        ClientAPI.getInstance().getProtocolHandler().sendPacket(new SavedCreatePacket((EngineSavedConfiguration) configuration));
     }
 
     @Override
-    public void deleteConfiguration(GameConfiguration configuration) {
-        File file = new File(GameAPI.getPlugin().getDataFolder().getAbsolutePath() + "/configs/" + configuration.getUniqueId() + ".json");
-        if (file.exists()) {
-            file.delete();
-        }
-
-        this.savedConfigurations.remove((EngineGameConfiguration) configuration);
+    public void deleteConfiguration(SavedConfiguration configuration) {
+        savedCollection.deleteSavedConfiguration(configuration.getId()).subscribe();
+        this.savedConfigurations.removeIf(savedConfiguration -> savedConfiguration.getId().equals(configuration.getId()));
+        ClientAPI.getInstance().getProtocolHandler().sendPacket(new SavedDeletePacket(configuration.getId()));
     }
 
     @Override
-    public void loadConfiguration(GameConfiguration configuration) {
-        this.plugin.getGameHandler().setGameConfiguration(configuration);
+    public void loadConfiguration(SavedConfiguration configuration) {
+        GameAPI.getGameHandler().setGameConfiguration(configuration.getGameConfiguration());
     }
 
     @Override
-    public boolean exists(GameConfiguration configuration) {
-        for (EngineGameConfiguration config : this.savedConfigurations) {
-            if (config.getUniqueId().equals(configuration.getUniqueId())) {
-                return true;
-            }
-        }
-        return false;
+    public void updateConfiguration(SavedConfiguration configuration) {
+        configuration.setLastUpdate(System.currentTimeMillis());
+
+        savedCollection.updateSavedConfiguration(configuration.getId(), configuration).subscribe();
+        this.savedConfigurations.removeIf(savedConfiguration -> savedConfiguration.getId().equals(configuration.getId()));
+        this.savedConfigurations.add((EngineSavedConfiguration) configuration);
+
+        ClientAPI.getInstance().getProtocolHandler().sendPacket(new SavedUpdatePacket(configuration.getId(), (EngineSavedConfiguration) configuration));
     }
 
     @Override
-    public List<GameConfiguration> getSavedConfigurations() {
-        return new ArrayList<>(this.savedConfigurations);
+    public SavedConfiguration getSavedConfiguration(String id) {
+        Optional<EngineSavedConfiguration> optionalSavedConfiguration = this.savedConfigurations.stream()
+                .filter(savedConfiguration -> savedConfiguration.getId().equals(id))
+                .findFirst();
+
+        return optionalSavedConfiguration.orElse(null);
     }
+
+    @Override
+    public boolean exists(SavedConfiguration configuration) {
+        return getSavedConfiguration(configuration.getId()) != null;
+    }
+
+    public List<SavedConfiguration> getSavedConfigurations() {
+        return new ArrayList<>(savedConfigurations);
+    }
+
 }

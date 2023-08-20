@@ -14,6 +14,7 @@ import fr.rhodless.uhc.game.start.task.StartTask;
 import fr.rhodless.uhc.game.state.GameState;
 import fr.rhodless.uhc.menu.host.inventory.StartInventoryMenu;
 import fr.rhodless.uhc.menu.host.module.ModuleMenu;
+import fr.rhodless.uhc.menu.host.saved.SavedConfigurationMenu;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
