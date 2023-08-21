@@ -1,6 +1,7 @@
 package fr.rhodless.uhc.game.config;
 
 import fr.rhodless.uhc.GameAPI;
+import fr.rhodless.uhc.game.scenario.Scenario;
 import fr.rhodless.uhc.module.camp.Camp;
 import fr.rhodless.uhc.module.role.QuickRoleInfo;
 import fr.rhodless.uhc.game.EngineGameHandler;
@@ -32,8 +33,12 @@ public class EngineGameConfiguration implements GameConfiguration {
     private boolean spectator = true;
     private boolean hiddenComposition = false;
     private int groups = 5;
+
     private transient List<QuickRoleInfo> enabledRoles;
     private List<String> enabledStringRoles = new ArrayList<>();
+
+    private transient List<Scenario> enabledScenarios;
+    private List<String> enabledStringScenarios = new ArrayList<>();
 
     private final EngineConfigurationBorder border = new EngineConfigurationBorder();
     private final EngineConfigurationEnchantments enchantments = new EngineConfigurationEnchantments();
@@ -92,5 +97,32 @@ public class EngineGameConfiguration implements GameConfiguration {
         }
 
         return count;
+    }
+
+    @Override
+    public List<Scenario> getEnabledScenarios() {
+        if (this.enabledScenarios == null) {
+            this.enabledScenarios = new ArrayList<>();
+
+            for (String enabledStringScenario : enabledStringScenarios) {
+                GameAPI.getGameHandler().getScenarioHandler().getScenarios().stream()
+                        .filter(scenario -> scenario.getName().equals(enabledStringScenario))
+                        .findFirst().ifPresent(scenario -> this.enabledScenarios.add(scenario));
+            }
+        }
+
+        return this.enabledScenarios;
+    }
+
+    @Override
+    public void addEnabledScenario(Scenario scenario) {
+        this.enabledScenarios.add(scenario);
+        this.enabledStringScenarios.add(scenario.getName());
+    }
+
+    @Override
+    public void removeEnabledScenario(Scenario scenario) {
+        this.enabledScenarios.remove(scenario);
+        this.enabledStringScenarios.remove(scenario.getName());
     }
 }

@@ -1,5 +1,6 @@
 package fr.rhodless.uhc.game.scenario;
 
+import java.util.Collection;
 import java.util.List;
 
 /*
@@ -16,14 +17,18 @@ public interface ScenarioHandler {
      *
      * @return la liste des scénarios
      */
-    List<Scenario> getScenarios();
+    Collection<Scenario> getScenarios();
 
     /**
      * Permet de récupérer la liste des scénarios activés.
      *
      * @return la liste des scénarios activés
      */
-    List<Scenario> getEnabledScenarios();
+    Collection<Scenario> getEnabledScenarios();
+
+    void addEnabledScenario(Scenario scenario);
+
+    void removeEnabledScenario(Scenario scenario);
 
     /**
      * Permet d'enregistrer un scénario.

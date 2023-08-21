@@ -1,5 +1,6 @@
 package fr.rhodless.uhc.game.scenario;
 
+import com.hazelcast.collection.impl.collection.operations.CollectionOperation;
 import fr.rhodless.uhc.GameAPI;
 import fr.rhodless.uhc.game.GameHandler;
 import fr.rhodless.uhc.game.scenario.list.*;
@@ -7,6 +8,8 @@ import lombok.Getter;
 import org.bukkit.Bukkit;
 
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 
 /*
@@ -22,7 +25,6 @@ public class EngineScenarioHandler implements ScenarioHandler {
     private final GameHandler gameHandler;
 
     private final List<Scenario> scenarios = new ArrayList<>();
-    private final List<Scenario> enabledScenarios = new ArrayList<>();
 
     public EngineScenarioHandler(GameHandler gameHandler) {
         this.gameHandler = gameHandler;
@@ -52,16 +54,36 @@ public class EngineScenarioHandler implements ScenarioHandler {
 
     @Override
     public boolean isEnabled(Class<? extends Scenario> scenario) {
-        return this.enabledScenarios.stream().anyMatch(scenario::isInstance);
+        return this.getEnabledScenarios().stream().anyMatch(scenario::isInstance);
     }
 
     @Override
     public void handleStart() {
         for (Scenario scenario : scenarios) {
-            if (this.enabledScenarios.contains(scenario)) {
+            if (this.getEnabledScenarios().contains(scenario)) {
                 scenario.onGameStart();
                 Bukkit.getPluginManager().registerEvents(scenario, GameAPI.getPlugin());
             }
         }
+    }
+
+    @Override
+    public Collection<Scenario> getEnabledScenarios() {
+        return Collections.unmodifiableCollection(gameHandler.getGameConfiguration().getEnabledScenarios());
+    }
+
+    @Override
+    public void addEnabledScenario(Scenario scenario) {
+        gameHandler.getGameConfiguration().getEnabledScenarios().add(scenario);
+    }
+
+    @Override
+    public void removeEnabledScenario(Scenario scenario) {
+        gameHandler.getGameConfiguration().getEnabledScenarios().remove(scenario);
+    }
+
+    @Override
+    public Collection<Scenario> getScenarios() {
+        return Collections.unmodifiableCollection(scenarios);
     }
 }

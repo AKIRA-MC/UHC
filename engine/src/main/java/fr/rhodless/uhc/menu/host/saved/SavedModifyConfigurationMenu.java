@@ -6,7 +6,6 @@ import fr.rhodless.bukkit.menu.Menu;
 import fr.rhodless.bukkit.menu.button.AnvilButton;
 import fr.rhodless.bukkit.menu.button.BackButton;
 import fr.rhodless.bukkit.menu.defaults.GlassMenu;
-import fr.rhodless.bukkit.menu.pagination.small.SmallPaginatedMenu;
 import fr.rhodless.bukkit.util.chat.CC;
 import fr.rhodless.bukkit.util.item.ItemBuilder;
 import fr.rhodless.shared.ClientAPI;
@@ -77,17 +76,19 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
 
         public ChangeNameButton(SavedConfiguration savedConfiguration, Menu oldMenu) {
             super(new ItemBuilder(Material.PAPER).setName("§e§lChanger le nom").setLore(
-                            "§fPermet de changer le §anom§f de la configuration",
+                            "§fPermet de changer le §anom§f de la",
+                            "§fconfiguration",
                             " ",
-                            "§7Nom actuel: §e" + savedConfiguration.getName(),
+                            "§8┃ §7Nom : §e" + savedConfiguration.getName(),
                             " ",
-                            "§7Cliquez pour changer le nom de la configuration"
+                            "§6§l» §eCliquez-ici pour changer le nom"
                     ).toItemStack(),
                     "Changer le nom",
                     savedConfiguration.getName(),
                     (player, text) -> {
                         savedConfiguration.setName(text);
-                        player.sendMessage(CC.prefix("§aLe nom de la configuration a été changé en §e" + text + "§a."));
+                        player.sendMessage(CC.prefix("Le nom de la configuration a été changé en §a" + text + "§f."));
+
                         BukkitAPI.getMenuHandler().openMenu(player, new SavedModifyConfigurationMenu(savedConfiguration, oldMenu));
                     });
         }
@@ -104,11 +105,13 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
             ItemBuilder builder = new ItemBuilder(Material.NAME_TAG);
             builder.setName("§e§lRendre la configuration publique");
             builder.setLore(
-                    "§fPermet de rendre la configuration §apublique",
+                    "§fPermet de rendre la configuration",
+                    "§apublique§f.",
                     " ",
-                    "§7Publique: " + (savedConfiguration.isPublicConfiguration() ? "§aOui" : "§cNon"),
+                    "§8┃ §7Status : " + (savedConfiguration.isPublicConfiguration() ? "§aPublique" : "§cPrivée"),
                     " ",
-                    "§7Cliquez pour rendre la configuration publique");
+                    "§6§l» §eCliquez-ici pour changer le status"
+            );
 
             return builder.toItemStack();
         }
@@ -132,14 +135,13 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
 
         @Override
         public ItemStack getItem(Player player) {
-
             ItemBuilder builder = new ItemBuilder(Material.STORAGE_MINECART);
-            builder.setName("§e§lCharger la configuration");
+            builder.setName("§a§lCharger la configuration");
             builder.setLore(
                     "§fPermet de §acharger §fla configuration",
-                    "§fde la partie dans cette sauvegarde.",
+                    "§fde la partie avec cette §asauvegarde§f.",
                     " ",
-                    "§7Cliquez pour charger la configuration");
+                    "§6§l» §eCliquez-ici pour charger");
 
             return builder.toItemStack();
         }

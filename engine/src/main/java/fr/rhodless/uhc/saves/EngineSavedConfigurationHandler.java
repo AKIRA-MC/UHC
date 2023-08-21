@@ -33,6 +33,7 @@ public class EngineSavedConfigurationHandler implements SavedConfigurationHandle
     @SneakyThrows
     public EngineSavedConfigurationHandler(GameEngine plugin) {
         this.plugin = plugin;
+
         savedCollection.findAll(EngineSavedConfiguration.class).subscribe(savedConfigurations::add);
     }
 
@@ -40,6 +41,7 @@ public class EngineSavedConfigurationHandler implements SavedConfigurationHandle
     public void saveConfiguration(SavedConfiguration configuration) {
         savedCollection.saveConfiguration(configuration).subscribe();
         this.savedConfigurations.add((EngineSavedConfiguration) configuration);
+
         ClientAPI.getInstance().getProtocolHandler().sendPacket(new SavedCreatePacket((EngineSavedConfiguration) configuration));
     }
 
@@ -47,6 +49,7 @@ public class EngineSavedConfigurationHandler implements SavedConfigurationHandle
     public void deleteConfiguration(SavedConfiguration configuration) {
         savedCollection.deleteSavedConfiguration(configuration.getId()).subscribe();
         this.savedConfigurations.removeIf(savedConfiguration -> savedConfiguration.getId().equals(configuration.getId()));
+
         ClientAPI.getInstance().getProtocolHandler().sendPacket(new SavedDeletePacket(configuration.getId()));
     }
 

@@ -33,6 +33,10 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
         return "Joueurs";
     }
 
+    @Override
+    public int getGlassColor() {
+        return 5;
+    }
 
     @Override
     public Map<Integer, Button> getGlobalButtons(Player player) {

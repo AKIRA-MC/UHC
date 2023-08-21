@@ -1,5 +1,6 @@
 package fr.rhodless.uhc.game;
 
+import com.google.common.collect.Sets;
 import fr.rhodless.bukkit.util.Cuboid;
 import fr.rhodless.bukkit.util.block.BlockLocation;
 import fr.rhodless.shared.profile.Profile;
@@ -55,11 +56,11 @@ public class EngineGameHandler implements GameHandler {
     private UUID host = null;
     private boolean chat = true;
 
-    private final Set<UUID> whitelistSetup = new ConcurrentSet<>();
-    private final Set<String> whitelistedPlayers = new ConcurrentSet<>();
-    private final Set<UUID> coHosts = new ConcurrentSet<>();
-    private final Set<UUID> players = new ConcurrentSet<>();
-    private final Set<UUID> waitingSpectators = new ConcurrentSet<>();
+    private final Set<UUID> whitelistSetup = Sets.newConcurrentHashSet();
+    private final Set<String> whitelistedPlayers = Sets.newConcurrentHashSet();
+    private final Set<UUID> coHosts = Sets.newConcurrentHashSet();
+    private final Set<UUID> players = Sets.newConcurrentHashSet();
+    private final Set<UUID> waitingSpectators = Sets.newConcurrentHashSet();
 
     private StartTask startExecutorRunnable = null;
     private GameState gameState = GameState.WAITING;

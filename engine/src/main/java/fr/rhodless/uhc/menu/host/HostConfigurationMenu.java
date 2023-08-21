@@ -15,6 +15,7 @@ import fr.rhodless.uhc.game.state.GameState;
 import fr.rhodless.uhc.menu.host.inventory.StartInventoryMenu;
 import fr.rhodless.uhc.menu.host.module.ModuleMenu;
 import fr.rhodless.uhc.menu.host.saved.SavedConfigurationMenu;
+import fr.rhodless.uhc.menu.host.saved.SavedFilter;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -332,7 +333,7 @@ public class HostConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            BukkitAPI.getMenuHandler().openMenu(player, new SavedConfigurationMenu(new HostConfigurationMenu()));
+            BukkitAPI.getMenuHandler().openMenu(player, new SavedConfigurationMenu(new HostConfigurationMenu(), SavedFilter.MINE));
         }
     }
 }

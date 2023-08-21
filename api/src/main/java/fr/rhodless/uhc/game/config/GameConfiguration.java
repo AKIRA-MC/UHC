@@ -1,9 +1,11 @@
 package fr.rhodless.uhc.game.config;
 
 import fr.rhodless.uhc.game.config.list.*;
+import fr.rhodless.uhc.game.scenario.Scenario;
 import fr.rhodless.uhc.module.camp.Camp;
 import fr.rhodless.uhc.module.role.QuickRoleInfo;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
 
@@ -202,4 +204,10 @@ public interface GameConfiguration {
      * @return la configuration des inventaires
      */
     ConfigurationInventories getInventories();
+
+    Collection<Scenario> getEnabledScenarios();
+
+    void addEnabledScenario(Scenario scenario);
+
+    void removeEnabledScenario(Scenario scenario);
 }
