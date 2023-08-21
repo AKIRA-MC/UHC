@@ -7,6 +7,7 @@ import fr.rhodless.uhc.game.config.EngineGameConfiguration;
 import fr.rhodless.uhc.game.config.GameConfiguration;
 import lombok.Getter;
 import lombok.Setter;
+import org.bukkit.Material;
 
 import java.util.UUID;
 
@@ -28,6 +29,8 @@ public class EngineSavedConfiguration implements SavedConfiguration {
     private long createdAt = System.currentTimeMillis();
 
     private long lastUpdate = System.currentTimeMillis();
+
+    private Material icon = Material.AIR;
 
     private EngineGameConfiguration gameConfiguration;
 

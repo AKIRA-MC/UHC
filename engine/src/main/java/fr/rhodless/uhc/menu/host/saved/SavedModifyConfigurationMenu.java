@@ -7,11 +7,13 @@ import fr.rhodless.bukkit.menu.button.AnvilButton;
 import fr.rhodless.bukkit.menu.button.BackButton;
 import fr.rhodless.bukkit.menu.defaults.GlassMenu;
 import fr.rhodless.bukkit.util.chat.CC;
+import fr.rhodless.bukkit.util.item.Heads;
 import fr.rhodless.bukkit.util.item.ItemBuilder;
 import fr.rhodless.shared.ClientAPI;
 import fr.rhodless.shared.profile.Profile;
 import fr.rhodless.shared.profile.modules.rank.ProfileGrant;
 import fr.rhodless.uhc.GameAPI;
+import fr.rhodless.uhc.menu.host.saved.list.SavedChooseIconMenu;
 import fr.rhodless.uhc.saves.SavedConfiguration;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -20,7 +22,9 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @Getter
@@ -52,12 +56,13 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
 
         buttons.put(11, new ChangeNameButton(savedConfiguration, oldMenu));
         buttons.put(12, new SaveGameConfigurationButton(savedConfiguration));
+        buttons.put(13, new ChooseIconButton(savedConfiguration, oldMenu));
 
         Profile profile = ClientAPI.getInstance().getProfileHandler().getProfile(player.getUniqueId());
         ProfileGrant grant = profile.getRanks().getActiveGrant();
 
         if (grant.getRank().isAdministrator()) {
-            buttons.put(13, new SwitchPublicButton(savedConfiguration));
+            buttons.put(14, new SwitchPublicButton(savedConfiguration));
         }
 
         if (oldMenu != null) {
@@ -70,6 +75,39 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
     @Override
     public void onClose(Player player) {
         GameAPI.getSavedConfigurationHandler().updateConfiguration(savedConfiguration);
+    }
+
+    @RequiredArgsConstructor
+    private static class ChooseIconButton extends Button {
+
+        private final SavedConfiguration savedConfiguration;
+        private final Menu oldMenu;
+
+        @Override
+        public ItemStack getItem(Player player) {
+
+            boolean isDefault = savedConfiguration.getIcon() == Material.AIR;
+            ItemBuilder builder = new ItemBuilder(isDefault ? Heads.CHEST_MINECART.toItemStack() : new ItemStack(savedConfiguration.getIcon()));
+            builder.setName("§e§lChanger l'icône");
+            builder.setLore(
+                    "§fPermet de changer l'§aicône§f de la configuration",
+                    " ",
+                    "§8▎ §fStatus: §e" + (isDefault ? "Icône par défaut" : savedConfiguration.getIcon().name()),
+                    " ",
+                    "§6§l» §eCliquez pour changer l'icône");
+
+            return builder.toItemStack();
+        }
+
+        @Override
+        public void clicked(Player player, int slot, ClickType clickType, int hotbarSlot) {
+            BukkitAPI.getMenuHandler().openMenu(player, new SavedChooseIconMenu(savedConfiguration, oldMenu));
+        }
+
+        @Override
+        public boolean shouldUpdate(Player player, ClickType clickType) {
+            return true;
+        }
     }
 
     private static class ChangeNameButton extends AnvilButton {

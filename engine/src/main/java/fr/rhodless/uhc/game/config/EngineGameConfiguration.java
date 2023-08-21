@@ -35,7 +35,10 @@ public class EngineGameConfiguration implements GameConfiguration {
     private int groups = 5;
 
     private transient List<QuickRoleInfo> enabledRoles;
+    private transient List<Scenario> enabledScenarios;
+
     private List<String> enabledStringRoles = new ArrayList<>();
+    private List<String> enabledStringScenarios = new ArrayList<>();
 
     private transient List<Scenario> enabledScenarios;
     private List<String> enabledStringScenarios = new ArrayList<>();
@@ -52,25 +55,31 @@ public class EngineGameConfiguration implements GameConfiguration {
         this.gameHandler = gameHandler;
     }
 
-    public List<QuickRoleInfo> getEnabledRoles() {
-        if (this.enabledRoles == null) {
-            this.enabledRoles = new ArrayList<>();
 
-            for (String enabledStringRole : enabledStringRoles) {
-                GameAPI.getModuleHandler().getCurrentModule().getRoles().stream()
-                        .filter(qRI -> qRI.getName().equals(enabledStringRole))
-                        .findFirst().ifPresent(qRI -> this.enabledRoles.add(qRI));
-            }
+    @Override
+    public List<QuickRoleInfo> getEnabledRoles() {
+        if (this.enabledRoles == null){
+            this.enabledRoles = new ArrayList<>();
+        }
+
+        this.enabledRoles.clear();
+
+        for (String enabledStringRole : enabledStringRoles) {
+            GameAPI.getModuleHandler().getCurrentModule().getRoles().stream()
+                    .filter(qRI -> qRI.getName().equals(enabledStringRole))
+                    .findFirst().ifPresent(qRI -> this.enabledRoles.add(qRI));
         }
 
         return this.enabledRoles;
     }
 
+    @Override
     public void addEnabledRole(QuickRoleInfo quickRoleInfo) {
         this.enabledRoles.add(quickRoleInfo);
         this.enabledStringRoles.add(quickRoleInfo.getName());
     }
 
+    @Override
     public void removeEnabledRole(QuickRoleInfo quickRoleInfo) {
         this.enabledRoles.remove(quickRoleInfo);
         this.enabledStringRoles.remove(quickRoleInfo.getName());

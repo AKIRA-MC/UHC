@@ -20,6 +20,7 @@ import fr.rhodless.uhc.saves.EngineSavedConfiguration;
 import fr.rhodless.uhc.saves.SavedConfiguration;
 import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
@@ -95,6 +96,11 @@ public class SavedConfigurationMenu extends PaginatedMenu {
     }
 
     @Override
+    public boolean isAutoUpdate() {
+        return true;
+    }
+
+    @Override
     public Menu getOldMenu() {
         return oldMenu;
     }
@@ -135,7 +141,7 @@ public class SavedConfigurationMenu extends PaginatedMenu {
                 lore.add("§6§l» §eTouche-drop : §cSupprimer");
             }
 
-            return new ItemBuilder(Heads.CHEST_MINECART.toItemStack()).setName("§e§l" + savedConfiguration.getName()).setLore(lore).toItemStack();
+            return new ItemBuilder(savedConfiguration.getIcon() == Material.AIR ? Heads.CHEST_MINECART.toItemStack() : new ItemStack(savedConfiguration.getIcon())).setName("§e§l" + savedConfiguration.getName()).setLore(lore).toItemStack();
         }
 
         @Override
@@ -149,7 +155,14 @@ public class SavedConfigurationMenu extends PaginatedMenu {
                 }
 
                 GameAPI.getSavedConfigurationHandler().deleteConfiguration(savedConfiguration);
+
             } else if (clickType == ClickType.LEFT) {
+
+                if(!permission){
+                    player.sendMessage(CC.error("§cVous n'avez pas la permission de charger cette configuration."));
+                    return;
+                }
+
                 GameAPI.getSavedConfigurationHandler().loadConfiguration(savedConfiguration);
                 player.sendMessage(CC.prefix("§fConfiguration chargée avec §asuccès§f."));
             } else {
@@ -192,6 +205,19 @@ public class SavedConfigurationMenu extends PaginatedMenu {
 
             EngineSavedConfiguration savedConfiguration = new EngineSavedConfiguration(player.getUniqueId(), GameEngine.getInstance().getGameHandler().getGameConfiguration());
 
+            if(!gameProfile.isMainHost() && !rank.isModerator()){
+                player.sendMessage(CC.error("§cVous n'avez pas la permission de sauvegarder la configuration."));
+                return;
+            }
+
+            UUID host = GameAPI.getGameHandler().getHost();
+
+            if(host == null){
+                player.sendMessage(CC.error("§cAucun hôte n'est défini pour la partie."));
+                return;
+            }
+
+            EngineSavedConfiguration savedConfiguration = new EngineSavedConfiguration(host, GameEngine.getInstance().getGameHandler().getGameConfiguration());
             GameAPI.getSavedConfigurationHandler().saveConfiguration(savedConfiguration);
             player.sendMessage(CC.prefix("§fConfiguration sauvegardée avec §asuccès§f."));
         }
