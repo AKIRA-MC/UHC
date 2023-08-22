@@ -1,0 +1,47 @@
+package fr.akiramc.uhc.profile;
+
+import fr.akiramc.uhc.profile.info.EngineGameProfile;
+import fr.akiramc.uhc.GameEngine;
+import lombok.Getter;
+import org.bukkit.entity.Player;
+
+import javax.annotation.Nullable;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+@Getter
+public class EngineGameProfileHandler implements GameProfileHandler {
+    private final GameEngine plugin;
+
+    private final Map<UUID, EngineGameProfile> profiles = new HashMap<>();
+
+    public EngineGameProfileHandler(GameEngine plugin) {
+        this.plugin = plugin;
+    }
+
+    @Override
+    public Collection<EngineGameProfile> getProfiles() {
+        return profiles.values();
+    }
+
+    @Override
+    public EngineGameProfile getProfile(Player player) {
+        if (player == null) {
+            return null;
+        }
+
+        if (!profiles.containsKey(player.getUniqueId())) {
+            this.profiles.put(player.getUniqueId(), new EngineGameProfile(player));
+        }
+
+        return this.profiles.get(player.getUniqueId());
+    }
+
+    @Override
+    @Nullable
+    public EngineGameProfile getProfile(UUID uuid) {
+        return this.profiles.get(uuid);
+    }
+}

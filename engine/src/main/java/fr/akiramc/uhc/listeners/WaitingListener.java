@@ -1,0 +1,128 @@
+package fr.akiramc.uhc.listeners;
+
+import fr.akiramc.bukkit.util.chat.CC;
+import fr.akiramc.bukkit.util.nms.Title;
+import fr.akiramc.shared.API;
+import fr.akiramc.shared.ClientAPI;
+import fr.akiramc.shared.server.protocol.queue.QueueCreatePacket;
+import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.game.EngineGameHandler;
+import fr.akiramc.uhc.game.state.GameState;
+import fr.akiramc.uhc.profile.info.GameProfile;
+import lombok.RequiredArgsConstructor;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerLoginEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+
+import java.util.UUID;
+
+@RequiredArgsConstructor
+public class WaitingListener implements Listener {
+    private final EngineGameHandler gameHandler;
+
+    @EventHandler
+    public void onPlayerJoin(PlayerJoinEvent event) {
+        event.setJoinMessage(null);
+
+        Player player = event.getPlayer();
+
+        if (gameHandler.getGameState() != GameState.WAITING) {
+            return;
+        }
+
+        if (gameHandler.getHost() == null) {
+            gameHandler.setHost(player.getUniqueId());
+
+            player.sendMessage(" ");
+            player.sendMessage("§4§l┃ §fBienvenue sur votre §cserveur§F.");
+            player.sendMessage(" ");
+            player.sendMessage("§6§l┃ §fConfiguration : §e/host");
+            player.sendMessage("§6§l┃ §fWhitelist : §e/whitelist");
+            player.sendMessage("§6§l┃ §fGroupes : §e/group");
+            player.sendMessage(" ");
+
+            ClientAPI.getInstance().getProtocolHandler().sendPacket(new QueueCreatePacket(API.getServerHandler().getServerId(Bukkit.getPort())));
+        } else {
+            GameProfile hostProfile = gameHandler.getPlugin().getProfileHandler().getProfile(gameHandler.getHost());
+            if (hostProfile == null) {
+                return;
+            }
+
+            player.sendMessage(" ");
+            player.sendMessage("§4§l┃ §fBienvenue sur le serveur de §c" + hostProfile.getName() + "§F.");
+            player.sendMessage("§4§l┃ §fMode de jeu : §c" + GameAPI.getModuleHandler().getCurrentModule().getDisplayName());
+            player.sendMessage(" ");
+            player.sendMessage("§6§l┃ §fRègles de la partie : §e/rules");
+            player.sendMessage("§6§l┃ §fScénarios : §e/scenarios");
+            player.sendMessage("§6§l┃ §fAide & infos : §e/helpop §7& §e/aide");
+            player.sendMessage(" ");
+        }
+
+        GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+
+        gameHandler.getPlayers().add(event.getPlayer().getUniqueId());
+        Title.sendActionBar(CC.prefix("§a" + player.getName() + " §fa rejoint la partie §8(§a" + GameAPI.getGameHandler().getPlayers().size() + "§8/§a"
+                + GameAPI.getGameHandler().getGameConfiguration().getSlots() + "§8)"));
+
+        profile.teleportToLobby();
+        profile.refreshHotbar();
+    }
+
+    @EventHandler
+    public void onPlayerLogin(PlayerLoginEvent event) {
+        Player player = event.getPlayer();
+        GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+
+        if (gameHandler.getHost() == null) {
+            return;
+        }
+
+        if (gameHandler.getGameState() == GameState.PLAYING && !gameHandler.getGameConfiguration().isSpectator()) {
+            if (profile.hasHostAccess() || profile.getRole() != null || profile.isAlive()) {
+                return;
+            }
+
+            event.setKickMessage("Les spectateurs ne sont pas autorisés.");
+            event.setResult(PlayerLoginEvent.Result.KICK_WHITELIST);
+            return;
+        }
+
+        if (gameHandler.getGameState() != GameState.WAITING || gameHandler.isWhitelisted(player.getName()) || (profile != null && profile.hasHostAccess())) {
+            return;
+        }
+
+        if (gameHandler.getPlayers().size() > gameHandler.getGameConfiguration().getSlots()) {
+            event.disallow(PlayerLoginEvent.Result.KICK_OTHER, "Il semblerait que la partie soit pleine.");
+            return;
+        }
+
+        if (gameHandler.getGameConfiguration().isWhitelist()) {
+            event.disallow(PlayerLoginEvent.Result.KICK_OTHER, "Il semblerait que la whitelist soit activée.");
+        }
+    }
+
+    @EventHandler
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        event.setQuitMessage(null);
+
+        Player player = event.getPlayer();
+        gameHandler.getWaitingSpectators().remove(player.getUniqueId());
+
+        if (gameHandler.getGameState() != GameState.WAITING) {
+            return;
+        }
+
+        UUID playerEditing = GameAPI.getGameHandler().getGameConfiguration().getInventories().getInventoryEditor();
+        if (playerEditing != null && playerEditing.equals(player.getUniqueId())) {
+            GameAPI.getGameHandler().getGameConfiguration().getInventories().setInventoryEditor(null);
+        }
+
+        gameHandler.getPlayers().remove(event.getPlayer().getUniqueId());
+        Title.sendActionBar(CC.prefix("§c" + player.getName() + " §fa quitté la partie §8(§c" + GameAPI.getGameHandler().getPlayers().size() +
+                "§8/§c" + GameAPI.getGameHandler().getGameConfiguration().getSlots() + "§8)"));
+    }
+}

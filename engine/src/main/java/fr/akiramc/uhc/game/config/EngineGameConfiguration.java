@@ -1,0 +1,86 @@
+package fr.akiramc.uhc.game.config;
+
+import fr.akiramc.uhc.game.EngineGameHandler;
+import fr.akiramc.uhc.game.config.list.*;
+import fr.akiramc.uhc.game.scenario.Scenario;
+import fr.akiramc.uhc.module.camp.Camp;
+import fr.akiramc.uhc.module.role.QuickRoleInfo;
+import fr.akiramc.uhc.game.config.list.*;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+@Getter
+@Setter
+public class EngineGameConfiguration implements GameConfiguration {
+    private transient final EngineGameHandler gameHandler;
+    private UUID uniqueId = UUID.randomUUID();
+
+    private boolean whitelist = true;
+    private String name = "UHC";
+    private int slots = 30;
+    private boolean spectator = true;
+    private boolean hiddenComposition = false;
+    private int groups = 5;
+
+    private final List<QuickRoleInfo> enabledRoles = new ArrayList<>();
+    private final List<Scenario> enabledScenarios = new ArrayList<>();
+
+    private final EngineConfigurationBorder border = new EngineConfigurationBorder();
+    private final EngineConfigurationEnchantments enchantments = new EngineConfigurationEnchantments();
+    private final EngineConfigurationRates rates = new EngineConfigurationRates();
+    private final EngineConfigurationLimits limits = new EngineConfigurationLimits();
+    private final EngineConfigurationTimers timers = new EngineConfigurationTimers();
+    private final EngineConfigurationRules rules = new EngineConfigurationRules();
+    private final EngineConfigurationInventories inventories = new EngineConfigurationInventories();
+
+    public EngineGameConfiguration(EngineGameHandler gameHandler) {
+        this.gameHandler = gameHandler;
+    }
+
+    @Override
+    public void addEnabledRole(QuickRoleInfo quickRoleInfo) {
+        this.enabledRoles.add(quickRoleInfo);
+    }
+
+    @Override
+    public void removeEnabledRole(QuickRoleInfo quickRoleInfo) {
+        this.enabledRoles.remove(quickRoleInfo);
+    }
+
+    @Override
+    public List<QuickRoleInfo> getEnabledRoles(Camp camp) {
+        List<QuickRoleInfo> list = new ArrayList<>();
+        for (QuickRoleInfo quickRoleInfo : this.getEnabledRoles()) {
+            if (quickRoleInfo.getCamp() == camp) {
+                list.add(quickRoleInfo);
+            }
+        }
+        return list;
+    }
+
+    @Override
+    public int getEnabledRolesCount(QuickRoleInfo quickRoleInfo) {
+        int count = 0;
+        for (QuickRoleInfo quickRoleInfo1 : getEnabledRoles()) {
+            if (quickRoleInfo1.getRoleClass() == quickRoleInfo.getRoleClass()) {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    @Override
+    public void addEnabledScenario(Scenario scenario) {
+        this.enabledScenarios.add(scenario);
+    }
+
+    @Override
+    public void removeEnabledScenario(Scenario scenario) {
+        this.enabledScenarios.remove(scenario);
+    }
+}

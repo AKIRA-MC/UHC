@@ -1,4 +1,4 @@
-main: fr.rhodless.uhc.GameEngine
+main: fr.akiramc.uhc.GameEngine
 name: UHCEngine
 version: ${project.version}
 api-version: 1.8.8

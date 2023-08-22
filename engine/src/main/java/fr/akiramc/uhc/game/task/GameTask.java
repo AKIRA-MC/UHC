@@ -1,0 +1,30 @@
+package fr.akiramc.uhc.game.task;
+
+import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.game.GameHandler;
+import fr.akiramc.uhc.game.state.GameState;
+import org.bukkit.scheduler.BukkitRunnable;
+
+public class GameTask extends BukkitRunnable {
+    private final GameHandler gameHandler;
+
+    public GameTask(GameHandler gameHandler) {
+        this.gameHandler = gameHandler;
+        this.runTaskTimer(GameAPI.getPlugin(), 0, 20);
+    }
+
+    @Override
+    public void run() {
+        if (gameHandler.getGameState() != GameState.PLAYING) return;
+
+        gameHandler.setDuration(gameHandler.getDuration() + 1);
+
+        GameAPI.getModuleHandler().getTimers().forEach(moduleTimer -> {
+            moduleTimer.setTimer(moduleTimer.getTimer() + 1);
+
+            if (moduleTimer.getTimer() == moduleTimer.getInitialDuration()) {
+                moduleTimer.onEnable();
+            }
+        });
+    }
+}
