@@ -127,7 +127,6 @@ public interface GameConfiguration {
      */
     List<QuickRoleInfo> getEnabledRoles();
 
-
     void addEnabledRole(QuickRoleInfo quickRoleInfo);
 
     void removeEnabledRole(QuickRoleInfo quickRoleInfo);
