@@ -6,14 +6,6 @@ import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
-/*
- * This file is part of UHC.
- *
- * Copyright © 2023, Rhodless. All rights reserved.
- *
- * Unauthorized using, copying, modifying and/or distributing of this file,
- * via any medium is strictly prohibited. This code is confidential.
- */
 public class  PlayerShootEvent extends Event {
     public static final HandlerList HANDLERS = new HandlerList();
 

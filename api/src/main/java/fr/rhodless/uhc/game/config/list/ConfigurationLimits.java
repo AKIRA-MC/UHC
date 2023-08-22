@@ -1,13 +1,5 @@
 package fr.rhodless.uhc.game.config.list;
 
-/*
- * This file is part of UHC.
- *
- * Copyright © 2023, Rhodless. All rights reserved.
- *
- * Unauthorized using, copying, modifying and/or distributing of this file,
- * via any medium is strictly prohibited. This code is confidential.
- */
 public interface ConfigurationLimits {
     /**
      * Permet de récupérer la limite de diamant que chaque joueur peut miner.

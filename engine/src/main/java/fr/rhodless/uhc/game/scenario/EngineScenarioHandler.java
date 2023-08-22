@@ -12,14 +12,6 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
-/*
- * This file is part of UHC.
- *
- * Copyright © 2023, Rhodless. All rights reserved.
- *
- * Unauthorized using, copying, modifying and/or distributing of this file,
- * via any medium is strictly prohibited. This code is confidential.
- */
 @Getter
 public class EngineScenarioHandler implements ScenarioHandler {
     private final GameHandler gameHandler;
@@ -74,12 +66,12 @@ public class EngineScenarioHandler implements ScenarioHandler {
 
     @Override
     public void addEnabledScenario(Scenario scenario) {
-        gameHandler.getGameConfiguration().getEnabledScenarios().add(scenario);
+        gameHandler.getGameConfiguration().addEnabledScenario(scenario);
     }
 
     @Override
     public void removeEnabledScenario(Scenario scenario) {
-        gameHandler.getGameConfiguration().getEnabledScenarios().remove(scenario);
+        gameHandler.getGameConfiguration().removeEnabledScenario(scenario);
     }
 
     @Override

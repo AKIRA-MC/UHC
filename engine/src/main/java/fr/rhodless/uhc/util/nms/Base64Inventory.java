@@ -8,14 +8,6 @@ import org.yaml.snakeyaml.external.biz.base64Coder.Base64Coder;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 
-/*
- * This file is part of UHC.
- *
- * Copyright © 2023, Rhodless. All rights reserved.
- *
- * Unauthorized using, copying, modifying and/or distributing of this file,
- * via any medium is strictly prohibited. This code is confidential.
- */
 public class Base64Inventory {
     public static String itemStackArrayToBase64(ItemStack[] items) throws IllegalStateException {
         try {

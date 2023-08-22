@@ -6,14 +6,6 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 
-/*
- * This file is part of UHC.
- *
- * Copyright © 2023, Rhodless. All rights reserved.
- *
- * Unauthorized using, copying, modifying and/or distributing of this file,
- * via any medium is strictly prohibited. This code is confidential.
- */
 public class GameDeathPlayerEvent extends GamePlayerEvent {
     public static final HandlerList HANDLERS = new HandlerList();
 

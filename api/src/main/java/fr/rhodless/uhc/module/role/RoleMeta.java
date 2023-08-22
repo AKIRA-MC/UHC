@@ -5,14 +5,6 @@ import fr.rhodless.uhc.module.camp.Camp;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-/*
- * This file is part of UHC.
- *
- * Copyright © 2023, Rhodless. All rights reserved.
- *
- * Unauthorized using, copying, modifying and/or distributing of this file,
- * via any medium is strictly prohibited. This code is confidential.
- */
 @Retention(RetentionPolicy.RUNTIME)
 public @interface RoleMeta {
     /**

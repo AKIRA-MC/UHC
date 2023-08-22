@@ -25,14 +25,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.function.Consumer;
 
-/*
- * This file is part of UHC.
- *
- * Copyright © 2023, Rhodless. All rights reserved.
- *
- * Unauthorized using, copying, modifying and/or distributing of this file,
- * via any medium is strictly prohibited. This code is confidential.
- */
 @Getter
 @Setter
 public class EngineGameProfileDeathProcess implements GameProfileDeathProcess {

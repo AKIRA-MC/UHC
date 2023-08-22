@@ -13,14 +13,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
-/*
- * This file is part of UHC.
- *
- * Copyright © 2023, Rhodless. All rights reserved.
- *
- * Unauthorized using, copying, modifying and/or distributing of this file,
- * via any medium is strictly prohibited. This code is confidential.
- */
 public class TeleportPlayersTask extends BukkitRunnable {
     private int done = 0;
     private final int initialSize = GameAPI.getGameHandler().getPlayers().size();

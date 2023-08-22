@@ -20,14 +20,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 
-/*
- * This file is part of UHC.
- *
- * Copyright © 2023, Rhodless. All rights reserved.
- *
- * Unauthorized using, copying, modifying and/or distributing of this file,
- * via any medium is strictly prohibited. This code is confidential.
- */
 public class GlobalUtils {
 
     private static final DecimalFormat decimalFormater = new DecimalFormat("#.##");

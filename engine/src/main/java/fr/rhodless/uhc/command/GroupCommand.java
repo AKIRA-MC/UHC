@@ -11,14 +11,6 @@ import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
-/*
- * This file is part of UHC.
- *
- * Copyright © 2023, Rhodless. All rights reserved.
- *
- * Unauthorized using, copying, modifying and/or distributing of this file,
- * via any medium is strictly prohibited. This code is confidential.
- */
 @RequiredArgsConstructor
 @MainCommand(displayName = "Groupes", names = {"group", "groupe", "groupes", "groups"}, description = "Permet de gérer les groupes", helpCommand = "help")
 public class GroupCommand {

@@ -20,14 +20,6 @@ import org.bukkit.potion.PotionEffectType;
 
 import java.text.DecimalFormat;
 
-/*
- * This file is part of UHC.
- *
- * Copyright © 2023, Rhodless. All rights reserved.
- *
- * Unauthorized using, copying, modifying and/or distributing of this file,
- * via any medium is strictly prohibited. This code is confidential.
- */
 @RequiredArgsConstructor
 @MainCommand(displayName = "Module", names = "module", description = "Commandes du mode de jeu", helpCommand = "help")
 public class ModuleCommand {

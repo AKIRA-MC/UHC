@@ -5,14 +5,6 @@ import org.bukkit.inventory.ItemStack;
 import javax.annotation.Nullable;
 import java.util.UUID;
 
-/*
- * This file is part of UHC.
- *
- * Copyright © 2023, Rhodless. All rights reserved.
- *
- * Unauthorized using, copying, modifying and/or distributing of this file,
- * via any medium is strictly prohibited. This code is confidential.
- */
 public interface ConfigurationInventories {
     /**
      * Permet de récupérer l'inventaire qui sera donné à chaque joueur au début de la partie.

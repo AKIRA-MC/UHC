@@ -10,12 +10,12 @@ import fr.rhodless.bukkit.util.item.ItemBuilder;
 import fr.rhodless.shared.API;
 import fr.rhodless.shared.ClientAPI;
 import fr.rhodless.shared.profile.Profile;
-import fr.rhodless.shared.rank.Rank;
 import fr.rhodless.shared.util.TimeUtil;
 import fr.rhodless.uhc.GameAPI;
 import fr.rhodless.uhc.GameEngine;
 import fr.rhodless.uhc.game.GameHandler;
 import fr.rhodless.uhc.game.config.GameConfiguration;
+import fr.rhodless.uhc.profile.info.GameProfile;
 import fr.rhodless.uhc.saves.EngineSavedConfiguration;
 import fr.rhodless.uhc.saves.SavedConfiguration;
 import lombok.AllArgsConstructor;
@@ -27,14 +27,6 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.*;
 
-/*
- * This file is part of UHC.
- *
- * Copyright © 2023, Rhodless. All rights reserved.
- *
- * Unauthorized using, copying, modifying and/or distributing of this file,
- * via any medium is strictly prohibited. This code is confidential.
- */
 @AllArgsConstructor
 public class SavedConfigurationMenu extends PaginatedMenu {
     private final Menu oldMenu;
@@ -157,12 +149,6 @@ public class SavedConfigurationMenu extends PaginatedMenu {
                 GameAPI.getSavedConfigurationHandler().deleteConfiguration(savedConfiguration);
 
             } else if (clickType == ClickType.LEFT) {
-
-                if(!permission){
-                    player.sendMessage(CC.error("§cVous n'avez pas la permission de charger cette configuration."));
-                    return;
-                }
-
                 GameAPI.getSavedConfigurationHandler().loadConfiguration(savedConfiguration);
                 player.sendMessage(CC.prefix("§fConfiguration chargée avec §asuccès§f."));
             } else {
@@ -203,17 +189,15 @@ public class SavedConfigurationMenu extends PaginatedMenu {
                 return;
             }
 
-            EngineSavedConfiguration savedConfiguration = new EngineSavedConfiguration(player.getUniqueId(), GameEngine.getInstance().getGameHandler().getGameConfiguration());
-
-            if(!gameProfile.isMainHost() && !rank.isModerator()){
-                player.sendMessage(CC.error("§cVous n'avez pas la permission de sauvegarder la configuration."));
+            GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(player);
+            if (!gameProfile.isMainHost()) {
+                player.sendMessage(CC.error("Vous n'avez pas la permission de sauvegarder la configuration."));
                 return;
             }
 
             UUID host = GameAPI.getGameHandler().getHost();
-
-            if(host == null){
-                player.sendMessage(CC.error("§cAucun hôte n'est défini pour la partie."));
+            if (host == null) {
+                player.sendMessage(CC.error("Aucun hôte n'est défini pour la partie."));
                 return;
             }
 

@@ -9,14 +9,6 @@ import fr.rhodless.uhc.game.timer.CustomTimer;
 import fr.rhodless.uhc.game.timer.Timers;
 import org.bukkit.Bukkit;
 
-/*
- * This file is part of UHC.
- *
- * Copyright © 2023, Rhodless. All rights reserved.
- *
- * Unauthorized using, copying, modifying and/or distributing of this file,
- * via any medium is strictly prohibited. This code is confidential.
- */
 public class InvincibilityTimer extends CustomTimer {
 
     public InvincibilityTimer() {

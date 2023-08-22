@@ -18,14 +18,6 @@ import org.bukkit.potion.PotionEffectType;
 import javax.annotation.Nullable;
 import java.util.*;
 
-/*
- * This file is part of UHC.
- *
- * Copyright © 2023, Rhodless. All rights reserved.
- *
- * Unauthorized using, copying, modifying and/or distributing of this file,
- * via any medium is strictly prohibited. This code is confidential.
- */
 public abstract class Role implements Listener {
     private final Set<Power> powers = Sets.newConcurrentHashSet();
     private double strengthAmplifier = 1D;

@@ -3,14 +3,6 @@ package fr.rhodless.uhc.events.game.list;
 import fr.rhodless.uhc.events.game.GameEvent;
 import org.bukkit.event.HandlerList;
 
-/*
- * This file is part of UHC.
- *
- * Copyright © 2023, Rhodless. All rights reserved.
- *
- * Unauthorized using, copying, modifying and/or distributing of this file,
- * via any medium is strictly prohibited. This code is confidential.
- */
 public class GamePvPEnableEvent extends GameEvent {
     private static final HandlerList HANDLERS = new HandlerList();
 

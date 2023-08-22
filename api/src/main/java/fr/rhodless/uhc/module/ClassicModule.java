@@ -5,14 +5,6 @@ import fr.rhodless.uhc.module.role.QuickRoleInfo;
 
 import java.util.List;
 
-/*
- * This file is part of UHC.
- *
- * Copyright © 2023, Rhodless. All rights reserved.
- *
- * Unauthorized using, copying, modifying and/or distributing of this file,
- * via any medium is strictly prohibited. This code is confidential.
- */
 public abstract class ClassicModule extends Module {
     public ClassicModule(String name, String documentURL, String version) {
         super(name, documentURL, version);

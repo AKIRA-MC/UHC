@@ -18,14 +18,6 @@ import java.util.List;
 
 import static fr.rhodless.uhc.utils.GlobalUtils.formatLine;
 
-/*
- * This file is part of UHC.
- *
- * Copyright © 2023, Rhodless. All rights reserved.
- *
- * Unauthorized using, copying, modifying and/or distributing of this file,
- * via any medium is strictly prohibited. This code is confidential.
- */
 @Getter
 public class EngineModuleHandler implements ModuleHandler {
     private final GameEngine plugin;
@@ -46,7 +38,10 @@ public class EngineModuleHandler implements ModuleHandler {
         }
 
         this.currentModule = module;
-        GameEngine.getInstance().getGameSidebarHandler().updateTitle();
+        plugin.getGameSidebarHandler().updateTitle();
+
+        // update saved configurations
+        plugin.getSavedConfigurationHandler().loadSavedConfiguration();
     }
 
     @Override

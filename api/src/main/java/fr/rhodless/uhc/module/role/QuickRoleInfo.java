@@ -3,14 +3,6 @@ package fr.rhodless.uhc.module.role;
 import fr.rhodless.uhc.module.camp.Camp;
 import org.bukkit.inventory.ItemStack;
 
-/*
- * This file is part of UHC.
- *
- * Copyright © 2023, Rhodless. All rights reserved.
- *
- * Unauthorized using, copying, modifying and/or distributing of this file,
- * via any medium is strictly prohibited. This code is confidential.
- */
 public class QuickRoleInfo {
     private final String name;
     private final ItemStack display;

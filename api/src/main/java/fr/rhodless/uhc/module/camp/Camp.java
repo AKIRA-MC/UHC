@@ -3,14 +3,6 @@ package fr.rhodless.uhc.module.camp;
 import org.bukkit.ChatColor;
 import org.bukkit.inventory.ItemStack;
 
-/*
- * This file is part of UHC.
- *
- * Copyright © 2023, Rhodless. All rights reserved.
- *
- * Unauthorized using, copying, modifying and/or distributing of this file,
- * via any medium is strictly prohibited. This code is confidential.
- */
 public abstract class Camp {
     private final String name;
     private final ChatColor color;

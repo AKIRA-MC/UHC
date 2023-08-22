@@ -7,14 +7,6 @@ import org.bukkit.craftbukkit.v1_8_R3.generator.NormalChunkGenerator;
 
 import java.lang.reflect.Field;
 
-/*
- * This file is part of UHC.
- *
- * Copyright © 2023, Rhodless. All rights reserved.
- *
- * Unauthorized using, copying, modifying and/or distributing of this file,
- * via any medium is strictly prohibited. This code is confidential.
- */
 public class WorldGenCavesPatched extends WorldGenCaves {
     private final int amount;
 
