@@ -127,12 +127,12 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
             lore.add(" ");
             if (profile.isAlive()) {
                 if (profile.getPlayer() == null) {
-                    lore.add("§6§l» §cCe joueur est hors-ligne");
+                    lore.add("§4§l» §cCe joueur est hors-ligne");
                 } else {
                     lore.add("§6§l» §eCliquez-ici pour vous téléporter");
                 }
             } else {
-                lore.add("§6§l» §cCe joueur est mort");
+                lore.add("§4§l» §cCe joueur est mort");
             }
 
             return new ItemBuilder(Material.SKULL_ITEM).setName("§e§l" + profile.getName()).setDurability((byte) SkullType.PLAYER.ordinal())
