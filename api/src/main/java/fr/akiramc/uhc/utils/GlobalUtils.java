@@ -268,7 +268,7 @@ public class GlobalUtils {
 
 
     public static String formatLine(String line, int maxChar, int firstMaxChar, int margin) {
-        /*StringBuilder formattedLine = new StringBuilder();
+        StringBuilder formattedLine = new StringBuilder();
         String[] words = line.split(" ");
         int currentChar = 0;
 
@@ -286,9 +286,7 @@ public class GlobalUtils {
             currentChar += length + 1;
         }
 
-        return formattedLine.toString();*/
-
-        return line;
+        return formattedLine.toString();
     }
 
     public static List<String> formatLineList(String line, int maxChar, int firstMaxChar, int margin) {

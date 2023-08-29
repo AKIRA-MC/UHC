@@ -50,7 +50,7 @@ public class WorldGeneration {
         new BukkitRunnable() {
             @Override
             public void run() {
-                for (int i = 0; i < 100 && !finished; i++) {
+                for (int i = 0; i < 75 && !finished; i++) {
                     Location loc = new Location(world, cx, 0.0D, cz);
 
                     if (!loc.getChunk().isLoaded()) {
@@ -75,7 +75,7 @@ public class WorldGeneration {
                     cancel();
                 }
             }
-        }.runTaskTimer(GameAPI.getPlugin(), 0, 7);
+        }.runTaskTimer(GameAPI.getPlugin(), 0, 10);
         sendMessage();
     }
 

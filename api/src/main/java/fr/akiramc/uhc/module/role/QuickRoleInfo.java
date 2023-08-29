@@ -64,6 +64,11 @@ public class QuickRoleInfo {
             return false;
         }
 
-        return quickRoleInfo.name.equals(this.name);
+        return quickRoleInfo.getName().equals(this.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return name.hashCode();
     }
 }

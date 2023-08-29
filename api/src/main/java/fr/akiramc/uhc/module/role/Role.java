@@ -579,23 +579,15 @@ public abstract class Role implements Listener {
     }
 
     // Description
-    public String getDetails() {
-        return null;
-    }
-
-    public Map<String, String> getOtherDetails() {
-        return new HashMap<>();
+    public List<String> getParticularities() {
+        return new ArrayList<>();
     }
 
     public Map<String, String> getAdditionalParticularities() {
         return new HashMap<>();
     }
 
-    public String getEffects() {
-        return null;
-    }
-
-    public String getAbilities() {
+    public String getPassives() {
         return null;
     }
 }

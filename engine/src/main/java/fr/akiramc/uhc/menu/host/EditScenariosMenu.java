@@ -88,15 +88,15 @@ public class EditScenariosMenu extends PaginatedMenu {
             ScenarioHandler scenarioHandler = GameAPI.getGameHandler().getScenarioHandler();
 
             if (clickType.name().contains("LEFT")) {
-                if (GameAPI.getGameHandler().getScenarioHandler().getEnabledScenarios().contains(scenario)) {
+                if (scenarioHandler.getEnabledScenarios().contains(scenario)) {
                     if (GameAPI.getGameHandler().getGameState() == GameState.PLAYING) {
                         player.sendMessage(CC.error("Vous ne pouvez pas désactiver un scénario en cours de partie."));
                         return;
                     }
 
-                    GameAPI.getGameHandler().getScenarioHandler().getEnabledScenarios().remove(scenario);
+                    scenarioHandler.removeEnabledScenario(scenario);
                 } else {
-                    GameAPI.getGameHandler().getScenarioHandler().getEnabledScenarios().add(scenario);
+                    scenarioHandler.addEnabledScenario(scenario);
 
                     if (GameAPI.getGameHandler().getGameState() == GameState.PLAYING) {
                         Bukkit.getPluginManager().registerEvents(scenario, GameAPI.getPlugin());

@@ -2,9 +2,9 @@ package fr.akiramc.uhc.game.config;
 
 import fr.akiramc.uhc.game.config.list.*;
 import fr.akiramc.uhc.game.scenario.Scenario;
+import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
-import fr.akiramc.uhc.game.config.list.*;
 
 import java.util.Collection;
 import java.util.List;
@@ -122,7 +122,7 @@ public interface GameConfiguration {
      * Permet de récupérer la liste des rôles activés pour la partie.
      * Cette liste est utilisée pour définir les rôles de la partie.
      * Ces rôles seront distribués aléatoirement aux joueurssi le module de distribution
-     * des rôles est activé {@link Module#hasRoles()}
+     * des rôles est activé {@link Module#hasRoles()} ()}
      *
      * @return la liste des rôles activés pour la partie
      */

@@ -12,6 +12,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public abstract class ItemPower extends Power {
+    public static final String RIGHT_CLICK = "§8[§7Clic-droit§8] §f";
+    public static final String LEFT_CLICK = "§8[§7Clic-gauche§8] §f";
+
     public ItemPower(int cooldown, int maxUses, String... metadata) {
         super(cooldown, maxUses, metadata);
     }

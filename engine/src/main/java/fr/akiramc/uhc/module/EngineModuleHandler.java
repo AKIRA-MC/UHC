@@ -109,11 +109,8 @@ public class EngineModuleHandler implements ModuleHandler {
         player.sendMessage(" ");
         player.sendMessage(" §e ▪ §fParticularités");
         role.getAdditionalParticularities().forEach((title, content) -> player.sendMessage("     §8§l┃ §7" + title + " : §f" + content));
-        if (role.getEffects() != null) {
-            player.sendMessage("     §8§l┃ §7Effets : §f" + formatLine(role.getEffects(), 40, 30, 8));
-        }
-        if (role.getAbilities() != null) {
-            player.sendMessage("     §8§l┃ §7Passifs : §f" + formatLine(role.getAbilities(), 40, 30, 8));
+        if (role.getPassives() != null) {
+            player.sendMessage("     §8§l┃ §7Passifs : §f" + formatLine(role.getPassives(), 40, 30, 8));
         }
 
         if (!role.getPowers().isEmpty()) {
@@ -152,10 +149,10 @@ public class EngineModuleHandler implements ModuleHandler {
 
         }
 
-        if (!role.getOtherDetails().isEmpty()) {
+        if (!role.getParticularities().isEmpty()) {
             player.sendMessage(" ");
-            player.sendMessage(" §e ▪ §fDivers");
-            role.getOtherDetails().forEach((title, content) -> player.sendMessage("     §8§l┃ §7" + title + " : §f" + formatLine(content, 37, 30, 8)));
+            player.sendMessage(" §e ▪ §fParticularités");
+            role.getParticularities().forEach(content -> player.sendMessage("     §8§l┃ §f" + formatLine(content, 37, 37, 8)));
         }
 
         player.sendMessage(" ");
