@@ -225,7 +225,7 @@ public class GameRulesMenu extends GlassMenu {
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
             if (GameAPI.getWorldHandler().getCurrentStatus() == WorldConfigurationStatus.GENERATED) {
-                player.sendMessage(CC.error("Vous ne pouvez pas modifier la configuration de la bordure car la partie est déjà générée."));
+                player.sendMessage(CC.error("Vous ne pouvez pas modifier la configuration de la bordure car la map est déjà générée."));
                 return;
             }
             BukkitAPI.getMenuHandler().openMenu(player, new BorderConfigurationMenu(new GameRulesMenu(oldMenu)));

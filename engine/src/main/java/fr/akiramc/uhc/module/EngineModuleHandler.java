@@ -103,9 +103,6 @@ public class EngineModuleHandler implements ModuleHandler {
         player.sendMessage("     §8§l┃ §7Rôle : " + role.getCamp().getColor() + role.getName());
         String objective = "§fGagner avec le camp des " + role.getCamp().getColor() + role.getCamp().getName();
         player.sendMessage("     §8§l┃ §7Objectif : " + formatLine(objective, 40, 30, 8));
-        if (role.getDetails() != null) {
-            player.sendMessage("     §8§l┃ §7Détails : §f" + formatLine(role.getDetails(), 40, 30, 8));
-        }
         player.sendMessage(" ");
         player.sendMessage(" §e ▪ §fParticularités");
         role.getAdditionalParticularities().forEach((title, content) -> player.sendMessage("     §8§l┃ §7" + title + " : §f" + content));
@@ -163,7 +160,8 @@ public class EngineModuleHandler implements ModuleHandler {
         String title = "§7" + name;
         TextComponent textComponent = new TextComponent(title);
 
-        String type = power instanceof CommandPower ? "Commande" : (power instanceof ItemPower ? "Item" : null);
+        String moduleCommandPrefix = currentModule.getCommandPrefix();
+        String type = power instanceof CommandPower commandPower ? "/" + moduleCommandPrefix + " " + commandPower.getArgument() : (power instanceof ItemPower ? "Item" : null);
         StringBuilder description = new StringBuilder("§6§l" + name + (type != null ? " §8» §7" + type : "") + "\n \n");
 
         boolean addMargin = false;

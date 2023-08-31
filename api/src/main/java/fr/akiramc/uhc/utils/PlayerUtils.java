@@ -1,31 +1,40 @@
 package fr.akiramc.uhc.utils;
 
 import com.google.common.base.Strings;
+import fr.akiramc.bukkit.util.nms.util.BoundingBox;
+import net.minecraft.server.v1_8_R3.AxisAlignedBB;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
+import org.bukkit.craftbukkit.v1_8_R3.entity.CraftEntity;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.Vector;
 
 
 public class PlayerUtils {
 
-    public static boolean isLookingAt(Player player, Player target) {
-        // Obtenir le centre de la hitbox du joueur cible
-        Vector targetHitboxCenter = target.getLocation().toVector().add(new Vector(0, target.getEyeHeight(), 0));
+    public static boolean isLookingAt(Player player, Entity target) {
+        return isLookingAt(player, ((CraftEntity) target).getHandle());
+    }
 
-        // Obtenir la direction du regard du joueur vers le centre de la hitbox cible
-        Vector playerToTarget = targetHitboxCenter.subtract(player.getEyeLocation().toVector()).normalize();
+    public static boolean isLookingAt(Player player, net.minecraft.server.v1_8_R3.Entity entity) {
+        AxisAlignedBB bb = entity.getBoundingBox();
+        BoundingBox boundingBox = BoundingBox.of(new Vector(bb.a, bb.b, bb.c), new Vector(bb.d, bb.e, bb.f));
+        boundingBox.expand(0.5);
+        Vector startVector = player.getEyeLocation().toVector();
+        Vector direction = player.getEyeLocation().getDirection();
 
-        // Obtenir la direction dans laquelle le joueur est en train de regarder
-        Vector playerDirection = player.getEyeLocation().getDirection();
+        int currentDurability = player.getItemInHand().getDurability();
+        int maxDurability = player.getItemInHand().getType().getMaxDurability();
+        int maxHits = 8;
 
-        // Comparer les deux vecteurs de direction pour voir s'ils pointent dans la même direction
-        double dotProduct = playerDirection.dot(playerToTarget);
+        ItemStack itemStack = player.getItemInHand();
+        itemStack.setDurability((short) (currentDurability + (maxDurability / maxHits)));
+        player.setItemInHand(itemStack);
 
-        // Si le produit scalaire est proche de 1, cela signifie que le joueur regarde la hitbox cible
-        // Vous pouvez ajuster la tolérance (0.99 dans cet exemple) pour une vérification plus stricte ou laxiste
-        return dotProduct > 0.99;
+        return boundingBox.rayTrace(startVector, direction, 100) != null;
     }
 
     public static boolean isLookingAt(Player player, Location location) {
@@ -41,12 +50,12 @@ public class PlayerUtils {
         // Obtenir la direction dans laquelle le joueur est en train de regarder
         Vector playerDirection = player.getEyeLocation().getDirection();
 
-        // Comparer les deux vecteurs de direction pour voir s'ils pointent dans la même direction
+        // Comparer les deux vecteurs de direction pour voir s'ils pointent dans la mÃªme direction
         double dotProduct = playerDirection.dot(playerToTarget);
 
         // Si le produit scalaire est proche de 1, cela signifie que le joueur regarde la cible
-        // Vous pouvez ajuster la tolérance (0.99 dans cet exemple) pour une vérification plus stricte ou laxiste
-        return dotProduct > 0.99;
+        // Vous pouvez ajuster la tolÃ©rance (0.99 dans cet exemple) pour une vÃ©rification plus stricte ou laxiste
+        return dotProduct > 0.98;
     }
 
     public static Vector formatVelocityLimit(Vector vector) {
@@ -94,21 +103,21 @@ public class PlayerUtils {
 
     public static String getFormattedPotionEffect(PotionEffectType type) {
         if (type.equals(PotionEffectType.ABSORPTION)) return "Absorption";
-        if (type.equals(PotionEffectType.BLINDNESS)) return "Cécité";
+        if (type.equals(PotionEffectType.BLINDNESS)) return "CÃ©citÃ©";
         if (type.equals(PotionEffectType.CONFUSION)) return "Confusion";
-        if (type.equals(PotionEffectType.DAMAGE_RESISTANCE)) return "Résistance";
+        if (type.equals(PotionEffectType.DAMAGE_RESISTANCE)) return "RÃ©sistance";
         if (type.equals(PotionEffectType.FAST_DIGGING)) return "Vitesse de minage";
-        if (type.equals(PotionEffectType.FIRE_RESISTANCE)) return "Résistance au feu";
-        if (type.equals(PotionEffectType.HARM)) return "Dégâts";
+        if (type.equals(PotionEffectType.FIRE_RESISTANCE)) return "RÃ©sistance au feu";
+        if (type.equals(PotionEffectType.HARM)) return "DÃ©gÃ¢ts";
         if (type.equals(PotionEffectType.HEAL)) return "Soins";
-        if (type.equals(PotionEffectType.HEALTH_BOOST)) return "Vie supplémentaire";
+        if (type.equals(PotionEffectType.HEALTH_BOOST)) return "Vie supplÃ©mentaire";
         if (type.equals(PotionEffectType.HUNGER)) return "Faim";
         if (type.equals(PotionEffectType.INCREASE_DAMAGE)) return "Force";
-        if (type.equals(PotionEffectType.INVISIBILITY)) return "Invisibilité";
+        if (type.equals(PotionEffectType.INVISIBILITY)) return "InvisibilitÃ©";
         if (type.equals(PotionEffectType.JUMP)) return "Saut";
         if (type.equals(PotionEffectType.NIGHT_VISION)) return "Vision nocturne";
         if (type.equals(PotionEffectType.POISON)) return "Poison";
-        if (type.equals(PotionEffectType.REGENERATION)) return "Régénération";
+        if (type.equals(PotionEffectType.REGENERATION)) return "RÃ©gÃ©nÃ©ration";
         if (type.equals(PotionEffectType.SATURATION)) return "Saturation";
         if (type.equals(PotionEffectType.SLOW)) return "Lenteur";
         if (type.equals(PotionEffectType.SLOW_DIGGING)) return "Lenteur de minage";
@@ -120,7 +129,7 @@ public class PlayerUtils {
     }
 
     public static String getProgressBar(int current, int max, int totalBars) {
-        return getProgressBar(current, max, totalBars, /*'❱'*/'|', ChatColor.GOLD, ChatColor.YELLOW, ChatColor.GRAY);
+        return getProgressBar(current, max, totalBars, /*'â±'*/'|', ChatColor.GOLD, ChatColor.YELLOW, ChatColor.GRAY);
     }
 
     public static String getProgressBar(int current, int max, int totalBars, char symbol, ChatColor completedColor, ChatColor middleColor, ChatColor notCompletedColor) {

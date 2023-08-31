@@ -14,6 +14,7 @@ import java.util.List;
 public abstract class ItemPower extends Power {
     public static final String RIGHT_CLICK = "§8[§7Clic-droit§8] §f";
     public static final String LEFT_CLICK = "§8[§7Clic-gauche§8] §f";
+    public static final String IN_HAND = "§8[§7Item en main§8] §f";
 
     public ItemPower(int cooldown, int maxUses, String... metadata) {
         super(cooldown, maxUses, metadata);
@@ -69,7 +70,7 @@ public abstract class ItemPower extends Power {
         itemBuilder.addLoreLine(" ");
         List<String> description = new ArrayList<>();
         for (String s : getDescription()) {
-            for (String s1 : GlobalUtils.formatLineList(s, 50, 50, 0)) {
+            for (String s1 : GlobalUtils.formatLineList(s, 52, 52, 0)) {
                 description.add("§f" + s1);
             }
         }
