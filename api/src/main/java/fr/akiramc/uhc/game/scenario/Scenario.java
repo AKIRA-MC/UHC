@@ -4,14 +4,19 @@ import fr.akiramc.uhc.game.scenario.configuration.ScenarioConfiguration;
 import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 public abstract class Scenario implements Listener {
-    private final List<ScenarioConfiguration> configurations;
+    private final List<ScenarioConfiguration> configurations = new ArrayList<>();
 
-    public Scenario(ScenarioConfiguration... configurations) {
-        this.configurations = Arrays.asList(configurations);
+    public Scenario(ScenarioConfiguration scenarioConfiguration, ScenarioConfiguration... configurations) {
+        this.configurations.addAll(List.of(configurations));
+        this.configurations.add(scenarioConfiguration);
+    }
+
+    public Scenario() {
     }
 
     /**

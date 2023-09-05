@@ -20,6 +20,8 @@ public class PlayerUtils {
     }
 
     public static boolean isLookingAt(Player player, net.minecraft.server.v1_8_R3.Entity entity) {
+        if (player.getUniqueId().equals(entity.getUniqueID())) return false;
+
         AxisAlignedBB bb = entity.getBoundingBox();
         BoundingBox boundingBox = BoundingBox.of(new Vector(bb.a, bb.b, bb.c), new Vector(bb.d, bb.e, bb.f));
         boundingBox.expand(0.5);

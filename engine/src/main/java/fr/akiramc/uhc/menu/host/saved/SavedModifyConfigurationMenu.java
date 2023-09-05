@@ -76,7 +76,7 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
     }
 
     @RequiredArgsConstructor
-    private static class ChooseIconButton extends Button {
+    private class ChooseIconButton extends Button {
 
         private final SavedConfiguration savedConfiguration;
         private final Menu oldMenu;
@@ -99,7 +99,7 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarSlot) {
-            BukkitAPI.getMenuHandler().openMenu(player, new SavedChooseIconMenu(savedConfiguration, oldMenu));
+            BukkitAPI.getMenuHandler().openMenu(player, new SavedChooseIconMenu(savedConfiguration, SavedModifyConfigurationMenu.this));
         }
 
         @Override

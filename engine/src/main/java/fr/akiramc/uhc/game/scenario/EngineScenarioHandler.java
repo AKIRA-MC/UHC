@@ -8,6 +8,7 @@ import fr.akiramc.uhc.game.scenario.list.*;
 import lombok.Getter;
 import org.bukkit.Bukkit;
 
+import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -15,8 +16,9 @@ import java.util.List;
 
 @Getter
 public class EngineScenarioHandler implements ScenarioHandler {
-    private final GameHandler gameHandler;
+    public static final SecureRandom RANDOM = new SecureRandom();
 
+    private final GameHandler gameHandler;
     private final List<Scenario> scenarios = new ArrayList<>();
 
     public EngineScenarioHandler(GameHandler gameHandler) {

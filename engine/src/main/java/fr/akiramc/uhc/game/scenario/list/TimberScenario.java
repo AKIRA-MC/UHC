@@ -1,6 +1,7 @@
 package fr.akiramc.uhc.game.scenario.list;
 
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.scenario.EngineScenarioHandler;
 import fr.akiramc.uhc.game.scenario.Scenario;
 import fr.akiramc.uhc.game.scenario.ScenarioType;
 import fr.akiramc.uhc.game.timer.Timers;
@@ -22,7 +23,6 @@ import java.security.SecureRandom;
 import java.util.*;
 
 public class TimberScenario extends Scenario {
-    private final SecureRandom RANDOM = new SecureRandom();
     private final Map<Location, Integer> limitTimber = new HashMap<>();
 
     @Override
@@ -155,7 +155,7 @@ public class TimberScenario extends Scenario {
 
 
     private int gRi() {
-        return RANDOM.nextInt(100) + 1;
+        return EngineScenarioHandler.RANDOM.nextInt(100) + 1;
     }
 
     public boolean percentChance(int zeroAcent) {

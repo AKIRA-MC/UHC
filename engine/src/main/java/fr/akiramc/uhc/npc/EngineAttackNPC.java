@@ -3,10 +3,12 @@ package fr.akiramc.uhc.npc;
 import fr.akiramc.uhc.GameAPI;
 import lombok.Getter;
 import net.citizensnpcs.api.CitizensAPI;
+import net.citizensnpcs.api.ai.EntityTarget;
 import net.citizensnpcs.api.ai.Navigator;
 import net.citizensnpcs.api.npc.NPC;
 import net.citizensnpcs.api.trait.trait.Equipment;
 import net.citizensnpcs.trait.SkinTrait;
+import net.minecraft.server.v1_8_R3.Entity;
 import net.minecraft.server.v1_8_R3.EntityPlayer;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -40,7 +42,20 @@ public class EngineAttackNPC implements AttackNPC {
         this.npc.spawn(location);
         this.npc.getEntity().setMetadata("npc_hit_cooldown", new FixedMetadataValue(GameAPI.getPlugin(), false));
 
-        //Bukkit.getScheduler().runTaskLater(API.getPlugin(), this::refreshNPC, 30);
+        Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> {
+            Navigator navigator = this.npc.getNavigator();
+            // get the location where he is going
+            EntityTarget targetPlayer = navigator.getEntityTarget();
+            Location target = navigator.getTargetAsLocation();
+
+            this.refreshNPC();
+
+            if (targetPlayer != null) {
+                navigator.setTarget(target);
+            } else if (target != null) {
+                navigator.setTarget(target);
+            }
+        }, 30);
     }
 
     public void equip(ItemStack weapon, ItemStack helmet, ItemStack chestplate, ItemStack leggings, ItemStack boots) {

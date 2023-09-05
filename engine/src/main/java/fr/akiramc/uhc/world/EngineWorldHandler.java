@@ -1,5 +1,9 @@
 package fr.akiramc.uhc.world;
 
+import fr.akiramc.bukkit.util.Cuboid;
+import fr.akiramc.bukkit.util.block.BlockLocation;
+import fr.akiramc.bukkit.util.schematics.Schematic;
+import fr.akiramc.shared.API;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameAPI;
@@ -8,12 +12,16 @@ import lombok.Getter;
 import lombok.Setter;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
+import net.minecraft.server.v1_8_R3.ChunkSection;
+import net.minecraft.server.v1_8_R3.IBlockData;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
+import org.bukkit.craftbukkit.v1_8_R3.CraftWorld;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 
+import java.io.File;
 import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.List;
@@ -27,6 +35,8 @@ public class EngineWorldHandler implements WorldHandler {
 
     private final World gameWorld;
     private WorldConfigurationStatus currentStatus = WorldConfigurationStatus.NOT_GENERATED;
+
+    private final List<Location> pastedLocations = new ArrayList<>();
 
     public EngineWorldHandler(GameEngine plugin) {
         this.plugin = plugin;
@@ -155,6 +165,85 @@ public class EngineWorldHandler implements WorldHandler {
                 }
             }
         }
+    }
+
+    @Override
+    public void pasteLobby() {
+        Schematic schematic = new Schematic(new File(GameAPI.getPlugin().getDataFolder() + "/templobby.schematic"), new Schematic.SchematicEvent() {
+            @Override
+            public Schematic.BlockInfo onPaste(Location loc, Schematic.BlockInfo info) {
+                if (info.material == Material.AIR) {
+                    return info;
+                }
+
+                pastedLocations.add(loc);
+                return info;
+            }
+
+            @Override
+            public void onPasteEnd(Short width, Short length) {
+
+            }
+
+            @Override
+            public void onFileNotFound() {
+
+            }
+        });
+
+        //57 247 60
+        schematic.paste(new Location(Bukkit.getWorld("world"), -56, 139, -60), true);
+    }
+
+    @Override
+    public void removeLobby() {
+        API.getExecutorService().execute(() -> {
+            World world = GameAPI.getGameHandler().getLobbyWorld();
+
+            List<Chunk> chunks = new ArrayList<>();
+            for (Location location : this.pastedLocations) {
+                if (location.getBlock().getType() == Material.AIR) {
+                    continue;
+                }
+
+                if (location.getBlock().getType().name().contains("SIGN")) {
+                    Bukkit.getScheduler().runTask(GameAPI.getPlugin(), () -> location.getBlock().setType(Material.AIR));
+                } else {
+                    this.setBlockInNativeDataPalette(world, location.getBlockX(), location.getBlockY(), location.getBlockZ(), 0, (byte) 0);
+                }
+
+                if (!chunks.contains(location.getChunk())) {
+                    chunks.add(location.getChunk());
+                }
+            }
+
+            for (Chunk chunk : chunks) {
+                chunk.getWorld().refreshChunk(chunk.getX(), chunk.getZ());
+            }
+        });
+
+        Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> {
+            Location lobbyLocation = GameAPI.getGameHandler().getLobbyLocation();
+
+            Cuboid cuboid = new Cuboid(lobbyLocation.clone().add(5, 4, 5), lobbyLocation.clone().add(-5, -1, -5));
+            for (BlockLocation blockLocation : cuboid.getBlockList(true)) {
+                blockLocation.getBlock().setType(Material.BARRIER);
+            }
+        }, 15 * 20L);
+    }
+
+    public void setBlockInNativeDataPalette(World world, int x, int y, int z, int blockId, byte data) {
+        net.minecraft.server.v1_8_R3.World nmsWorld = ((CraftWorld) world).getHandle();
+        net.minecraft.server.v1_8_R3.Chunk nmsChunk = nmsWorld.getChunkAt(x >> 4, z >> 4);
+        IBlockData ibd = net.minecraft.server.v1_8_R3.Block.getByCombinedId(blockId + (data << 12));
+
+        ChunkSection cs = nmsChunk.getSections()[y >> 4];
+        if (cs == null) {
+            cs = new ChunkSection(y >> 4 << 4, !nmsWorld.worldProvider.o());
+            nmsChunk.getSections()[y >> 4] = cs;
+        }
+
+        cs.setType(x & 15, y & 15, z & 15, ibd);
     }
 
     @Override

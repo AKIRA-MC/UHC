@@ -62,9 +62,9 @@ public class EngineActionBarHandler implements ActionBarHandler {
             if (!stringBuilder.toString().equals("")) {
                 stringBuilder.append(" §8▎ ");
             }
-            stringBuilder.append("§6");
+            stringBuilder.append("§6§l");
             if (!actionBarValue.getName().equals("")) {
-                stringBuilder.append(actionBarValue.getName()).append("§8: ");
+                stringBuilder.append(actionBarValue.getName()).append(" §8» ");
             }
             stringBuilder.append("§f");
             stringBuilder.append(actionBarValue.getValue());

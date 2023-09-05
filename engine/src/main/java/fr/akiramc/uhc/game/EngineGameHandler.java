@@ -62,14 +62,9 @@ public class EngineGameHandler implements GameHandler {
         this.plugin = plugin;
 
         this.lobbyWorld = Bukkit.getWorld("world");
-        this.lobbyLocation = new Location(lobbyWorld, 0.5, 230, 0.5, 180, 0);
+        this.lobbyLocation = new Location(lobbyWorld, 0.5, 193, 0.5, 90, 0);
 
         this.registerListeners();
-
-        Cuboid cuboid = new Cuboid(lobbyLocation.clone().add(15, 6, 15), lobbyLocation.clone().add(-15, -1, -15));
-        for (BlockLocation blockLocation : cuboid.getBlockList(true)) {
-            blockLocation.getBlock().setType(Material.BARRIER);
-        }
     }
 
     private void registerListeners() {

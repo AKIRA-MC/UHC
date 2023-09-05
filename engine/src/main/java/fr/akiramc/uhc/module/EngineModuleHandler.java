@@ -9,8 +9,10 @@ import fr.akiramc.uhc.module.power.defaults.ItemPower;
 import fr.akiramc.uhc.module.timer.ModuleTimer;
 import lombok.Getter;
 import net.md_5.bungee.api.chat.BaseComponent;
+import net.md_5.bungee.api.chat.ComponentBuilder;
 import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TextComponent;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
@@ -96,15 +98,16 @@ public class EngineModuleHandler implements ModuleHandler {
     }
 
     public void sendRoleDescription(Player player, Role role) {
-        player.sendMessage(" ");
-        player.sendMessage(" §6§l┃§e §lUHC§7 » §fJujutsu Kaisen");
+        player.playSound(player.getLocation(), Sound.ENDERDRAGON_GROWL, 1, 1);
+
+        player.sendMessage(" §7§m+----------------------------------------+");
         player.sendMessage(" ");
         player.sendMessage(" §e ▪ §fInformations");
         player.sendMessage("     §8§l┃ §7Rôle : " + role.getCamp().getColor() + role.getName());
         String objective = "§fGagner avec le camp des " + role.getCamp().getColor() + role.getCamp().getName();
         player.sendMessage("     §8§l┃ §7Objectif : " + formatLine(objective, 40, 30, 8));
         player.sendMessage(" ");
-        player.sendMessage(" §e ▪ §fParticularités");
+        player.sendMessage(" §e ▪ §fVotre rôle");
         role.getAdditionalParticularities().forEach((title, content) -> player.sendMessage("     §8§l┃ §7" + title + " : §f" + content));
         if (role.getPassives() != null) {
             player.sendMessage("     §8§l┃ §7Passifs : §f" + formatLine(role.getPassives(), 40, 30, 8));
@@ -119,7 +122,7 @@ public class EngineModuleHandler implements ModuleHandler {
                     continue;
                 }
 
-                player.spigot().sendMessage(new TextComponent("     §8§l┃ §7"), getPowerHoverComponent(power), new TextComponent(" " + "§8(§e« §fSurvole§8)"));
+                player.spigot().sendMessage(new TextComponent("     §8§l┃ §7"), getPowerHoverComponent(power), new TextComponent(" §8(§e« §fSurvole§8)"));
 
 
                 if (power.getLinkedPowers().isEmpty()) {
@@ -150,9 +153,27 @@ public class EngineModuleHandler implements ModuleHandler {
             player.sendMessage(" ");
             player.sendMessage(" §e ▪ §fParticularités");
             role.getParticularities().forEach(content -> player.sendMessage("     §8§l┃ §f" + formatLine(content, 37, 37, 8)));
+
+            role.getOtherParticularities().forEach((name, lines) -> {
+                TextComponent textComponent = new TextComponent("     §8§l┃ §f" + name + " §8(§e« §fSurvole§8)");
+                StringBuilder description = new StringBuilder();
+                boolean addMargin = false;
+                for (String s : lines) {
+                    if (addMargin) {
+                        description.append("\n");
+                    } else {
+                        addMargin = true;
+                    }
+
+                    description.append(formatLine(s, 50, 50, 0));
+                }
+                textComponent.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new ComponentBuilder(description.toString()).create()));
+                player.spigot().sendMessage(textComponent);
+            });
         }
 
         player.sendMessage(" ");
+        player.sendMessage(" §7§m+----------------------------------------+");
     }
 
     public TextComponent getPowerHoverComponent(Power power) {

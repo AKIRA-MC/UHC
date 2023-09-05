@@ -10,6 +10,7 @@ import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.config.GameConfiguration;
+import fr.akiramc.uhc.game.scenario.Scenario;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.game.timer.Timers;
 import fr.akiramc.uhc.module.Module;
@@ -56,7 +57,8 @@ public class GameServerUpdater implements ServerUpdater {
                 gameState == GameState.WAITING ? gameConfiguration.getTimers().getBorderTimer() : Timers.BORDER.getCustomTimer().getTimer(),
                 gameState == GameState.WAITING ? gameConfiguration.getBorder().getInitialBorder() : (int) worldHandler.getGameWorld().getWorldBorder().getSize() / 2,
                 gameHandler.getGameConfiguration().isWhitelist(),
-                new ArrayList<>(gameHandler.getWhitelistedPlayers())
+                new ArrayList<>(gameHandler.getWhitelistedPlayers()),
+                gameHandler.getGameConfiguration().getEnabledScenarios().stream().map(Scenario::getName).toList()
         );
     }
 

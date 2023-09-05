@@ -119,10 +119,12 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
 
             String roleFormat = (profile.getRole() == null ? "§cAucun" :
                     (profile.getCamp() == null ? "§a" : profile.getCamp().getColor()) + profile.getRole().getName());
-            lore.add("§8▎ §fKills : " + profile.getKills());
-            lore.add("§8▎ §fAssists : " + profile.getAssists());
+            lore.add("§8▎ §fKills : §4" + profile.getKills());
+            lore.add("§8▎ §fAssists : §c" + profile.getAssists());
+            lore.add(" ");
             lore.add("§8▎ §fRôle : " + roleFormat);
             lore.add("§8▎ §fCamp : " + (profile.getCamp() == null ? "§cAucun" : profile.getCamp().getColor() + profile.getCamp().getName()));
+            lore.add(" ");
             GameAPI.getModuleHandler().getCurrentModule().getAdditionalSpectatorInformation(profile).forEach((key, value) -> {
                 lore.add("§8▎ §f" + key + " : §e" + value);
             });

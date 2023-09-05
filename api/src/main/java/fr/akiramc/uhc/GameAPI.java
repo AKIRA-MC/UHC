@@ -4,6 +4,7 @@ import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.help.HelpHandler;
 import fr.akiramc.uhc.item.ItemHandler;
 import fr.akiramc.uhc.module.ModuleHandler;
+import fr.akiramc.uhc.nametag.EffectNameTagHandler;
 import fr.akiramc.uhc.npc.AttackNPCHandler;
 import fr.akiramc.uhc.saves.SavedConfigurationHandler;
 import fr.akiramc.uhc.world.WorldHandler;
@@ -109,6 +110,10 @@ public class GameAPI {
         return implementation.getHelpHandler();
     }
 
+    public static EffectNameTagHandler getEffectNameTagHandler() {
+        return implementation.getEffectNameTagHandler();
+    }
+
     public interface Implementation {
         JavaPlugin getPlugin();
 
@@ -129,5 +134,7 @@ public class GameAPI {
         ItemHandler getItemHandler();
 
         HelpHandler getHelpHandler();
+
+        EffectNameTagHandler getEffectNameTagHandler();
     }
 }

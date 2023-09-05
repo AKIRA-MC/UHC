@@ -54,5 +54,9 @@ public interface WorldHandler {
 
     void cleanCenter(Player player);
 
+    void pasteLobby();
+
+    void removeLobby();
+
     float getDistance(Location loc);
 }

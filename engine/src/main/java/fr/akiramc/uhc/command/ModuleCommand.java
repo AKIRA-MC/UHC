@@ -75,7 +75,7 @@ public class ModuleCommand {
     }
 
     @SneakyThrows
-    @SubCommand(names = "forcerole", disableHelp = true, description = "Forcer un rôle à un joueur", weight = RankWeight.MOD    )
+    @SubCommand(names = "forcerole", disableHelp = true, description = "Forcer un rôle à un joueur", weight = RankWeight.MOD)
     public void forceRole(Player player, @Param(name = "joueur") Player target, @Param(name = "rôle") String roleName) {
         QuickRoleInfo quickRoleInfo = null;
         for (QuickRoleInfo quickRoleInfo1 : GameAPI.getModuleHandler().getCurrentModule().getRoles()) {

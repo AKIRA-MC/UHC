@@ -23,14 +23,14 @@ import java.util.concurrent.ConcurrentHashMap;
 
 @Getter
 @Setter
-public class CoreEffectNameTagHandler implements EffectNameTagHandler, Listener {
+public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listener {
     private final GameEngine gameEngine;
 
     private final Map<UUID, EffectNameTagData> nameTagData = new ConcurrentHashMap<>();
 
     private EffectNameTagAdapter effectNameTagAdapter;
 
-    public CoreEffectNameTagHandler(GameEngine gameEngine) {
+    public EngineEffectNameTagHandler(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
 
         this.setNameTagAdapter(new DefaultNameTagAdapter());
@@ -72,7 +72,7 @@ public class CoreEffectNameTagHandler implements EffectNameTagHandler, Listener 
                     Hologram hologram = entry.getValue();
 
                     Player target = Bukkit.getPlayer(uuid);
-                    if (target == null || !isValid(target)) {
+                    if (target == null || isInvalid(target)) {
                         hologram.remove();
                         data.getPlayers().remove(uuid);
                         continue;
@@ -126,7 +126,7 @@ public class CoreEffectNameTagHandler implements EffectNameTagHandler, Listener 
                     continue;
                 }
 
-                if (distance >= 20 || !isValid(target)) {
+                if (distance >= 20 || isInvalid(target)) {
                     continue;
                 }
 
@@ -144,10 +144,10 @@ public class CoreEffectNameTagHandler implements EffectNameTagHandler, Listener 
         }
     }
 
-    private boolean isValid(Player target) {
+    private boolean isInvalid(Player target) {
         GameProfile profile = GameAPI.getProfileHandler().getProfile(target);
 
-        return target != null && target.isOnline() && !target.isDead() && profile.isAlive() && target.getGameMode() == GameMode.SURVIVAL;
+        return target == null || !target.isOnline() || target.isDead() || !profile.isAlive() || target.getGameMode() != GameMode.SURVIVAL;
     }
 
     @EventHandler

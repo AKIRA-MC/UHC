@@ -5,6 +5,7 @@ import fr.akiramc.uhc.command.*;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.listeners.GlobalListener;
 import fr.akiramc.uhc.listeners.ItemListener;
+import fr.akiramc.uhc.nametag.EngineEffectNameTagHandler;
 import fr.akiramc.uhc.npc.EngineAttackNPCHandler;
 import fr.akiramc.uhc.profile.EngineGameProfileHandler;
 import fr.akiramc.uhc.saves.protocol.listener.SavedCreateListener;
@@ -48,6 +49,7 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
     private EngineItemHandler itemHandler;
     private EngineHelpHandler helpHandler;
     private EngineAttackNPCHandler attackNPCHandler;
+    private EngineEffectNameTagHandler effectNameTagHandler;
 
     private GameSidebarHandler gameSidebarHandler;
 
@@ -64,7 +66,9 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
         this.getServer().getPluginManager().registerEvents(new GlobalListener(this), this);
         this.getServer().getPluginManager().registerEvents(new ItemListener(this), this);
 
-        API.getServerHandler().setServerUpdater(new GameServerUpdater(this));
+        this.worldHandler.pasteLobby();
+
+        Bukkit.getScheduler().runTaskLater(this, () -> API.getServerHandler().setServerUpdater(new GameServerUpdater(this)), 5 * 20);
     }
 
     @Override
@@ -85,6 +89,7 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
         this.itemHandler = new EngineItemHandler(this);
         this.helpHandler = new EngineHelpHandler(this);
         this.attackNPCHandler = new EngineAttackNPCHandler(this);
+        this.effectNameTagHandler = new EngineEffectNameTagHandler(this);
 
         this.gameSidebarHandler = new GameSidebarHandler(this);
     }

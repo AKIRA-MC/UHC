@@ -29,8 +29,8 @@ public class PlayerStatsAddon extends SidebarAddon {
                     public String getValueFor(Player player) {
                         GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
 
-                        return ChatColor.DARK_GREEN.toString() + profile.getKills() + " " + ChatColor.DARK_GRAY + "(" + ChatColor.DARK_GREEN +
-                                profile.getAssists() + ChatColor.DARK_GRAY + ")" + ChatColor.DARK_GREEN;
+                        return ChatColor.RED.toString() + profile.getKills() + " " + ChatColor.GRAY + "(" + ChatColor.RED +
+                                profile.getAssists() + ChatColor.GRAY + ")" + ChatColor.RED;
                     }
                 },
                 new KeyValueSidebarEntry(sidebar, "PvP") {

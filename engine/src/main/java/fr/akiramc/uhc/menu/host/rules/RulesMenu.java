@@ -41,7 +41,7 @@ public class RulesMenu extends GlassMenu {
         buttons.put(13, new CustomButton(Material.DIAMOND_LEGGINGS, "Pantalon en Diamant", "diamondLeggings"));
         buttons.put(14, new CustomButton(Material.DIAMOND_BOOTS, "Bottes en Diamant", "diamondBoots"));
 
-        buttons.put(15, new CustomButton(Material.DIAMOND_SWORD, "Knockback", "knockback"));
+        buttons.put(15, new CustomButton(Material.STICK, "Knockback", "knockback"));
         buttons.put(20, new CustomButton(Material.BOW, "Punch", "punch"));
         buttons.put(21, new CustomButton(Material.FISHING_ROD, "Canne à pêche", "fishingRod"));
         buttons.put(22, new CustomButton(Material.LAVA_BUCKET, "Seau de Lave", "lavaBucket"));

@@ -7,10 +7,10 @@ import lombok.RequiredArgsConstructor;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.event.Cancellable;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.block.BlockBreakEvent;
-import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.block.*;
 import org.bukkit.event.entity.*;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.*;
@@ -25,6 +25,48 @@ public class CancelListener implements Listener {
     @EventHandler
     public void onBreak(BlockBreakEvent event) {
         if (gameHandler.getGameState() == GameState.WAITING || !gameHandler.getPlayers().contains(event.getPlayer().getUniqueId())) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onBlockFromTo(BlockFromToEvent event) {
+        if (gameHandler.getGameState() == GameState.WAITING) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onFade(BlockFadeEvent event) {
+        if (gameHandler.getGameState() == GameState.WAITING) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onBurn(BlockBurnEvent event) {
+        if (gameHandler.getGameState() == GameState.WAITING) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onSpread(BlockSpreadEvent event) {
+        if (gameHandler.getGameState() == GameState.WAITING) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onPhysics(BlockPhysicsEvent event) {
+        if (gameHandler.getGameState() == GameState.WAITING) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onGrow(BlockGrowEvent event) {
+        if (gameHandler.getGameState() == GameState.WAITING) {
             event.setCancelled(true);
         }
     }
