@@ -303,6 +303,10 @@ public interface GameProfile {
      */
     void setCamp(@Nullable Camp camp);
 
+    Camp getOriginalCamp();
+
+    void setOriginalCamp(Camp camp);
+
     /**
      * Permet de récupérer le rôle du joueur.
      * Le rôle est défini lors de l'annonce des rôles.

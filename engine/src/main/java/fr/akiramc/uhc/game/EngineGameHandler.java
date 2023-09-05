@@ -62,7 +62,7 @@ public class EngineGameHandler implements GameHandler {
         this.plugin = plugin;
 
         this.lobbyWorld = Bukkit.getWorld("world");
-        this.lobbyLocation = new Location(lobbyWorld, 0.5, 193, 0.5, 90, 0);
+        this.lobbyLocation = new Location(lobbyWorld, 0.5, 180, 0.5, 90, 0);
 
         this.registerListeners();
     }

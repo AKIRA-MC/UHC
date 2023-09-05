@@ -97,6 +97,7 @@ public class ModuleCommand {
 
         profile.setRole(role);
         profile.setCamp(quickRoleInfo.getCamp());
+        profile.setOriginalCamp(quickRoleInfo.getCamp());
 
         role.onDistribute(profile, target);
         role.giveItemsToPlayer();

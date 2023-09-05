@@ -131,6 +131,10 @@ public abstract class Power implements Listener {
             if (itemPower.onlyWorksWhileSneaking() && !player.isSneaking()) {
                 return false;
             }
+
+            if (itemPower.handlePreInteraction(player)) {
+                return false;
+            }
         }
 
         if (hasRestriction(RestrictionType.COOLDOWN) && (mustSendCooldownMessage() ? cooldown.isCooldown(player) : cooldown.isCooldownNoMessage())) {

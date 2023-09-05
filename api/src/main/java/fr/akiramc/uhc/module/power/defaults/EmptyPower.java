@@ -11,4 +11,9 @@ public abstract class EmptyPower extends ItemPower {
     public boolean onEnable(Player player) {
         return false;
     }
+
+    @Override
+    public boolean shouldGiveAtDistribution() {
+        return false;
+    }
 }

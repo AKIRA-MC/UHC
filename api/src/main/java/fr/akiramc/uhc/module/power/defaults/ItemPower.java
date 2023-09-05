@@ -46,6 +46,10 @@ public abstract class ItemPower extends Power {
         return Material.NETHER_STAR;
     }
 
+    public boolean handlePreInteraction(Player player) {
+        return false;
+    }
+
     public int getData() {
         return 0;
     }

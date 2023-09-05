@@ -62,6 +62,7 @@ public class EngineGameProfile implements GameProfile {
 
     private Role role;
     private Camp camp;
+    private Camp originalCamp;
 
     private int stunTask = -1;
 
@@ -323,7 +324,7 @@ public class EngineGameProfile implements GameProfile {
         boolean alreadyFireResistance = player.hasPotionEffect(PotionEffectType.FIRE_RESISTANCE);
 
         player.setMetadata("stunned", new FixedMetadataValue(GameAPI.getPlugin(), true));
-        player.addPotionEffect(new PotionEffect(PotionEffectType.JUMP, Integer.MAX_VALUE, 255, false, false));
+        player.addPotionEffect(new PotionEffect(PotionEffectType.JUMP, Integer.MAX_VALUE, 200, false, false));
 
         if (!alreadyFireResistance) {
             player.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, Integer.MAX_VALUE, 255, false, false));

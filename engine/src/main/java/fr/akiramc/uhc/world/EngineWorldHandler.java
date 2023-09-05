@@ -165,11 +165,13 @@ public class EngineWorldHandler implements WorldHandler {
                 }
             }
         }
+
+        Bukkit.broadcastMessage(CC.prefix("§fNettoyage du centre du monde §aterminé§f."));
     }
 
     @Override
     public void pasteLobby() {
-        Schematic schematic = new Schematic(new File(GameAPI.getPlugin().getDataFolder() + "/templobby.schematic"), new Schematic.SchematicEvent() {
+        Schematic schematic = new Schematic(new File(GameAPI.getPlugin().getDataFolder() + "/lobby.schematic"), new Schematic.SchematicEvent() {
             @Override
             public Schematic.BlockInfo onPaste(Location loc, Schematic.BlockInfo info) {
                 if (info.material == Material.AIR) {
@@ -191,8 +193,7 @@ public class EngineWorldHandler implements WorldHandler {
             }
         });
 
-        //57 247 60
-        schematic.paste(new Location(Bukkit.getWorld("world"), -56, 139, -60), true);
+        schematic.paste(new Location(Bukkit.getWorld("world"), -50, 105, -50), true);
     }
 
     @Override

@@ -28,14 +28,6 @@ public class PlayerUtils {
         Vector startVector = player.getEyeLocation().toVector();
         Vector direction = player.getEyeLocation().getDirection();
 
-        int currentDurability = player.getItemInHand().getDurability();
-        int maxDurability = player.getItemInHand().getType().getMaxDurability();
-        int maxHits = 8;
-
-        ItemStack itemStack = player.getItemInHand();
-        itemStack.setDurability((short) (currentDurability + (maxDurability / maxHits)));
-        player.setItemInHand(itemStack);
-
         return boundingBox.rayTrace(startVector, direction, 100) != null;
     }
 

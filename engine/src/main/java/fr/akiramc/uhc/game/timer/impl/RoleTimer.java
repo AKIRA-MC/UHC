@@ -54,6 +54,7 @@ public class RoleTimer extends CustomTimer {
 
                 profile.setRole(role);
                 profile.setCamp(role.getCamp());
+                profile.setOriginalCamp(role.getCamp());
 
                 role.onDistribute(profile, player);
                 role.giveItemsToPlayer();
