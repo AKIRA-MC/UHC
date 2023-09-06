@@ -5,6 +5,7 @@ import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
 import org.bukkit.World;
 import org.bukkit.WorldBorder;
 import org.bukkit.entity.Player;
@@ -24,9 +25,9 @@ public class PlayersCheckTask extends BukkitRunnable {
     @Override
     public void run() {
         if (plugin.getGameHandler().getGameState() == GameState.WAITING) {
-            for (Player player1 : Bukkit.getOnlinePlayers()) {
-                if (player1.getLocation().getBlockY() < 0) {
-                    player1.teleport(GameAPI.getGameHandler().getLobbyLocation());
+            for (Player otherPlayer : Bukkit.getOnlinePlayers()) {
+                if (otherPlayer.getGameMode() != GameMode.SPECTATOR && otherPlayer.getLocation().getBlockY() < 140) {
+                    otherPlayer.teleport(GameAPI.getGameHandler().getLobbyLocation());
                 }
             }
 

@@ -120,7 +120,6 @@ public class ActionBarTask extends BukkitRunnable {
         }
 
         if (power instanceof ItemPower itemPower) {
-
             if (itemPower.onlyWorksWhileSneaking()) {
                 clickType += " §8(§eSneak§8)";
             }
@@ -128,7 +127,7 @@ public class ActionBarTask extends BukkitRunnable {
 
         for (Power rolePower : role.getPowers()) {
             if (rolePower.getPowerName().equals(power.getPowerName())) {
-                return "§e" + clickType;
+                return clickType;
             }
         }
 

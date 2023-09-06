@@ -86,6 +86,10 @@ public class WaitingListener implements Listener {
                 return;
             }
 
+            if (API.getProfileHandler().getProfile(player.getUniqueId()).getRanks().isModerator()) {
+                return;
+            }
+
             event.setKickMessage("Les spectateurs ne sont pas autorisés.");
             event.setResult(PlayerLoginEvent.Result.KICK_WHITELIST);
             return;

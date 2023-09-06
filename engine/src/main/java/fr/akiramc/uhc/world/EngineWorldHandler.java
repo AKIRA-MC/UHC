@@ -193,7 +193,7 @@ public class EngineWorldHandler implements WorldHandler {
             }
         });
 
-        schematic.paste(new Location(Bukkit.getWorld("world"), -50, 105, -50), true);
+        schematic.paste(new Location(Bukkit.getWorld("world"), -56, 101, -65), true);
     }
 
     @Override

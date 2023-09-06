@@ -1,5 +1,6 @@
 package fr.akiramc.uhc.command;
 
+import fr.akiramc.shared.API;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.command.annotations.MainCommand;
@@ -21,7 +22,7 @@ public class WhitelistCommand {
     @SubCommand(names = "add", description = "Ajouter un joueur à la whitelist")
     public void addToWhitelist(Player player, @Param(name = "joueur") String target) {
         GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
-        if (!profile.hasHostAccess() && !player.isOp()) {
+        if (!profile.hasHostAccess() && !API.getProfileHandler().getProfile(player.getUniqueId()).getRanks().isModerator()) {
             player.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
             return;
         }

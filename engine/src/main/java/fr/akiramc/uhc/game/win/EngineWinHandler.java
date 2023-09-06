@@ -11,10 +11,7 @@ import lombok.Getter;
 import lombok.Setter;
 import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TextComponent;
-import org.bukkit.Bukkit;
-import org.bukkit.Color;
-import org.bukkit.FireworkEffect;
-import org.bukkit.Location;
+import org.bukkit.*;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Firework;
 import org.bukkit.entity.Player;
@@ -83,33 +80,21 @@ public class EngineWinHandler implements WinHandler {
                 continue;
             }
 
-            String text = campHoverText.containsKey(profile.getCamp())
-                    ? campHoverText.get(profile.getCamp())
-                    : " §6§l┃§e §lUHC§7 » §f" + profile.getCamp().getName() + "\n ";
-            text += "\n" + " §f▪ " + profile.getCamp().getDarkColor() + (profile.isAlive() ? "" : "§m") + profile.getName() + "§r §8[§c" + profile.getKills() + "§8] §8» " + profile.getCamp().getColor() + profile.getRole().getName();
+            String text = campHoverText.getOrDefault(profile.getCamp(), "");
+            text += "\n" + " §8» " + profile.getCamp().getDarkColor() + (profile.isAlive() ? "" : "§m") + profile.getName() + "§r §8[§c" + profile.getKills() + "§8] §8: " + profile.getCamp().getColor() + profile.getRole().getName();
 
             campHoverText.put(profile.getCamp(), text);
         }
 
-        Bukkit.broadcastMessage("   ");
-        Bukkit.broadcastMessage(" §6§l┃§e §lUHC§7 » §fFin de la partie");
+        Bukkit.broadcastMessage(" §7§m+----------------------------------------+");
         Bukkit.broadcastMessage(" ");
-        Bukkit.broadcastMessage(" §e▪ §fInformations");
-        Bukkit.broadcastMessage("    §8§l┃ §7Camp : §fVictoire du camp " + winners.getColor() + winners.getName());
-        Bukkit.broadcastMessage("    §8§l┃ §7Durée : §a" + TimeUtil.niceTimeOM(GameAPI.getGameHandler().getDuration()));
-        Bukkit.broadcastMessage("    §8§l┃ §7Joueurs : §a" + GameAPI.getGameHandler().getPlayers().size() + " §fsur §a" + validProfiles.size());
+        Bukkit.broadcastMessage(" §6§l┃§e §fVictoire des " + winners.getColor() + ChatColor.BOLD + winners.getName());
         Bukkit.broadcastMessage(" ");
-        Bukkit.broadcastMessage(" §e▪ §fCamps");
-        campHoverText.forEach((camp, text) -> {
-            TextComponent hoverComponent = new TextComponent(camp.getColor() + camp.getName());
-            hoverComponent.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new TextComponent[]{new TextComponent(text)}));
+        campHoverText.forEach((camp, text) -> Bukkit.broadcastMessage(text));
+        Bukkit.broadcastMessage(" ");
+        Bukkit.broadcastMessage(" §7§m+----------------------------------------+");
 
-            TextComponent prefix = new TextComponent("    §8§l┃ §7");
-            TextComponent hoverNotice = new TextComponent(" §8(§e« §fSurvole§8)");
-
-            Bukkit.getOnlinePlayers().forEach(player -> player.spigot().sendMessage(prefix, hoverComponent, hoverNotice));
-        });
-        Bukkit.broadcastMessage(" ");
+        Bukkit.getOnlinePlayers().forEach(player -> spawnFireworks(player.getLocation(), 5));
     }
 
     @Override

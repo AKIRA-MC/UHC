@@ -24,6 +24,10 @@ public class GameSidebarHandler {
         World lobbyWorld = GameAPI.getGameHandler().getLobbyWorld();
         Sidebar lobbySidebar = BukkitAPI.getScoreboardHandler().getSidebar(lobbyWorld);
         lobbySidebar.registerAddon(new LobbyInfoAddon(gameEngine), SidebarPriority.FIRST);
+
+        for (World world : Bukkit.getWorlds()) {
+            BukkitAPI.getScoreboardHandler().setSidebarMirror(gameEngine.getWorldHandler().getGameWorld(), world);
+        }
     }
 
     public void registerGameSidebar() {
