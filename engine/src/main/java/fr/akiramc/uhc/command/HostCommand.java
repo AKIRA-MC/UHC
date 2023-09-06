@@ -1,5 +1,6 @@
 package fr.akiramc.uhc.command;
 
+import fr.akiramc.shared.API;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.command.annotations.Command;
@@ -138,8 +139,10 @@ public class HostCommand {
 
     @SubCommand(names = "add", description = "Ajouter un hôte")
     public void addCoHost(CommandSender sender, @Param(name = "joueur") Player target) {
-        if (sender instanceof Player && !GameAPI.getProfileHandler().getProfile((Player) sender).isMainHost()) {
-            sender.sendMessage(CC.error("Vous devez être hôte pour effectuer cette commande."));
+        if (sender instanceof Player player) {
+            if (!GameAPI.getProfileHandler().getProfile((Player) sender).isMainHost() && !API.getProfileHandler().getProfile(player.getUniqueId()).getRanks().isModerator()) {
+                sender.sendMessage(CC.error("Vous devez être hôte pour effectuer cette commande."));
+            }
             return;
         }
 

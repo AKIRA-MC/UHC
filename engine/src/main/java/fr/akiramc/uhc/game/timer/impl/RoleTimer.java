@@ -8,13 +8,17 @@ import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.game.timer.CustomTimer;
+import lombok.Getter;
 import lombok.SneakyThrows;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import java.util.*;
 
+@Getter
 public class RoleTimer extends CustomTimer {
+    private final Map<UUID, String> metaRoles = new HashMap<>();
+
     public RoleTimer() {
         super(GameAPI.getGameHandler().getGameConfiguration().getTimers().getRolesTimer());
     }
@@ -35,10 +39,39 @@ public class RoleTimer extends CustomTimer {
         Collections.shuffle(roles);
 
         Bukkit.broadcastMessage(CC.prefix("§fAttribution des §erôles §fen cours..."));
+
+        List<UUID> alreadyDistributed = new ArrayList<>();
+        for (Map.Entry<UUID, String> uuidStringEntry : metaRoles.entrySet()) {
+            UUID uuid = uuidStringEntry.getKey();
+            String roleName = uuidStringEntry.getValue();
+
+            Player player = Bukkit.getPlayer(uuid);
+            if (player == null) {
+                continue;
+            }
+
+            QuickRoleInfo role = roles.stream().filter(quickRoleInfo -> quickRoleInfo.getName().replace(" ", "").equalsIgnoreCase(roleName)).findFirst().orElse(null);
+            if (role == null) {
+                continue;
+            }
+
+            alreadyDistributed.add(uuid);
+            Role roleClass = role.getRoleClass().getDeclaredConstructor().newInstance();
+            roles.remove(role);
+
+            GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+            this.handleDistribution(player, profile, roleClass);
+        }
+
         for (UUID uuid : gameHandler.getPlayers()) {
             if (roles.size() == 0) {
                 break;
             }
+
+            if (alreadyDistributed.contains(uuid)) {
+                continue;
+            }
+
             Player player = Bukkit.getPlayer(uuid);
 
             if (player == null) {
@@ -49,21 +82,7 @@ public class RoleTimer extends CustomTimer {
             Role role = roles.remove(0).getRoleClass().getDeclaredConstructor().newInstance();
             GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
 
-            try {
-                Bukkit.getServer().getPluginManager().registerEvents(role, GameAPI.getPlugin());
-
-                profile.setRole(role);
-                profile.setCamp(role.getCamp());
-                profile.setOriginalCamp(role.getCamp());
-
-                role.onDistribute(profile, player);
-                role.giveItemsToPlayer();
-
-                role.onDay(player);
-                player.setHealth(player.getMaxHealth());
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
+            this.handleDistribution(player, profile, role);
         }
 
         // send role description
@@ -82,6 +101,24 @@ public class RoleTimer extends CustomTimer {
                 }
             }
         }, 10);
+    }
+
+    private void handleDistribution(Player player, GameProfile profile, Role role) {
+        try {
+            Bukkit.getServer().getPluginManager().registerEvents(role, GameAPI.getPlugin());
+
+            profile.setRole(role);
+            profile.setCamp(role.getCamp());
+            profile.setOriginalCamp(role.getCamp());
+
+            role.onDistribute(profile, player);
+            role.giveItemsToPlayer();
+
+            role.onDay(player);
+            player.setHealth(player.getMaxHealth());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     @Override

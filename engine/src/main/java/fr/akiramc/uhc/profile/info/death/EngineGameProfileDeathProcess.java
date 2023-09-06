@@ -61,7 +61,7 @@ public class EngineGameProfileDeathProcess implements GameProfileDeathProcess {
         }
 
         player.teleport(GameAPI.getGameHandler().getLobbyLocation());
-        player.sendMessage(CC.prefix("§fVous êtes §cmort §fmais avez une chance d'être §aressuscités§f."));
+        player.sendMessage(CC.prefix("§fVous êtes §cmort §fmais avez une chance d'être §aressuscité§f."));
         player.sendMessage(CC.prefix("Ne vous déconnectez pas."));
 
         new BukkitRunnable() {

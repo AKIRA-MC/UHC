@@ -84,20 +84,21 @@ public class WhitelistCommand {
 
     @SubCommand(names = "setup", description = "Processus d'ajout de joueurs à la whitelist")
     public void setupWhitelist(Player player) {
-        GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
-        if (!profile.hasHostAccess()) {
-            player.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
-            return;
-        }
-
-        if (GameAPI.getGameHandler().getWhitelistSetup().contains(player.getUniqueId())) {
-            GameAPI.getGameHandler().getWhitelistSetup().remove(player.getUniqueId());
-            player.sendMessage(CC.prefix("§fVous avez §aquitté§f le processus d'ajout de joueurs à la §awhitelist§f."));
-            return;
-        }
-
-        GameAPI.getGameHandler().getWhitelistSetup().add(player.getUniqueId());
-        player.sendMessage(CC.prefix("§fEnvoyez un pseudo dans le §achat §fpour l'ajouter à la §awhitelist§f. §f§o(Vous pouvez rajouter plusieurs pseudos dans un seul message en les séparant par un espace)"));
-        player.sendMessage(CC.prefix("§fUtilisez §e/wl setup §fpour quitter le processus."));
+        player.sendMessage(CC.error("Fonctionnalité temporairement désactivée."));
+//        GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+//        if (!profile.hasHostAccess()) {
+//            player.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
+//            return;
+//        }
+//
+//        if (GameAPI.getGameHandler().getWhitelistSetup().contains(player.getUniqueId())) {
+//            GameAPI.getGameHandler().getWhitelistSetup().remove(player.getUniqueId());
+//            player.sendMessage(CC.prefix("§fVous avez §aquitté§f le processus d'ajout de joueurs à la §awhitelist§f."));
+//            return;
+//        }
+//
+//        GameAPI.getGameHandler().getWhitelistSetup().add(player.getUniqueId());
+//        player.sendMessage(CC.prefix("§fEnvoyez un pseudo dans le §achat §fpour l'ajouter à la §awhitelist§f. §f§o(Vous pouvez rajouter plusieurs pseudos dans un seul message en les séparant par un espace)"));
+//        player.sendMessage(CC.prefix("§fUtilisez §e/wl setup §fpour quitter le processus."));
     }
 }

@@ -4,6 +4,7 @@ import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.ClientAPI;
+import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.server.protocol.queue.QueueCreatePacket;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.game.EngineGameHandler;
@@ -104,7 +105,8 @@ public class WaitingListener implements Listener {
             return;
         }
 
-        if (gameHandler.getGameConfiguration().isWhitelist()) {
+        Profile realProfile = ClientAPI.getInstance().getProfileHandler().getProfile(player.getUniqueId());
+        if (gameHandler.getGameConfiguration().isWhitelist() && !realProfile.getRanks().isModerator()) {
             event.disallow(PlayerLoginEvent.Result.KICK_OTHER, "Il semblerait que la whitelist soit activée.");
         }
     }

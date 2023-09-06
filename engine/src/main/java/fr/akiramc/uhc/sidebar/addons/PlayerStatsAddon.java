@@ -40,7 +40,7 @@ public class PlayerStatsAddon extends SidebarAddon {
                         Timers pvpTimer = Timers.PVP;
 
                         if (profile.getRole() == null) {
-                            return !pvpTimer.isLoading() ? ChatColor.GREEN + "Activé" : ChatColor.AQUA + TimeUtil.niceTime(pvpTimer.getCustomTimer().getTimer());
+                            return !pvpTimer.isLoading() ? ChatColor.GREEN + "Activé" : ChatColor.GOLD + TimeUtil.niceTime(pvpTimer.getCustomTimer().getTimer());
                         } else {
                             return null;
                         }

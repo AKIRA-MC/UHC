@@ -6,6 +6,7 @@ import fr.akiramc.bukkit.scoreboard.sidebar.entries.KeyValueSidebarEntry;
 import fr.akiramc.bukkit.scoreboard.sidebar.entries.SidebarEntry;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.module.Module;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
@@ -28,7 +29,6 @@ public class GameInfoAddon extends SidebarAddon {
                     public String getValueFor(Player player) {
                         Module module = GameAPI.getModuleHandler().getCurrentModule();
                         int normalAmount = GameAPI.getGameHandler().getPlayers().size();
-
 
                         return ChatColor.GOLD.toString() + (module.overridePlayerCount(player) == -1 ? normalAmount : module.overridePlayerCount(player));
                     }

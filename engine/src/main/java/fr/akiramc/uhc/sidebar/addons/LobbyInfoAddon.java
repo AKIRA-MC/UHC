@@ -8,6 +8,7 @@ import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.ChatColor;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Arrays;
@@ -36,12 +37,19 @@ public class LobbyInfoAddon extends SidebarAddon {
                 },
                 new KeyValueSidebarEntry(sidebar, "Joueurs") {
                     @Override
-                    public String getValue() {
-                        return ChatColor.YELLOW.toString() + GameAPI.getGameHandler().getPlayers().size() + ChatColor.DARK_GRAY +
-                                "/" + ChatColor.YELLOW + GameAPI.getGameHandler().getGameConfiguration().getSlots();
+                    public String getValueFor(Player player) {
+                        GameHandler gameHandler = GameAPI.getGameHandler();
+
+                        return ChatColor.YELLOW.toString() + gameHandler.getPlayers().size() + ChatColor.DARK_GRAY +
+                                "/" + ChatColor.YELLOW + gameHandler.getGameConfiguration().getSlots();
                     }
                 },
-                new KeyValueSidebarEntry(sidebar, "Jeu", ChatColor.GREEN + GameAPI.getModuleHandler().getCurrentModule().getName())
+                new KeyValueSidebarEntry(sidebar, "Jeu") {
+                    @Override
+                    public String getValueFor(Player player) {
+                        return ChatColor.GREEN + GameAPI.getModuleHandler().getCurrentModule().getName();
+                    }
+                }
         );
     }
 }

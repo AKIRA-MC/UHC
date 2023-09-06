@@ -38,6 +38,11 @@ public class SpectatorCommand {
 
     @SubCommand(names = "add", description = "Ajouter un spectateur")
     public void addSpectator(Player player, @Param(name = "target") Player target) {
+        if (GameAPI.getGameHandler().getGameState() != GameState.WAITING) {
+            player.sendMessage(CC.error("Vous ne pouvez pas faire cette commande alors que la partie a commencé."));
+            return;
+        }
+
         if (!GameAPI.getProfileHandler().getProfile(player).hasHostAccess()) {
             player.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
             return;

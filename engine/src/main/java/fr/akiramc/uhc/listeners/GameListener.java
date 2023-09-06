@@ -315,7 +315,6 @@ public class GameListener implements Listener {
                 }
                 if (profile.getMinedDiamonds() >= limits.getDiamondLimit()) {
                     event.setCancelled(true);
-                    player.playSound(player.getLocation(), Sound.NOTE_BASS, 1f, 1f);
                     block.setType(Material.AIR);
 
                     ItemStack gold = new ItemStack(Material.GOLD_INGOT, 1);
@@ -336,7 +335,6 @@ public class GameListener implements Listener {
                 }
                 if (profile.getMinedGold() >= limits.getGoldLimit()) {
                     event.setCancelled(true);
-                    player.playSound(player.getLocation(), Sound.NOTE_BASS, 1f, 1f);
                     block.setType(Material.AIR);
                     player.giveExp(2 * 4);
                     break;
@@ -349,7 +347,6 @@ public class GameListener implements Listener {
                 }
                 if (profile.getMinedIron() >= limits.getIronLimit()) {
                     event.setCancelled(true);
-                    player.playSound(player.getLocation(), Sound.NOTE_BASS, 1f, 1f);
                     block.setType(Material.AIR);
                     player.giveExp(2 * 4);
                     break;

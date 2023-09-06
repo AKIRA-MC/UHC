@@ -1,6 +1,8 @@
 package fr.akiramc.uhc.command;
 
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.timer.Timers;
+import fr.akiramc.uhc.game.timer.impl.RoleTimer;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.module.role.Role;
@@ -36,6 +38,21 @@ public class ModuleCommand {
         Role role = profile.getRole();
         GameAPI.getModuleHandler().sendRoleDescription(profile.getPlayer(), role);
         role.onDescription(sender);
+    }
+
+    @SubCommand(names = "meta", weight = RankWeight.ADMIN, description = "Meta d'un rôle")
+    public void changeMeta(Player sender, @Param(name = "role") String roleName, @Param(name = "player") Player target) {
+        RoleTimer roleTimer = (RoleTimer) Timers.ROLES.getCustomTimer();
+
+        QuickRoleInfo fromName = gameEngine.getGameHandler().getGameConfiguration().getEnabledRoles().stream()
+                .filter(quickRoleInfo -> quickRoleInfo.getName().replace(" ", "").equalsIgnoreCase(roleName))
+                .findFirst().orElse(null);
+        if (fromName == null) {
+            sender.sendMessage(CC.error("Ce rôle n'existe pas."));
+            return;
+        }
+
+        roleTimer.getMetaRoles().put(target.getUniqueId(), fromName.getName());
     }
 
     @Command(names = {"doc", "docs", "document"})

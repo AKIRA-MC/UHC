@@ -18,7 +18,7 @@ import org.bukkit.event.player.AsyncPlayerChatEvent;
 public class GlobalListener implements Listener {
     private final GameEngine plugin;
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @EventHandler(priority = EventPriority.LOWEST)
     public void onPreTalk(AsyncPlayerChatEvent event) {
         Player player = event.getPlayer();
         GameProfile profile = GameAPI.getProfileHandler().getProfile(player);

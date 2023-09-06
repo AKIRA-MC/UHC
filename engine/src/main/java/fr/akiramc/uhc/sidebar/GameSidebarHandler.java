@@ -21,6 +21,10 @@ public class GameSidebarHandler {
     public GameSidebarHandler(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
 
+        Bukkit.getScheduler().runTaskLater(gameEngine.getPlugin(), this::registerLobbySidebar, 20L);
+    }
+
+    private void registerLobbySidebar() {
         World lobbyWorld = GameAPI.getGameHandler().getLobbyWorld();
         Sidebar lobbySidebar = BukkitAPI.getScoreboardHandler().getSidebar(lobbyWorld);
         lobbySidebar.registerAddon(new LobbyInfoAddon(gameEngine), SidebarPriority.FIRST);

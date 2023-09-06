@@ -99,6 +99,15 @@ public class EngineStartHandler implements StartHandler {
         // start the disconnect timer (10 minutes by default)
         new DisconnectTask(gameHandler.getPlugin());
 
+        Bukkit.broadcastMessage("§7§m+------------------------------------------------+");
+        Bukkit.broadcastMessage(CC.prefix("§6§lCommandes utiles de la partie :"));
+        Bukkit.broadcastMessage(" ");
+        Bukkit.broadcastMessage(" §8» §fAjouter une couleur : §6/§ejjk add §7<joueur> <camp/role>");
+        Bukkit.broadcastMessage(" §8» §fEnlever une couleur : §6/§ejjk reset §7<joueur>");
+        Bukkit.broadcastMessage(" §8» §fPoser une question : §6/§ehelpop §7<message>");
+        Bukkit.broadcastMessage(" §8» §fVoir les règles : §6/§erules");
+        Bukkit.broadcastMessage("§7§m+------------------------------------------------+");
+
         Bukkit.broadcastMessage(CC.prefix("§fLa partie §acommence§f. Bonne chance à tous !"));
     }
 }
