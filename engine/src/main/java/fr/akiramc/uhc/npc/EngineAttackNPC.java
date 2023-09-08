@@ -1,5 +1,6 @@
 package fr.akiramc.uhc.npc;
 
+import fr.akiramc.bukkit.util.Skin;
 import fr.akiramc.uhc.GameAPI;
 import lombok.Getter;
 import net.citizensnpcs.api.CitizensAPI;
@@ -28,9 +29,11 @@ public class EngineAttackNPC implements AttackNPC {
     private int cps = 12;
     private int reach = 3;
 
-    public EngineAttackNPC(EngineAttackNPCHandler npcHandler, String name) {
+    public EngineAttackNPC(EngineAttackNPCHandler npcHandler, String name, String skinName) {
         this.npcHandler = npcHandler;
         this.npc = CitizensAPI.getNPCRegistry().createNPC(EntityType.PLAYER, name);
+        this.npc.getTrait(SkinTrait.class).setSkinName(skinName);
+
         this.id = this.npc.getUniqueId();
 
         this.npc.setUseMinecraftAI(true);

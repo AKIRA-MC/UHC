@@ -1,14 +1,17 @@
 package fr.akiramc.uhc.command;
 
-import fr.akiramc.shared.API;
-import fr.akiramc.uhc.GameEngine;
+import com.github.retrooper.packetevents.PacketEvents;
+import com.github.retrooper.packetevents.event.PacketEvent;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.command.annotations.Command;
 import fr.akiramc.bukkit.command.annotations.MainCommand;
 import fr.akiramc.bukkit.command.annotations.Param;
 import fr.akiramc.bukkit.command.annotations.SubCommand;
 import fr.akiramc.bukkit.util.chat.CC;
+import fr.akiramc.bukkit.util.nms.access.NMS;
+import fr.akiramc.shared.API;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.events.game.list.player.list.GameHostRevivePlayerEvent;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.game.timer.Timers;
@@ -17,6 +20,11 @@ import fr.akiramc.uhc.menu.host.HostConfigurationMenu;
 import fr.akiramc.uhc.menu.host.enchant.EnchantmentMenu;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
+import net.kyori.adventure.text.Component;
+import net.md_5.bungee.api.chat.BaseComponent;
+import net.md_5.bungee.api.chat.HoverEvent;
+import net.md_5.bungee.api.chat.TextComponent;
+import net.minecraft.server.v1_8_R3.NBTTagCompound;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
@@ -28,6 +36,7 @@ import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
+import java.awt.*;
 import java.util.Arrays;
 import java.util.UUID;
 
@@ -142,10 +151,9 @@ public class HostCommand {
         if (sender instanceof Player player) {
             if (!GameAPI.getProfileHandler().getProfile((Player) sender).isMainHost() && !API.getProfileHandler().getProfile(player.getUniqueId()).getRanks().isModerator()) {
                 sender.sendMessage(CC.error("Vous devez être hôte pour effectuer cette commande."));
+                return;
             }
-            return;
         }
-
         if (GameAPI.getGameHandler().getCoHosts().contains(target.getUniqueId())) {
             sender.sendMessage(CC.error("Ce joueur est déjà hôte."));
             return;
@@ -234,30 +242,30 @@ public class HostCommand {
     }
 
     @SubCommand(names = "give", description = "Donner un item aux joueurs")
-    public void onCommand(Player player, @Param(name = "item") String item, @Param(name = "amount", baseValue = "1") int amount) {
+    public void onCommand(Player player, @Param(name = "item") Material material, @Param(name = "amount", baseValue = "1") int amount,
+                          @Param(name = "data", baseValue = "0") int data) {
         if (!GameAPI.getProfileHandler().getProfile(player).hasHostAccess()) {
             player.sendMessage(CC.error("Vous devez être hôte pour effectuer cette commande."));
             return;
         }
 
-        Material mat = Bukkit.getUnsafe().getMaterialFromInternalName(item);
+        Component kyoriComponent = Component.empty();
 
-        if (amount > 64) {
-            amount = 64;
-        }
 
-        if (mat == null || mat == Material.AIR) {
-            player.sendMessage(CC.error("Cet item n'existe pas."));
-            return;
-        }
+        ItemStack item = new ItemStack(material, amount, (short) data);
 
-        final int newAmount = amount;
-        Bukkit.broadcastMessage(CC.prefix("§fL'§eHôte §fvient de give un item §8(§e" + CraftItemStack.asNMSCopy(new ItemStack(mat)).getItem().getName() + " §8x§a" + amount + "§8)"));
+        TextComponent textComponent = new TextComponent(CC.prefix("§fL'§eHôte §fvient de give un item §8(§e" + CraftItemStack.asNMSCopy(new ItemStack(material)).getName()
+                + " §8x§a" + amount + "§8)"));
+        HoverEvent hoverEvent = new HoverEvent(HoverEvent.Action.SHOW_ITEM, new BaseComponent[]{
+                new TextComponent(CraftItemStack.asNMSCopy(item).save(new NBTTagCompound()).toString())
+        });
+        textComponent.setHoverEvent(hoverEvent);
         for (UUID uuid : GameAPI.getGameHandler().getPlayers()) {
             if (Bukkit.getPlayer(uuid) == null) continue;
 
-            Player t = Bukkit.getPlayer(uuid);
-            t.getInventory().addItem(new ItemStack(mat, newAmount));
+            Player target = Bukkit.getPlayer(uuid);
+            target.spigot().sendMessage(textComponent);
+            target.getInventory().addItem(new ItemStack(item));
         }
     }
 

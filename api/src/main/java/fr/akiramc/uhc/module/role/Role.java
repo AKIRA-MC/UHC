@@ -207,7 +207,7 @@ public abstract class Role implements Listener {
             }
 
             if (currentEffect != null) {
-                if (currentEffect.getDuration() < 3 * 20 || currentEffect.getAmplifier() < effect.getAmplifier()) {
+                if (currentEffect.getDuration() < 5 * 20 || currentEffect.getAmplifier() < effect.getAmplifier()) {
                     player.removePotionEffect(effect.getType());
                     player.addPotionEffect(effect.toPotionEffect());
                 }

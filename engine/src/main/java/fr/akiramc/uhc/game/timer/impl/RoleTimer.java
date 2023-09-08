@@ -11,6 +11,7 @@ import fr.akiramc.uhc.game.timer.CustomTimer;
 import lombok.Getter;
 import lombok.SneakyThrows;
 import org.bukkit.Bukkit;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 
 import java.util.*;
@@ -85,6 +86,8 @@ public class RoleTimer extends CustomTimer {
             this.handleDistribution(player, profile, role);
         }
 
+        Bukkit.getOnlinePlayers().forEach(player -> player.playSound(player.getLocation(), Sound.ENDERDRAGON_GROWL, 1, 1));
+
         // send role description
         Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> {
             for (UUID uuid : gameHandler.getPlayers()) {
@@ -98,6 +101,7 @@ public class RoleTimer extends CustomTimer {
                 if (role != null) {
                     GameAPI.getModuleHandler().sendRoleDescription(player, role);
                     role.onDescription(player);
+                    role.onDistribute(profile, player);
                 }
             }
         }, 10);
@@ -111,7 +115,6 @@ public class RoleTimer extends CustomTimer {
             profile.setCamp(role.getCamp());
             profile.setOriginalCamp(role.getCamp());
 
-            role.onDistribute(profile, player);
             role.giveItemsToPlayer();
 
             role.onDay(player);

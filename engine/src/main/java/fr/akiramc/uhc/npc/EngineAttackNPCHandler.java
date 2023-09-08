@@ -18,8 +18,8 @@ public class EngineAttackNPCHandler implements AttackNPCHandler {
         Bukkit.getPluginManager().registerEvents(new NPCListener(this), this.plugin);
     }
 
-    public EngineAttackNPC create(String name) {
-        EngineAttackNPC engineAttackNPC = new EngineAttackNPC(this, name);
+    public EngineAttackNPC create(String name, String skinName) {
+        EngineAttackNPC engineAttackNPC = new EngineAttackNPC(this, name, skinName);
         this.npcs.put(engineAttackNPC.getId(), engineAttackNPC);
 
         return engineAttackNPC;

@@ -206,7 +206,12 @@ public class EngineGameProfile implements GameProfile {
         messages.add("§f§m---------------------------");
 
         Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> {
+            if (!reader.isOnline() || !reader.isValid()) {
+                return;
+            }
+
             for (String message : messages) {
+                reader.playSound(reader.getLocation(), Sound.WITHER_DEATH, 1f, 1f);
                 reader.sendMessage(message);
             }
         }, announceAfter * 20L);

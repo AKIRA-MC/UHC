@@ -98,8 +98,6 @@ public class EngineModuleHandler implements ModuleHandler {
     }
 
     public void sendRoleDescription(Player player, Role role) {
-        player.playSound(player.getLocation(), Sound.ENDERDRAGON_GROWL, 1, 1);
-
         player.sendMessage(" §7§m+----------------------------------------+");
         player.sendMessage(" ");
         player.sendMessage(" §e ▪ §fInformations");
