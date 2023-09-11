@@ -41,11 +41,11 @@ public class WorldGeneration {
         this.radius = r;
 
         orePopulator.addRule(new OrePopulator.Rule(Material.DIAMOND_ORE, 1, 0, 16, 2));
-        orePopulator.addRule(new OrePopulator.Rule(Material.GOLD_ORE, 1, 5, 30, 5));
-        orePopulator.addRule(new OrePopulator.Rule(Material.REDSTONE_ORE, 2, 0, 16, 8));
-        orePopulator.addRule(new OrePopulator.Rule(Material.LAPIS_ORE, 2, 0, 32, 7));
-        orePopulator.addRule(new OrePopulator.Rule(Material.IRON_ORE, 3, 0, 64, 9));
-        orePopulator.addRule(new OrePopulator.Rule(Material.COAL_ORE, 3, 0, 128, 17));
+        orePopulator.addRule(new OrePopulator.Rule(Material.GOLD_ORE, 1, 5, 30, 4));
+        orePopulator.addRule(new OrePopulator.Rule(Material.REDSTONE_ORE, 1, 0, 16, 8));
+        orePopulator.addRule(new OrePopulator.Rule(Material.LAPIS_ORE, 1, 0, 32, 7));
+        orePopulator.addRule(new OrePopulator.Rule(Material.IRON_ORE, 1, 0, 64, 9));
+        orePopulator.addRule(new OrePopulator.Rule(Material.COAL_ORE, 1, 0, 128, 17));
     }
 
     public void load() {
