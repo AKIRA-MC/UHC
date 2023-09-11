@@ -8,7 +8,5 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 @Getter
 public class SavedCreatePacket implements Packet {
-
     private final EngineSavedConfiguration savedConfiguration;
-
 }

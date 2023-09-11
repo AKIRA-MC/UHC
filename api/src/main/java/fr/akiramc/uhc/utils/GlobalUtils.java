@@ -152,8 +152,7 @@ public class GlobalUtils {
         List<Player> toExclude = new ArrayList<>(Arrays.asList(exclude));
         List<Player> list = new ArrayList<>();
         for (Entity entity : playerToLook.getNearbyEntities(radius, radius, radius)) {
-            if (entity instanceof Player) {
-                Player player = (Player) entity;
+            if (entity instanceof Player player) {
 
                 if (GameAPI.getGameHandler().getPlayers().contains(player.getUniqueId()) && !toExclude.contains(player) && player.getGameMode() == GameMode.SURVIVAL) {
                     list.add(player);

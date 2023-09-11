@@ -37,14 +37,15 @@ public class WaitingListener implements Listener {
 
         if (gameHandler.getHost() == null) {
             gameHandler.setHost(player.getUniqueId());
+            gameHandler.getPlugin().getWorldHandler().loadHologram(player.getName());
 
+            player.sendMessage("§8§m+----------------------------------------+");
+            player.sendMessage(CC.prefix("§fBienvenue sur votre §aserveur§f."));
             player.sendMessage(" ");
-            player.sendMessage("§4§l┃ §fBienvenue sur votre §cserveur§F.");
-            player.sendMessage(" ");
-            player.sendMessage("§6§l┃ §fConfiguration : §e/host");
-            player.sendMessage("§6§l┃ §fWhitelist : §e/whitelist");
-            player.sendMessage("§6§l┃ §fGroupes : §e/group");
-            player.sendMessage(" ");
+            player.sendMessage(" §8» §fCommandes d'hosts : §e/host");
+            player.sendMessage(" §8» §fGérer la whitelist : §e/whitelist");
+            player.sendMessage(" §8» §fGérer les groupes : §e/group");
+            player.sendMessage("§8§m+----------------------------------------+");
 
             ClientAPI.getInstance().getProtocolHandler().sendPacket(new QueueCreatePacket(API.getServerHandler().getServerId(Bukkit.getPort())));
         } else {
@@ -53,14 +54,14 @@ public class WaitingListener implements Listener {
                 return;
             }
 
+            player.sendMessage("§8§m+----------------------------------------+");
+            player.sendMessage(CC.prefix("§fBienvenue sur le serveur de §c" + hostProfile.getName() + "§F."));
             player.sendMessage(" ");
-            player.sendMessage("§4§l┃ §fBienvenue sur le serveur de §c" + hostProfile.getName() + "§F.");
-            player.sendMessage("§4§l┃ §fMode de jeu : §c" + GameAPI.getModuleHandler().getCurrentModule().getDisplayName());
-            player.sendMessage(" ");
-            player.sendMessage("§6§l┃ §fRègles de la partie : §e/rules");
-            player.sendMessage("§6§l┃ §fScénarios : §e/scenarios");
-            player.sendMessage("§6§l┃ §fAide & infos : §e/helpop §7& §e/aide");
-            player.sendMessage(" ");
+            player.sendMessage(" §8» §fMode de jeu : §c" + GameAPI.getModuleHandler().getCurrentModule().getDisplayName());
+            player.sendMessage(" §8» §fRègles de la partie : §e/rules");
+            player.sendMessage(" §8» §fScénarios : §e/scenarios");
+            player.sendMessage(" §8» §fAide & infos : §e/helpop §7& §e/aide");
+            player.sendMessage("§8§m+----------------------------------------+");
         }
 
         GameProfile profile = GameAPI.getProfileHandler().getProfile(player);

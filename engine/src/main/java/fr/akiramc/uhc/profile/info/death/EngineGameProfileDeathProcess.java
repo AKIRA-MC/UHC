@@ -115,7 +115,7 @@ public class EngineGameProfileDeathProcess implements GameProfileDeathProcess {
 
         Module module = GameAPI.getModuleHandler().getCurrentModule();
         try {
-            Bukkit.getPluginManager().callEvent(new GameDeathPlayerEvent(this.deathLocation, this.profile.getPlayer(), this.profile, killer, false));
+            Bukkit.getPluginManager().callEvent(new GameDeathPlayerEvent(this, this.deathLocation, this.profile.getPlayer(), this.profile, killer, false));
         } catch (Exception e) {
             e.printStackTrace();
         }

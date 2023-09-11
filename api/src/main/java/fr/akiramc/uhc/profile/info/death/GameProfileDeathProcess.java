@@ -3,6 +3,7 @@ package fr.akiramc.uhc.profile.info.death;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 
 import javax.annotation.Nullable;
 import java.util.function.Consumer;
@@ -47,4 +48,13 @@ public interface GameProfileDeathProcess {
     int getAnnounceAfter();
 
     void setEndAction(Consumer<GameProfile> consumer);
+
+    ItemStack[] getInventory();
+
+    void setInventory(ItemStack[] inventory);
+
+    ItemStack[] getArmor();
+
+    void setArmor(ItemStack[] armor);
+
 }

@@ -1,5 +1,9 @@
 package fr.akiramc.uhc.world;
 
+import fr.akiramc.bukkit.hologram.Hologram;
+import fr.akiramc.bukkit.hologram.HologramBuilder;
+import fr.akiramc.bukkit.hologram.line.SpacerLine;
+import fr.akiramc.bukkit.hologram.line.TextLine;
 import fr.akiramc.bukkit.util.Cuboid;
 import fr.akiramc.bukkit.util.block.BlockLocation;
 import fr.akiramc.bukkit.util.schematics.Schematic;
@@ -7,7 +11,6 @@ import fr.akiramc.shared.API;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameAPI;
-import fr.akiramc.uhc.util.world.WorldGenCavesPatched;
 import lombok.Getter;
 import lombok.Setter;
 import net.md_5.bungee.api.chat.ClickEvent;
@@ -32,11 +35,11 @@ public class EngineWorldHandler implements WorldHandler {
     public static final SecureRandom RANDOM = new SecureRandom();
 
     private final GameEngine plugin;
-
     private final World gameWorld;
-    private WorldConfigurationStatus currentStatus = WorldConfigurationStatus.NOT_GENERATED;
-
     private final List<Location> pastedLocations = new ArrayList<>();
+    private Hologram waitingHologram;
+
+    private WorldConfigurationStatus currentStatus = WorldConfigurationStatus.NOT_GENERATED;
 
     public EngineWorldHandler(GameEngine plugin) {
         this.plugin = plugin;
@@ -44,6 +47,20 @@ public class EngineWorldHandler implements WorldHandler {
         this.gameWorld = Bukkit.getWorld("world");
 
         this.loadWorld();
+    }
+
+    public void loadHologram(String hostName) {
+        this.waitingHologram = new HologramBuilder(plugin.getGameHandler().getLobbyLocation().clone().add(-15, 0, 0))
+                .line(new TextLine("§8§m+---------------------------+"))
+                .line(new TextLine(CC.prefix("§fServeur de §c§l" + hostName)))
+                .line(SpacerLine.createSmall())
+                .line(new TextLine("§8» §fMode de jeu : §a" + plugin.getModuleHandler().getCurrentModule().getName()))
+                .line(new TextLine("§8» §fRègles & infos : §6/§erules"))
+                .line(new TextLine("§8» §fInventaire de départ : §6/§einv"))
+                .line(SpacerLine.createSmall())
+                .line(new TextLine("§7§oUtilisez /helpop pour demander de l'aide"))
+                .line(new TextLine("§8§m+---------------------------+"))
+                .build();
     }
 
     @Override
@@ -82,7 +99,6 @@ public class EngineWorldHandler implements WorldHandler {
 
         currentStatus = WorldConfigurationStatus.GENERATED;
 
-        WorldGenCavesPatched.load(gameWorld, 1);
         int borderSize = plugin.getGameHandler().getGameConfiguration().getBorder().getInitialBorder();
         WorldGeneration generation = new WorldGeneration(gameWorld, borderSize + 100);
 
@@ -198,6 +214,11 @@ public class EngineWorldHandler implements WorldHandler {
 
     @Override
     public void removeLobby() {
+        if (this.waitingHologram != null) {
+            this.waitingHologram.remove();
+            this.waitingHologram = null;
+        }
+
         API.getExecutorService().execute(() -> {
             World world = GameAPI.getGameHandler().getLobbyWorld();
 

@@ -17,11 +17,11 @@ public class WorldCommand {
 
     @SubCommand(names = "list", description = "Liste des mondes", weight = RankWeight.ADMIN)
     public void list(Player sender) {
-        sender.sendMessage("§7§m----------------------------------------");
+        sender.sendMessage("§8§m----------------------------------------");
         for (World world : Bukkit.getWorlds()) {
             sender.sendMessage("§f- §e" + world.getName());
         }
-        sender.sendMessage("§7§m----------------------------------------");
+        sender.sendMessage("§8§m----------------------------------------");
     }
 
     @SubCommand(names = "tp", description = "Téléportation dans un monde", weight = RankWeight.ADMIN)

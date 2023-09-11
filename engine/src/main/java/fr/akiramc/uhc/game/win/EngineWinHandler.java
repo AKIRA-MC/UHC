@@ -1,16 +1,14 @@
 package fr.akiramc.uhc.game.win;
 
-import fr.akiramc.shared.util.TimeUtil;
-import fr.akiramc.uhc.module.camp.Camp;
-import fr.akiramc.uhc.module.role.Role;
+import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.game.GameHandler;
+import fr.akiramc.uhc.module.camp.Camp;
+import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.module.win.WinHandler;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.Getter;
 import lombok.Setter;
-import net.md_5.bungee.api.chat.HoverEvent;
-import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.*;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Firework;
@@ -75,26 +73,41 @@ public class EngineWinHandler implements WinHandler {
                 .collect(Collectors.toList());
 
         Map<Camp, String> campHoverText = new HashMap<>();
+        for (Camp camp : GameAPI.getModuleHandler().getCurrentModule().getCamps()) {
+            campHoverText.put(camp, "");
+        }
+
         for (GameProfile profile : validProfiles) {
             if (profile.getCamp() == null) {
                 continue;
             }
 
-            String text = campHoverText.getOrDefault(profile.getCamp(), "");
+            String text = campHoverText.get(profile.getCamp());
             text += "\n" + " §8» " + profile.getCamp().getDarkColor() + (profile.isAlive() ? "" : "§m") + profile.getName() + "§r §8[§c" + profile.getKills() + "§8] §8: " + profile.getCamp().getColor() + profile.getRole().getName();
 
             campHoverText.put(profile.getCamp(), text);
         }
 
-        Bukkit.broadcastMessage(" §7§m+----------------------------------------+");
+        Bukkit.broadcastMessage(" §8§m+----------------------------------------+");
         Bukkit.broadcastMessage(" ");
         Bukkit.broadcastMessage(" §6§l┃§e §fVictoire des " + winners.getColor() + ChatColor.BOLD + winners.getName());
         Bukkit.broadcastMessage(" ");
-        campHoverText.forEach((camp, text) -> Bukkit.broadcastMessage(text));
-        Bukkit.broadcastMessage(" ");
-        Bukkit.broadcastMessage(" §7§m+----------------------------------------+");
+        campHoverText.forEach((camp, text) -> {
+            if (text.isEmpty()) {
+                return;
+            }
 
-        Bukkit.getOnlinePlayers().forEach(player -> spawnFireworks(player.getLocation(), 5));
+            Bukkit.broadcastMessage(text);
+        });
+        Bukkit.broadcastMessage(" ");
+        Bukkit.broadcastMessage(" §8§m+----------------------------------------+");
+
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            spawnFireworks(player.getLocation(), 5);
+
+            Title.sendTitle(player, 10, 100, 10, "§6§lFIN DE PARTIE", "§fVictoire du camp des " + winners.getColor() + winners.getName() +
+                    " §8(§a" + gameHandler.getPlayers().size() + "§8/§a" + validProfiles.size() + "§8)");
+        }
     }
 
     @Override

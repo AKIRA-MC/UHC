@@ -5,6 +5,7 @@ import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.util.world.OrePopulator;
+import fr.akiramc.uhc.utils.GlobalUtils;
 import lombok.Getter;
 import lombok.Setter;
 import org.bukkit.*;
@@ -12,6 +13,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import java.security.SecureRandom;
+import java.text.DecimalFormat;
 
 @Getter
 @Setter
@@ -38,8 +40,8 @@ public class WorldGeneration {
         this.world = world;
         this.radius = r;
 
-        orePopulator.addRule(new OrePopulator.Rule(Material.DIAMOND_ORE, 1, 0, 16, 6));
-        orePopulator.addRule(new OrePopulator.Rule(Material.GOLD_ORE, 2, 5, 30, 5));
+        orePopulator.addRule(new OrePopulator.Rule(Material.DIAMOND_ORE, 1, 0, 16, 2));
+        orePopulator.addRule(new OrePopulator.Rule(Material.GOLD_ORE, 1, 5, 30, 5));
         orePopulator.addRule(new OrePopulator.Rule(Material.REDSTONE_ORE, 2, 0, 16, 8));
         orePopulator.addRule(new OrePopulator.Rule(Material.LAPIS_ORE, 2, 0, 32, 7));
         orePopulator.addRule(new OrePopulator.Rule(Material.IRON_ORE, 3, 0, 64, 9));
@@ -75,7 +77,7 @@ public class WorldGeneration {
                     cancel();
                 }
             }
-        }.runTaskTimer(GameAPI.getPlugin(), 0, 10);
+        }.runTaskTimer(GameAPI.getPlugin(), 0, 7);
         sendMessage();
     }
 
@@ -88,9 +90,11 @@ public class WorldGeneration {
                 }
 
                 for (Player player : Bukkit.getOnlinePlayers()) {
-                    int percentage = (getPercentage() > 100 ? 100 : (int) getPercentage());
+                    float percentage = (getPercentage() > 100 ? 100 : (int) getPercentage());
+                    DecimalFormat decimalFormat = new DecimalFormat("##.#");
 
-                    Title.sendActionBar(player, CC.prefix("§eGénération §8» §8[§r" + getProgressBar(percentage, 100, 20, '|', ChatColor.GREEN, ChatColor.GRAY) + "§8] §a" + percentage + "%"));
+                    Title.sendActionBar(player, CC.prefix("§eGénération §8» §8[§r" + GlobalUtils.getProgressBar((int) percentage, 100, 20) +
+                            "§8] §a" + decimalFormat.format(percentage) + "%"));
                 }
             }
         }.runTaskTimer(GameAPI.getPlugin(), 0, 4);

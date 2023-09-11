@@ -98,7 +98,7 @@ public class EngineModuleHandler implements ModuleHandler {
     }
 
     public void sendRoleDescription(Player player, Role role) {
-        player.sendMessage(" §7§m+----------------------------------------+");
+        player.sendMessage(" §8§m+----------------------------------------+");
         player.sendMessage(" ");
         player.sendMessage(" §e ▪ §fInformations");
         player.sendMessage("     §8§l┃ §7Rôle : " + role.getCamp().getColor() + role.getName());
@@ -171,7 +171,7 @@ public class EngineModuleHandler implements ModuleHandler {
         }
 
         player.sendMessage(" ");
-        player.sendMessage(" §7§m+----------------------------------------+");
+        player.sendMessage(" §8§m+----------------------------------------+");
     }
 
     public TextComponent getPowerHoverComponent(Power power) {

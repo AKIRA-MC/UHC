@@ -1,10 +1,12 @@
 package fr.akiramc.uhc;
 
+import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.uhc.actionbar.EngineActionBarHandler;
 import fr.akiramc.uhc.command.*;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.listeners.GlobalListener;
 import fr.akiramc.uhc.listeners.ItemListener;
+import fr.akiramc.uhc.nametag.BundledWaitingAdapter;
 import fr.akiramc.uhc.nametag.EngineEffectNameTagHandler;
 import fr.akiramc.uhc.npc.EngineAttackNPCHandler;
 import fr.akiramc.uhc.profile.EngineGameProfileHandler;
@@ -67,6 +69,8 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
         this.getServer().getPluginManager().registerEvents(new ItemListener(this), this);
 
         this.worldHandler.pasteLobby();
+
+        BukkitAPI.getNametagHandler().registerAdapter(new BundledWaitingAdapter());
 
         Bukkit.getScheduler().runTaskLater(this, () -> API.getServerHandler().setServerUpdater(new GameServerUpdater(this)), 5 * 20);
     }

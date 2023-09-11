@@ -198,12 +198,14 @@ public class EngineGameProfile implements GameProfile {
     public void sendDeathMessage(Player reader, boolean disconnect, int announceAfter) {
         String disconnectDeath = disconnect ? " §8(§cDéconnexion§8)" : "";
         List<String> messages = new ArrayList<>();
-        messages.add("§f§m---------------------------");
-        messages.add(CC.prefix("§fLe joueur §e" + this.name + " §fest mort." + disconnectDeath));
+
+        String campDisplay = this.camp == null ? "§e" : this.camp.getColor().toString();
+        messages.add("§8§m+----------------------------------------+");
+        messages.add(" §8» §fLe joueur §e" + campDisplay + this.name + " §fest mort." + disconnectDeath);
         if (this.role != null) {
-            messages.add(CC.prefix("§fSon rôle était : " + this.camp.getColor() + this.role.getName() + "§f"));
+            messages.add(" §8» §fSon rôle : " + campDisplay + this.role.getName() + "§f");
         }
-        messages.add("§f§m---------------------------");
+        messages.add("§8§m+----------------------------------------+");
 
         Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> {
             if (!reader.isOnline() || !reader.isValid()) {
@@ -211,7 +213,7 @@ public class EngineGameProfile implements GameProfile {
             }
 
             for (String message : messages) {
-                reader.playSound(reader.getLocation(), Sound.WITHER_DEATH, 1f, 1f);
+                reader.playSound(reader.getLocation(), Sound.WITHER_DEATH, 0.5f, 1f);
                 reader.sendMessage(message);
             }
         }, announceAfter * 20L);

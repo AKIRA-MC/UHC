@@ -9,6 +9,7 @@ public abstract class Camp {
     private final ChatColor darkColor;
     private final ItemStack display;
     private final boolean solo;
+    private final boolean displayAsSolo;
 
     /**
      * @param name    le nom du camp
@@ -16,12 +17,13 @@ public abstract class Camp {
      * @param display l'item de présentation du camp
      * @param solo    si le camp est solo ou non
      */
-    public Camp(String name, ChatColor color, ChatColor darkColor, ItemStack display, boolean solo) {
+    public Camp(String name, ChatColor color, ChatColor darkColor, ItemStack display, boolean solo, boolean displayAsSolo) {
         this.name = name;
         this.color = color;
         this.darkColor = darkColor;
         this.display = display;
         this.solo = solo;
+        this.displayAsSolo = displayAsSolo;
     }
 
     /**
@@ -62,5 +64,9 @@ public abstract class Camp {
      */
     public boolean isSolo() {
         return solo;
+    }
+
+    public boolean isDisplayAsSolo() {
+        return displayAsSolo;
     }
 }

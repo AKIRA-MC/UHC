@@ -25,7 +25,7 @@ public class TickTask extends BukkitRunnable {
     public void run() {
         if (gameHandler.getGameState() != GameState.PLAYING) return;
 
-        boolean second = seconds++ % 20 == 0;
+        boolean second = ++seconds % 20 == 0;
         GameProfileHandler playerHandler = GameAPI.getProfileHandler();
 
         for (UUID uuid : GameAPI.getGameHandler().getPlayers()) {

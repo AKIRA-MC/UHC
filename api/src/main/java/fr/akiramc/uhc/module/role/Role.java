@@ -457,9 +457,9 @@ public abstract class Role implements Listener {
 
         String nameDisplay = String.join("§f, §a", foundPlayers);
         if (foundPlayers.size() == 1) {
-            player.sendMessage(CC.prefix("§fLe §c" + info.getName() + " §fde la partie est §a" + nameDisplay));
+            player.sendMessage(CC.prefix("§fLe §c" + info.getCamp().getColor() + info.getName() + " §fde la partie est " + info.getCamp().getColor() + nameDisplay));
         } else {
-            player.sendMessage(CC.prefix("§fLes §c" + info.getName() + "(s) §fde la partie sont §a" + nameDisplay));
+            player.sendMessage(CC.prefix("§fLes §c" + info.getCamp().getColor() + info.getName() + "s §fde la partie sont §a" + info.getCamp().getColor() + nameDisplay));
         }
 
         this.knownRoles.add(info);
