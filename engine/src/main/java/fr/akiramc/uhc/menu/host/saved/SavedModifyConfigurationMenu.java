@@ -1,5 +1,7 @@
 package fr.akiramc.uhc.menu.host.saved;
 
+import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.config.EngineGameConfiguration;
 import fr.akiramc.uhc.menu.host.saved.list.SavedChooseIconMenu;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.menu.Button;
@@ -17,6 +19,7 @@ import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.saves.SavedConfiguration;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
@@ -185,7 +188,8 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarSlot) {
             player.sendMessage(CC.prefix("§fLa configuration de la partie a été chargée avec §asuccès§f à l'intérieur de cette §asauvegarde§f."));
-            savedConfiguration.setGameConfiguration(GameAPI.getGameHandler().getGameConfiguration());
+            EngineGameConfiguration gameConfiguration = GameEngine.getInstance().getGameHandler().getGameConfiguration();
+            savedConfiguration.setGameConfiguration(gameConfiguration.clone());
         }
 
         @Override

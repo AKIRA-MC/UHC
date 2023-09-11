@@ -15,7 +15,7 @@ import java.util.UUID;
 
 @Getter
 @Setter
-public class EngineGameConfiguration implements GameConfiguration {
+public class EngineGameConfiguration implements GameConfiguration, Cloneable {
     private transient final EngineGameHandler gameHandler;
     private UUID uniqueId = UUID.randomUUID();
 
@@ -82,5 +82,14 @@ public class EngineGameConfiguration implements GameConfiguration {
     @Override
     public void removeEnabledScenario(Scenario scenario) {
         this.enabledScenarios.remove(scenario);
+    }
+
+    @Override
+    public EngineGameConfiguration clone(){
+        try {
+            return (EngineGameConfiguration) super.clone();
+        } catch (CloneNotSupportedException e) {
+            throw new Error(e);
+        }
     }
 }
