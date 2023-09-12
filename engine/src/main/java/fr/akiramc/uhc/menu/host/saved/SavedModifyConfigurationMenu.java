@@ -1,6 +1,7 @@
 package fr.akiramc.uhc.menu.host.saved;
 
 import fr.akiramc.bukkit.BukkitAPI;
+import fr.akiramc.bukkit.command.parameter.defaults.MaterialType;
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.menu.button.AnvilButton;
@@ -179,7 +180,7 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
             builder.setLore(
                     "§fPermet de changer l'§aicône§f de la configuration",
                     " ",
-                    "§8▎ §fStatus: §e" + (isDefault ? "Icône par défaut" : savedConfiguration.getIcon().name()),
+                    "§8▎ §fStatus : §e" + (isDefault ? "Icône par défaut" : MaterialType.getItemInternalName(savedConfiguration.getIcon())),
                     " ",
                     "§6§l» §eCliquez pour changer l'icône");
 

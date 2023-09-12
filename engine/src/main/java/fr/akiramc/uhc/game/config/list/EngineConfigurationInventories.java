@@ -1,15 +1,19 @@
 package fr.akiramc.uhc.game.config.list;
 
 import fr.akiramc.uhc.util.nms.Base64Inventory;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.UUID;
 
-@Setter
 @Getter
-public class EngineConfigurationInventories implements ConfigurationInventories {
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class EngineConfigurationInventories implements ConfigurationInventories, Cloneable {
     private transient UUID inventoryEditor;
 
     private String startInventoryBase = Base64Inventory.itemStackArrayToBase64(new ItemStack[36]);
@@ -33,5 +37,15 @@ public class EngineConfigurationInventories implements ConfigurationInventories 
     @Override
     public void setStartArmor(ItemStack[] startArmor) {
         this.startArmorBase = Base64Inventory.itemStackArrayToBase64(startArmor);
+    }
+
+    // Méthode pour cloner l'objet
+    @Override
+    public EngineConfigurationInventories clone() {
+        return new EngineConfigurationInventories(
+                null,
+                Base64Inventory.itemStackArrayToBase64(this.getStartInventory()),
+                Base64Inventory.itemStackArrayToBase64(this.getStartArmor())
+        );
     }
 }

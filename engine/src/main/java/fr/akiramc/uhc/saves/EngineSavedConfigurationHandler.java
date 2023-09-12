@@ -5,6 +5,7 @@ import com.google.gson.GsonBuilder;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.config.EngineGameConfiguration;
 import fr.akiramc.uhc.game.scenario.Scenario;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.saves.mongo.SavedCollection;
@@ -57,7 +58,7 @@ public class EngineSavedConfigurationHandler implements SavedConfigurationHandle
 
     @Override
     public void loadConfiguration(SavedConfiguration configuration) {
-        GameAPI.getGameHandler().setGameConfiguration(configuration.getGameConfiguration());
+        GameAPI.getGameHandler().setGameConfiguration(((EngineGameConfiguration) configuration.getGameConfiguration()).clone());
     }
 
     @Override
