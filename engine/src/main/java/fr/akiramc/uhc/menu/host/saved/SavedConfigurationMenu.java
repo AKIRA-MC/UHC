@@ -201,7 +201,7 @@ public class SavedConfigurationMenu extends PaginatedMenu {
                 return;
             }
 
-            EngineSavedConfiguration savedConfiguration = new EngineSavedConfiguration(host, GameEngine.getInstance().getGameHandler().getGameConfiguration());
+            EngineSavedConfiguration savedConfiguration = new EngineSavedConfiguration(host, GameEngine.getInstance().getGameHandler().getGameConfiguration().clone());
             GameAPI.getSavedConfigurationHandler().saveConfiguration(savedConfiguration);
             player.sendMessage(CC.prefix("§fConfiguration sauvegardée avec §asuccès§f."));
         }
