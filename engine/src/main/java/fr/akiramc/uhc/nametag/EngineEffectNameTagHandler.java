@@ -1,12 +1,12 @@
 package fr.akiramc.uhc.nametag;
 
-import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.event.ServerTickEvent;
 import fr.akiramc.bukkit.hologram.Hologram;
 import fr.akiramc.bukkit.hologram.HologramBuilder;
 import fr.akiramc.bukkit.hologram.line.TextLine;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.Getter;
 import lombok.Setter;
@@ -17,6 +17,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
@@ -45,10 +46,16 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void onServerTick(ServerTickEvent event) {
-        BukkitAPI.getExecutorService().execute(() -> this.tick(event.getTicks()));
+        BukkitAPI.getExecutorService().execute(() -> {
+            try {
+                this.tick();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        });
     }
 
-    public void tick(int ticks) {
+    public void tick() {
         if (this.effectNameTagAdapter == null) {
             return;
         }
@@ -94,7 +101,7 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
 
                     BufferedEffectNameTag bufferedEffectNameTag = foundNameTag.get();
                     String text = bufferedEffectNameTag.getText();
-                    if (text == null) {
+                    if (text == null || text.isEmpty()) {
                         hologram.remove();
                         data.getPlayers().remove(uuid);
                         continue;
@@ -111,7 +118,7 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
             }
 
             for (BufferedEffectNameTag bufferedEffectNameTag : bufferedEffectNameTags) {
-                if (bufferedEffectNameTag.getText() == null) {
+                if (bufferedEffectNameTag.getText() == null || bufferedEffectNameTag.getText().isEmpty()) {
                     continue;
                 }
 
@@ -153,6 +160,16 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
     @EventHandler
     public void onDeath(PlayerDeathEvent event) {
         Player player = event.getEntity();
+        EffectNameTagData data = this.nameTagData.get(player.getUniqueId());
+        if (data != null) {
+            data.getPlayers().values().forEach(Hologram::remove);
+            data.getPlayers().clear();
+        }
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        Player player = event.getPlayer();
         EffectNameTagData data = this.nameTagData.get(player.getUniqueId());
         if (data != null) {
             data.getPlayers().values().forEach(Hologram::remove);

@@ -1,11 +1,5 @@
 package fr.akiramc.uhc.command;
 
-import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.game.timer.Timers;
-import fr.akiramc.uhc.game.timer.impl.RoleTimer;
-import fr.akiramc.uhc.module.Module;
-import fr.akiramc.uhc.module.role.QuickRoleInfo;
-import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.bukkit.command.annotations.Command;
 import fr.akiramc.bukkit.command.annotations.MainCommand;
 import fr.akiramc.bukkit.command.annotations.Param;
@@ -13,6 +7,12 @@ import fr.akiramc.bukkit.command.annotations.SubCommand;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.rank.RankWeight;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.timer.Timers;
+import fr.akiramc.uhc.game.timer.impl.RoleTimer;
+import fr.akiramc.uhc.module.Module;
+import fr.akiramc.uhc.module.role.QuickRoleInfo;
+import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;

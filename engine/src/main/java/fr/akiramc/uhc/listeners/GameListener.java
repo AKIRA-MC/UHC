@@ -1,7 +1,6 @@
 package fr.akiramc.uhc.listeners;
 
 import com.google.common.collect.Lists;
-import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameAPI;
@@ -14,13 +13,13 @@ import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.config.list.ConfigurationEnchantments;
 import fr.akiramc.uhc.game.config.list.ConfigurationLimits;
 import fr.akiramc.uhc.game.config.list.ConfigurationRules;
-import fr.akiramc.uhc.game.scenario.list.IntoInventoryScenario;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.game.timer.Timers;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.module.power.defaults.BlockPlacePower;
 import fr.akiramc.uhc.module.power.defaults.ItemPower;
+import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.profile.info.death.EngineGameProfileDeathProcess;
@@ -28,7 +27,6 @@ import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Arrow;
@@ -57,9 +55,8 @@ import java.util.UUID;
 
 @RequiredArgsConstructor
 public class GameListener implements Listener {
-    private final SecureRandom RANDOM = new SecureRandom();
     private static final List<UUID> HIT_COOLDOWN = Lists.newArrayList();
-
+    private final SecureRandom RANDOM = new SecureRandom();
     private final GameHandler gameHandler;
 
     @EventHandler
@@ -318,11 +315,7 @@ public class GameListener implements Listener {
                     block.setType(Material.AIR);
 
                     ItemStack gold = new ItemStack(Material.GOLD_INGOT, 1);
-                    if (gameHandler.getScenarioHandler().isEnabled(IntoInventoryScenario.class)) {
-                        player.getInventory().addItem(gold);
-                    } else {
-                        block.getWorld().dropItemNaturally(block.getLocation(), gold);
-                    }
+                    player.getInventory().addItem(gold);
                     player.giveExp(2 * 4);
                     break;
                 }

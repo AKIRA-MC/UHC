@@ -1,10 +1,10 @@
 package fr.akiramc.uhc.module.power;
 
+import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.events.game.list.player.list.GamePowerUsePlayerEvent;
 import fr.akiramc.uhc.module.power.defaults.ItemPower;
 import fr.akiramc.uhc.profile.info.GameProfile;
-import fr.akiramc.bukkit.util.chat.CC;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
@@ -18,13 +18,12 @@ import java.util.UUID;
 public abstract class Power implements Listener {
     private final List<RestrictionType> restrictions = new ArrayList<>();
     private final Cooldown cooldown;
-    private boolean roleDescriptionDisplay = false;
-
     private final List<Power> linkedPowers = new ArrayList<>();
+    private final List<String> metadata = new ArrayList<>();
+    private boolean roleDescriptionDisplay = false;
     private int cooldownAmount;
     private int maxUses;
     private int uses = 0;
-    private final List<String> metadata = new ArrayList<>();
     private boolean cloned = false;
 
     public Power(int cooldown, int maxUses, String... metadata) {
@@ -192,14 +191,6 @@ public abstract class Power implements Listener {
         return cooldownAmount;
     }
 
-    public boolean isRoleDescriptionDisplay() {
-        return roleDescriptionDisplay;
-    }
-
-    public void setRoleDescriptionDisplay(boolean roleDescriptionDisplay) {
-        this.roleDescriptionDisplay = roleDescriptionDisplay;
-    }
-
     /**
      * Permet de définir le cooldown du pouvoir.
      *
@@ -207,6 +198,14 @@ public abstract class Power implements Listener {
      */
     public void setCooldownAmount(int cooldownAmount) {
         this.cooldownAmount = cooldownAmount;
+    }
+
+    public boolean isRoleDescriptionDisplay() {
+        return roleDescriptionDisplay;
+    }
+
+    public void setRoleDescriptionDisplay(boolean roleDescriptionDisplay) {
+        this.roleDescriptionDisplay = roleDescriptionDisplay;
     }
 
     /**

@@ -1,8 +1,8 @@
 package fr.akiramc.uhc.games.match.impl.tictactoe;
 
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.util.chat.CC;
+import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.games.match.Match;
 import fr.akiramc.uhc.games.match.MatchPlayer;
 import fr.akiramc.uhc.games.match.MatchType;
@@ -39,7 +39,7 @@ public class TicTacToeMatch extends Match {
         MatchPlayer canPlay = getCanPlay();
         canPlay.setCanPlay(false);
 
-        TicTacToeWin matchPlayerWinner =    checkWin();
+        TicTacToeWin matchPlayerWinner = checkWin();
         if (matchPlayerWinner != null) {
             this.ticTacToeWin = matchPlayerWinner;
 

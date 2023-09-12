@@ -1,9 +1,9 @@
 package fr.akiramc.uhc.module;
 
-import fr.akiramc.uhc.module.camp.Camp;
-import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.bukkit.scoreboard.sidebar.SidebarAddon;
 import fr.akiramc.shared.server.bukkit.impl.uhc.UHCGameMode;
+import fr.akiramc.uhc.module.camp.Camp;
+import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;

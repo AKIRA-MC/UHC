@@ -2,15 +2,14 @@ package fr.akiramc.uhc.profile.info;
 
 import com.google.common.collect.Sets;
 import com.mojang.authlib.properties.Property;
-import fr.akiramc.uhc.module.camp.Camp;
-import fr.akiramc.uhc.module.role.Role;
-import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.access.NMS;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.games.DuelRequest;
 import fr.akiramc.uhc.item.Item;
 import fr.akiramc.uhc.module.Module;
+import fr.akiramc.uhc.module.camp.Camp;
+import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.death.GameProfileDeathProcess;
 import fr.akiramc.uhc.profile.info.plate.GameProfileTeleportPlate;
 import fr.akiramc.uhc.utils.GlobalUtils;
@@ -37,14 +36,13 @@ import java.util.*;
 @Getter
 @Setter
 public class EngineGameProfile implements GameProfile {
+    private final Set<UUID> recentlyDamagedPlayers = Sets.newConcurrentHashSet();
+    private final UUID uniqueId;
+    private final List<DuelRequest> duelRequests = new ArrayList<>();
     private HashMap<EntityDamageEvent.DamageCause, Integer> invulnerability = new HashMap<>();
     private boolean cantHit = false;
     private boolean powerDisabled = false;
-    private final Set<UUID> recentlyDamagedPlayers = Sets.newConcurrentHashSet();
-
-    private final UUID uniqueId;
     private String name;
-
     private int points = 0;
     private int remainingTime = 10 * 60;
     private int kills = 0;
@@ -52,22 +50,15 @@ public class EngineGameProfile implements GameProfile {
     private int minedDiamonds = 0;
     private int minedGold = 0;
     private int minedIron = 0;
-
     private ItemStack[] deathInventory = null;
     private ItemStack[] deathArmor = null;
     private Location deathLocation = null;
-
     private GameProfileDeathProcess deathProcess;
     private GameProfileTeleportPlate plate;
-
     private Role role;
     private Camp camp;
     private Camp originalCamp;
-
     private int stunTask = -1;
-
-    private final List<DuelRequest> duelRequests = new ArrayList<>();
-
     private Property skinProperty;
     private boolean onlyShowAlivePlayersSpectatorMenu = true;
     private Object data;
@@ -274,19 +265,19 @@ public class EngineGameProfile implements GameProfile {
     }
 
     @Override
-    public void addAbsorptionHearts(float health) {
-        Player player = this.getPlayer();
-        if (player == null) return;
-
-        ((CraftPlayer) player).getHandle().setAbsorptionHearts(((CraftPlayer) player).getHandle().getAbsorptionHearts() + health);
-    }
-
-    @Override
     public void setAbsorptionHearts(float health) {
         Player player = this.getPlayer();
         if (player == null) return;
 
         ((CraftPlayer) player).getHandle().setAbsorptionHearts(health);
+    }
+
+    @Override
+    public void addAbsorptionHearts(float health) {
+        Player player = this.getPlayer();
+        if (player == null) return;
+
+        ((CraftPlayer) player).getHandle().setAbsorptionHearts(((CraftPlayer) player).getHandle().getAbsorptionHearts() + health);
     }
 
     @Override

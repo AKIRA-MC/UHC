@@ -1,9 +1,9 @@
 package fr.akiramc.uhc.game.cycle;
 
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.profile.info.GameProfile;
-import fr.akiramc.uhc.game.EngineGameHandler;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;

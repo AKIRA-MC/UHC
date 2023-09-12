@@ -11,19 +11,19 @@ public class GameHostRevivePlayerEvent extends GamePlayerEvent {
     /**
      * Cet event est appelée quand un joueur respawn.
      *
-     * @param player          Le joueur qui respawn
-     * @param gameProfile         Le profile du joueur
+     * @param player      Le joueur qui respawn
+     * @param gameProfile Le profile du joueur
      */
     public GameHostRevivePlayerEvent(Player player, GameProfile gameProfile) {
         super(player, gameProfile);
     }
 
-    @Override
-    public HandlerList getHandlers() {
+    public static HandlerList getHandlerList() {
         return HANDLERS;
     }
 
-    public static HandlerList getHandlerList() {
+    @Override
+    public HandlerList getHandlers() {
         return HANDLERS;
     }
 }

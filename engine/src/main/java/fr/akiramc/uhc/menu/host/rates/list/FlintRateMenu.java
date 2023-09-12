@@ -1,6 +1,5 @@
 package fr.akiramc.uhc.menu.host.rates.list;
 
-import fr.akiramc.uhc.game.config.list.ConfigurationRates;
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.menu.button.BackButton;
@@ -8,6 +7,7 @@ import fr.akiramc.bukkit.menu.button.DisplayButton;
 import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.game.config.list.ConfigurationRates;
 import fr.akiramc.uhc.menu.host.rates.DropRateMenu;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.ChatColor;

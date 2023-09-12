@@ -1,8 +1,8 @@
 package fr.akiramc.uhc.saves.mongo.adapters;
 
 import com.google.gson.*;
-import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.saves.mongo.JsonBuilder;
 
 import java.lang.reflect.Type;

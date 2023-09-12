@@ -1,5 +1,14 @@
 package fr.akiramc.uhc.menu.host;
 
+import fr.akiramc.bukkit.BukkitAPI;
+import fr.akiramc.bukkit.menu.Button;
+import fr.akiramc.bukkit.menu.Menu;
+import fr.akiramc.bukkit.menu.button.BackButton;
+import fr.akiramc.bukkit.menu.defaults.GlassMenu;
+import fr.akiramc.bukkit.util.chat.CC;
+import fr.akiramc.bukkit.util.item.Heads;
+import fr.akiramc.bukkit.util.item.ItemBuilder;
+import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.menu.host.border.BorderConfigurationMenu;
 import fr.akiramc.uhc.menu.host.limit.OreLimitMenu;
@@ -10,15 +19,6 @@ import fr.akiramc.uhc.menu.host.timer.CycleTimerMenu;
 import fr.akiramc.uhc.menu.host.timer.DeconnexionTimerMenu;
 import fr.akiramc.uhc.menu.host.timer.PvPTimerMenu;
 import fr.akiramc.uhc.world.WorldConfigurationStatus;
-import fr.akiramc.bukkit.BukkitAPI;
-import fr.akiramc.bukkit.menu.Button;
-import fr.akiramc.bukkit.menu.Menu;
-import fr.akiramc.bukkit.menu.button.BackButton;
-import fr.akiramc.bukkit.menu.defaults.GlassMenu;
-import fr.akiramc.bukkit.util.chat.CC;
-import fr.akiramc.bukkit.util.item.Heads;
-import fr.akiramc.bukkit.util.item.ItemBuilder;
-import fr.akiramc.shared.util.TimeUtil;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -31,6 +31,51 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class GameRulesMenu extends GlassMenu {
     private final Menu oldMenu;
+
+    public static ItemBuilder getBorderTimerItem() {
+        return new ItemBuilder(Material.IRON_FENCE).setName("§e§lRéduction de la Bordure").setLore(
+                "§fPermet de définir le §atimer§f de la",
+                "§fbordure.",
+                "",
+                "§8▎ §fBordure : §a" + TimeUtil.niceTime(GameAPI.getGameHandler().getGameConfiguration().getTimers().getBorderTimer()),
+                "",
+                CC.CLICK_ME
+        );
+    }
+
+    public static ItemBuilder getPvPTimerItem() {
+        return new ItemBuilder(Material.DIAMOND_SWORD).setName("§e§lActivation PvP").setLore(
+                "§fPermet de définir le §atimer§f du",
+                "§fPvP.",
+                "",
+                "§8▎ §fPvP : §a" + TimeUtil.niceTime(GameAPI.getGameHandler().getGameConfiguration().getTimers().getPvPTimer()),
+                "",
+                CC.CLICK_ME
+        );
+    }
+
+    public static ItemBuilder getCycleTimerItem() {
+        return new ItemBuilder(Material.WATCH).setName("§e§lCycle").setLore(
+                "§fPermet de définir le §acycle§f de la",
+                "§fpartie.",
+                "",
+                "§8▎ §fCycle : §a" + TimeUtil.niceTime(GameAPI.getGameHandler().getGameConfiguration().getTimers().getCycleTimer()),
+                "",
+                CC.CLICK_ME
+        );
+    }
+
+    public static ItemBuilder getDeconnexionTimerItem() {
+        return new ItemBuilder(Material.COMPASS).setName("§e§lLimite de Déconnexion").setLore(
+                "§fPermet de définir la §alimite §fde temps",
+                "§fde déconnexion.",
+                "",
+                "§8▎ §fLimite : §a" + TimeUtil.niceTime(GameAPI.getGameHandler().getGameConfiguration().getTimers().getDeconnexionTimer()),
+                "",
+                CC.CLICK_ME
+        );
+
+    }
 
     @Override
     public int getGlassColor() {
@@ -162,53 +207,8 @@ public class GameRulesMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            BukkitAPI.getMenuHandler().openMenu(player,new DeconnexionTimerMenu(new GameRulesMenu(oldMenu)));
+            BukkitAPI.getMenuHandler().openMenu(player, new DeconnexionTimerMenu(new GameRulesMenu(oldMenu)));
         }
-    }
-
-    public static ItemBuilder getBorderTimerItem() {
-        return new ItemBuilder(Material.IRON_FENCE).setName("§e§lRéduction de la Bordure").setLore(
-                "§fPermet de définir le §atimer§f de la",
-                "§fbordure.",
-                "",
-                "§8▎ §fBordure : §a" + TimeUtil.niceTime(GameAPI.getGameHandler().getGameConfiguration().getTimers().getBorderTimer()),
-                "",
-                CC.CLICK_ME
-        );
-    }
-
-    public static ItemBuilder getPvPTimerItem() {
-        return new ItemBuilder(Material.DIAMOND_SWORD).setName("§e§lActivation PvP").setLore(
-                "§fPermet de définir le §atimer§f du",
-                "§fPvP.",
-                "",
-                "§8▎ §fPvP : §a" + TimeUtil.niceTime(GameAPI.getGameHandler().getGameConfiguration().getTimers().getPvPTimer()),
-                "",
-                CC.CLICK_ME
-        );
-    }
-
-    public static ItemBuilder getCycleTimerItem() {
-        return new ItemBuilder(Material.WATCH).setName("§e§lCycle").setLore(
-                "§fPermet de définir le §acycle§f de la",
-                "§fpartie.",
-                "",
-                "§8▎ §fCycle : §a" + TimeUtil.niceTime(GameAPI.getGameHandler().getGameConfiguration().getTimers().getCycleTimer()),
-                "",
-                CC.CLICK_ME
-        );
-    }
-
-    public static ItemBuilder getDeconnexionTimerItem() {
-        return new ItemBuilder(Material.COMPASS).setName("§e§lLimite de Déconnexion").setLore(
-                "§fPermet de définir la §alimite §fde temps",
-                "§fde déconnexion.",
-                "",
-                "§8▎ §fLimite : §a" + TimeUtil.niceTime(GameAPI.getGameHandler().getGameConfiguration().getTimers().getDeconnexionTimer()),
-                "",
-                CC.CLICK_ME
-        );
-
     }
 
     private class BorderConfigurationButton extends Button {
@@ -245,7 +245,7 @@ public class GameRulesMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            BukkitAPI.getMenuHandler().openMenu(player,new RulesMenu(new GameRulesMenu(oldMenu)));
+            BukkitAPI.getMenuHandler().openMenu(player, new RulesMenu(new GameRulesMenu(oldMenu)));
         }
     }
 }

@@ -148,10 +148,10 @@ public class SavedConfigurationMenu extends PaginatedMenu {
 
                 GameAPI.getSavedConfigurationHandler().deleteConfiguration(savedConfiguration);
 
-            } else if (clickType == ClickType.LEFT) {
+            } else if (clickType.isLeftClick()) {
                 GameAPI.getSavedConfigurationHandler().loadConfiguration(savedConfiguration);
                 player.sendMessage(CC.prefix("§fConfiguration chargée avec §asuccès§f."));
-            } else {
+            } else if (clickType.isRightClick()) {
                 if (!canEdit) {
                     player.sendMessage(CC.error("Vous ne pouvez pas modifier cette configuration."));
                     return;

@@ -19,16 +19,15 @@ import java.text.DecimalFormat;
 @Setter
 public class WorldGeneration {
     private final SecureRandom RANDOM = new SecureRandom();
-
-    public boolean finished;
-    private double percentage;
-    private Double currentChunkLoad;
     private final Double totalChunkToLoad;
-    private int cx;
-    private int cz;
     private final int radius;
     private final World world;
     private final OrePopulator orePopulator = new OrePopulator();
+    public boolean finished;
+    private double percentage;
+    private Double currentChunkLoad;
+    private int cx;
+    private int cz;
 
     public WorldGeneration(World world, int r) {
         this.finished = false;
@@ -40,12 +39,23 @@ public class WorldGeneration {
         this.world = world;
         this.radius = r;
 
-        orePopulator.addRule(new OrePopulator.Rule(Material.DIAMOND_ORE, 1, 0, 16, 2));
+        orePopulator.addRule(new OrePopulator.Rule(Material.DIAMOND_ORE, 1, 0, 16, 3));
         orePopulator.addRule(new OrePopulator.Rule(Material.GOLD_ORE, 1, 5, 30, 4));
         orePopulator.addRule(new OrePopulator.Rule(Material.REDSTONE_ORE, 1, 0, 16, 8));
         orePopulator.addRule(new OrePopulator.Rule(Material.LAPIS_ORE, 1, 0, 32, 7));
         orePopulator.addRule(new OrePopulator.Rule(Material.IRON_ORE, 1, 0, 64, 9));
         orePopulator.addRule(new OrePopulator.Rule(Material.COAL_ORE, 1, 0, 128, 17));
+    }
+
+    public static String getProgressBar(int current, int max, int totalBars, char symbol, ChatColor completedColor, ChatColor notCompletedColor) {
+        if (current > max) {
+            current = max;
+        }
+
+        float percent = (float) current / max;
+        int progressBars = (int) (totalBars * percent);
+
+        return Strings.repeat(completedColor.toString() + symbol, progressBars) + Strings.repeat(notCompletedColor.toString() + symbol, totalBars - progressBars);
     }
 
     public void load() {
@@ -98,16 +108,5 @@ public class WorldGeneration {
                 }
             }
         }.runTaskTimer(GameAPI.getPlugin(), 0, 4);
-    }
-
-    public static String getProgressBar(int current, int max, int totalBars, char symbol, ChatColor completedColor, ChatColor notCompletedColor) {
-        if (current > max) {
-            current = max;
-        }
-
-        float percent = (float) current / max;
-        int progressBars = (int) (totalBars * percent);
-
-        return Strings.repeat(completedColor.toString() + symbol, progressBars) + Strings.repeat(notCompletedColor.toString() + symbol, totalBars - progressBars);
     }
 }

@@ -15,12 +15,16 @@ public class GameRespawnPlayerEvent extends GamePlayerEvent {
      * Cet event est appelée quand un joueur respawn.
      *
      * @param player          Le joueur qui respawn
-     * @param gameProfile         Le profile du joueur
+     * @param gameProfile     Le profile du joueur
      * @param respawnLocation La location de respawn
      */
     public GameRespawnPlayerEvent(Player player, GameProfile gameProfile, Location respawnLocation) {
         super(player, gameProfile);
         this.respawnLocation = respawnLocation;
+    }
+
+    public static HandlerList getHandlerList() {
+        return HANDLERS;
     }
 
     /**
@@ -34,10 +38,6 @@ public class GameRespawnPlayerEvent extends GamePlayerEvent {
 
     @Override
     public HandlerList getHandlers() {
-        return HANDLERS;
-    }
-
-    public static HandlerList getHandlerList() {
         return HANDLERS;
     }
 }

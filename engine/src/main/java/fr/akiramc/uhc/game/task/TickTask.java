@@ -1,9 +1,9 @@
 package fr.akiramc.uhc.game.task;
 
-import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.state.GameState;
+import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.GameProfileHandler;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.entity.Player;

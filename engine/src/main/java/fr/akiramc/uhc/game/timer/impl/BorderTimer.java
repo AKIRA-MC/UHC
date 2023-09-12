@@ -1,7 +1,7 @@
 package fr.akiramc.uhc.game.timer.impl;
 
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.bukkit.util.chat.CC;
+import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.game.timer.CustomTimer;
 import lombok.Getter;
 import lombok.Setter;

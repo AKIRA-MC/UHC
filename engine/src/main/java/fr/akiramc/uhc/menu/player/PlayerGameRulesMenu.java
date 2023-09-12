@@ -1,7 +1,5 @@
 package fr.akiramc.uhc.menu.player;
 
-import fr.akiramc.uhc.game.config.list.ConfigurationRules;
-import fr.akiramc.uhc.game.scenario.Scenario;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.button.DisplayButton;
@@ -12,6 +10,8 @@ import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.config.GameConfiguration;
+import fr.akiramc.uhc.game.config.list.ConfigurationRules;
+import fr.akiramc.uhc.game.scenario.Scenario;
 import fr.akiramc.uhc.menu.host.inventory.StartInventoryMenu;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.Material;

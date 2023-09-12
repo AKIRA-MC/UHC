@@ -1,7 +1,7 @@
 package fr.akiramc.uhc.nametag;
 
-import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.entity.Player;
 

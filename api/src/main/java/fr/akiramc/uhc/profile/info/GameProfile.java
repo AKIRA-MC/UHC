@@ -362,18 +362,18 @@ public interface GameProfile {
     float getAbsorptionHearts();
 
     /**
-     * Permet d'ajouter des cœurs d'absorption à un joueur.
-     *
-     * @param health le nombre de cœurs d'absorption à ajouter
-     */
-    void addAbsorptionHearts(float health);
-
-    /**
      * Permet de définir le nombre de cœurs d'absorption d'un joueur.
      *
      * @param health le nombre de cœurs d'absorption à définir
      */
     void setAbsorptionHearts(float health);
+
+    /**
+     * Permet d'ajouter des cœurs d'absorption à un joueur.
+     *
+     * @param health le nombre de cœurs d'absorption à ajouter
+     */
+    void addAbsorptionHearts(float health);
 
     /**
      * Permet de rendre le joueur invulnérable à un dégât pendant un certain temps.
@@ -438,9 +438,9 @@ public interface GameProfile {
 
     void addMaxHealth(float health);
 
-    void setData(Object data);
-
     <T> T getData();
+
+    void setData(Object data);
 
     Set<UUID> getRecentlyDamagedPlayers();
 

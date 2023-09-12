@@ -1,8 +1,8 @@
 package fr.akiramc.uhc.game.scenario.configuration.floatant;
 
-import fr.akiramc.uhc.game.scenario.configuration.ScenarioConfiguration;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.menu.Menu;
+import fr.akiramc.uhc.game.scenario.configuration.ScenarioConfiguration;
 import lombok.Getter;
 import lombok.Setter;
 import org.bukkit.entity.Player;
@@ -10,8 +10,8 @@ import org.bukkit.entity.Player;
 @Setter
 @Getter
 public abstract class FloatConfiguration extends ScenarioConfiguration {
-    private float value;
     private final String currency;
+    private float value;
 
     public FloatConfiguration(float defaultValue, String currency) {
         this.value = defaultValue;

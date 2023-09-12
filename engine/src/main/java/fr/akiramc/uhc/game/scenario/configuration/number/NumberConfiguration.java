@@ -1,8 +1,8 @@
 package fr.akiramc.uhc.game.scenario.configuration.number;
 
-import fr.akiramc.uhc.game.scenario.configuration.ScenarioConfiguration;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.menu.Menu;
+import fr.akiramc.uhc.game.scenario.configuration.ScenarioConfiguration;
 import lombok.Getter;
 import lombok.Setter;
 import org.bukkit.entity.Player;
@@ -10,8 +10,8 @@ import org.bukkit.entity.Player;
 @Setter
 @Getter
 public abstract class NumberConfiguration extends ScenarioConfiguration {
-    private int value;
     private final String currency;
+    private int value;
 
     public NumberConfiguration(int defaultValue, String currency) {
         this.value = defaultValue;

@@ -1,10 +1,5 @@
 package fr.akiramc.uhc.menu.host.module;
 
-import fr.akiramc.uhc.menu.host.module.roles.EditRolesCamp;
-import fr.akiramc.uhc.menu.host.module.timer.ModuleTimersMenu;
-import fr.akiramc.uhc.menu.host.module.timer.RolesTimerMenu;
-import fr.akiramc.uhc.module.Module;
-import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
@@ -16,6 +11,11 @@ import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.menu.host.module.roles.EditRolesCamp;
+import fr.akiramc.uhc.menu.host.module.timer.ModuleTimersMenu;
+import fr.akiramc.uhc.menu.host.module.timer.RolesTimerMenu;
+import fr.akiramc.uhc.module.Module;
+import fr.akiramc.uhc.module.camp.Camp;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -30,6 +30,17 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class ModuleMenu extends GlassMenu {
     private final Menu oldMenu;
+
+    public static ItemBuilder getRolesTimerItem() {
+        return new ItemBuilder(Material.COMPASS).setName("§e§lAnnonce des Rôles").setLore(
+                "§fPermet de §aconfigurer §fle timer de",
+                "§fl'annonce des §erôles§f.",
+                "",
+                "§8▎ §fRôles : §a" + TimeUtil.niceTime(GameAPI.getGameHandler().getGameConfiguration().getTimers().getRolesTimer()),
+                "",
+                CC.CLICK_ME
+        );
+    }
 
     @Override
     public int getGlassColor() {
@@ -65,67 +76,6 @@ public class ModuleMenu extends GlassMenu {
     @Override
     public String getTitle(Player player) {
         return "Module " + GameAPI.getModuleHandler().getCurrentModule().getName();
-    }
-
-    private class TimersButton extends Button {
-        @Override
-        public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.WATCH).setName("§e§lTimers").setLore(
-                    "§fPermet de §aconfigurer §ftous les timers",
-                    "§fdu §emodule§f.",
-                    "",
-                    "§8▎ §fNombre de timers : §a" + GameAPI.getModuleHandler().getTimers().size(),
-                    "",
-                    CC.CLICK_ME
-            ).toItemStack();
-        }
-
-        @Override
-        public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            BukkitAPI.getMenuHandler().openMenu(player, new ModuleTimersMenu(new ModuleMenu(oldMenu)));
-        }
-    }
-
-    private class EventsButton extends Button {
-        @Override
-        public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.BOOK).setName("§e§lEvents").setLore(
-                    "§fPermet de §aconfigurer §ftous les events",
-                    "§fdu §emodule§f.",
-                    "",
-                    "§8▎ §fNombre d'events : §a" + GameAPI.getModuleHandler().getEvents().size(),
-                    "",
-                    CC.CLICK_ME
-            ).toItemStack();
-        }
-
-        @Override
-        public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            BukkitAPI.getMenuHandler().openMenu(player, new ModuleEventsMenu(new ModuleMenu(oldMenu)));
-        }
-    }
-
-    public static ItemBuilder getRolesTimerItem() {
-        return new ItemBuilder(Material.COMPASS).setName("§e§lAnnonce des Rôles").setLore(
-                "§fPermet de §aconfigurer §fle timer de",
-                "§fl'annonce des §erôles§f.",
-                "",
-                "§8▎ §fRôles : §a" + TimeUtil.niceTime(GameAPI.getGameHandler().getGameConfiguration().getTimers().getRolesTimer()),
-                "",
-                CC.CLICK_ME
-        );
-    }
-
-    private class RolesTimerButton extends Button {
-        @Override
-        public ItemStack getItem(Player p0) {
-            return getRolesTimerItem().toItemStack();
-        }
-
-        @Override
-        public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            BukkitAPI.getMenuHandler().openMenu(player, new RolesTimerMenu(new ModuleMenu(oldMenu)));
-        }
     }
 
     private static class HiddenCompositionButton extends Button {
@@ -177,6 +127,56 @@ public class ModuleMenu extends GlassMenu {
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
             BukkitAPI.getMenuHandler().openMenu(player, new EditRolesCamp(camp, oldMenu));
+        }
+    }
+
+    private class TimersButton extends Button {
+        @Override
+        public ItemStack getItem(Player p0) {
+            return new ItemBuilder(Material.WATCH).setName("§e§lTimers").setLore(
+                    "§fPermet de §aconfigurer §ftous les timers",
+                    "§fdu §emodule§f.",
+                    "",
+                    "§8▎ §fNombre de timers : §a" + GameAPI.getModuleHandler().getTimers().size(),
+                    "",
+                    CC.CLICK_ME
+            ).toItemStack();
+        }
+
+        @Override
+        public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
+            BukkitAPI.getMenuHandler().openMenu(player, new ModuleTimersMenu(new ModuleMenu(oldMenu)));
+        }
+    }
+
+    private class EventsButton extends Button {
+        @Override
+        public ItemStack getItem(Player p0) {
+            return new ItemBuilder(Material.BOOK).setName("§e§lEvents").setLore(
+                    "§fPermet de §aconfigurer §ftous les events",
+                    "§fdu §emodule§f.",
+                    "",
+                    "§8▎ §fNombre d'events : §a" + GameAPI.getModuleHandler().getEvents().size(),
+                    "",
+                    CC.CLICK_ME
+            ).toItemStack();
+        }
+
+        @Override
+        public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
+            BukkitAPI.getMenuHandler().openMenu(player, new ModuleEventsMenu(new ModuleMenu(oldMenu)));
+        }
+    }
+
+    private class RolesTimerButton extends Button {
+        @Override
+        public ItemStack getItem(Player p0) {
+            return getRolesTimerItem().toItemStack();
+        }
+
+        @Override
+        public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
+            BukkitAPI.getMenuHandler().openMenu(player, new RolesTimerMenu(new ModuleMenu(oldMenu)));
         }
     }
 

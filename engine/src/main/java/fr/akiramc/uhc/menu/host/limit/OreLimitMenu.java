@@ -1,9 +1,5 @@
 package fr.akiramc.uhc.menu.host.limit;
 
-import fr.akiramc.uhc.GameAPI;
-import fr.akiramc.uhc.menu.host.limit.list.DiamondOreLimitMenu;
-import fr.akiramc.uhc.menu.host.limit.list.GoldOreLimitMenu;
-import fr.akiramc.uhc.menu.host.limit.list.IronOreLimitMenu;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
@@ -11,6 +7,10 @@ import fr.akiramc.bukkit.menu.button.BackButton;
 import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
+import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.menu.host.limit.list.DiamondOreLimitMenu;
+import fr.akiramc.uhc.menu.host.limit.list.GoldOreLimitMenu;
+import fr.akiramc.uhc.menu.host.limit.list.IronOreLimitMenu;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -23,6 +23,41 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class OreLimitMenu extends GlassMenu {
     private final Menu oldMenu;
+
+    public static ItemBuilder getDiamondItem() {
+        return new ItemBuilder(Material.DIAMOND_ORE).setAmount(GameAPI.getGameHandler().getGameConfiguration().getLimits().getDiamondLimit())
+                .setName("§e§lDiamant").setLore(
+                        "§fPermet de définir la §alimite§f des",
+                        "§fdiamants.",
+                        "",
+                        "§8▎ §fLimite : §a" + GameAPI.getGameHandler().getGameConfiguration().getLimits().getDiamondLimit(),
+                        "",
+                        CC.CLICK_ME
+                );
+    }
+
+    public static ItemBuilder getGoldItem() {
+        return new ItemBuilder(Material.GOLD_ORE).setAmount(GameAPI.getGameHandler().getGameConfiguration().getLimits().getGoldLimit())
+                .setName("§e§lOr").setLore(
+                        "§fPermet de définir la §alimite§f d'Or.",
+                        "",
+                        "§8▎ §fLimite : §a" + GameAPI.getGameHandler().getGameConfiguration().getLimits().getGoldLimit(),
+                        "",
+                        CC.CLICK_ME
+                );
+    }
+
+    public static ItemBuilder getIronItem() {
+        return new ItemBuilder(Material.IRON_ORE).setAmount(GameAPI.getGameHandler().getGameConfiguration().getLimits().getIronLimit())
+                .setName("§8§lFer").setLore(
+                        "§fPermet de définir la §alimite§f de",
+                        "§ffer.",
+                        "",
+                        "§8▎ §fLimite : §a" + GameAPI.getGameHandler().getGameConfiguration().getLimits().getIronLimit(),
+                        "",
+                        CC.CLICK_ME
+                );
+    }
 
     @Override
     public int getGlassColor() {
@@ -72,41 +107,6 @@ public class OreLimitMenu extends GlassMenu {
         }
 
         return buttons;
-    }
-
-    public static ItemBuilder getDiamondItem() {
-        return new ItemBuilder(Material.DIAMOND_ORE).setAmount(GameAPI.getGameHandler().getGameConfiguration().getLimits().getDiamondLimit())
-                .setName("§e§lDiamant").setLore(
-                        "§fPermet de définir la §alimite§f des",
-                        "§fdiamants.",
-                        "",
-                        "§8▎ §fLimite : §a" + GameAPI.getGameHandler().getGameConfiguration().getLimits().getDiamondLimit(),
-                        "",
-                        CC.CLICK_ME
-                );
-    }
-
-    public static ItemBuilder getGoldItem() {
-        return new ItemBuilder(Material.GOLD_ORE).setAmount(GameAPI.getGameHandler().getGameConfiguration().getLimits().getGoldLimit())
-                .setName("§e§lOr").setLore(
-                        "§fPermet de définir la §alimite§f d'Or.",
-                        "",
-                        "§8▎ §fLimite : §a" + GameAPI.getGameHandler().getGameConfiguration().getLimits().getGoldLimit(),
-                        "",
-                        CC.CLICK_ME
-                );
-    }
-
-    public static ItemBuilder getIronItem() {
-        return new ItemBuilder(Material.IRON_ORE).setAmount(GameAPI.getGameHandler().getGameConfiguration().getLimits().getIronLimit())
-                .setName("§8§lFer").setLore(
-                        "§fPermet de définir la §alimite§f de",
-                        "§ffer.",
-                        "",
-                        "§8▎ §fLimite : §a" + GameAPI.getGameHandler().getGameConfiguration().getLimits().getIronLimit(),
-                        "",
-                        CC.CLICK_ME
-                );
     }
 
     @Override

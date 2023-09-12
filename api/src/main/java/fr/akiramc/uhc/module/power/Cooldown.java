@@ -1,8 +1,8 @@
 package fr.akiramc.uhc.module.power;
 
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.util.TimeUtil;
+import fr.akiramc.uhc.GameAPI;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
@@ -11,10 +11,10 @@ import javax.annotation.Nullable;
 import java.util.function.Consumer;
 
 public class Cooldown {
+    private final Consumer<Player> consumer;
     private String name;
     private BukkitTask runnable;
     private int seconds;
-    private final Consumer<Player> consumer;
 
     /**
      * Cette classe permet de créer un cooldown.

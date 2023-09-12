@@ -1,10 +1,10 @@
 package fr.akiramc.uhc.command.admin;
 
-import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.bukkit.command.annotations.MainCommand;
 import fr.akiramc.bukkit.command.annotations.Param;
 import fr.akiramc.bukkit.command.annotations.SubCommand;
 import fr.akiramc.shared.rank.RankWeight;
+import fr.akiramc.uhc.GameEngine;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 import org.bukkit.World;

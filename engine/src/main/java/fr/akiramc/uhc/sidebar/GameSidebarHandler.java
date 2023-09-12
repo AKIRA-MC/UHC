@@ -1,9 +1,5 @@
 package fr.akiramc.uhc.sidebar;
 
-import fr.akiramc.uhc.sidebar.addons.BorderInfoAddon;
-import fr.akiramc.uhc.sidebar.addons.GameInfoAddon;
-import fr.akiramc.uhc.sidebar.addons.LobbyInfoAddon;
-import fr.akiramc.uhc.sidebar.addons.PlayerStatsAddon;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.scoreboard.sidebar.Sidebar;
 import fr.akiramc.bukkit.scoreboard.sidebar.SidebarAddon;
@@ -11,6 +7,10 @@ import fr.akiramc.bukkit.scoreboard.sidebar.SidebarPriority;
 import fr.akiramc.bukkit.scoreboard.sidebar.addons.SeparatorSidebarAddon;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.sidebar.addons.BorderInfoAddon;
+import fr.akiramc.uhc.sidebar.addons.GameInfoAddon;
+import fr.akiramc.uhc.sidebar.addons.LobbyInfoAddon;
+import fr.akiramc.uhc.sidebar.addons.PlayerStatsAddon;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 

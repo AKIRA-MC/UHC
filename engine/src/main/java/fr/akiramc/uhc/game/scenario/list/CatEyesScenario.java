@@ -12,6 +12,8 @@ import java.util.Arrays;
 import java.util.List;
 
 public class CatEyesScenario extends Scenario {
+    private final PotionEffect potionEffect = new PotionEffect(PotionEffectType.NIGHT_VISION, Integer.MAX_VALUE, 0, false, false);
+
     @Override
     public String getName() {
         return "CatEyes";
@@ -39,8 +41,6 @@ public class CatEyesScenario extends Scenario {
     public ItemStack getIcon() {
         return new ItemStack(Material.SEA_LANTERN);
     }
-
-    private final PotionEffect potionEffect = new PotionEffect(PotionEffectType.NIGHT_VISION, Integer.MAX_VALUE, 0, false, false);
 
     @Override
     public void onGameStart() {

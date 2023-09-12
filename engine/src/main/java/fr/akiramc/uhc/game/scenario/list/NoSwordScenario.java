@@ -1,8 +1,8 @@
 package fr.akiramc.uhc.game.scenario.list;
 
+import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.game.scenario.Scenario;
 import fr.akiramc.uhc.game.scenario.ScenarioType;
-import fr.akiramc.bukkit.util.chat.CC;
 import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.inventory.CraftItemEvent;

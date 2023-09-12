@@ -1,12 +1,12 @@
 package fr.akiramc.uhc.menu.host.module.camps;
 
-import fr.akiramc.uhc.module.Module;
-import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.menu.host.module.ModuleMenu;
+import fr.akiramc.uhc.module.Module;
+import fr.akiramc.uhc.module.camp.Camp;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.entity.Player;
 

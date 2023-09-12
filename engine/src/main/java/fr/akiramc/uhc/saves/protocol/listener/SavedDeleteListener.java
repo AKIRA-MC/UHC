@@ -8,7 +8,7 @@ import fr.akiramc.uhc.saves.protocol.packet.SavedDeletePacket;
 public class SavedDeleteListener implements PacketListener {
 
     @IncomingPacketHandler
-    public void onReceive(SavedDeletePacket packet){
+    public void onReceive(SavedDeletePacket packet) {
         GameEngine.getInstance().getSavedConfigurationHandler().removeSavedConfiguration(packet.getId());
     }
 

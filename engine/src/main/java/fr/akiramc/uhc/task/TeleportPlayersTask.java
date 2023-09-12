@@ -3,25 +3,20 @@ package fr.akiramc.uhc.task;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.uhc.GameAPI;
-import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.start.task.FinalStartTask;
 import fr.akiramc.uhc.profile.info.GameProfile;
-import net.minecraft.server.v1_8_R3.ChunkSection;
-import net.minecraft.server.v1_8_R3.IBlockData;
-import org.bukkit.Chunk;
-import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.World;
-import org.bukkit.craftbukkit.v1_8_R3.CraftWorld;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.UUID;
 
 public class TeleportPlayersTask extends BukkitRunnable {
-    private int done = 0;
     private final int initialSize = GameAPI.getGameHandler().getPlayers().size();
     private final List<UUID> remaining = new ArrayList<>(GameAPI.getGameHandler().getPlayers());
+    private int done = 0;
 
     public TeleportPlayersTask() {
         this.runTaskTimer(GameAPI.getPlugin(), 0, 2);

@@ -6,7 +6,7 @@ import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
-public class  PlayerShootEvent extends Event {
+public class PlayerShootEvent extends Event {
     public static final HandlerList HANDLERS = new HandlerList();
 
     private final EntityDamageByEntityEvent entityEvent;
@@ -18,9 +18,9 @@ public class  PlayerShootEvent extends Event {
      * Cet event est appelée quand un joueur est touché par une flèche d'un autre joueur.
      *
      * @param entityEvent L'EntityDamageByEntityEvent de Bukkit
-     * @param player Le joueur attaqué
-     * @param shooter Le joueur qui a tiré
-     * @param arrow La flèche qui a touché le joueur
+     * @param player      Le joueur attaqué
+     * @param shooter     Le joueur qui a tiré
+     * @param arrow       La flèche qui a touché le joueur
      */
     public PlayerShootEvent(EntityDamageByEntityEvent entityEvent, Player player, Player shooter, Arrow arrow) {
         this.entityEvent = entityEvent;
@@ -29,9 +29,14 @@ public class  PlayerShootEvent extends Event {
         this.arrow = arrow;
     }
 
+    public static HandlerList getHandlerList() {
+        return HANDLERS;
+    }
+
     /**
      * Permet de récupérer l'EntityDamageByEntityEvent de Bukkit.
      * Pour annuler l'event, il faut utiliser {@link EntityDamageByEntityEvent#setCancelled(boolean)}
+     *
      * @return L'EntityDamageByEntityEvent de Bukkit
      */
     public EntityDamageByEntityEvent getEntityEvent() {
@@ -40,6 +45,7 @@ public class  PlayerShootEvent extends Event {
 
     /**
      * Permet de récupérer le joueur attaqué.
+     *
      * @return Le joueur attaqué
      */
     public Player getPlayer() {
@@ -48,6 +54,7 @@ public class  PlayerShootEvent extends Event {
 
     /**
      * Permet de récupérer le joueur qui a tiré.
+     *
      * @return Le joueur qui a tiré
      */
     public Player getShooter() {
@@ -56,6 +63,7 @@ public class  PlayerShootEvent extends Event {
 
     /**
      * Permet de récupérer la flèche qui a touché le joueur.
+     *
      * @return La flèche qui a touché le joueur
      */
     public Arrow getArrow() {
@@ -64,10 +72,6 @@ public class  PlayerShootEvent extends Event {
 
     @Override
     public HandlerList getHandlers() {
-        return HANDLERS;
-    }
-
-    public static HandlerList getHandlerList() {
         return HANDLERS;
     }
 }

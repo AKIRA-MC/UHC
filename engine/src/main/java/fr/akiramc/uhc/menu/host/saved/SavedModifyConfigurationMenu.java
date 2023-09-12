@@ -1,8 +1,5 @@
 package fr.akiramc.uhc.menu.host.saved;
 
-import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.game.config.EngineGameConfiguration;
-import fr.akiramc.uhc.menu.host.saved.list.SavedChooseIconMenu;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
@@ -16,10 +13,12 @@ import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.profile.modules.rank.ProfileGrant;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.config.EngineGameConfiguration;
+import fr.akiramc.uhc.menu.host.saved.list.SavedChooseIconMenu;
 import fr.akiramc.uhc.saves.SavedConfiguration;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
-import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
@@ -76,39 +75,6 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
     @Override
     public void onClose(Player player) {
         GameAPI.getSavedConfigurationHandler().updateConfiguration(savedConfiguration);
-    }
-
-    @RequiredArgsConstructor
-    private class ChooseIconButton extends Button {
-
-        private final SavedConfiguration savedConfiguration;
-        private final Menu oldMenu;
-
-        @Override
-        public ItemStack getItem(Player player) {
-
-            boolean isDefault = savedConfiguration.getIcon() == Material.AIR;
-            ItemBuilder builder = new ItemBuilder(isDefault ? Heads.CHEST_MINECART.toItemStack() : new ItemStack(savedConfiguration.getIcon()));
-            builder.setName("§e§lChanger l'icône");
-            builder.setLore(
-                    "§fPermet de changer l'§aicône§f de la configuration",
-                    " ",
-                    "§8▎ §fStatus: §e" + (isDefault ? "Icône par défaut" : savedConfiguration.getIcon().name()),
-                    " ",
-                    "§6§l» §eCliquez pour changer l'icône");
-
-            return builder.toItemStack();
-        }
-
-        @Override
-        public void clicked(Player player, int slot, ClickType clickType, int hotbarSlot) {
-            BukkitAPI.getMenuHandler().openMenu(player, new SavedChooseIconMenu(savedConfiguration, SavedModifyConfigurationMenu.this));
-        }
-
-        @Override
-        public boolean shouldUpdate(Player player, ClickType clickType) {
-            return true;
-        }
     }
 
     private static class ChangeNameButton extends AnvilButton {
@@ -190,6 +156,39 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
             player.sendMessage(CC.prefix("§fLa configuration de la partie a été chargée avec §asuccès§f à l'intérieur de cette §asauvegarde§f."));
             EngineGameConfiguration gameConfiguration = GameEngine.getInstance().getGameHandler().getGameConfiguration();
             savedConfiguration.setGameConfiguration(gameConfiguration.clone());
+        }
+
+        @Override
+        public boolean shouldUpdate(Player player, ClickType clickType) {
+            return true;
+        }
+    }
+
+    @RequiredArgsConstructor
+    private class ChooseIconButton extends Button {
+
+        private final SavedConfiguration savedConfiguration;
+        private final Menu oldMenu;
+
+        @Override
+        public ItemStack getItem(Player player) {
+
+            boolean isDefault = savedConfiguration.getIcon() == Material.AIR;
+            ItemBuilder builder = new ItemBuilder(isDefault ? Heads.CHEST_MINECART.toItemStack() : new ItemStack(savedConfiguration.getIcon()));
+            builder.setName("§e§lChanger l'icône");
+            builder.setLore(
+                    "§fPermet de changer l'§aicône§f de la configuration",
+                    " ",
+                    "§8▎ §fStatus: §e" + (isDefault ? "Icône par défaut" : savedConfiguration.getIcon().name()),
+                    " ",
+                    "§6§l» §eCliquez pour changer l'icône");
+
+            return builder.toItemStack();
+        }
+
+        @Override
+        public void clicked(Player player, int slot, ClickType clickType, int hotbarSlot) {
+            BukkitAPI.getMenuHandler().openMenu(player, new SavedChooseIconMenu(savedConfiguration, SavedModifyConfigurationMenu.this));
         }
 
         @Override

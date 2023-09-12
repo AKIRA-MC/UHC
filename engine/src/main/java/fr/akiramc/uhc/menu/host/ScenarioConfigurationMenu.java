@@ -1,11 +1,11 @@
 package fr.akiramc.uhc.menu.host;
 
-import fr.akiramc.uhc.game.scenario.Scenario;
-import fr.akiramc.uhc.game.scenario.configuration.ScenarioConfiguration;
 import fr.akiramc.bukkit.menu.Button;
-import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.menu.button.BackButton;
+import fr.akiramc.bukkit.menu.defaults.GlassMenu;
+import fr.akiramc.uhc.game.scenario.Scenario;
+import fr.akiramc.uhc.game.scenario.configuration.ScenarioConfiguration;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.entity.Player;

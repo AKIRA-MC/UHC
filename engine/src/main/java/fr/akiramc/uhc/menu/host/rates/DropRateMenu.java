@@ -1,8 +1,5 @@
 package fr.akiramc.uhc.menu.host.rates;
 
-import fr.akiramc.uhc.menu.host.rates.list.AppleRateMenu;
-import fr.akiramc.uhc.menu.host.rates.list.FlintRateMenu;
-import fr.akiramc.uhc.menu.host.rates.list.PearlRateMenu;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
@@ -11,6 +8,9 @@ import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.menu.host.rates.list.AppleRateMenu;
+import fr.akiramc.uhc.menu.host.rates.list.FlintRateMenu;
+import fr.akiramc.uhc.menu.host.rates.list.PearlRateMenu;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -23,6 +23,39 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class DropRateMenu extends GlassMenu {
     private final Menu oldMenu;
+
+    public static ItemBuilder getAppleRateItem() {
+        return new ItemBuilder(Material.APPLE).setName("§c§lApple Rate").setLore(
+                "§fPermet de §aconfigurer §fle taux de",
+                "§fpommes.",
+                "",
+                "§8▎ §fTaux actuel : §a" + GameAPI.getGameHandler().getGameConfiguration().getRates().getAppleRate() + "%",
+                "",
+                CC.CLICK_ME
+        );
+    }
+
+    public static ItemBuilder getFlintRateItem() {
+        return new ItemBuilder(Material.FLINT).setName("§8§lFlint Rate").setLore(
+                "§fPermet de §aconfigurer §fle taux de",
+                "§fflint.",
+                "",
+                "§8▎ §fTaux actuel : §a" + GameAPI.getGameHandler().getGameConfiguration().getRates().getFlintRate() + "%",
+                "",
+                CC.CLICK_ME
+        );
+    }
+
+    public static ItemBuilder getEnderPearlRateItem() {
+        return new ItemBuilder(Material.ENDER_PEARL).setName("§5§lPearl Rate").setLore(
+                "§fPermet de §aconfigurer §fle taux d'ender",
+                "§fpearl.",
+                "",
+                "§8▎ §fTaux actuel : §a" + GameAPI.getGameHandler().getGameConfiguration().getRates().getEnderPearlRate() + "%",
+                "",
+                CC.CLICK_ME
+        );
+    }
 
     @Override
     public int getGlassColor() {
@@ -83,38 +116,5 @@ public class DropRateMenu extends GlassMenu {
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
             BukkitAPI.getMenuHandler().openMenu(player, new PearlRateMenu(new DropRateMenu(oldMenu)));
         }
-    }
-
-    public static ItemBuilder getAppleRateItem() {
-        return new ItemBuilder(Material.APPLE).setName("§c§lApple Rate").setLore(
-                "§fPermet de §aconfigurer §fle taux de",
-                "§fpommes.",
-                "",
-                "§8▎ §fTaux actuel : §a" + GameAPI.getGameHandler().getGameConfiguration().getRates().getAppleRate() + "%",
-                "",
-                CC.CLICK_ME
-        );
-    }
-
-    public static ItemBuilder getFlintRateItem() {
-        return new ItemBuilder(Material.FLINT).setName("§8§lFlint Rate").setLore(
-                "§fPermet de §aconfigurer §fle taux de",
-                "§fflint.",
-                "",
-                "§8▎ §fTaux actuel : §a" + GameAPI.getGameHandler().getGameConfiguration().getRates().getFlintRate() + "%",
-                "",
-                CC.CLICK_ME
-        );
-    }
-
-    public static ItemBuilder getEnderPearlRateItem() {
-        return new ItemBuilder(Material.ENDER_PEARL).setName("§5§lPearl Rate").setLore(
-                "§fPermet de §aconfigurer §fle taux d'ender",
-                "§fpearl.",
-                "",
-                "§8▎ §fTaux actuel : §a" + GameAPI.getGameHandler().getGameConfiguration().getRates().getEnderPearlRate() + "%",
-                "",
-                CC.CLICK_ME
-        );
     }
 }

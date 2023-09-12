@@ -1,6 +1,7 @@
 package fr.akiramc.uhc.menu.host.saved.list;
 
 import fr.akiramc.bukkit.BukkitAPI;
+import fr.akiramc.bukkit.command.parameter.defaults.MaterialType;
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
@@ -22,9 +23,6 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class SavedChooseIconMenu extends PaginatedMenu {
 
-    private final SavedConfiguration savedConfiguration;
-    private final Menu oldMenu;
-
     private static final List<Material> COMPATIBLE_MATERIALS = Arrays.asList(
             Material.DIAMOND_ORE, Material.GOLD_ORE, Material.IRON_ORE, Material.COAL_ORE, Material.LAPIS_ORE, Material.REDSTONE_ORE, Material.EMERALD_ORE,
             Material.DIAMOND_BLOCK, Material.GOLD_BLOCK, Material.IRON_BLOCK, Material.COAL_BLOCK, Material.LAPIS_BLOCK, Material.REDSTONE_BLOCK, Material.EMERALD_BLOCK,
@@ -34,7 +32,9 @@ public class SavedChooseIconMenu extends PaginatedMenu {
             Material.DIAMOND_AXE, Material.GOLD_AXE, Material.IRON_AXE, Material.STONE_AXE, Material.WOOD_AXE,
             Material.DIAMOND_SPADE, Material.GOLD_SPADE, Material.IRON_SPADE, Material.STONE_SPADE, Material.WOOD_SPADE,
             Material.DIAMOND_HOE, Material.GOLD_HOE, Material.IRON_HOE, Material.STONE_HOE, Material.WOOD_HOE
-            );
+    );
+    private final SavedConfiguration savedConfiguration;
+    private final Menu oldMenu;
 
     @Override
     public String getPrePaginatedTitle(Player player) {
@@ -79,7 +79,7 @@ public class SavedChooseIconMenu extends PaginatedMenu {
 
             ItemBuilder builder = new ItemBuilder(Heads.CHEST_MINECART.toItemStack());
             builder.setName("§eIcône par défaut");
-            builder.setLore("§fCliquez pour choisir cette icône.");
+            builder.setLore("§6§l» §eCliquez pour choisir cette icône.");
 
             return builder.toItemStack();
         }
@@ -107,9 +107,8 @@ public class SavedChooseIconMenu extends PaginatedMenu {
         public ItemStack getItem(Player player) {
             ItemBuilder builder = new ItemBuilder(material);
 
-            String formatName = material.name().replaceAll("_", " ");
-            builder.setName("§e" + formatName);
-            builder.setLore("§fCliquez pour choisir cette icône.");
+            builder.setName("§6§l" + MaterialType.getItemInternalName(material));
+            builder.setLore("§6§l» §eCliquez pour choisir cette icône.");
 
             return builder.toItemStack();
         }

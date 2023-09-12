@@ -29,6 +29,10 @@ public class GameLeavePlayerEvent extends GamePlayerEvent {
         this.timeRemaining = timeRemaining;
     }
 
+    public static HandlerList getHandlerList() {
+        return HANDLERS;
+    }
+
     /**
      * Permet de récupérer le temps restant avant que le joueur meure de déconnexion
      *
@@ -40,10 +44,6 @@ public class GameLeavePlayerEvent extends GamePlayerEvent {
 
     @Override
     public HandlerList getHandlers() {
-        return HANDLERS;
-    }
-
-    public static HandlerList getHandlerList() {
         return HANDLERS;
     }
 }

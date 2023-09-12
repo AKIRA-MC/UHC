@@ -18,11 +18,15 @@ public class GameSpectatorJoinPlayerEvent extends GamePlayerEvent {
     /**
      * Cet event est appelée quand un joueur rejoint le mode spectateur.
      *
-     * @param player  Le joueur qui a déclenché l'event
+     * @param player      Le joueur qui a déclenché l'event
      * @param gameProfile Le profil du joueur
      */
     public GameSpectatorJoinPlayerEvent(Player player, GameProfile gameProfile) {
         super(player, gameProfile);
+    }
+
+    public static HandlerList getHandlerList() {
+        return HANDLERS;
     }
 
     /**
@@ -63,10 +67,6 @@ public class GameSpectatorJoinPlayerEvent extends GamePlayerEvent {
 
     @Override
     public HandlerList getHandlers() {
-        return HANDLERS;
-    }
-
-    public static HandlerList getHandlerList() {
         return HANDLERS;
     }
 

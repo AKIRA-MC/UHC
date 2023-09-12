@@ -1,13 +1,13 @@
 package fr.akiramc.uhc.menu.host.limit.list;
 
-import fr.akiramc.uhc.GameAPI;
-import fr.akiramc.uhc.game.config.list.ConfigurationLimits;
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.menu.button.BackButton;
 import fr.akiramc.bukkit.menu.button.DisplayButton;
 import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
+import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.game.config.list.ConfigurationLimits;
 import fr.akiramc.uhc.menu.host.limit.OreLimitMenu;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.ChatColor;
