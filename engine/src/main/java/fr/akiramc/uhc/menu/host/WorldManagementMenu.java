@@ -1,8 +1,5 @@
 package fr.akiramc.uhc.menu.host;
 
-import fr.akiramc.uhc.GameAPI;
-import fr.akiramc.uhc.menu.host.rates.list.ExperienceRateMenu;
-import fr.akiramc.uhc.world.WorldConfigurationStatus;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
@@ -11,6 +8,9 @@ import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
+import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.menu.host.rates.list.ExperienceRateMenu;
+import fr.akiramc.uhc.world.WorldConfigurationStatus;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -23,6 +23,17 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class WorldManagementMenu extends GlassMenu {
     private final Menu oldMenu;
+
+    public static ItemBuilder getRateItem() {
+        return new ItemBuilder(Material.APPLE).setName("§c§LBoost d'XP").setLore(
+                "§fPermet de §aconfigurer §fle taux",
+                "§fd'XP.",
+                "",
+                "§8▎ §fTaux actuel : §a" + (GameAPI.getGameHandler().getGameConfiguration().getRates().getExperienceRate() - 100) + "%",
+                "",
+                CC.CLICK_ME
+        );
+    }
 
     @Override
     public int getGlassColor() {
@@ -110,16 +121,5 @@ public class WorldManagementMenu extends GlassMenu {
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
             BukkitAPI.getMenuHandler().openMenu(player, new ExperienceRateMenu(WorldManagementMenu.this));
         }
-    }
-
-    public static ItemBuilder getRateItem() {
-        return new ItemBuilder(Material.APPLE).setName("§c§LBoost d'XP").setLore(
-                "§fPermet de §aconfigurer §fle taux",
-                "§fd'XP.",
-                "",
-                "§8▎ §fTaux actuel : §a" + (GameAPI.getGameHandler().getGameConfiguration().getRates().getExperienceRate() - 100) + "%",
-                "",
-                CC.CLICK_ME
-        );
     }
 }

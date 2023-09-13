@@ -3,7 +3,10 @@ package fr.akiramc.uhc.saves;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import fr.akiramc.shared.ClientAPI;
+import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.config.EngineGameConfiguration;
+import fr.akiramc.uhc.game.scenario.Scenario;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.saves.mongo.SavedCollection;
 import fr.akiramc.uhc.saves.mongo.adapters.RoleTypeAdapter;
@@ -11,8 +14,6 @@ import fr.akiramc.uhc.saves.mongo.adapters.ScenarioTypeAdapter;
 import fr.akiramc.uhc.saves.protocol.packet.SavedCreatePacket;
 import fr.akiramc.uhc.saves.protocol.packet.SavedDeletePacket;
 import fr.akiramc.uhc.saves.protocol.packet.SavedUpdatePacket;
-import fr.akiramc.uhc.GameAPI;
-import fr.akiramc.uhc.game.scenario.Scenario;
 import lombok.Getter;
 import lombok.SneakyThrows;
 
@@ -57,7 +58,7 @@ public class EngineSavedConfigurationHandler implements SavedConfigurationHandle
 
     @Override
     public void loadConfiguration(SavedConfiguration configuration) {
-        GameAPI.getGameHandler().setGameConfiguration(configuration.getGameConfiguration());
+        GameAPI.getGameHandler().setGameConfiguration(((EngineGameConfiguration) configuration.getGameConfiguration()).clone());
     }
 
     @Override

@@ -139,23 +139,17 @@ public class CutCleanScenario extends Scenario {
     }
 
     private void drop(Player player, Location location, Material material, int experience, boolean forceDrop) {
-        boolean isToInventory = GameAPI.getGameHandler().getScenarioHandler().getEnabledScenarios()
-                .stream().anyMatch(scenario -> scenario instanceof IntoInventoryScenario);
 
         ItemStack toAdd = new ItemStack(material, 1);
-        if (isToInventory) {
-            if (canAdd(player, toAdd) && !forceDrop) {
-                player.getInventory().addItem(toAdd);
-            } else {
-                location.getWorld().dropItemNaturally(location, toAdd);
-            }
+        if (canAdd(player, toAdd) && !forceDrop) {
+            player.getInventory().addItem(toAdd);
         } else {
             location.getWorld().dropItemNaturally(location, toAdd);
         }
 
         experience *= (GameAPI.getGameHandler().getGameConfiguration().getRates().getExperienceRate() / 100F);
         if (experience > 0) {
-            if (isToInventory && !forceDrop) {
+            if (!forceDrop) {
                 player.giveExp(experience);
             } else {
                 location.getWorld().spawn(location, ExperienceOrb.class).setExperience(experience);
@@ -177,9 +171,5 @@ public class CutCleanScenario extends Scenario {
             }
         }
         return foundcount <= 0;
-    }
-
-    private void drop(Player player, Location location, Material material) {
-        this.drop(player, location, material, 0);
     }
 }

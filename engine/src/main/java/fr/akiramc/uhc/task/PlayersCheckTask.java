@@ -1,7 +1,7 @@
 package fr.akiramc.uhc.task;
 
-import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.Bukkit;

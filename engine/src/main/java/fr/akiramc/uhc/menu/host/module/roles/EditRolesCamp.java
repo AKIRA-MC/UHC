@@ -1,12 +1,12 @@
 package fr.akiramc.uhc.menu.host.module.roles;
 
-import fr.akiramc.uhc.module.camp.Camp;
-import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.module.camp.Camp;
+import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;

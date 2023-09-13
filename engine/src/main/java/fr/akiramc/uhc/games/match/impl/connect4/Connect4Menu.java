@@ -124,6 +124,17 @@ public class Connect4Menu extends Menu {
     }
 
     @RequiredArgsConstructor
+    public static class WinButton extends Button {
+        private final Connect4Win connect4Win;
+
+        @Override
+        public ItemStack getItem(Player p0) {
+            return new ItemBuilder(Material.WOOL).setDurability((short) (connect4Win.isPlayerA() ? 14 : 11)).setName("§e§lGagnant")
+                    .setLore("§fLe gagnant est §e" + connect4Win.getWinner().getProfile().getName()).addEnchant(Enchantment.DURABILITY, 1).hideItemFlags().toItemStack();
+        }
+    }
+
+    @RequiredArgsConstructor
     private class DisplayButton extends Button {
         private final Material material;
         private final int amount;
@@ -190,17 +201,6 @@ public class Connect4Menu extends Menu {
             matchPlayer.getBoard().add(spot);
             player.playSound(player.getLocation(), Sound.LEVEL_UP, 2f, 2f);
             connect4Match.handleNextTurn();
-        }
-    }
-
-    @RequiredArgsConstructor
-    public static class WinButton extends Button {
-        private final Connect4Win connect4Win;
-
-        @Override
-        public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.WOOL).setDurability((short) (connect4Win.isPlayerA() ? 14 : 11)).setName("§e§lGagnant")
-                    .setLore("§fLe gagnant est §e" + connect4Win.getWinner().getProfile().getName()).addEnchant(Enchantment.DURABILITY, 1).hideItemFlags().toItemStack();
         }
     }
 }

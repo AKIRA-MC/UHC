@@ -1,11 +1,11 @@
 package fr.akiramc.uhc.menu.host.enchant;
 
-import fr.akiramc.uhc.utils.GlobalUtils;
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.button.DisplayButton;
 import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
+import fr.akiramc.uhc.utils.GlobalUtils;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;

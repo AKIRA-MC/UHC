@@ -1,7 +1,7 @@
 package fr.akiramc.uhc.profile;
 
-import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import lombok.Getter;
 import org.bukkit.entity.Player;
 

@@ -1,7 +1,5 @@
 package fr.akiramc.uhc.menu.host.border;
 
-import fr.akiramc.uhc.menu.host.border.list.FinalBorderMenu;
-import fr.akiramc.uhc.menu.host.border.list.InitialBorderMenu;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
@@ -10,6 +8,8 @@ import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.menu.host.border.list.FinalBorderMenu;
+import fr.akiramc.uhc.menu.host.border.list.InitialBorderMenu;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -22,6 +22,39 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class BorderConfigurationMenu extends GlassMenu {
     private final Menu oldMenu;
+
+    public static ItemBuilder getInitialBorderItem() {
+        return new ItemBuilder(Material.STAINED_GLASS).setDurability(9).setName("§e§lBordure initial").setLore(
+                "§fPermet de §aconfigurer §fla bordure",
+                "§finitiale.",
+                "",
+                "§8▎ §fBordure : §a" + "±" + GameAPI.getGameHandler().getGameConfiguration().getBorder().getInitialBorder(),
+                "",
+                CC.CLICK_ME
+        );
+    }
+
+    public static ItemBuilder getFinalBorderItem() {
+        return new ItemBuilder(Material.STAINED_GLASS).setDurability(14).setName("§e§lBordure finale").setLore(
+                "§fPermet de §aconfigurer §fla bordure",
+                "§ffinale.",
+                "",
+                "§8▎ §fBordure : §a" + "±" + GameAPI.getGameHandler().getGameConfiguration().getBorder().getFinalBorder(),
+                "",
+                CC.CLICK_ME
+        );
+    }
+
+    public static ItemBuilder getBorderBlocksPerSecondItem() {
+        return new ItemBuilder(Material.WATCH).setName("§e§lVitesse").setLore(
+                "§fPermet de §aconfigurer §fla bordure",
+                "§ffinale.",
+                "",
+                "§8▎ §fBordure : §a" + GameAPI.getGameHandler().getGameConfiguration().getBorder().getBorderBlockPerSecond() + " b/s",
+                "",
+                CC.CLICK_ME
+        );
+    }
 
     @Override
     public int getGlassColor() {
@@ -82,38 +115,5 @@ public class BorderConfigurationMenu extends GlassMenu {
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
             BukkitAPI.getMenuHandler().openMenu(player, new BorderConfigurationMenu(oldMenu));
         }
-    }
-
-    public static ItemBuilder getInitialBorderItem() {
-        return new ItemBuilder(Material.STAINED_GLASS).setDurability(9).setName("§e§lBordure initial").setLore(
-                "§fPermet de §aconfigurer §fla bordure",
-                "§finitiale.",
-                "",
-                "§8▎ §fBordure : §a" + "±" + GameAPI.getGameHandler().getGameConfiguration().getBorder().getInitialBorder(),
-                "",
-                CC.CLICK_ME
-        );
-    }
-
-    public static ItemBuilder getFinalBorderItem() {
-        return new ItemBuilder(Material.STAINED_GLASS).setDurability(14).setName("§e§lBordure finale").setLore(
-                "§fPermet de §aconfigurer §fla bordure",
-                "§ffinale.",
-                "",
-                "§8▎ §fBordure : §a" + "±" + GameAPI.getGameHandler().getGameConfiguration().getBorder().getFinalBorder(),
-                "",
-                CC.CLICK_ME
-        );
-    }
-
-    public static ItemBuilder getBorderBlocksPerSecondItem() {
-        return new ItemBuilder(Material.WATCH).setName("§e§lVitesse").setLore(
-                "§fPermet de §aconfigurer §fla bordure",
-                "§ffinale.",
-                "",
-                "§8▎ §fBordure : §a" + GameAPI.getGameHandler().getGameConfiguration().getBorder().getBorderBlockPerSecond() + " b/s",
-                "",
-                CC.CLICK_ME
-        );
     }
 }

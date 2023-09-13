@@ -18,10 +18,10 @@ public class GameDeathPlayerEvent extends GamePlayerEvent {
     /**
      * Cet event est appelée quand un joueur meurt.
      *
-     * @param player     Le joueur qui meurt
+     * @param player      Le joueur qui meurt
      * @param gameProfile Le profile du joueur
-     * @param killer     Le joueur qui a tué le joueur
-     * @param disconnect Si le joueur est mort de déconnexion
+     * @param killer      Le joueur qui a tué le joueur
+     * @param disconnect  Si le joueur est mort de déconnexion
      */
     public GameDeathPlayerEvent(GameProfileDeathProcess process, Location deathLocation, Player player, GameProfile gameProfile, Player killer, boolean disconnect) {
         super(player, gameProfile);
@@ -29,6 +29,10 @@ public class GameDeathPlayerEvent extends GamePlayerEvent {
         this.deathLocation = deathLocation;
         this.killer = killer;
         this.disconnect = disconnect;
+    }
+
+    public static HandlerList getHandlerList() {
+        return HANDLERS;
     }
 
     public GameProfileDeathProcess getProcess() {
@@ -59,10 +63,6 @@ public class GameDeathPlayerEvent extends GamePlayerEvent {
 
     @Override
     public HandlerList getHandlers() {
-        return HANDLERS;
-    }
-
-    public static HandlerList getHandlerList() {
         return HANDLERS;
     }
 }

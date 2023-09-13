@@ -11,18 +11,22 @@ import fr.akiramc.uhc.actionbar.EngineActionBarHandler;
 import fr.akiramc.uhc.command.*;
 import fr.akiramc.uhc.command.admin.WorldCommand;
 import fr.akiramc.uhc.game.EngineGameHandler;
+import fr.akiramc.uhc.game.scenario.Scenario;
 import fr.akiramc.uhc.help.EngineHelpHandler;
 import fr.akiramc.uhc.item.EngineItemHandler;
 import fr.akiramc.uhc.listeners.GlobalListener;
 import fr.akiramc.uhc.listeners.ItemListener;
 import fr.akiramc.uhc.module.EngineModuleHandler;
 import fr.akiramc.uhc.module.Module;
+import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.nametag.BundledWaitingAdapter;
 import fr.akiramc.uhc.nametag.EngineEffectNameTagHandler;
 import fr.akiramc.uhc.npc.EngineAttackNPCHandler;
 import fr.akiramc.uhc.overrider.GameSubCommandOverrider;
 import fr.akiramc.uhc.profile.EngineGameProfileHandler;
 import fr.akiramc.uhc.saves.EngineSavedConfigurationHandler;
+import fr.akiramc.uhc.saves.mongo.adapters.RoleTypeAdapter;
+import fr.akiramc.uhc.saves.mongo.adapters.ScenarioTypeAdapter;
 import fr.akiramc.uhc.saves.protocol.listener.SavedCreateListener;
 import fr.akiramc.uhc.saves.protocol.listener.SavedDeleteListener;
 import fr.akiramc.uhc.saves.protocol.listener.SavedUpdateListener;
@@ -57,21 +61,32 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
 
     @Override
     public void onEnable() {
+        // game api implementation
         GameAPI.setImplementation(instance = this);
 
+        // registers
         this.registerHandlers();
         this.registerCommands();
         this.registerProtocol();
 
+        // game global task
         new PlayersCheckTask(this);
 
+        // listeners
         this.getServer().getPluginManager().registerEvents(new GlobalListener(this), this);
         this.getServer().getPluginManager().registerEvents(new ItemListener(this), this);
 
+        // paste the lobby
         this.worldHandler.pasteLobby();
 
+        // nametag adapter
         BukkitAPI.getNametagHandler().registerAdapter(new BundledWaitingAdapter());
 
+        // gson type adapters
+        API.getProtocolHandler().registerTypeAdapter(Scenario.class, new ScenarioTypeAdapter());
+        API.getProtocolHandler().registerTypeAdapter(QuickRoleInfo.class, new RoleTypeAdapter());
+
+        // server updater
         Bukkit.getScheduler().runTaskLater(this, () -> API.getServerHandler().setServerUpdater(new GameServerUpdater(this)), 5 * 20);
     }
 

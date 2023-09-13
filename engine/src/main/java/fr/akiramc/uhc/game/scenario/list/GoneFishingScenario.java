@@ -1,11 +1,11 @@
 package fr.akiramc.uhc.game.scenario.list;
 
+import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.game.scenario.Scenario;
 import fr.akiramc.uhc.game.scenario.ScenarioType;
 import fr.akiramc.uhc.game.scenario.configuration.number.NumberConfiguration;
 import fr.akiramc.uhc.game.scenario.configuration.number.NumberConfigurationType;
-import fr.akiramc.bukkit.util.item.ItemBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;

@@ -14,6 +14,7 @@ import java.util.List;
 
 public class BetaZombieScenario extends Scenario {
     public static SecureRandom RANDOM = new SecureRandom();
+    private final ItemStack featherItem = new ItemStack(Material.FEATHER);
 
     @Override
     public String getName() {
@@ -43,8 +44,6 @@ public class BetaZombieScenario extends Scenario {
     public ItemStack getIcon() {
         return new ItemStack(Material.ROTTEN_FLESH);
     }
-
-    private final ItemStack featherItem = new ItemStack(Material.FEATHER);
 
     @EventHandler
     public void onEntityDeath(EntityDeathEvent entityDeathEvent) {

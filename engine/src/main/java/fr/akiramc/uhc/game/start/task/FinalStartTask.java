@@ -1,7 +1,7 @@
 package fr.akiramc.uhc.game.start.task;
 
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.bukkit.util.nms.Title;
+import fr.akiramc.uhc.GameAPI;
 import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.scheduler.BukkitRunnable;

@@ -19,16 +19,16 @@ public enum Timers {
     private final Class<? extends CustomTimer> clazz;
     private CustomTimer customTimer;
 
-    public void setCustomTimer(CustomTimer customTimer) {
-        this.customTimer = customTimer;
-    }
-
     @SneakyThrows
     public static void handleStart() {
         for (Timers timers : values()) {
             timers.setCustomTimer(timers.getClazz().newInstance());
             timers.getCustomTimer().onStart();
         }
+    }
+
+    public void setCustomTimer(CustomTimer customTimer) {
+        this.customTimer = customTimer;
     }
 
     public boolean isLoading() {

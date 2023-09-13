@@ -1,10 +1,10 @@
 package fr.akiramc.uhc.saves;
 
 import com.google.gson.annotations.SerializedName;
-import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.game.config.GameConfiguration;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.config.EngineGameConfiguration;
+import fr.akiramc.uhc.game.config.GameConfiguration;
 import lombok.Getter;
 import lombok.Setter;
 import org.bukkit.Material;

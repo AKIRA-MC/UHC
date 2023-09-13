@@ -5,37 +5,34 @@ import fr.akiramc.uhc.game.config.list.*;
 import fr.akiramc.uhc.game.scenario.Scenario;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
-import fr.akiramc.uhc.game.config.list.*;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 @Getter
 @Setter
+@AllArgsConstructor
 public class EngineGameConfiguration implements GameConfiguration, Cloneable {
     private transient final EngineGameHandler gameHandler;
-    private UUID uniqueId = UUID.randomUUID();
 
+    private List<QuickRoleInfo> enabledRoles = new ArrayList<>();
+    private List<Scenario> enabledScenarios = new ArrayList<>();
+    private EngineConfigurationBorder border = new EngineConfigurationBorder();
+    private EngineConfigurationEnchantments enchantments = new EngineConfigurationEnchantments();
+    private EngineConfigurationRates rates = new EngineConfigurationRates();
+    private EngineConfigurationLimits limits = new EngineConfigurationLimits();
+    private EngineConfigurationTimers timers = new EngineConfigurationTimers();
+    private EngineConfigurationRules rules = new EngineConfigurationRules();
+    private EngineConfigurationInventories inventories = new EngineConfigurationInventories();
+    private UUID uniqueId = UUID.randomUUID();
     private boolean whitelist = true;
     private String name = "UHC";
     private int slots = 30;
     private boolean spectator = true;
     private boolean hiddenComposition = false;
     private int groups = 5;
-
-    private final List<QuickRoleInfo> enabledRoles = new ArrayList<>();
-    private final List<Scenario> enabledScenarios = new ArrayList<>();
-
-    private final EngineConfigurationBorder border = new EngineConfigurationBorder();
-    private final EngineConfigurationEnchantments enchantments = new EngineConfigurationEnchantments();
-    private final EngineConfigurationRates rates = new EngineConfigurationRates();
-    private final EngineConfigurationLimits limits = new EngineConfigurationLimits();
-    private final EngineConfigurationTimers timers = new EngineConfigurationTimers();
-    private final EngineConfigurationRules rules = new EngineConfigurationRules();
-    private final EngineConfigurationInventories inventories = new EngineConfigurationInventories();
 
     public EngineGameConfiguration(EngineGameHandler gameHandler) {
         this.gameHandler = gameHandler;
@@ -85,11 +82,32 @@ public class EngineGameConfiguration implements GameConfiguration, Cloneable {
     }
 
     @Override
-    public EngineGameConfiguration clone(){
-        try {
-            return (EngineGameConfiguration) super.clone();
-        } catch (CloneNotSupportedException e) {
-            throw new Error(e);
-        }
+    public Collection<Scenario> getEnabledScenarios() {
+        this.enabledScenarios.removeIf(Objects::isNull);
+
+        return Collections.unmodifiableCollection(this.enabledScenarios);
+    }
+
+    @Override
+    public EngineGameConfiguration clone() {
+        return new EngineGameConfiguration(
+                this.gameHandler,
+                new ArrayList<>(this.enabledRoles),
+                new ArrayList<>(this.enabledScenarios),
+                this.border.clone(),
+                this.enchantments.clone(),
+                this.rates.clone(),
+                this.limits.clone(),
+                this.timers.clone(),
+                this.rules.clone(),
+                this.inventories.clone(),
+                this.uniqueId,
+                this.whitelist,
+                this.name,
+                this.slots,
+                this.spectator,
+                this.hiddenComposition,
+                this.groups
+        );
     }
 }

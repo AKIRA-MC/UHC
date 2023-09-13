@@ -1,6 +1,5 @@
 package fr.akiramc.uhc.menu.host.border.list;
 
-import fr.akiramc.uhc.game.config.list.ConfigurationBorder;
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.menu.button.BackButton;
@@ -8,6 +7,7 @@ import fr.akiramc.bukkit.menu.button.DisplayButton;
 import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.game.config.list.ConfigurationBorder;
 import fr.akiramc.uhc.menu.host.border.BorderConfigurationMenu;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.ChatColor;
@@ -50,6 +50,11 @@ public class InitialBorderMenu extends GlassMenu {
         }
 
         return buttons;
+    }
+
+    @Override
+    public String getTitle(Player paramPlayer) {
+        return "Bordure Initiale";
     }
 
     @RequiredArgsConstructor
@@ -114,10 +119,5 @@ public class InitialBorderMenu extends GlassMenu {
 
             border.setInitialBorder(border.getInitialBorder() + value);
         }
-    }
-
-    @Override
-    public String getTitle(Player paramPlayer) {
-        return "Bordure Initiale";
     }
 }

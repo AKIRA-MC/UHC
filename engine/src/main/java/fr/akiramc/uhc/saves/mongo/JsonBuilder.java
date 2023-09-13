@@ -4,7 +4,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
 public class JsonBuilder {
-     private final JsonObject json = new JsonObject();
+    private final JsonObject json = new JsonObject();
 
     public JsonBuilder append(String property, String value) {
         this.json.addProperty(property, value);

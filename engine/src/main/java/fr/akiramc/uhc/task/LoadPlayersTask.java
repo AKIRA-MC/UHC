@@ -1,10 +1,10 @@
 package fr.akiramc.uhc.task;
 
-import fr.akiramc.uhc.profile.info.plate.EngineGameProfileTeleportPlate;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.profile.info.GameProfile;
+import fr.akiramc.uhc.profile.info.plate.EngineGameProfileTeleportPlate;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -14,9 +14,9 @@ import java.util.List;
 import java.util.UUID;
 
 public class LoadPlayersTask extends BukkitRunnable {
-    private int done = 0;
     private final int initialSize = GameAPI.getGameHandler().getPlayers().size();
     private final List<UUID> remaining = new ArrayList<>(GameAPI.getGameHandler().getPlayers());
+    private int done = 0;
 
     public LoadPlayersTask() {
         this.runTaskTimer(GameAPI.getPlugin(), 0, 2);

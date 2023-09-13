@@ -1,9 +1,9 @@
 package fr.akiramc.uhc.game.scenario.configuration.timer;
 
-import fr.akiramc.uhc.game.scenario.configuration.ScenarioConfiguration;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.shared.util.TimeUtil;
+import fr.akiramc.uhc.game.scenario.configuration.ScenarioConfiguration;
 import lombok.Getter;
 import lombok.Setter;
 import org.bukkit.entity.Player;

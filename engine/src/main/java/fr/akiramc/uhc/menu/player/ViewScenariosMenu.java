@@ -1,11 +1,11 @@
 package fr.akiramc.uhc.menu.player;
 
-import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.game.scenario.Scenario;
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
+import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.scenario.Scenario;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;

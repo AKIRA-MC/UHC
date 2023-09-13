@@ -21,6 +21,17 @@ import java.util.Map;
 public class ModuleTimersMenu extends PaginatedMenu {
     private final Menu oldMenu;
 
+    public static ItemBuilder getTimerItem(ModuleTimer timer) {
+        return new ItemBuilder(timer.getDisplay()).setName("§e§l" + timer.getName()).setLore(
+                "§fCe timer fait partie du §amodule§f",
+                "§f" + GameAPI.getModuleHandler().getCurrentModule().getName(),
+                "",
+                "§8▎ §fDurée : §a" + TimeUtil.niceTime(timer.getInitialDuration()),
+                "",
+                CC.CLICK_ME
+        );
+    }
+
     @Override
     public String getPrePaginatedTitle(Player p0) {
         return "Module Timers";
@@ -55,16 +66,5 @@ public class ModuleTimersMenu extends PaginatedMenu {
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
             BukkitAPI.getMenuHandler().openMenu(player, new ChangeTimerMenu(timer, new ModuleTimersMenu(oldMenu)));
         }
-    }
-
-    public static ItemBuilder getTimerItem(ModuleTimer timer) {
-        return new ItemBuilder(timer.getDisplay()).setName("§e§l" + timer.getName()).setLore(
-                "§fCe timer fait partie du §amodule§f",
-                "§f" + GameAPI.getModuleHandler().getCurrentModule().getName(),
-                "",
-                "§8▎ §fDurée : §a" + TimeUtil.niceTime(timer.getInitialDuration()),
-                "",
-                CC.CLICK_ME
-        );
     }
 }

@@ -1,8 +1,8 @@
 package fr.akiramc.uhc.listeners;
 
 import fr.akiramc.uhc.GameAPI;
-import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.state.GameState;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;

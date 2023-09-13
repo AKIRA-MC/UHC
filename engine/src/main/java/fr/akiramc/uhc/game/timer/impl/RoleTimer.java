@@ -1,13 +1,13 @@
 package fr.akiramc.uhc.game.timer.impl;
 
+import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.game.GameHandler;
+import fr.akiramc.uhc.game.timer.CustomTimer;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.GameProfile;
-import fr.akiramc.bukkit.util.chat.CC;
-import fr.akiramc.uhc.game.timer.CustomTimer;
 import lombok.Getter;
 import lombok.SneakyThrows;
 import org.bukkit.Bukkit;

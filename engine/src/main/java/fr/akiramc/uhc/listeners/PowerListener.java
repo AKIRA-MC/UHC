@@ -1,11 +1,11 @@
 package fr.akiramc.uhc.listeners;
 
-import fr.akiramc.uhc.module.power.defaults.*;
-import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.module.power.Power;
+import fr.akiramc.uhc.module.power.defaults.*;
+import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.utils.PlayerUtils;
 import lombok.RequiredArgsConstructor;

@@ -1,16 +1,16 @@
 package fr.akiramc.uhc.command;
 
-import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.command.annotations.Command;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.menu.host.inventory.StartInventoryMenu;
 import fr.akiramc.uhc.menu.player.PlayerGameRulesMenu;
 import fr.akiramc.uhc.menu.player.ViewClaimMenu;
 import fr.akiramc.uhc.menu.player.ViewScenariosMenu;
+import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.entity.Player;

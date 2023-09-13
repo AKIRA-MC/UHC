@@ -1,8 +1,8 @@
 package fr.akiramc.uhc.games.match.impl.connect4;
 
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.util.chat.CC;
+import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.games.match.Match;
 import fr.akiramc.uhc.games.match.MatchPlayer;
 import fr.akiramc.uhc.games.match.MatchType;

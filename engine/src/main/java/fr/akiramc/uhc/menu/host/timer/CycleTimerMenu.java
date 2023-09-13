@@ -1,6 +1,5 @@
 package fr.akiramc.uhc.menu.host.timer;
 
-import fr.akiramc.uhc.game.config.list.ConfigurationTimers;
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.menu.button.BackButton;
@@ -9,6 +8,7 @@ import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.game.config.list.ConfigurationTimers;
 import fr.akiramc.uhc.menu.host.GameRulesMenu;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.ChatColor;

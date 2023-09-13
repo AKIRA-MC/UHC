@@ -1,13 +1,30 @@
 package fr.akiramc.uhc.game.config.list;
 
+import lombok.*;
+
 import lombok.Getter;
 import lombok.Setter;
 
 @Getter
 @Setter
-public class EngineConfigurationRates implements ConfigurationRates {
+@NoArgsConstructor
+public class EngineConfigurationRates implements ConfigurationRates, Cloneable {
     private int appleRate = 30;
     private int flintRate = 35;
     private int enderPearlRate = 33;
     private int experienceRate = 100;
+
+    // Constructeur de copie
+    public EngineConfigurationRates(EngineConfigurationRates other) {
+        this.appleRate = other.appleRate;
+        this.flintRate = other.flintRate;
+        this.enderPearlRate = other.enderPearlRate;
+        this.experienceRate = other.experienceRate;
+    }
+
+    // Méthode pour cloner l'objet
+    @Override
+    public EngineConfigurationRates clone() {
+        return new EngineConfigurationRates(this);
+    }
 }

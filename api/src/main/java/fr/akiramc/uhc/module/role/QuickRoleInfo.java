@@ -10,10 +10,10 @@ public class QuickRoleInfo {
     private final Class<? extends Role> roleClass;
 
     /**
-     * @param name    le nom du rôle
-     * @param display l'item qui représente le rôle
-     * @param camp    le camp du rôle
-     * @param roleClass    la classe du rôle
+     * @param name      le nom du rôle
+     * @param display   l'item qui représente le rôle
+     * @param camp      le camp du rôle
+     * @param roleClass la classe du rôle
      */
     public QuickRoleInfo(String name, ItemStack display, Camp camp, Class<? extends Role> roleClass) {
         this.name = name;

@@ -1,10 +1,10 @@
 package fr.akiramc.uhc.command;
 
-import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.bukkit.command.annotations.Command;
 import fr.akiramc.bukkit.command.annotations.Param;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.help.EngineHelp;
 import fr.akiramc.uhc.help.Help;

@@ -1,5 +1,6 @@
 package fr.akiramc.uhc.game.scenario.list;
 
+import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.game.scenario.Scenario;
 import fr.akiramc.uhc.game.scenario.ScenarioType;
@@ -8,7 +9,6 @@ import fr.akiramc.uhc.game.scenario.configuration.number.NumberConfigurationType
 import fr.akiramc.uhc.game.scenario.configuration.timer.TimerConfiguration;
 import fr.akiramc.uhc.game.scenario.configuration.timer.TimerConfigurationType;
 import fr.akiramc.uhc.util.nms.ItemMetadata;
-import fr.akiramc.bukkit.util.chat.CC;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;

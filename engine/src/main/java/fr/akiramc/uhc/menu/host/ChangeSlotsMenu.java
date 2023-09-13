@@ -1,12 +1,12 @@
 package fr.akiramc.uhc.menu.host;
 
-import fr.akiramc.uhc.GameAPI;
-import fr.akiramc.uhc.game.config.GameConfiguration;
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.menu.button.BackButton;
 import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
+import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.game.config.GameConfiguration;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.ChatColor;
 import org.bukkit.DyeColor;

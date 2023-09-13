@@ -1,8 +1,8 @@
 package fr.akiramc.uhc.module.power.defaults;
 
-import fr.akiramc.uhc.utils.GlobalUtils;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.module.power.Power;
+import fr.akiramc.uhc.utils.GlobalUtils;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;

@@ -1,9 +1,7 @@
 package fr.akiramc.uhc.game.scenario;
 
-import com.hazelcast.collection.impl.collection.operations.CollectionOperation;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.game.GameHandler;
-import fr.akiramc.uhc.game.scenario.list.*;
 import fr.akiramc.uhc.game.scenario.list.*;
 import lombok.Getter;
 import org.bukkit.Bukkit;
@@ -33,7 +31,6 @@ public class EngineScenarioHandler implements ScenarioHandler {
         this.registerScenario(new HasteyBoysScenario());
         this.registerScenario(new SafeMinersScenario());
         this.registerScenario(new TimberScenario());
-        this.registerScenario(new IntoInventoryScenario());
         this.registerScenario(new GoneFishingScenario());
         this.registerScenario(new SkyHighScenario());
         this.registerScenario(new NoFallScenario());

@@ -1,6 +1,5 @@
 package fr.akiramc.uhc.npc;
 
-import fr.akiramc.bukkit.util.Skin;
 import fr.akiramc.uhc.GameAPI;
 import lombok.Getter;
 import net.citizensnpcs.api.CitizensAPI;

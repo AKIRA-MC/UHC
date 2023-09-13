@@ -1,8 +1,8 @@
 package fr.akiramc.uhc.game.timer.impl;
 
+import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.events.game.list.GamePvPEnableEvent;
-import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.game.timer.CustomTimer;
 import org.bukkit.Bukkit;
 

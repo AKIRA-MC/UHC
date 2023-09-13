@@ -1,13 +1,13 @@
 package fr.akiramc.uhc.menu.duel;
 
-import fr.akiramc.uhc.games.DuelRequest;
-import fr.akiramc.uhc.games.match.MatchType;
-import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.button.DisplayButton;
 import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
+import fr.akiramc.uhc.games.DuelRequest;
+import fr.akiramc.uhc.games.match.MatchType;
+import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import lombok.RequiredArgsConstructor;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.ComponentBuilder;

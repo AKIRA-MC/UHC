@@ -1,12 +1,12 @@
 package fr.akiramc.uhc.game.timer.impl;
 
-import fr.akiramc.uhc.GameAPI;
-import fr.akiramc.uhc.actionbar.ActionBarValue;
-import fr.akiramc.uhc.utils.GlobalUtils;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.util.TimeUtil;
+import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.actionbar.ActionBarValue;
 import fr.akiramc.uhc.game.timer.CustomTimer;
 import fr.akiramc.uhc.game.timer.Timers;
+import fr.akiramc.uhc.utils.GlobalUtils;
 import org.bukkit.Bukkit;
 
 public class InvincibilityTimer extends CustomTimer {

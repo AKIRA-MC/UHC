@@ -3,8 +3,8 @@ package fr.akiramc.uhc.module.timer;
 import org.bukkit.inventory.ItemStack;
 
 public abstract class ModuleTimer {
-    private int timer = 0;
     private final String name;
+    private int timer = 0;
     private int initialDuration;
     private int minValue;
     private int maxValue;

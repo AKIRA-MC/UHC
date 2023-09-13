@@ -1,9 +1,9 @@
 package fr.akiramc.uhc.game.start.task;
 
+import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
-import fr.akiramc.bukkit.util.nms.Title;
 import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -12,8 +12,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class StartTask extends BukkitRunnable {
-    private int timer = 10;
     private final Map<Integer, String> titles = new HashMap<>();
+    private int timer = 10;
 
     public StartTask() {
         this.runTaskTimer(GameAPI.getPlugin(), 0, 20);

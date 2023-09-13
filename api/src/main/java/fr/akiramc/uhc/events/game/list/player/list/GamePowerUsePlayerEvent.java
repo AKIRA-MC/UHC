@@ -7,7 +7,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 
 
-
 /**
  * Event appelé quand un joueur utilise un pouvoir.
  */
@@ -28,6 +27,10 @@ public class GamePowerUsePlayerEvent extends GamePlayerEvent {
         this.power = power;
     }
 
+    public static HandlerList getHandlerList() {
+        return HANDLERS;
+    }
+
     /**
      * Permet de récupérer le pouvoir utilisé.
      *
@@ -39,10 +42,6 @@ public class GamePowerUsePlayerEvent extends GamePlayerEvent {
 
     @Override
     public HandlerList getHandlers() {
-        return HANDLERS;
-    }
-
-    public static HandlerList getHandlerList() {
         return HANDLERS;
     }
 }

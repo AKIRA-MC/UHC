@@ -2,17 +2,16 @@ package fr.akiramc.uhc.module;
 
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.module.event.ModuleEvent;
-import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.module.power.defaults.CommandPower;
 import fr.akiramc.uhc.module.power.defaults.ItemPower;
+import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.module.timer.ModuleTimer;
 import lombok.Getter;
 import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.chat.ComponentBuilder;
 import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TextComponent;
-import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
@@ -23,11 +22,10 @@ import static fr.akiramc.uhc.utils.GlobalUtils.formatLine;
 @Getter
 public class EngineModuleHandler implements ModuleHandler {
     private final GameEngine plugin;
-
-    private Object otherCommands;
-    private Module currentModule;
     private final List<ModuleTimer> timers = new ArrayList<>();
     private final List<ModuleEvent> events = new ArrayList<>();
+    private Object otherCommands;
+    private Module currentModule;
 
     public EngineModuleHandler(GameEngine plugin) {
         this.plugin = plugin;

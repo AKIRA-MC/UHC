@@ -1,29 +1,26 @@
 package fr.akiramc.uhc.game;
 
 import com.google.common.collect.Sets;
+import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.config.EngineGameConfiguration;
+import fr.akiramc.uhc.game.config.GameConfiguration;
 import fr.akiramc.uhc.game.cycle.EngineCycleHandler;
+import fr.akiramc.uhc.game.episode.EngineEpisodeHandler;
+import fr.akiramc.uhc.game.scenario.EngineScenarioHandler;
 import fr.akiramc.uhc.game.start.EngineStartHandler;
+import fr.akiramc.uhc.game.start.task.StartTask;
+import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.game.win.EngineWinHandler;
 import fr.akiramc.uhc.listeners.CancelListener;
 import fr.akiramc.uhc.listeners.GameListener;
 import fr.akiramc.uhc.listeners.PowerListener;
 import fr.akiramc.uhc.listeners.WaitingListener;
-import fr.akiramc.bukkit.util.Cuboid;
-import fr.akiramc.bukkit.util.block.BlockLocation;
-import fr.akiramc.uhc.GameAPI;
-import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.game.config.EngineGameConfiguration;
-import fr.akiramc.uhc.game.config.GameConfiguration;
-import fr.akiramc.uhc.game.episode.EngineEpisodeHandler;
-import fr.akiramc.uhc.game.scenario.EngineScenarioHandler;
-import fr.akiramc.uhc.game.start.task.StartTask;
-import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.Getter;
 import lombok.Setter;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.plugin.PluginManager;
 
@@ -34,29 +31,24 @@ import java.util.UUID;
 @Getter
 public class EngineGameHandler implements GameHandler {
     private final GameEngine plugin;
-
-    private EngineGameConfiguration gameConfiguration = new EngineGameConfiguration(this);
     private final EngineScenarioHandler scenarioHandler = new EngineScenarioHandler(this);
     private final EngineStartHandler startHandler = new EngineStartHandler(this);
     private final EngineEpisodeHandler episodeHandler = new EngineEpisodeHandler(this);
     private final EngineCycleHandler cycleHandler = new EngineCycleHandler(this);
     private final EngineWinHandler winHandler = new EngineWinHandler(this);
-
-    private int duration = 0;
-    private UUID host = null;
-    private boolean chat = true;
-
     private final Set<UUID> whitelistSetup = Sets.newConcurrentHashSet();
     private final Set<String> whitelistedPlayers = Sets.newConcurrentHashSet();
     private final Set<UUID> coHosts = Sets.newConcurrentHashSet();
     private final Set<UUID> players = Sets.newConcurrentHashSet();
     private final Set<UUID> waitingSpectators = Sets.newConcurrentHashSet();
-
-    private StartTask startExecutorRunnable = null;
-    private GameState gameState = GameState.WAITING;
-
     private final World lobbyWorld;
     private final Location lobbyLocation;
+    private EngineGameConfiguration gameConfiguration = new EngineGameConfiguration(this);
+    private int duration = 0;
+    private UUID host = null;
+    private boolean chat = true;
+    private StartTask startExecutorRunnable = null;
+    private GameState gameState = GameState.WAITING;
 
     public EngineGameHandler(GameEngine plugin) {
         this.plugin = plugin;

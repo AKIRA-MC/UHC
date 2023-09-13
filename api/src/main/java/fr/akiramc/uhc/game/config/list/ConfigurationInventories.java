@@ -14,18 +14,18 @@ public interface ConfigurationInventories {
     ItemStack[] getStartInventory();
 
     /**
-     * Permet de récupérer l'armure qui sera donnée à chaque joueur au début de la partie.
-     *
-     * @return l'armure de départ
-     */
-    ItemStack[] getStartArmor();
-
-    /**
      * Permet de définir l'inventaire qui sera donné à chaque joueur au début de la partie.
      *
      * @param startInventory l'inventaire de départ
      */
     void setStartInventory(ItemStack[] startInventory);
+
+    /**
+     * Permet de récupérer l'armure qui sera donnée à chaque joueur au début de la partie.
+     *
+     * @return l'armure de départ
+     */
+    ItemStack[] getStartArmor();
 
     /**
      * Permet de définir l'armure qui sera donnée à chaque joueur au début de la partie.

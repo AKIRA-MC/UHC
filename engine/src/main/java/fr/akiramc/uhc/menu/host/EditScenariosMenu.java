@@ -1,17 +1,17 @@
 package fr.akiramc.uhc.menu.host;
 
-import fr.akiramc.uhc.GameAPI;
-import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.game.scenario.Scenario;
-import fr.akiramc.uhc.game.scenario.ScenarioHandler;
-import fr.akiramc.uhc.game.scenario.configuration.ScenarioConfiguration;
-import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
+import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.scenario.Scenario;
+import fr.akiramc.uhc.game.scenario.ScenarioHandler;
+import fr.akiramc.uhc.game.scenario.configuration.ScenarioConfiguration;
+import fr.akiramc.uhc.game.state.GameState;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 import org.bukkit.enchantments.Enchantment;
@@ -42,6 +42,11 @@ public class EditScenariosMenu extends PaginatedMenu {
         }
 
         return buttons;
+    }
+
+    @Override
+    public Menu getOldMenu() {
+        return oldMenu;
     }
 
     @RequiredArgsConstructor
@@ -122,10 +127,5 @@ public class EditScenariosMenu extends PaginatedMenu {
         public boolean shouldUpdate(Player player, ClickType clickType) {
             return clickType.name().contains("LEFT");
         }
-    }
-
-    @Override
-    public Menu getOldMenu() {
-        return oldMenu;
     }
 }

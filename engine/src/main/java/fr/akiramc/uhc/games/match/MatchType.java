@@ -1,9 +1,9 @@
 package fr.akiramc.uhc.games.match;
 
+import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.uhc.games.match.impl.connect4.Connect4Match;
 import fr.akiramc.uhc.games.match.impl.rockpaperscissors.RockPaperScissorsMatch;
 import fr.akiramc.uhc.games.match.impl.tictactoe.TicTacToeMatch;
-import fr.akiramc.bukkit.util.item.Heads;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
