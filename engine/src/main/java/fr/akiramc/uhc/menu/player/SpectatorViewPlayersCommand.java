@@ -2,10 +2,12 @@ package fr.akiramc.uhc.menu.player;
 
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.menu.Button;
+import fr.akiramc.bukkit.menu.impl.staff.ViewInventoryMenu;
 import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
@@ -19,6 +21,7 @@ import java.util.*;
 @RequiredArgsConstructor
 public class SpectatorViewPlayersCommand extends PaginatedMenu {
     private final boolean onlyAlivePlayers;
+    private Camp onlyCamp = null;
 
     @Override
     public String getPrePaginatedTitle(Player player) {
@@ -33,6 +36,51 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
     @Override
     public Map<Integer, Button> getGlobalButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
+
+        buttons.put(18, new Button() {
+            @Override
+            public ItemStack getItem(Player player) {
+                List<String> lore = new ArrayList<>(Arrays.asList(
+                        "§fPermet de §achanger §fle filtrage du",
+                        "§fmenu §espectateur§f.",
+                        " "
+                ));
+                for (Camp camp : GameAPI.getModuleHandler().getCurrentModule().getCamps()) {
+                    if (camp.equals(onlyCamp)) {
+                        lore.add("§8▎ " + camp.getColor() + camp.getName());
+                    } else {
+                        lore.add("§8▎ §7" + camp.getName());
+                    }
+                }
+                lore.add(" ");
+                lore.add("§6§l» §eCliquez-ici pour changer");
+
+                return new ItemBuilder(Heads.INFO.toItemStack()).setName("§a§lCamp").setLore(lore).toItemStack();
+            }
+
+            @Override
+            public void clicked(Player player, ClickType clickType) {
+                List<Camp> possibleCamps = new ArrayList<>(GameAPI.getModuleHandler().getCurrentModule().getCamps());
+
+                if (onlyCamp == null) {
+                    onlyCamp = possibleCamps.get(0);
+                    return;
+                }
+
+                int index = possibleCamps.indexOf(onlyCamp) + 1;
+                if (index >= possibleCamps.size()) {
+                    onlyCamp = null;
+                    return;
+                }
+
+                onlyCamp = possibleCamps.get(index);
+            }
+
+            @Override
+            public boolean shouldUpdate(Player player, ClickType clickType) {
+                return true;
+            }
+        });
 
         buttons.put(4, new Button() {
             @Override
@@ -73,6 +121,14 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
 
         List<GameProfile> validProfiles = new ArrayList<>();
         for (GameProfile profile : GameAPI.getProfileHandler().getProfiles()) {
+            if (onlyCamp != null && profile.getCamp() == null) {
+                continue;
+            }
+
+            if (onlyCamp != null && profile.getCamp() != onlyCamp) {
+                continue;
+            }
+
             if ((onlyAlivePlayers && !profile.isAlive()) || (!profile.isAlive() && profile.getRole() == null)) {
                 continue;
             }
@@ -108,32 +164,31 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
 
         @Override
         public ItemStack getItem(Player player) {
-            boolean alive = profile.isAlive();
-
             List<String> lore = new ArrayList<>();
-            if (alive) {
-                lore.add("§fPermet de vous §atéléporter §fsur le");
-                lore.add("§fjoueur §e" + profile.getName() + "§f.");
-                lore.add(" ");
-            }
 
             String roleFormat = (profile.getRole() == null ? "§cAucun" :
                     (profile.getCamp() == null ? "§a" : profile.getCamp().getColor()) + profile.getRole().getName());
-            lore.add("§8▎ §fKills : §4" + profile.getKills());
-            lore.add("§8▎ §fAssists : §c" + profile.getAssists());
+
             lore.add(" ");
-            lore.add("§8▎ §fRôle : " + roleFormat);
-            lore.add("§8▎ §fCamp : " + (profile.getCamp() == null ? "§cAucun" : profile.getCamp().getColor() + profile.getCamp().getName()));
+            lore.add("§8┃ §7Statistiques :");
+            lore.add(" §8» §7Kills : §4" + profile.getKills());
+            lore.add(" §8» §7Assists : §c" + profile.getAssists());
+            lore.add(" §8» §7Or miné : §e" + profile.getMinedGold());
+            lore.add(" §8» §7Diamants miné : §b" + profile.getMinedDiamonds());
             lore.add(" ");
+            lore.add("§8┃ §7Rôle :");
+            lore.add(" §8» §7Rôle : " + roleFormat);
+            lore.add(" §8» §7Camp : " + (profile.getCamp() == null ? "§cAucun" : profile.getCamp().getColor() + profile.getCamp().getName()));
             GameAPI.getModuleHandler().getCurrentModule().getAdditionalSpectatorInformation(profile).forEach((key, value) -> {
-                lore.add("§8▎ §f" + key + " : §e" + value);
+                lore.add(" §8» §7" + key + " : §e" + value);
             });
             lore.add(" ");
             if (profile.isAlive()) {
                 if (profile.getPlayer() == null) {
                     lore.add("§4§l» §cCe joueur est hors-ligne");
                 } else {
-                    lore.add("§6§l» §eCliquez-ici pour vous téléporter");
+                    lore.add("§6§l» §eClic-droit :§f Se téléporter");
+                    lore.add("§6§l» §eClic-gauche :§f Ouvrir l'inventaire");
                 }
             } else {
                 lore.add("§4§l» §cCe joueur est mort");
@@ -148,9 +203,14 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
             if (!profile.isAlive() || profile.getPlayer() == null) {
                 return;
             }
+            Player playerProfile = profile.getPlayer();
 
-            player.closeInventory();
-            player.teleport(profile.getPlayer());
+            if (clickType.isRightClick()) {
+                player.closeInventory();
+                player.teleport(playerProfile);
+            } else if (clickType.isLeftClick()) {
+                BukkitAPI.getMenuHandler().openMenu(player, new ViewInventoryMenu(playerProfile));
+            }
         }
     }
 }

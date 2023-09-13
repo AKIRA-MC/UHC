@@ -121,6 +121,12 @@ public abstract class Module {
     }
 
     /**
+     * Méthode appelée à la fin de la partie
+     */
+    public void onEnd(long gameDuration) {
+    }
+
+    /**
      * Méthode appelée lors d'un nouvel épisode
      *
      * @param episode l'épisode actuel

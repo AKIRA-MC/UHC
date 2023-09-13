@@ -175,7 +175,7 @@ public class HostCommand {
         }
 
         gameEngine.getGameHandler().getCoHosts().add(target.getUniqueId());
-        sender.sendMessage(CC.prefix("§fVous avez ajouté §a" + target.getName() + " §fde la liste des hôtes."));
+        sender.sendMessage(CC.prefix("§fVous avez ajouté §a" + target.getName() + " §fà la liste des hôtes."));
         if (gameEngine.getGameHandler().getGameState() == GameState.WAITING) {
             gameEngine.getProfileHandler().getProfile(target).refreshHotbar();
         }

@@ -1,0 +1,45 @@
+package fr.akiramc.uhc.item.list.spectator;
+
+import fr.akiramc.bukkit.util.chat.CC;
+import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.item.Item;
+import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Objects;
+
+
+public class RandomTeleportationItem extends Item {
+    private final ItemStack itemStack = format(Material.WATCH, "Joueur Random", ChatColor.LIGHT_PURPLE, false);
+
+    public RandomTeleportationItem() {
+        super(1, false, null, true);
+    }
+
+    @Override
+    public void clicked(Player player) {
+        List<Player> validPlayers = new ArrayList<>(GameAPI.getGameHandler().getPlayers().stream()
+                .filter(uuid -> !uuid.equals(player.getUniqueId()))
+                .map(Bukkit::getPlayer)
+                .filter(Objects::nonNull)
+                .toList());
+        if (validPlayers.isEmpty()) {
+            player.sendMessage(CC.prefix("Il n'y a aucun joueur en vie."));
+            return;
+        }
+
+        Collections.shuffle(validPlayers);
+        player.teleport(validPlayers.get(0));
+    }
+
+    @Override
+    public ItemStack getItemStack() {
+        return itemStack;
+    }
+}

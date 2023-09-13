@@ -159,6 +159,8 @@ public interface GameHandler {
      */
     void setChat(boolean chat);
 
+    long getStartTime();
+
     World getLobbyWorld();
 
     Location getLobbyLocation();

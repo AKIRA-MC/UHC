@@ -50,6 +50,8 @@ public class EngineGameHandler implements GameHandler {
     private StartTask startExecutorRunnable = null;
     private GameState gameState = GameState.WAITING;
 
+    private long startTime = -1L;
+
     public EngineGameHandler(GameEngine plugin) {
         this.plugin = plugin;
 

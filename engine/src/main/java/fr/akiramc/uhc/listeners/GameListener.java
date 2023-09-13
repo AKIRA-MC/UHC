@@ -9,7 +9,7 @@ import fr.akiramc.uhc.events.game.list.player.list.GameLeavePlayerEvent;
 import fr.akiramc.uhc.events.game.list.player.list.GameSpectatorJoinPlayerEvent;
 import fr.akiramc.uhc.events.other.PlayerDamageByPlayerEvent;
 import fr.akiramc.uhc.events.other.PlayerShootEvent;
-import fr.akiramc.uhc.game.GameHandler;
+import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.config.list.ConfigurationEnchantments;
 import fr.akiramc.uhc.game.config.list.ConfigurationLimits;
 import fr.akiramc.uhc.game.config.list.ConfigurationRules;
@@ -57,7 +57,7 @@ import java.util.UUID;
 public class GameListener implements Listener {
     private static final List<UUID> HIT_COOLDOWN = Lists.newArrayList();
     private final SecureRandom RANDOM = new SecureRandom();
-    private final GameHandler gameHandler;
+    private final EngineGameHandler gameHandler;
 
     @EventHandler
     public void onHitCooldownDamage(EntityDamageEvent event) {
@@ -156,14 +156,19 @@ public class GameListener implements Listener {
     @EventHandler
     public void onDeath(PlayerDeathEvent event) {
         Player player = event.getEntity();
-        GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+        EngineGameProfile profile = gameHandler.getPlugin().getProfileHandler().getProfile(player);
         Module module = GameAPI.getModuleHandler().getCurrentModule();
 
         event.setDeathMessage(null);
         event.setKeepInventory(true);
 
         if (player.getKiller() != null) {
-            GameAPI.getProfileHandler().getProfile(player.getKiller()).setKills(GameAPI.getProfileHandler().getProfile(player.getKiller()).getKills() + 1);
+            EngineGameProfile killerProfile = gameHandler.getPlugin().getProfileHandler().getProfile(player.getKiller());
+
+            killerProfile.setKills(killerProfile.getKills() + 1);
+            killerProfile.getKilledPlayers().add(player.getName());
+
+            profile.setKilledBy(player.getKiller().getName());
         }
 
         for (GameProfile targetProfile : GameAPI.getProfileHandler().getProfiles()) {

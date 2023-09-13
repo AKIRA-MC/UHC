@@ -20,6 +20,8 @@ import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 
 import java.util.ArrayList;
+import java.util.UUID;
+import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
 public class GameServerUpdater implements ServerUpdater {
@@ -58,7 +60,8 @@ public class GameServerUpdater implements ServerUpdater {
                 gameState == GameState.WAITING ? gameConfiguration.getBorder().getInitialBorder() : (int) worldHandler.getGameWorld().getWorldBorder().getSize() / 2,
                 gameHandler.getGameConfiguration().isWhitelist(),
                 new ArrayList<>(gameHandler.getWhitelistedPlayers()),
-                gameHandler.getGameConfiguration().getEnabledScenarios().stream().map(Scenario::getName).toList()
+                gameHandler.getGameConfiguration().getEnabledScenarios().stream().map(Scenario::getName).toList(),
+                new ArrayList<>(gameHandler.getPlayers())
         );
     }
 

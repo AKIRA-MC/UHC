@@ -4,7 +4,10 @@ import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.item.list.lobby.ConfigurationItem;
 import fr.akiramc.uhc.item.list.lobby.ReturnToLobbyItem;
 import fr.akiramc.uhc.item.list.lobby.ScenarioItem;
+import fr.akiramc.uhc.item.list.spectator.RandomTeleportationItem;
 import fr.akiramc.uhc.item.list.spectator.SpectatorNavigationItem;
+import fr.akiramc.uhc.item.list.spectator.SpectatorReturnToLobbyItem;
+import fr.akiramc.uhc.item.list.spectator.TeleportToCenterItem;
 import lombok.Getter;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -32,7 +35,10 @@ public class EngineItemHandler implements ItemHandler {
         this.items.add(new ReturnToLobbyItem());
 
         // spectator
+        this.items.add(new RandomTeleportationItem());
         this.items.add(new SpectatorNavigationItem());
+        this.items.add(new SpectatorReturnToLobbyItem());
+        this.items.add(new TeleportToCenterItem());
     }
 
     @Override

@@ -109,5 +109,7 @@ public class EngineStartHandler implements StartHandler {
         Bukkit.broadcastMessage("§8§m+------------------------------------------------+");
 
         Bukkit.broadcastMessage(CC.prefix("§fLa partie §acommence§f. Bonne chance à tous !"));
+
+        gameHandler.setStartTime(System.currentTimeMillis());
     }
 }

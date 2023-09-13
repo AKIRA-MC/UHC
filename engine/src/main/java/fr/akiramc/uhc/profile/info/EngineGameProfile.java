@@ -3,6 +3,8 @@ package fr.akiramc.uhc.profile.info;
 import com.google.common.collect.Sets;
 import com.mojang.authlib.properties.Property;
 import fr.akiramc.bukkit.util.nms.access.NMS;
+import fr.akiramc.shared.statistics.StatisticData;
+import fr.akiramc.shared.statistics.defaults.RoleStatisticData;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.games.DuelRequest;
@@ -39,17 +41,22 @@ public class EngineGameProfile implements GameProfile {
     private final Set<UUID> recentlyDamagedPlayers = Sets.newConcurrentHashSet();
     private final UUID uniqueId;
     private final List<DuelRequest> duelRequests = new ArrayList<>();
-    private HashMap<EntityDamageEvent.DamageCause, Integer> invulnerability = new HashMap<>();
+    private final HashMap<EntityDamageEvent.DamageCause, Integer> invulnerability = new HashMap<>();
     private boolean cantHit = false;
     private boolean powerDisabled = false;
     private String name;
     private int points = 0;
     private int remainingTime = 10 * 60;
+
     private int kills = 0;
     private int assists = 0;
     private int minedDiamonds = 0;
     private int minedGold = 0;
     private int minedIron = 0;
+
+    private final List<String> killedPlayers = new ArrayList<>();
+    private String killedBy = null;
+
     private ItemStack[] deathInventory = null;
     private ItemStack[] deathArmor = null;
     private Location deathLocation = null;
@@ -453,6 +460,49 @@ public class EngineGameProfile implements GameProfile {
     @Override
     public String getArrowAndDistanceToLocation(Location location) {
         return this.getArrowAndDistanceToLocation(location, true, true);
+    }
+
+    @Override
+    public void incrementRoleStatistics(RoleStatisticData data) {
+        this.incrementDefaultStatistics(data);
+
+        if (this.role != null) {
+            data.addRole(new RoleStatisticData.RoleInfo(this.camp.getColor() + this.camp.getName(), this.role.getName()));
+         }
+    }
+
+    @Override
+    public void incrementDefaultStatistics(StatisticData data) {
+        if (!this.isAlive()) {
+            data.setDeaths(data.getDeaths() + 1);
+            data.setKillStreak(0);
+        } else {
+            data.setWins(data.getWins() + 1);
+            data.setKillStreak(data.getKillStreak() + this.getKills());
+        }
+
+        if (this.kills > data.getHighestKills()) {
+            data.setHighestKills(this.kills);
+        }
+
+        long timeMatch = System.currentTimeMillis() - GameAPI.getGameHandler().getStartTime();
+        if (data.getLongestMatch() == -1L || timeMatch > data.getLongestMatch()) {
+            data.setLongestMatch(timeMatch);
+        }
+
+        // shortest match
+        if (data.getFastestMatch() == -1L || timeMatch < data.getFastestMatch()) {
+            data.setFastestMatch(timeMatch);
+        }
+
+        data.setPlayTime(data.getPlayTime() + timeMatch);
+        data.setMatches(data.getMatches() + 1);
+
+        if (this.killedBy != null) {
+            data.addPlayerDeath(this.killedBy);
+        }
+
+        this.killedPlayers.forEach(data::addPlayerKill);
     }
 
     @Override

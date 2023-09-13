@@ -1,5 +1,6 @@
 package fr.akiramc.uhc.game.win;
 
+import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.game.GameHandler;
@@ -37,7 +38,7 @@ public class EngineWinHandler implements WinHandler {
 
     @Override
     public void attemptWin() {
-        if (isWon()) return;
+        if (won) return;
 
         // define all the numbers in the camp
         HashMap<Camp, Integer> camps = new HashMap<>();
@@ -72,9 +73,9 @@ public class EngineWinHandler implements WinHandler {
                 .filter(profile -> profile.getRole() != null && profile.getCamp() != null)
                 .collect(Collectors.toList());
 
-        Map<Camp, String> campHoverText = new HashMap<>();
+        Map<Camp, String> campText = new HashMap<>();
         for (Camp camp : GameAPI.getModuleHandler().getCurrentModule().getCamps()) {
-            campHoverText.put(camp, "");
+            campText.put(camp, "\n §7• " + camp.getColor() + ChatColor.BOLD + camp.getName() + " §7:");
         }
 
         for (GameProfile profile : validProfiles) {
@@ -82,25 +83,26 @@ public class EngineWinHandler implements WinHandler {
                 continue;
             }
 
-            String text = campHoverText.get(profile.getCamp());
-            text += "\n" + " §8» " + profile.getCamp().getDarkColor() + (profile.isAlive() ? "" : "§m") + profile.getName() + "§r §8[§c" + profile.getKills() + "§8] §8: " + profile.getCamp().getColor() + profile.getRole().getName();
+            String text = campText.get(profile.getCamp());
+            text += "\n" + "  §8» " + profile.getCamp().getDarkColor() + (profile.isAlive() ? "" : "§m") + profile.getName() + "§r §8[§c" + profile.getKills() + "§8] §8: " + profile.getCamp().getColor() + profile.getRole().getName();
 
-            campHoverText.put(profile.getCamp(), text);
+            campText.put(profile.getCamp(), text);
         }
 
-        Bukkit.broadcastMessage(" §8§m+----------------------------------------+");
+        Bukkit.broadcastMessage("§8§m+----------------------------------------+");
         Bukkit.broadcastMessage(" ");
-        Bukkit.broadcastMessage(" §6§l┃§e §fVictoire des " + winners.getColor() + ChatColor.BOLD + winners.getName());
-        Bukkit.broadcastMessage(" ");
-        campHoverText.forEach((camp, text) -> {
-            if (text.isEmpty()) {
-                return;
+        Bukkit.broadcastMessage(CC.prefix("§fVictoire des " + winners.getColor() + ChatColor.BOLD + winners.getName()));
+
+        for (Camp camp : GameAPI.getModuleHandler().getCurrentModule().getCamps()) {
+            if (campText.get(camp).isEmpty()) {
+                continue;
             }
 
-            Bukkit.broadcastMessage(text);
-        });
+            Bukkit.broadcastMessage(campText.get(camp));
+        }
+
         Bukkit.broadcastMessage(" ");
-        Bukkit.broadcastMessage(" §8§m+----------------------------------------+");
+        Bukkit.broadcastMessage("§8§m+----------------------------------------+");
 
         for (Player player : Bukkit.getOnlinePlayers()) {
             spawnFireworks(player.getLocation(), 5);
@@ -108,6 +110,8 @@ public class EngineWinHandler implements WinHandler {
             Title.sendTitle(player, 10, 100, 10, "§6§lFIN DE PARTIE", "§fVictoire du camp des " + winners.getColor() + winners.getName() +
                     " §8(§a" + gameHandler.getPlayers().size() + "§8/§a" + validProfiles.size() + "§8)");
         }
+
+        GameAPI.getModuleHandler().getCurrentModule().onEnd(System.currentTimeMillis() - gameHandler.getStartTime());
     }
 
     @Override

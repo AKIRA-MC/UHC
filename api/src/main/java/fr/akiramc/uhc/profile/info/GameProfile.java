@@ -1,6 +1,8 @@
 package fr.akiramc.uhc.profile.info;
 
 import com.mojang.authlib.properties.Property;
+import fr.akiramc.shared.statistics.StatisticData;
+import fr.akiramc.shared.statistics.defaults.RoleStatisticData;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.death.GameProfileDeathProcess;
@@ -437,6 +439,10 @@ public interface GameProfile {
     void removeMaxHealth(float health);
 
     void addMaxHealth(float health);
+
+    void incrementRoleStatistics(RoleStatisticData data);
+
+    void incrementDefaultStatistics(StatisticData data);
 
     <T> T getData();
 

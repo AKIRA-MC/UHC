@@ -40,7 +40,7 @@ public class LoadPlayersTask extends BukkitRunnable {
         double n = 6.283185307179586 - 6.283185307179586 / initialSize * this.done;
         double x = radius * Math.cos(n);
         double z = radius * Math.sin(n);
-        Location location = new Location(GameAPI.getWorldHandler().getGameWorld(), x, 200, z);
+        Location location = new Location(GameAPI.getWorldHandler().getGameWorld(), x, 175, z);
 
         EngineGameProfileTeleportPlate plate = new EngineGameProfileTeleportPlate(location);
         profile.setPlate(plate);
