@@ -20,7 +20,7 @@ public class TeleportToCenterItem extends Item {
     private final ItemStack itemStack = format(Material.NETHER_STAR, "Centre", ChatColor.LIGHT_PURPLE, false);
 
     public TeleportToCenterItem() {
-        super(4, false, null, true);
+        super(4, false, null, true, false);
     }
 
     @Override

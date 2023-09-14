@@ -12,6 +12,7 @@ import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -64,14 +65,28 @@ public class WaitingListener implements Listener {
             player.sendMessage("§8§m+----------------------------------------+");
         }
 
-        GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+        GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(player);
 
-        gameHandler.getPlayers().add(event.getPlayer().getUniqueId());
-        Title.sendActionBar(CC.prefix("§a" + player.getName() + " §fa rejoint la partie §8(§a" + GameAPI.getGameHandler().getPlayers().size() + "§8/§a"
-                + GameAPI.getGameHandler().getGameConfiguration().getSlots() + "§8)"));
+        Profile profile = API.getProfileHandler().getProfile(player.getUniqueId());
 
-        profile.teleportToLobby();
-        profile.refreshHotbar();
+        if(profile.isStaff()){
+            gameHandler.getWaitingSpectators().add(player.getUniqueId());
+            gameProfile.refreshHotbar(true, GameMode.SPECTATOR);
+            Bukkit.getOnlinePlayers().forEach(online -> online.hidePlayer(player));
+        } else {
+            gameHandler.getPlayers().add(event.getPlayer().getUniqueId());
+            Title.sendActionBar(CC.prefix("§a" + player.getName() + " §fa rejoint la partie §8(§a" + GameAPI.getGameHandler().getPlayers().size() + "§8/§a"
+                    + GameAPI.getGameHandler().getGameConfiguration().getSlots() + "§8)"));
+
+            gameProfile.refreshHotbar();
+        }
+        for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
+            if(gameHandler.getWaitingSpectators().contains(onlinePlayer.getUniqueId())){
+                player.hidePlayer(onlinePlayer);
+            }
+        }
+
+        gameProfile.teleportToLobby();
     }
 
     @EventHandler

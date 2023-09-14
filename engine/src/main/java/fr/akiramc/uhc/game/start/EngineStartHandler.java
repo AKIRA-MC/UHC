@@ -1,6 +1,8 @@
 package fr.akiramc.uhc.game.start;
 
 import fr.akiramc.bukkit.util.chat.CC;
+import fr.akiramc.shared.API;
+import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.actionbar.ActionBarTask;
 import fr.akiramc.uhc.events.game.list.GameStartEvent;
@@ -36,12 +38,13 @@ public class EngineStartHandler implements StartHandler {
 
         Bukkit.getOnlinePlayers().forEach(player -> GameAPI.getProfileHandler().getProfile(player).clearInventory());
         for (UUID waitingSpectator : gameHandler.getWaitingSpectators()) {
-            GameProfile profile = GameAPI.getProfileHandler().getProfile(waitingSpectator);
-            if (profile.getPlayer() == null) {
+            GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(waitingSpectator);
+            if (gameProfile.getPlayer() == null) {
                 continue;
             }
 
-            profile.setSpectator();
+            Profile profile = API.getProfileHandler().getProfile(gameProfile.getUniqueId());
+            gameProfile.setSpectator(profile.isStaff());
         }
         gameHandler.getWaitingSpectators().clear();
 

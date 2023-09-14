@@ -8,6 +8,7 @@ import fr.akiramc.uhc.item.list.spectator.RandomTeleportationItem;
 import fr.akiramc.uhc.item.list.spectator.SpectatorNavigationItem;
 import fr.akiramc.uhc.item.list.spectator.SpectatorReturnToLobbyItem;
 import fr.akiramc.uhc.item.list.spectator.TeleportToCenterItem;
+import fr.akiramc.uhc.item.list.staff.DiamondCheckerItem;
 import lombok.Getter;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -39,6 +40,9 @@ public class EngineItemHandler implements ItemHandler {
         this.items.add(new SpectatorNavigationItem());
         this.items.add(new SpectatorReturnToLobbyItem());
         this.items.add(new TeleportToCenterItem());
+
+        // staff
+        this.items.add(new DiamondCheckerItem());
     }
 
     @Override

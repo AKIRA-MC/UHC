@@ -10,7 +10,7 @@ public class SpectatorReturnToLobbyItem extends Item {
     private final ItemStack itemStack = format(Material.BED, "Retour au Hub", ChatColor.RED, true);
 
     public SpectatorReturnToLobbyItem() {
-        super(8, false, null, true);
+        super(8, false, null, true, false);
     }
 
     @Override

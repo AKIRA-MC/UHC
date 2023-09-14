@@ -19,7 +19,7 @@ public class RandomTeleportationItem extends Item {
     private final ItemStack itemStack = format(Material.WATCH, "Joueur Random", ChatColor.LIGHT_PURPLE, false);
 
     public RandomTeleportationItem() {
-        super(1, false, null, true);
+        super(1, false, null, true, false);
     }
 
     @Override

@@ -10,7 +10,7 @@ public class SpectatorNavigationItem extends Item {
     private final ItemStack itemStack = format(Material.COMPASS, "Spectateur", ChatColor.GREEN, false);
 
     public SpectatorNavigationItem() {
-        super(0, false, "spec viewplayers", true);
+        super(0, false, "spec viewplayers", true, false);
     }
 
     @Override

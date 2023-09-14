@@ -7,6 +7,7 @@ import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.death.GameProfileDeathProcess;
 import fr.akiramc.uhc.profile.info.plate.GameProfileTeleportPlate;
+import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageEvent;
@@ -223,10 +224,14 @@ public interface GameProfile {
      */
     void refreshHotbar();
 
+    void refreshHotbar(boolean staff, GameMode gameMode);
+
     /**
      * Permet de définir le joueur en tant que spectateur.
      */
     void setSpectator();
+
+    void setSpectator(boolean staff);
 
     /**
      * Permet de récupérer le joueur bukkit.

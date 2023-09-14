@@ -12,6 +12,7 @@ public abstract class Item {
     private final boolean onlyHost;
     private final String command;
     private final boolean spectator;
+    private final boolean staff;
 
     /**
      * @param slot      la position de l'item
@@ -19,11 +20,12 @@ public abstract class Item {
      * @param command   la commande à exécuter
      * @param spectator si l'item est pour les spectateurs
      */
-    public Item(int slot, boolean onlyHost, String command, boolean spectator) {
+    public Item(int slot, boolean onlyHost, String command, boolean spectator, boolean staff) {
         this.slot = slot;
         this.onlyHost = onlyHost;
         this.command = command;
         this.spectator = spectator;
+        this.staff = staff;
     }
 
     /**
@@ -62,6 +64,10 @@ public abstract class Item {
 
     public boolean isSpectator() {
         return spectator;
+    }
+
+    public boolean isStaff() {
+        return staff;
     }
 
     public void clicked(Player player) {

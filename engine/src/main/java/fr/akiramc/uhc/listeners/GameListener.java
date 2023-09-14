@@ -2,6 +2,8 @@ package fr.akiramc.uhc.listeners;
 
 import com.google.common.collect.Lists;
 import fr.akiramc.bukkit.util.chat.CC;
+import fr.akiramc.shared.API;
+import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.events.game.list.player.list.GameJoinPlayerEvent;
@@ -223,22 +225,24 @@ public class GameListener implements Listener {
         }
 
         Player player = event.getPlayer();
-        GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+        GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(player);
 
         for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
             if (!gameHandler.getPlayers().contains(onlinePlayer.getUniqueId())) {
                 player.hidePlayer(onlinePlayer);
             }
 
-            if (!profile.isAlive()) {
+            if (!gameProfile.isAlive()) {
                 onlinePlayer.hidePlayer(player);
             }
         }
 
         if (!gameHandler.getPlayers().contains(player.getUniqueId())) {
-            profile.setSpectator();
 
-            GameSpectatorJoinPlayerEvent gameSpectatorJoinEvent = new GameSpectatorJoinPlayerEvent(player, profile);
+            Profile profile = API.getProfileHandler().getProfile(player.getUniqueId());
+            gameProfile.setSpectator(profile.isStaff());
+
+            GameSpectatorJoinPlayerEvent gameSpectatorJoinEvent = new GameSpectatorJoinPlayerEvent(player, gameProfile);
             Bukkit.getPluginManager().callEvent(gameSpectatorJoinEvent);
 
             if (gameSpectatorJoinEvent.getResult() != GameSpectatorJoinPlayerEvent.Result.ALLOW) {
@@ -248,11 +252,11 @@ public class GameListener implements Listener {
         }
 
         Bukkit.broadcastMessage(CC.prefix("§a" + player.getName() + " §fs'est reconnecté."));
-        profile.setDeathLocation(null);
-        profile.setDeathArmor(null);
-        profile.setDeathInventory(null);
+        gameProfile.setDeathLocation(null);
+        gameProfile.setDeathArmor(null);
+        gameProfile.setDeathInventory(null);
 
-        GameJoinPlayerEvent gameJoinPlayerEvent = new GameJoinPlayerEvent(player, profile);
+        GameJoinPlayerEvent gameJoinPlayerEvent = new GameJoinPlayerEvent(player, gameProfile);
         Bukkit.getPluginManager().callEvent(gameJoinPlayerEvent);
     }
 
@@ -312,6 +316,12 @@ public class GameListener implements Listener {
                 }
             }
             case DIAMOND_ORE -> {
+
+                if(block.hasMetadata("fake_ore")) {
+                    block.setType(Material.AIR);
+                    return;
+                }
+
                 if (limits.getDiamondLimit() <= 0) {
                     return;
                 }
@@ -328,14 +338,13 @@ public class GameListener implements Listener {
                 player.sendMessage(CC.prefix("§fVous venez de miner un §ediamant§f. §8(§a" + profile.getMinedDiamonds() + "§8/§a" + limits.getDiamondLimit() + "§8)"));
             }
             case GOLD_ORE -> {
-                if (limits.getGoldLimit() <= 0) {
-                    return;
-                }
-                if (profile.getMinedGold() >= limits.getGoldLimit()) {
-                    event.setCancelled(true);
-                    block.setType(Material.AIR);
-                    player.giveExp(2 * 4);
-                    break;
+                if (limits.getGoldLimit() > 0) {
+                    if (profile.getMinedGold() >= limits.getGoldLimit()) {
+                        event.setCancelled(true);
+                        block.setType(Material.AIR);
+                        player.giveExp(2 * 4);
+                        break;
+                    }
                 }
                 profile.setMinedGold(profile.getMinedGold() + 1);
             }

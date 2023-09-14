@@ -108,6 +108,10 @@ public class EngineGameProfile implements GameProfile {
     }
 
     public void refreshHotbar() {
+        this.refreshHotbar(false, GameMode.ADVENTURE);
+    }
+
+    public void refreshHotbar(boolean staff, GameMode gameMode) {
         Player player = getPlayer();
 
         if (player == null) return;
@@ -117,9 +121,10 @@ public class EngineGameProfile implements GameProfile {
         }
 
         this.clearInventory();
-        player.setGameMode(GameMode.ADVENTURE);
+        player.setGameMode(gameMode);
         GameEngine.getInstance().getItemHandler().getItems().forEach(lobbyItem -> {
             if (lobbyItem.isOnlyHost() && !this.hasHostAccess()) return;
+            if (lobbyItem.isStaff() && !staff) return;
             if (lobbyItem.isSpectator()) return;
 
             player.getInventory().setItem(lobbyItem.getSlot(), lobbyItem.getItemStack());
@@ -128,6 +133,11 @@ public class EngineGameProfile implements GameProfile {
 
     @Override
     public void setSpectator() {
+        setSpectator(false);
+    }
+
+    @Override
+    public void setSpectator(boolean staff) {
         Player player = getPlayer();
 
         if (player == null) return;
@@ -140,9 +150,8 @@ public class EngineGameProfile implements GameProfile {
 
         Bukkit.getOnlinePlayers().forEach(player1 -> player1.hidePlayer(player));
         for (Item item : GameAPI.getItemHandler().getItems()) {
-            if (item.isSpectator()) {
-                player.getInventory().setItem(item.getSlot(), item.getItemStack());
-            }
+            if ((item.isStaff() && !staff) && !item.isSpectator()) continue;
+            player.getInventory().setItem(item.getSlot(), item.getItemStack());
         }
 
         player.teleport(new Location(GameAPI.getWorldHandler().getGameWorld(), 0, 100, 0));
@@ -474,7 +483,7 @@ public class EngineGameProfile implements GameProfile {
 
         if (this.role != null) {
             data.addRole(new RoleStatisticData.RoleInfo(this.camp.getColor() + this.camp.getName(), this.role.getName()));
-         }
+        }
     }
 
     @Override
