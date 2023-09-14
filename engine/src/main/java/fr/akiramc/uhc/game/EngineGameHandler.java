@@ -1,6 +1,8 @@
 package fr.akiramc.uhc.game;
 
 import com.google.common.collect.Sets;
+import fr.akiramc.bukkit.protocol.HostAnnouncePacket;
+import fr.akiramc.shared.API;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.config.EngineGameConfiguration;
@@ -22,6 +24,7 @@ import lombok.Setter;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
 
 import java.util.Set;
@@ -31,24 +34,34 @@ import java.util.UUID;
 @Getter
 public class EngineGameHandler implements GameHandler {
     private final GameEngine plugin;
+
     private final EngineScenarioHandler scenarioHandler = new EngineScenarioHandler(this);
     private final EngineStartHandler startHandler = new EngineStartHandler(this);
     private final EngineEpisodeHandler episodeHandler = new EngineEpisodeHandler(this);
     private final EngineCycleHandler cycleHandler = new EngineCycleHandler(this);
     private final EngineWinHandler winHandler = new EngineWinHandler(this);
+
+    private EngineGameConfiguration gameConfiguration = new EngineGameConfiguration(this);
+
     private final Set<UUID> whitelistSetup = Sets.newConcurrentHashSet();
     private final Set<String> whitelistedPlayers = Sets.newConcurrentHashSet();
+
     private final Set<UUID> coHosts = Sets.newConcurrentHashSet();
     private final Set<UUID> players = Sets.newConcurrentHashSet();
     private final Set<UUID> waitingSpectators = Sets.newConcurrentHashSet();
+
     private final World lobbyWorld;
     private final Location lobbyLocation;
-    private EngineGameConfiguration gameConfiguration = new EngineGameConfiguration(this);
+
+
     private int duration = 0;
     private UUID host = null;
     private boolean chat = true;
+
     private StartTask startExecutorRunnable = null;
     private GameState gameState = GameState.WAITING;
+
+    private int announceCooldown = 0;
 
     private long startTime = -1L;
 
@@ -97,5 +110,11 @@ public class EngineGameHandler implements GameHandler {
         }
 
         return GameAPI.getProfileHandler().getProfile(this.host);
+    }
+
+    public void announceHost() {
+        String serverId = API.getServerHandler().getServerId(Bukkit.getPort());
+        this.announceCooldown = 120;
+        API.getProtocolHandler().sendPacket(new HostAnnouncePacket(serverId));
     }
 }

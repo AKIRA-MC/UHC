@@ -30,7 +30,7 @@ public class OreLimitMenu extends GlassMenu {
                         "§fPermet de définir la §alimite§f des",
                         "§fdiamants.",
                         "",
-                        "§8▎ §fLimite : §a" + GameAPI.getGameHandler().getGameConfiguration().getLimits().getDiamondLimit(),
+                        "§8┃ §fLimite : §a" + GameAPI.getGameHandler().getGameConfiguration().getLimits().getDiamondLimit(),
                         "",
                         CC.CLICK_ME
                 );
@@ -41,7 +41,7 @@ public class OreLimitMenu extends GlassMenu {
                 .setName("§e§lOr").setLore(
                         "§fPermet de définir la §alimite§f d'Or.",
                         "",
-                        "§8▎ §fLimite : §a" + GameAPI.getGameHandler().getGameConfiguration().getLimits().getGoldLimit(),
+                        "§8┃ §fLimite : §a" + GameAPI.getGameHandler().getGameConfiguration().getLimits().getGoldLimit(),
                         "",
                         CC.CLICK_ME
                 );
@@ -53,7 +53,7 @@ public class OreLimitMenu extends GlassMenu {
                         "§fPermet de définir la §alimite§f de",
                         "§ffer.",
                         "",
-                        "§8▎ §fLimite : §a" + GameAPI.getGameHandler().getGameConfiguration().getLimits().getIronLimit(),
+                        "§8┃ §fLimite : §a" + GameAPI.getGameHandler().getGameConfiguration().getLimits().getIronLimit(),
                         "",
                         CC.CLICK_ME
                 );

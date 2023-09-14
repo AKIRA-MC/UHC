@@ -12,6 +12,7 @@ import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
 import org.bukkit.SkullType;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
@@ -47,9 +48,9 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
                 ));
                 for (Camp camp : GameAPI.getModuleHandler().getCurrentModule().getCamps()) {
                     if (camp.equals(onlyCamp)) {
-                        lore.add("§8▎ " + camp.getColor() + camp.getName());
+                        lore.add("§8┃ " + camp.getColor() + camp.getName());
                     } else {
-                        lore.add("§8▎ §7" + camp.getName());
+                        lore.add("§8┃ §7" + camp.getName());
                     }
                 }
                 lore.add(" ");
@@ -63,16 +64,19 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
                 List<Camp> possibleCamps = new ArrayList<>(GameAPI.getModuleHandler().getCurrentModule().getCamps());
 
                 if (onlyCamp == null) {
+                    player.playSound(player.getLocation(), Sound.WOOD_CLICK, 1f, 1f);
                     onlyCamp = possibleCamps.get(0);
                     return;
                 }
 
                 int index = possibleCamps.indexOf(onlyCamp) + 1;
                 if (index >= possibleCamps.size()) {
+                    player.playSound(player.getLocation(), Sound.WOOD_CLICK, 1f, 1f);
                     onlyCamp = null;
                     return;
                 }
 
+                player.playSound(player.getLocation(), Sound.WOOD_CLICK, 1f, 1f);
                 onlyCamp = possibleCamps.get(index);
             }
 
@@ -89,15 +93,15 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
                         "§fPermet de §achanger §fle filtrage du",
                         "§fmenu §espectateur§f.",
                         " ",
-                        "§8▎ §fUniquement les joueurs en vie",
-                        "§8▎ §fTous les joueurs depuis le début",
+                        "§8┃ §fUniquement les joueurs en vie",
+                        "§8┃ §fTous les joueurs depuis le début",
                         " ",
                         "§6§l» §eCliquez-ici pour changer"
                 ));
                 if (onlyAlivePlayers) {
-                    lore.set(3, "§8▎ §aUniquement les joueurs en vie");
+                    lore.set(3, "§8┃ §aUniquement les joueurs en vie");
                 } else {
-                    lore.set(4, "§8▎ §aTous les joueurs depuis le début");
+                    lore.set(4, "§8┃ §aTous les joueurs depuis le début");
                 }
 
                 return new ItemBuilder(Heads.VALIDATE.toItemStack()).setName("§a§lFiltrage").setLore(lore).toItemStack();
@@ -108,6 +112,7 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
                 GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
                 profile.setOnlyShowAlivePlayersSpectatorMenu(!onlyAlivePlayers);
 
+                player.playSound(player.getLocation(), Sound.WOOD_CLICK, 1f, 1f);
                 BukkitAPI.getMenuHandler().openMenu(player, new SpectatorViewPlayersCommand(!onlyAlivePlayers));
             }
         });

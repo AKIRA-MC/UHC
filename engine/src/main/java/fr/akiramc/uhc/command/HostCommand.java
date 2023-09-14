@@ -5,8 +5,10 @@ import fr.akiramc.bukkit.command.annotations.Command;
 import fr.akiramc.bukkit.command.annotations.MainCommand;
 import fr.akiramc.bukkit.command.annotations.Param;
 import fr.akiramc.bukkit.command.annotations.SubCommand;
+import fr.akiramc.bukkit.command.impl.StopCommand;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.API;
+import fr.akiramc.shared.server.ServerHandler;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.events.game.list.player.list.GameHostRevivePlayerEvent;
@@ -49,10 +51,20 @@ public class HostCommand {
             return;
         }
         
-        if (gameEngine.getGameHandler().getGameState() == GameState.PLAYING) {
+        if (gameEngine.getGameHandler().getGameState() == GameState.PLAYING && !gameEngine.getGameHandler().getWinHandler().isWon()) {
             player.sendMessage(CC.error("Vous ne pouvez pas arrêter la partie en cours."));
             return;
         }
+
+        Bukkit.getOnlinePlayers().forEach(target -> target.kickPlayer("§cArrêt du serveur..."));
+
+        StopCommand.sendDiscordMessage();
+
+        ServerHandler serverHandler = API.getServerHandler();
+        serverHandler.setStopped(true);
+        serverHandler.removeServer(Bukkit.getPort());
+
+        player.getServer().shutdown();
     }
     
     @SubCommand(names = "config", description = "Ouvrir le menu de configuration")
@@ -153,7 +165,7 @@ public class HostCommand {
             return;
         }
 
-        Bukkit.broadcastMessage("§f §f\n§f▎ §e§lHOTE " + player.getName() + " §8» §f" + message + "\n§f §f");
+        Bukkit.broadcastMessage("§f §f\n§f┃ §e§lHOTE " + player.getName() + " §8» §f" + message + "\n§f §f");
     }
 
     @SubCommand(names = "add", description = "Ajouter un hôte")

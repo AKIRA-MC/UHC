@@ -52,7 +52,7 @@ public class ViewScenariosMenu extends PaginatedMenu {
             lore.add(" ");
             lore.add("§8Description :");
             for (String s : enabledScenario.getDescription()) {
-                lore.add("§8▎ §f" + s);
+                lore.add("§8┃ §f" + s);
             }
             lore.add(" ");
             lore.add("§6§l» §fScénario " + (enabledScenario.isEnabledAfterPvP() ? "§aactivé" : "§cdésactivé") + " §faprès le PvP");

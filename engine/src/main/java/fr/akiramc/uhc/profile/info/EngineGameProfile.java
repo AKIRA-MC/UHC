@@ -335,6 +335,7 @@ public class EngineGameProfile implements GameProfile {
             player.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, Integer.MAX_VALUE, 255, false, false));
         }
 
+        Location actualLocation = player.getLocation().clone();
         this.stunTask = new BukkitRunnable() {
             private int timer = seconds * 20;
 
@@ -353,6 +354,11 @@ public class EngineGameProfile implements GameProfile {
                     stunTask = -1;
                     cancel();
                     return;
+                }
+
+                if (player.getWorld().equals(actualLocation.getWorld()) && player.getLocation().distance(actualLocation) > 0.5) {
+                    player.setFallDistance(0F);
+                    player.teleport(actualLocation);
                 }
 
                 player.setFoodLevel(1);

@@ -28,7 +28,7 @@ public class BorderConfigurationMenu extends GlassMenu {
                 "§fPermet de §aconfigurer §fla bordure",
                 "§finitiale.",
                 "",
-                "§8▎ §fBordure : §a" + "±" + GameAPI.getGameHandler().getGameConfiguration().getBorder().getInitialBorder(),
+                "§8┃ §fBordure : §a" + "±" + GameAPI.getGameHandler().getGameConfiguration().getBorder().getInitialBorder(),
                 "",
                 CC.CLICK_ME
         );
@@ -39,7 +39,7 @@ public class BorderConfigurationMenu extends GlassMenu {
                 "§fPermet de §aconfigurer §fla bordure",
                 "§ffinale.",
                 "",
-                "§8▎ §fBordure : §a" + "±" + GameAPI.getGameHandler().getGameConfiguration().getBorder().getFinalBorder(),
+                "§8┃ §fBordure : §a" + "±" + GameAPI.getGameHandler().getGameConfiguration().getBorder().getFinalBorder(),
                 "",
                 CC.CLICK_ME
         );
@@ -50,7 +50,7 @@ public class BorderConfigurationMenu extends GlassMenu {
                 "§fPermet de §aconfigurer §fla bordure",
                 "§ffinale.",
                 "",
-                "§8▎ §fBordure : §a" + GameAPI.getGameHandler().getGameConfiguration().getBorder().getBorderBlockPerSecond() + " b/s",
+                "§8┃ §fBordure : §a" + GameAPI.getGameHandler().getGameConfiguration().getBorder().getBorderBlockPerSecond() + " b/s",
                 "",
                 CC.CLICK_ME
         );

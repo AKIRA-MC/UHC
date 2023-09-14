@@ -36,7 +36,7 @@ public class ModuleMenu extends GlassMenu {
                 "§fPermet de §aconfigurer §fle timer de",
                 "§fl'annonce des §erôles§f.",
                 "",
-                "§8▎ §fRôles : §a" + TimeUtil.niceTime(GameAPI.getGameHandler().getGameConfiguration().getTimers().getRolesTimer()),
+                "§8┃ §fRôles : §a" + TimeUtil.niceTime(GameAPI.getGameHandler().getGameConfiguration().getTimers().getRolesTimer()),
                 "",
                 CC.CLICK_ME
         );
@@ -85,7 +85,7 @@ public class ModuleMenu extends GlassMenu {
                     "§fPermet de §adéfinir §fsi la composition",
                     "§fsera visible par tous.",
                     "",
-                    "§8▎ §fComposition: " + (GameAPI.getGameHandler().getGameConfiguration().isHiddenComposition() ? "§cCachée" : "§aVisible"),
+                    "§8┃ §fComposition: " + (GameAPI.getGameHandler().getGameConfiguration().isHiddenComposition() ? "§cCachée" : "§aVisible"),
                     "",
                     CC.CLICK_ME
             ).toItemStack();
@@ -116,9 +116,9 @@ public class ModuleMenu extends GlassMenu {
                     "§fPermet de configurer tous les §arôles§f",
                     "§fdu camp.",
                     "",
-                    "§8▎ §fNombre de rôles : §a" + count,
-                    "§8▎ §fRôles activés : §a" + enabledCount,
-                    "§8▎ §fTous les rôles : §a" + allCount,
+                    "§8┃ §fNombre de rôles : §a" + count,
+                    "§8┃ §fRôles activés : §a" + enabledCount,
+                    "§8┃ §fTous les rôles : §a" + allCount,
                     "",
                     CC.CLICK_ME
             ).toItemStack();
@@ -137,7 +137,7 @@ public class ModuleMenu extends GlassMenu {
                     "§fPermet de §aconfigurer §ftous les timers",
                     "§fdu §emodule§f.",
                     "",
-                    "§8▎ §fNombre de timers : §a" + GameAPI.getModuleHandler().getTimers().size(),
+                    "§8┃ §fNombre de timers : §a" + GameAPI.getModuleHandler().getTimers().size(),
                     "",
                     CC.CLICK_ME
             ).toItemStack();
@@ -156,7 +156,7 @@ public class ModuleMenu extends GlassMenu {
                     "§fPermet de §aconfigurer §ftous les events",
                     "§fdu §emodule§f.",
                     "",
-                    "§8▎ §fNombre d'events : §a" + GameAPI.getModuleHandler().getEvents().size(),
+                    "§8┃ §fNombre d'events : §a" + GameAPI.getModuleHandler().getEvents().size(),
                     "",
                     CC.CLICK_ME
             ).toItemStack();

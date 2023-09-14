@@ -63,7 +63,7 @@ public class EditRolesCamp extends PaginatedMenu {
                             "§fPermet d'§aajouter §fou de §cretirer§fun",
                             "§frôle pour la partie.",
                             "",
-                            "§8▎ §fNombre : §a" + count,
+                            "§8┃ §fNombre : §a" + count,
                             "",
                             "§6§l» §eClic gauche pour ajouter",
                             "§6§l» §eClic droit pour retirer"

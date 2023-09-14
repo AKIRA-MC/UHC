@@ -35,6 +35,7 @@ import fr.akiramc.uhc.saves.protocol.packet.SavedDeletePacket;
 import fr.akiramc.uhc.saves.protocol.packet.SavedUpdatePacket;
 import fr.akiramc.uhc.sidebar.GameSidebarHandler;
 import fr.akiramc.uhc.task.PlayersCheckTask;
+import fr.akiramc.uhc.task.SecondTask;
 import fr.akiramc.uhc.updater.GameServerUpdater;
 import fr.akiramc.uhc.world.EngineWorldHandler;
 import lombok.Getter;
@@ -71,6 +72,7 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
 
         // game global task
         new PlayersCheckTask(this);
+        new SecondTask(this);
 
         // listeners
         this.getServer().getPluginManager().registerEvents(new GlobalListener(this), this);

@@ -14,21 +14,20 @@ import fr.akiramc.shared.profile.modules.blacklist.ProfileBlacklist;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import lombok.RequiredArgsConstructor;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 @RequiredArgsConstructor
 @MainCommand(displayName = "Liste noire", names = {"blacklist"}, description = "Permet de gérer la liste noire", helpCommand = "help")
 public class BlacklistCommand {
-
     private final GameEngine gameEngine;
 
-    @SubCommand(names = "add", description = "Permet d'ajouter un joueur à la liste noire")
+    @SubCommand(names = "add", description = "Blacklist un joueur")
     public void add(Player sender, @Param(name = "joueur", shouldTabCompletePlayers = true) String target, @Param(name = "raison", wildcard = true) String reason) {
         if (!GameAPI.getProfileHandler().getProfile(sender).isMainHost()) {
             sender.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
             return;
         }
-
 
         ProfileHandler profileHandler = API.getProfileHandler();
         Profile targetProfile = profileHandler.loadProfile(target);
@@ -38,13 +37,20 @@ public class BlacklistCommand {
             return;
         }
 
-        Profile profile = profileHandler.getProfile(target);
+        Profile profile = profileHandler.getProfile(sender.getUniqueId());
         ProfileBlacklist blacklist = new ClientProfileBlacklist(targetProfile.getUniqueId(), reason, System.currentTimeMillis());
         profile.getBlacklists().addBlacklist(blacklist);
         profileHandler.saveProfile(profile);
+
+        Player targetPlayer = Bukkit.getPlayer(targetProfile.getUniqueId());
+        if (targetPlayer != null) {
+            targetPlayer.kickPlayer("Vous avez été blacklist de ce serveur.");
+        }
+
+        sender.sendMessage(CC.prefix("Vous avez ajouté §a" + targetProfile.getName() + " §fà votre liste noire."));
     }
 
-    @SubCommand(names = "remove", description = "Permet de retirer un joueur de la liste noire")
+    @SubCommand(names = "remove", description = "Un-blacklist un joueur")
     public void remove(Player sender, @Param(name = "joueur") String target) {
         if (!GameAPI.getProfileHandler().getProfile(sender).isMainHost()) {
             sender.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
@@ -59,7 +65,7 @@ public class BlacklistCommand {
             return;
         }
 
-        Profile profile = profileHandler.getProfile(target);
+        Profile profile = profileHandler.getProfile(sender.getUniqueId());
         ProfileBlacklist blacklist = profile.getBlacklists().getBlacklist(targetProfile.getUniqueId());
 
         if (blacklist == null) {
@@ -69,9 +75,11 @@ public class BlacklistCommand {
 
         profile.getBlacklists().deleteBlacklist(blacklist);
         profileHandler.saveProfile(profile);
+
+        sender.sendMessage(CC.prefix("Vous avez retiré §c" + targetProfile.getName() + " §fde votre liste noire."));
     }
 
-    @SubCommand(names = "list", description = "Permet de lister les joueurs dans la liste noire")
+    @SubCommand(names = "list", description = "Liste des blacklistés")
     public void list(Player sender) {
         if (!GameAPI.getProfileHandler().getProfile(sender).isMainHost()) {
             sender.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
