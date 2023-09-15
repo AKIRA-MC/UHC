@@ -158,14 +158,14 @@ public class GameListener implements Listener {
     @EventHandler
     public void onDeath(PlayerDeathEvent event) {
         Player player = event.getEntity();
-        EngineGameProfile profile = gameHandler.getPlugin().getProfileHandler().getProfile(player);
+        EngineGameProfile profile = gameHandler.getGameEngine().getProfileHandler().getProfile(player);
         Module module = GameAPI.getModuleHandler().getCurrentModule();
 
         event.setDeathMessage(null);
         event.setKeepInventory(true);
 
         if (player.getKiller() != null) {
-            EngineGameProfile killerProfile = gameHandler.getPlugin().getProfileHandler().getProfile(player.getKiller());
+            EngineGameProfile killerProfile = gameHandler.getGameEngine().getProfileHandler().getProfile(player.getKiller());
 
             killerProfile.setKills(killerProfile.getKills() + 1);
             killerProfile.getKilledPlayers().add(player.getName());
@@ -316,7 +316,6 @@ public class GameListener implements Listener {
                 }
             }
             case DIAMOND_ORE -> {
-
                 if(block.hasMetadata("fake_ore")) {
                     block.setType(Material.AIR);
                     return;

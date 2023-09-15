@@ -13,7 +13,7 @@ import org.bukkit.inventory.ItemStack;
 
 @RequiredArgsConstructor
 public class ItemListener implements Listener {
-    private final GameEngine plugin;
+    private final GameEngine gameEngine;
 
     @EventHandler
     public void onInteract(PlayerInteractEvent event) {
@@ -24,12 +24,12 @@ public class ItemListener implements Listener {
             return;
         }
 
-        if (plugin.getGameHandler().getGameState() == GameState.WAITING) {
-            plugin.getItemHandler().handleInteraction(item, player, false);
+        if (gameEngine.getGameHandler().getGameState() == GameState.WAITING) {
+            gameEngine.getItemHandler().handleInteraction(item, player, false);
         }
 
-        if (plugin.getGameHandler().getGameState() == GameState.PLAYING && !GameAPI.getProfileHandler().getProfile(player).isAlive()) {
-            plugin.getItemHandler().handleInteraction(item, player, true);
+        if (gameEngine.getGameHandler().getGameState() == GameState.PLAYING && !GameAPI.getProfileHandler().getProfile(player).isAlive()) {
+            gameEngine.getItemHandler().handleInteraction(item, player, true);
         }
     }
 
@@ -42,12 +42,12 @@ public class ItemListener implements Listener {
             return;
         }
 
-        if (plugin.getGameHandler().getGameState() == GameState.WAITING) {
-            plugin.getItemHandler().handleInteraction(item, player, false);
+        if (gameEngine.getGameHandler().getGameState() == GameState.WAITING) {
+            gameEngine.getItemHandler().handleInteraction(item, player, false);
         }
 
-        if (plugin.getGameHandler().getGameState() == GameState.PLAYING) {
-            plugin.getItemHandler().handleInteraction(item, player, true);
+        if (gameEngine.getGameHandler().getGameState() == GameState.PLAYING) {
+            gameEngine.getItemHandler().handleInteraction(item, player, true);
         }
     }
 }

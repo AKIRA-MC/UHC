@@ -21,7 +21,7 @@ import java.util.*;
 
 @Getter
 public class EngineSavedConfigurationHandler implements SavedConfigurationHandler {
-    private final GameEngine plugin;
+    private final GameEngine gameEngine;
     private final Gson gson = new GsonBuilder()
             .registerTypeAdapter(Scenario.class, new ScenarioTypeAdapter())
             .registerTypeAdapter(QuickRoleInfo.class, new RoleTypeAdapter())
@@ -31,8 +31,8 @@ public class EngineSavedConfigurationHandler implements SavedConfigurationHandle
     private final SavedCollection savedCollection;
 
     @SneakyThrows
-    public EngineSavedConfigurationHandler(GameEngine plugin) {
-        this.plugin = plugin;
+    public EngineSavedConfigurationHandler(GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
         this.savedCollection = new SavedCollection(ClientAPI.getInstance().getMongoHandler(), gson);
     }
 

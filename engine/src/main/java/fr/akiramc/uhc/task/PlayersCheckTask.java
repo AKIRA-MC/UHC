@@ -14,24 +14,24 @@ import org.bukkit.scheduler.BukkitRunnable;
 import java.util.UUID;
 
 public class PlayersCheckTask extends BukkitRunnable {
-    private final GameEngine plugin;
+    private final GameEngine gameEngine;
 
-    public PlayersCheckTask(GameEngine plugin) {
-        this.plugin = plugin;
+    public PlayersCheckTask(GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
 
         this.runTaskTimer(GameAPI.getPlugin(), 0, 10);
     }
 
     @Override
     public void run() {
-        if (plugin.getGameHandler().getGameState() == GameState.WAITING) {
+        if (gameEngine.getGameHandler().getGameState() == GameState.WAITING) {
             for (Player otherPlayer : Bukkit.getOnlinePlayers()) {
                 if (otherPlayer.getGameMode() != GameMode.SPECTATOR && otherPlayer.getLocation().getBlockY() < 140) {
                     otherPlayer.teleport(GameAPI.getGameHandler().getLobbyLocation());
                 }
             }
 
-            for (UUID uuid : plugin.getGameHandler().getPlayers()) {
+            for (UUID uuid : gameEngine.getGameHandler().getPlayers()) {
                 if (Bukkit.getPlayer(uuid) == null) continue;
                 Player player = Bukkit.getPlayer(uuid);
                 GameProfile info = GameAPI.getProfileHandler().getProfile(player);
@@ -43,11 +43,11 @@ public class PlayersCheckTask extends BukkitRunnable {
             }
         }
 
-        if (plugin.getGameHandler().getGameState() == GameState.PLAYING) {
+        if (gameEngine.getGameHandler().getGameState() == GameState.PLAYING) {
             Bukkit.getOnlinePlayers().forEach(player -> {
                 World world = GameAPI.getWorldHandler().getGameWorld();
                 WorldBorder border = world.getWorldBorder();
-                if (plugin.getGameHandler().getPlayers().contains(player.getUniqueId())) return;
+                if (gameEngine.getGameHandler().getPlayers().contains(player.getUniqueId())) return;
 
                 if (player.getWorld().equals(world) && (player.getLocation().getX() > border.getSize() / 2
                         || player.getLocation().getX() < -border.getSize() / 2

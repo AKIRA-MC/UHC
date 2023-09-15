@@ -71,7 +71,7 @@ public class EngineStartHandler implements StartHandler {
         gameHandler.getCycleHandler().startCycleRunnable();
 
         GameAPI.getModuleHandler().getCurrentModule().onStart();
-        gameHandler.getPlugin().getGameSidebarHandler().registerGameSidebar();
+        gameHandler.getGameEngine().getGameSidebarHandler().registerGameSidebar();
 
         // Call the event
         Bukkit.getPluginManager().callEvent(new GameStartEvent());
@@ -100,7 +100,7 @@ public class EngineStartHandler implements StartHandler {
         this.gameHandler.getScenarioHandler().handleStart();
 
         // start the disconnect timer (10 minutes by default)
-        new DisconnectTask(gameHandler.getPlugin());
+        new DisconnectTask(gameHandler.getGameEngine());
 
         Bukkit.broadcastMessage("§8§m+------------------------------------------------+");
         Bukkit.broadcastMessage(CC.prefix("§e§lCommandes §futiles de la §e§lpartie§f :"));

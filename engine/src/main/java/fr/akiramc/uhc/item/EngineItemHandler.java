@@ -18,12 +18,12 @@ import java.util.List;
 
 @Getter
 public class EngineItemHandler implements ItemHandler {
-    private final GameEngine plugin;
+    private final GameEngine gameEngine;
 
     private final List<Item> items = new ArrayList<>();
 
-    public EngineItemHandler(GameEngine plugin) {
-        this.plugin = plugin;
+    public EngineItemHandler(GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
 
         this.loadItems();
     }
@@ -48,7 +48,7 @@ public class EngineItemHandler implements ItemHandler {
     @Override
     public void handleInteraction(ItemStack itemStack, Player player, boolean spectator) {
         for (Item lobbyItem : this.items) {
-            if (lobbyItem.isSpectator() != spectator) continue;
+            if (!lobbyItem.isStaff() && lobbyItem.isSpectator() != spectator) continue;
 
             if (lobbyItem.getItemStack().isSimilar(itemStack)) {
                 if (lobbyItem.getCommand() != null) {

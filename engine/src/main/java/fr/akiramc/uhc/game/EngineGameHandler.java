@@ -24,7 +24,6 @@ import lombok.Setter;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
-import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
 
 import java.util.Set;
@@ -33,7 +32,7 @@ import java.util.UUID;
 @Setter
 @Getter
 public class EngineGameHandler implements GameHandler {
-    private final GameEngine plugin;
+    private final GameEngine gameEngine;
 
     private final EngineScenarioHandler scenarioHandler = new EngineScenarioHandler(this);
     private final EngineStartHandler startHandler = new EngineStartHandler(this);
@@ -65,8 +64,8 @@ public class EngineGameHandler implements GameHandler {
 
     private long startTime = -1L;
 
-    public EngineGameHandler(GameEngine plugin) {
-        this.plugin = plugin;
+    public EngineGameHandler(GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
 
         this.lobbyWorld = Bukkit.getWorld("world");
         this.lobbyLocation = new Location(lobbyWorld, 0.5, 180, 0.5, 90, 0);
@@ -77,10 +76,10 @@ public class EngineGameHandler implements GameHandler {
     private void registerListeners() {
         PluginManager pluginManager = Bukkit.getServer().getPluginManager();
 
-        pluginManager.registerEvents(new WaitingListener(this), plugin);
-        pluginManager.registerEvents(new CancelListener(this), plugin);
-        pluginManager.registerEvents(new GameListener(this), plugin);
-        pluginManager.registerEvents(new PowerListener(this), plugin);
+        pluginManager.registerEvents(new WaitingListener(this), gameEngine);
+        pluginManager.registerEvents(new CancelListener(this), gameEngine);
+        pluginManager.registerEvents(new GameListener(this), gameEngine);
+        pluginManager.registerEvents(new PowerListener(this), gameEngine);
     }
 
     public Location getLobbyLocation() {

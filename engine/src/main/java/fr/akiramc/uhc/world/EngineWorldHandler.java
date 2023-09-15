@@ -34,15 +34,15 @@ import java.util.List;
 public class EngineWorldHandler implements WorldHandler {
     public static final SecureRandom RANDOM = new SecureRandom();
 
-    private final GameEngine plugin;
+    private final GameEngine gameEngine;
     private final World gameWorld;
     private final List<Location> pastedLocations = new ArrayList<>();
     private Hologram waitingHologram;
 
     private WorldConfigurationStatus currentStatus = WorldConfigurationStatus.NOT_GENERATED;
 
-    public EngineWorldHandler(GameEngine plugin) {
-        this.plugin = plugin;
+    public EngineWorldHandler(GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
 
         this.gameWorld = Bukkit.getWorld("world");
 
@@ -50,11 +50,11 @@ public class EngineWorldHandler implements WorldHandler {
     }
 
     public void loadHologram(String hostName) {
-        this.waitingHologram = new HologramBuilder(plugin.getGameHandler().getLobbyLocation().clone().add(-15, 0, 0))
+        this.waitingHologram = new HologramBuilder(gameEngine.getGameHandler().getLobbyLocation().clone().add(-15, 0, 0))
                 .line(new TextLine("§8§m+---------------------------+"))
                 .line(new TextLine(CC.prefix("§fServeur de §c§l" + hostName)))
                 .line(SpacerLine.createSmall())
-                .line(new TextLine("§8» §fMode de jeu : §a" + plugin.getModuleHandler().getCurrentModule().getName()))
+                .line(new TextLine("§8» §fMode de jeu : §a" + gameEngine.getModuleHandler().getCurrentModule().getName()))
                 .line(new TextLine("§8» §fRègles & infos : §6/§erules"))
                 .line(new TextLine("§8» §fInventaire de départ : §6/§einv"))
                 .line(SpacerLine.createSmall())
@@ -99,7 +99,7 @@ public class EngineWorldHandler implements WorldHandler {
 
         currentStatus = WorldConfigurationStatus.GENERATED;
 
-        int borderSize = plugin.getGameHandler().getGameConfiguration().getBorder().getInitialBorder();
+        int borderSize = gameEngine.getGameHandler().getGameConfiguration().getBorder().getInitialBorder();
         WorldGeneration generation = new WorldGeneration(gameWorld, borderSize + 100);
 
         generation.load();
@@ -107,7 +107,7 @@ public class EngineWorldHandler implements WorldHandler {
 
     @Override
     public void updateBorder() {
-        gameWorld.getWorldBorder().setSize(2 * plugin.getGameHandler().getGameConfiguration().getBorder().getInitialBorder());
+        gameWorld.getWorldBorder().setSize(2 * gameEngine.getGameHandler().getGameConfiguration().getBorder().getInitialBorder());
     }
 
     @Override

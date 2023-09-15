@@ -1,5 +1,6 @@
 package fr.akiramc.uhc.npc;
 
+import fr.akiramc.uhc.GameEngine;
 import lombok.Getter;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -10,12 +11,12 @@ import java.util.UUID;
 
 @Getter
 public class EngineAttackNPCHandler implements AttackNPCHandler {
-    private final JavaPlugin plugin;
+    private final GameEngine gameEngine;
     private final Map<UUID, EngineAttackNPC> npcs = new HashMap<>();
 
-    public EngineAttackNPCHandler(JavaPlugin plugin) {
-        this.plugin = plugin;
-        Bukkit.getPluginManager().registerEvents(new NPCListener(this), this.plugin);
+    public EngineAttackNPCHandler(GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
+        Bukkit.getPluginManager().registerEvents(new NPCListener(this), this.gameEngine);
     }
 
     public EngineAttackNPC create(String name, String skinName) {

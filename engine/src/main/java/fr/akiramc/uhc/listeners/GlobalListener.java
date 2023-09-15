@@ -16,7 +16,7 @@ import org.bukkit.event.player.AsyncPlayerChatEvent;
 
 @RequiredArgsConstructor
 public class GlobalListener implements Listener {
-    private final GameEngine plugin;
+    private final GameEngine gameEngine;
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void onPreTalk(AsyncPlayerChatEvent event) {
@@ -39,7 +39,7 @@ public class GlobalListener implements Listener {
             return;
         }
 
-        if (!plugin.getGameHandler().isChat()) {
+        if (!gameEngine.getGameHandler().isChat()) {
             event.setCancelled(true);
             player.sendMessage(CC.error("Le chat est actuellement désactivé"));
             return;

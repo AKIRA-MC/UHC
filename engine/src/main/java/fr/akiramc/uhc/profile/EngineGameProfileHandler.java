@@ -13,12 +13,12 @@ import java.util.UUID;
 
 @Getter
 public class EngineGameProfileHandler implements GameProfileHandler {
-    private final GameEngine plugin;
+    private final GameEngine gameEngine;
 
     private final Map<UUID, EngineGameProfile> profiles = new HashMap<>();
 
-    public EngineGameProfileHandler(GameEngine plugin) {
-        this.plugin = plugin;
+    public EngineGameProfileHandler(GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
     }
 
     @Override

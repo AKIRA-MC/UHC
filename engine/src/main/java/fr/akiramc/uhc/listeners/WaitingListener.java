@@ -38,7 +38,7 @@ public class WaitingListener implements Listener {
 
         if (gameHandler.getHost() == null) {
             gameHandler.setHost(player.getUniqueId());
-            gameHandler.getPlugin().getWorldHandler().loadHologram(player.getName());
+            gameHandler.getGameEngine().getWorldHandler().loadHologram(player.getName());
 
             player.sendMessage("§8§m+----------------------------------------+");
             player.sendMessage(CC.prefix("§fBienvenue sur votre §aserveur§f."));
@@ -50,7 +50,7 @@ public class WaitingListener implements Listener {
 
             ClientAPI.getInstance().getProtocolHandler().sendPacket(new QueueCreatePacket(API.getServerHandler().getServerId(Bukkit.getPort())));
         } else {
-            GameProfile hostProfile = gameHandler.getPlugin().getProfileHandler().getProfile(gameHandler.getHost());
+            GameProfile hostProfile = gameHandler.getGameEngine().getProfileHandler().getProfile(gameHandler.getHost());
             if (hostProfile == null) {
                 return;
             }

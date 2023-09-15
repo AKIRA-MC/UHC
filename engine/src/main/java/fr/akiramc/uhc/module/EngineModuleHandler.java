@@ -21,14 +21,14 @@ import static fr.akiramc.uhc.utils.GlobalUtils.formatLine;
 
 @Getter
 public class EngineModuleHandler implements ModuleHandler {
-    private final GameEngine plugin;
+    private final GameEngine gameEngine;
     private final List<ModuleTimer> timers = new ArrayList<>();
     private final List<ModuleEvent> events = new ArrayList<>();
     private Object otherCommands;
     private Module currentModule;
 
-    public EngineModuleHandler(GameEngine plugin) {
-        this.plugin = plugin;
+    public EngineModuleHandler(GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
     }
 
     @Override
@@ -38,10 +38,10 @@ public class EngineModuleHandler implements ModuleHandler {
         }
 
         this.currentModule = module;
-        plugin.getGameSidebarHandler().updateTitle();
+        gameEngine.getGameSidebarHandler().updateTitle();
 
         // update saved configurations
-        plugin.getSavedConfigurationHandler().loadSavedConfiguration();
+        gameEngine.getSavedConfigurationHandler().loadSavedConfiguration();
     }
 
     @Override

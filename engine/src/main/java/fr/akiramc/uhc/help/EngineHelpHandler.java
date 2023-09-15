@@ -10,12 +10,12 @@ import java.util.Map;
 import java.util.UUID;
 
 public class EngineHelpHandler implements HelpHandler {
-    private final GameEngine plugin;
+    private final GameEngine gameEngine;
 
     public Map<String, Help> helps = new HashMap<>();
 
-    public EngineHelpHandler(GameEngine plugin) {
-        this.plugin = plugin;
+    public EngineHelpHandler(GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
     }
 
     @Override
@@ -39,7 +39,7 @@ public class EngineHelpHandler implements HelpHandler {
 
     @Override
     public boolean canReport(Player player) {
-        GameProfile profile = plugin.getProfileHandler().getProfile(player);
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         for (Help help : this.getHelps()) {
             if (!help.getProfile().equals(profile)) {
                 continue;

@@ -10,21 +10,21 @@ import java.util.UUID;
 
 
 public class DisconnectTask extends BukkitRunnable {
-    private final GameEngine plugin;
+    private final GameEngine gameEngine;
 
-    public DisconnectTask(GameEngine plugin) {
-        this.plugin = plugin;
+    public DisconnectTask(GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
 
-        this.runTaskTimer(plugin, 0, 20);
+        this.runTaskTimer(gameEngine, 0, 20);
     }
 
     @Override
     public void run() {
-        EngineGameProfileHandler corePlayerHandler = plugin.getProfileHandler();
-        for (UUID uuid : plugin.getGameHandler().getPlayers()) {
+        EngineGameProfileHandler corePlayerHandler = gameEngine.getProfileHandler();
+        for (UUID uuid : gameEngine.getGameHandler().getPlayers()) {
             if (Bukkit.getPlayer(uuid) != null) continue;
 
-            if (plugin.getProfileHandler().getProfile(uuid) != null) {
+            if (gameEngine.getProfileHandler().getProfile(uuid) != null) {
                 GameProfile profile = corePlayerHandler.getProfile(uuid);
                 if (profile == null) continue;
 
