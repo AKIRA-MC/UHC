@@ -23,7 +23,7 @@ public class RandomTeleportationItem extends Item {
     }
 
     @Override
-    public void clicked(Player player) {
+    public void clicked(Player player, Player target) {
         List<Player> validPlayers = new ArrayList<>(GameAPI.getGameHandler().getPlayers().stream()
                 .filter(uuid -> !uuid.equals(player.getUniqueId()))
                 .map(Bukkit::getPlayer)

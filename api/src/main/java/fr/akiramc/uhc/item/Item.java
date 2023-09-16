@@ -70,7 +70,7 @@ public abstract class Item {
         return staff;
     }
 
-    public void clicked(Player player) {
+    public void clicked(Player player, Player target) {
     }
 
     public ItemStack format(Material material, String name, ChatColor color, boolean glow) {

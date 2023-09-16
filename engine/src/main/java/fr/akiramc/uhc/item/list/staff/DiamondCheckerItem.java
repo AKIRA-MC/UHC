@@ -19,7 +19,7 @@ import java.util.List;
 public class DiamondCheckerItem extends Item {
 
     public DiamondCheckerItem() {
-        super(5, false, null, false, true);
+        super(5, false, "diamonds", false, true);
     }
 
     @Override
@@ -27,18 +27,5 @@ public class DiamondCheckerItem extends Item {
         return format(Material.DIAMOND_HOE, "Diamond Checker", ChatColor.AQUA, true);
     }
 
-    @Override
-    public void clicked(Player player) {
 
-        Location location = player.getLocation().clone();
-
-        Cuboid cuboid = new Cuboid(location.clone().add(-1, 0, -1), location.clone().add(0, 1, 0));
-        for (BlockLocation blockLocation : cuboid.getBlockList()) {
-            Block block = blockLocation.getBlock();
-            block.setType(Material.DIAMOND_ORE);
-            block.setMetadata("fake_ore", new FixedMetadataValue(GameEngine.getInstance(), true));
-        }
-
-        player.sendMessage(CC.prefix("Vous avez généré des §adiamants §fautour de vous."));
-    }
 }

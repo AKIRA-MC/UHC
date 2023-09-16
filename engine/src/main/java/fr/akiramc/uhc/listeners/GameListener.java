@@ -26,9 +26,12 @@ import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.profile.info.death.EngineGameProfileDeathProcess;
 import lombok.RequiredArgsConstructor;
+import net.md_5.bungee.api.chat.ClickEvent;
+import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Arrow;
@@ -318,6 +321,17 @@ public class GameListener implements Listener {
             case DIAMOND_ORE -> {
                 if(block.hasMetadata("fake_ore")) {
                     block.setType(Material.AIR);
+                    UUID uniqueId = UUID.fromString(block.getMetadata("fake_ore").get(0).asString());
+
+                    Player target = Bukkit.getPlayer(uniqueId);
+                    if(target != null) {
+                        TextComponent component = new TextComponent(CC.prefix("§fUn §adiamant §fque vous avez posé a été §cminé §fpar §a" + player.getName() + "§f."));
+                        component.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/tp " + player.getName()));
+                        component.addExtra("§8 (§e« §7Clique§8)");
+                        target.spigot().sendMessage(component);
+                        target.playSound(target.getLocation(), Sound.LEVEL_UP, 2L, 2L);
+                    }
+
                     return;
                 }
 

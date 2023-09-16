@@ -19,7 +19,7 @@ public class ReturnToLobbyItem extends Item {
     }
 
     @Override
-    public void clicked(Player player) {
+    public void clicked(Player player, Player target) {
         player.kickPlayer("Retour vers le lobby...");
     }
 }

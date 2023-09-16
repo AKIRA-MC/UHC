@@ -24,7 +24,7 @@ public class TeleportToCenterItem extends Item {
     }
 
     @Override
-    public void clicked(Player player) {
+    public void clicked(Player player, Player target) {
         player.teleport(new Location(GameAPI.getWorldHandler().getGameWorld(), 0, 100, 0));
     }
 

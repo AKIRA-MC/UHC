@@ -10,6 +10,7 @@ import fr.akiramc.shared.server.ServerHandler;
 import fr.akiramc.uhc.actionbar.EngineActionBarHandler;
 import fr.akiramc.uhc.command.*;
 import fr.akiramc.uhc.command.admin.WorldCommand;
+import fr.akiramc.uhc.command.staff.StaffCommand;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.scenario.Scenario;
 import fr.akiramc.uhc.help.EngineHelpHandler;
@@ -129,6 +130,7 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
         commandHandler.registerCommands(new HostCommand(this));
         commandHandler.registerCommands(new DuelCommand(this));
         commandHandler.registerCommands(new HelpCommand(this));
+        commandHandler.registerCommands(new StaffCommand(this));
 
         commandHandler.registerSubCommandOverrider(new GameSubCommandOverrider(this));
         this.getServer().getScheduler().runTaskLater(this, () -> {
