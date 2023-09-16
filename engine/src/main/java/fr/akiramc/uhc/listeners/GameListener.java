@@ -167,6 +167,7 @@ public class GameListener implements Listener {
         event.setDeathMessage(null);
         event.setKeepInventory(true);
 
+        profile.setDeathTime(System.currentTimeMillis());
         if (player.getKiller() != null) {
             EngineGameProfile killerProfile = gameHandler.getGameEngine().getProfileHandler().getProfile(player.getKiller());
 

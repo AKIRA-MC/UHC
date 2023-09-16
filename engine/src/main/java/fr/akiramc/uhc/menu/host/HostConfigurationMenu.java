@@ -344,8 +344,8 @@ public class HostConfigurationMenu extends GlassMenu {
                     " "
             ));
             if (engineGameHandler.getAnnounceCooldown() > 0) {
-                lore.add(" ");
                 lore.add("§8┃ §fDélai : §c" + TimeUtil.niceTime(engineGameHandler.getAnnounceCooldown()));
+                lore.add(" ");
             }
             lore.add("§6§l» §eCliquez-ici pour annoncer");
             return new ItemBuilder(Material.SLIME_BALL).setName("§6§lAnnoncer ma partie").setLore(lore).toItemStack();

@@ -129,7 +129,7 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
         commandHandler.registerCommands(new PlayerCommand(this));
         commandHandler.registerCommands(new HostCommand(this));
         commandHandler.registerCommands(new DuelCommand(this));
-        commandHandler.registerCommands(new HelpCommand(this));
+        commandHandler.registerCommands(new AskHelpCommand(this));
         commandHandler.registerCommands(new StaffCommand(this));
 
         commandHandler.registerSubCommandOverrider(new GameSubCommandOverrider(this));

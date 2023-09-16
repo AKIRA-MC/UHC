@@ -399,6 +399,39 @@ public class GlobalUtils {
         return null;
     }
 
+    // max height is 150
+    public static Block getHighestBlockAt(Location location) {
+        for (int i = 150; i > 0; i--) {
+            Location blockLocation = location.clone().add(0, i, 0);
+            Material type = blockLocation.getBlock().getType();
+            if (isValidBlock(type)) {
+                return blockLocation.getBlock();
+            }
+        }
+
+        return location.getBlock();
+    }
+
+    public static Block getHighestBlockAt(Block block) {
+        return getHighestBlockAt(block.getLocation());
+    }
+
+    public static int getHighestBlockYAt(Location location) {
+        for (int i = 150; i > 0; i--) {
+            Location blockLocation = location.clone().add(0, i, 0);
+            Material type = blockLocation.getBlock().getType();
+            if (isValidBlock(type)) {
+                return blockLocation.getBlockY();
+            }
+        }
+
+        return location.getBlockY();
+    }
+
+    public static int getHighestBlockYAt(Block block) {
+        return getHighestBlockYAt(block.getLocation());
+    }
+
     public static boolean isValidBlock(Material material) {
         return material != Material.AIR
                 && material != Material.WATER && material != Material.STATIONARY_WATER

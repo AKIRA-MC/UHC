@@ -18,6 +18,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
@@ -48,16 +49,24 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
     public void onServerTick(ServerTickEvent event) {
         BukkitAPI.getExecutorService().execute(() -> {
             try {
-                this.tick();
+                this.tick(event.getTicks());
             } catch (Exception e) {
                 e.printStackTrace();
             }
         });
     }
 
-    public void tick() {
+    public void tick(int ticks) {
         if (this.effectNameTagAdapter == null) {
             return;
+        }
+
+        if (ticks % (20 * 5) == 0) {
+            // refresh all players by clearing and removing the holograms
+            for (EffectNameTagData data : this.nameTagData.values()) {
+                data.getPlayers().values().forEach(Hologram::remove);
+                data.getPlayers().clear();
+            }
         }
 
         for (Player player : Bukkit.getOnlinePlayers()) {
@@ -154,7 +163,7 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
     private boolean isInvalid(Player target) {
         GameProfile profile = GameAPI.getProfileHandler().getProfile(target);
 
-        return target == null || !target.isOnline() || target.isDead() || !profile.isAlive() || target.getGameMode() != GameMode.SURVIVAL;
+        return target == null || target.hasPotionEffect(PotionEffectType.INVISIBILITY) || !target.isOnline() || target.isDead() || !profile.isAlive() || target.getGameMode() != GameMode.SURVIVAL;
     }
 
     @EventHandler

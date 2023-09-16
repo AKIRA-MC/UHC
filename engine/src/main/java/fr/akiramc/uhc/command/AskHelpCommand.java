@@ -17,7 +17,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 @RequiredArgsConstructor
-public class HelpCommand {
+public class AskHelpCommand {
     private final GameEngine gameEngine;
 
     @Command(names = "helpop")

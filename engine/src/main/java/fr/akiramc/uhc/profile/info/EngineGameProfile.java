@@ -48,6 +48,7 @@ public class EngineGameProfile implements GameProfile {
     private int points = 0;
     private int remainingTime = 10 * 60;
 
+    private long deathTime = -1L;
     private int kills = 0;
     private int assists = 0;
     private int minedDiamonds = 0;
@@ -500,7 +501,8 @@ public class EngineGameProfile implements GameProfile {
             data.setHighestKills(this.kills);
         }
 
-        long timeMatch = System.currentTimeMillis() - GameAPI.getGameHandler().getStartTime();
+        long startTime = GameAPI.getGameHandler().getStartTime();
+        long timeMatch = this.deathTime == -1L ? System.currentTimeMillis() - startTime : this.deathTime - startTime;
         if (data.getLongestMatch() == -1L || timeMatch > data.getLongestMatch()) {
             data.setLongestMatch(timeMatch);
         }

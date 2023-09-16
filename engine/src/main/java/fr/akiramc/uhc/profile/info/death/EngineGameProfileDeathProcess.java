@@ -9,11 +9,13 @@ import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.module.power.defaults.ItemPower;
 import fr.akiramc.uhc.profile.info.GameProfile;
+import fr.akiramc.uhc.utils.GlobalUtils;
 import lombok.Getter;
 import lombok.Setter;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -88,7 +90,9 @@ public class EngineGameProfileDeathProcess implements GameProfileDeathProcess {
         if (toRespawn == null) {
             int x = (int) (RANDOM.nextDouble() * (GameAPI.getWorldHandler().getGameWorld().getWorldBorder().getSize() / 2));
             int z = (int) (RANDOM.nextDouble() * (GameAPI.getWorldHandler().getGameWorld().getWorldBorder().getSize() / 2));
-            int y = GameAPI.getWorldHandler().getGameWorld().getHighestBlockYAt(x, z) + 1;
+
+            Block block = GameAPI.getWorldHandler().getGameWorld().getBlockAt(x, 50, z);
+            int y = GlobalUtils.getHighestBlockYAt(block);
             toRespawn = new Location(GameAPI.getWorldHandler().getGameWorld(), x, y, z);
         }
 
