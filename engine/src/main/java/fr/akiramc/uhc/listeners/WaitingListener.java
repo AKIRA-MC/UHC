@@ -71,7 +71,6 @@ public class WaitingListener implements Listener {
 
         if(profile.isStaff()){
             gameHandler.getWaitingSpectators().add(player.getUniqueId());
-            gameProfile.refreshHotbar(true, GameMode.SPECTATOR);
             Bukkit.getOnlinePlayers().forEach(online -> online.hidePlayer(player));
         } else {
             gameHandler.getPlayers().add(event.getPlayer().getUniqueId());

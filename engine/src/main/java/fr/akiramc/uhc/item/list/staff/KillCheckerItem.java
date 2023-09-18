@@ -10,10 +10,8 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 public class KillCheckerItem extends Item {
-
-
     public KillCheckerItem() {
-        super(6, false, null, false, true);
+        super(7, false, null, false, true);
     }
 
     @Override
@@ -23,7 +21,6 @@ public class KillCheckerItem extends Item {
 
     @Override
     public void clicked(Player player, Player target) {
-
         if(target == null) {
             return;
         }
@@ -32,12 +29,12 @@ public class KillCheckerItem extends Item {
         int kills = targetProfile.getKills();
         int assists = targetProfile.getAssists();
 
-        player.sendMessage("");
-        player.sendMessage(" §e§lKill Checker §f▕ §e" + target.getName());
+        player.sendMessage("§8§m+----------------------------------------+");
+        player.sendMessage(CC.prefix("§fKills checker §a" + target.getName()));
         player.sendMessage(" ");
-        player.sendMessage(" §8▪ §eKills §8- §f" + kills);
-        player.sendMessage(" §8▪ §eAssists §8- §f" + assists);
-        player.sendMessage(" ");
+        player.sendMessage(" §8» §7Kills : §e" + kills);
+        player.sendMessage(" §8» §7Assist§8: §e" + assists);
+        player.sendMessage("§8§m+----------------------------------------+");
 
     }
 }

@@ -1,6 +1,5 @@
 package fr.akiramc.uhc.item;
 
-import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.item.list.lobby.ConfigurationItem;
 import fr.akiramc.uhc.item.list.lobby.ReturnToLobbyItem;
@@ -9,9 +8,9 @@ import fr.akiramc.uhc.item.list.spectator.RandomTeleportationItem;
 import fr.akiramc.uhc.item.list.spectator.SpectatorNavigationItem;
 import fr.akiramc.uhc.item.list.spectator.SpectatorReturnToLobbyItem;
 import fr.akiramc.uhc.item.list.spectator.TeleportToCenterItem;
-import fr.akiramc.uhc.item.list.staff.DiamondCheckerItem;
-import fr.akiramc.uhc.item.list.staff.EffectCheckerItem;
+import fr.akiramc.uhc.item.list.staff.FreezeItem;
 import fr.akiramc.uhc.item.list.staff.KillCheckerItem;
+import fr.akiramc.uhc.item.list.staff.TopLuckItem;
 import lombok.Getter;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -44,14 +43,17 @@ public class EngineItemHandler implements ItemHandler {
         this.items.add(new SpectatorReturnToLobbyItem());
         this.items.add(new TeleportToCenterItem());
 
-        // staff
-        this.items.add(new DiamondCheckerItem());
-        this.items.add(new EffectCheckerItem());
         this.items.add(new KillCheckerItem());
+        this.items.add(new FreezeItem());
+        this.items.add(new TopLuckItem());
     }
 
     @Override
     public void handleInteraction(ItemStack itemStack, Player player, Player target, boolean spectator) {
+        if (player.hasMetadata("frozen")) {
+            return;
+        }
+
         for (Item lobbyItem : this.items) {
             if (!lobbyItem.isStaff() && lobbyItem.isSpectator() != spectator) continue;
 

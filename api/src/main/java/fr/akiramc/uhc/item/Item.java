@@ -28,6 +28,10 @@ public abstract class Item {
         this.staff = staff;
     }
 
+    public boolean isDisabledInStaffMode() {
+        return false;
+    }
+
     /**
      * Permet de récupérer l'item.
      *

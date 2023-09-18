@@ -19,6 +19,11 @@ public class SpectatorReturnToLobbyItem extends Item {
     }
 
     @Override
+    public boolean isDisabledInStaffMode() {
+        return true;
+    }
+
+    @Override
     public void clicked(Player player, Player target) {
         player.kickPlayer("Retour vers le lobby...");
     }

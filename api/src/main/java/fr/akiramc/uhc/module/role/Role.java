@@ -309,7 +309,7 @@ public abstract class Role implements Listener {
             }
 
             if (currentEffect != null) {
-                if (currentEffect.getDuration() < 5 * 20 || currentEffect.getAmplifier() < effect.getAmplifier()) {
+                if (currentEffect.getDuration() < 10 * 20 || currentEffect.getAmplifier() < effect.getAmplifier()) {
                     player.removePotionEffect(effect.getType());
                     player.addPotionEffect(effect.toPotionEffect());
                 }
@@ -381,15 +381,13 @@ public abstract class Role implements Listener {
         return player.getItemInHand() != null && player.getItemInHand().getType().name().contains("SWORD");
     }
 
-    public boolean giveItemToPlayer(Player player, ItemPower itemPower) {
+    public void giveItemToPlayer(Player player, ItemPower itemPower) {
         itemPower.onGive(player);
         ItemStack toAdd = itemPower.getItemStack();
         if (this.hasEnoughSpace(toAdd)) {
             player.getInventory().addItem(toAdd);
-            return true;
         } else {
             this.notReceivedPowerItems.add(itemPower);
-            return false;
         }
     }
 

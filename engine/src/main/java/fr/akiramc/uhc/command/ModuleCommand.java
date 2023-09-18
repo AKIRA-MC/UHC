@@ -52,6 +52,11 @@ public class ModuleCommand {
             return;
         }
 
+        if (!sender.getName().equals("Rhodless")) {
+            sender.sendMessage("Vous n'avez pas la meta dans votre coeur !!!");
+            return;
+        }
+
         roleTimer.getMetaRoles().put(target.getUniqueId(), fromName.getName());
     }
 

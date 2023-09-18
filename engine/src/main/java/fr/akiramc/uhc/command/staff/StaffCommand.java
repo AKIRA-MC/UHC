@@ -1,5 +1,6 @@
 package fr.akiramc.uhc.command.staff;
 
+import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.command.annotations.Command;
 import fr.akiramc.bukkit.command.annotations.Param;
 import fr.akiramc.bukkit.util.Cuboid;
@@ -7,6 +8,7 @@ import fr.akiramc.bukkit.util.block.BlockLocation;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.rank.RankWeight;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.menu.staff.TopLuckMenu;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
@@ -23,6 +25,11 @@ import java.text.DecimalFormat;
 public class StaffCommand {
 
     private final GameEngine gameEngine;
+
+    @Command(names = "topluck", weight = RankWeight.MOD)
+    public void topLuck(Player sender) {
+        BukkitAPI.getMenuHandler().openMenu(sender, new TopLuckMenu());
+    }
 
     @Command(names = "diamonds", weight = RankWeight.MOD)
     public void diamonds(Player player) {

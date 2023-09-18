@@ -61,9 +61,10 @@ public class RoleTimer extends CustomTimer {
             roles.remove(role);
 
             GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
-            this.handleDistribution(player, profile, roleClass);
+            this.handleDistribution(profile, roleClass);
         }
 
+        List<UUID> toKill = new ArrayList<>();
         for (UUID uuid : gameHandler.getPlayers()) {
             if (roles.size() == 0) {
                 break;
@@ -76,49 +77,49 @@ public class RoleTimer extends CustomTimer {
             Player player = Bukkit.getPlayer(uuid);
 
             if (player == null) {
-                GameAPI.getProfileHandler().getProfile(uuid).handleDeath(null, true);
+                toKill.add(uuid);
                 continue;
             }
 
             Role role = roles.remove(0).getRoleClass().getDeclaredConstructor().newInstance();
             GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
 
-            this.handleDistribution(player, profile, role);
+            this.handleDistribution(profile, role);
         }
 
         Bukkit.getOnlinePlayers().forEach(player -> player.playSound(player.getLocation(), Sound.ENDERDRAGON_GROWL, 1, 1));
 
-        // send role description
-        Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> {
-            for (UUID uuid : gameHandler.getPlayers()) {
-                Player player = Bukkit.getPlayer(uuid);
-                if (player == null) {
-                    return;
-                }
-
-                GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
-                Role role = profile.getRole();
-                if (role != null) {
-                    GameAPI.getModuleHandler().sendRoleDescription(player, role);
-                    role.onDescription(player);
-                    role.onDistribute(profile, player);
-                }
+        for (UUID uuid : gameHandler.getPlayers()) {
+            Player player = Bukkit.getPlayer(uuid);
+            if (player == null) {
+                return;
             }
-        }, 10);
+
+            GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+            Role role = profile.getRole();
+            if (role != null) {
+                role.onDistribute(profile, player);
+                role.giveItemsToPlayer();
+                role.onDay(player);
+                player.setHealth(player.getMaxHealth());
+
+                GameAPI.getModuleHandler().sendRoleDescription(player, role);
+                role.onDescription(player);
+            }
+        }
+
+        for (UUID uuid : toKill) {
+            GameAPI.getProfileHandler().getProfile(uuid).handleDeath(null, true);
+        }
     }
 
-    private void handleDistribution(Player player, GameProfile profile, Role role) {
+    private void handleDistribution(GameProfile profile, Role role) {
         try {
             Bukkit.getServer().getPluginManager().registerEvents(role, GameAPI.getPlugin());
 
             profile.setRole(role);
             profile.setCamp(role.getCamp());
             profile.setOriginalCamp(role.getCamp());
-
-            role.giveItemsToPlayer();
-
-            role.onDay(player);
-            player.setHealth(player.getMaxHealth());
         } catch (Exception e) {
             e.printStackTrace();
         }

@@ -1,7 +1,9 @@
 package fr.akiramc.uhc.profile.info;
 
 import com.google.common.collect.Sets;
+import com.lunarclient.bukkitapi.LunarClientAPI;
 import com.mojang.authlib.properties.Property;
+import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.util.nms.access.NMS;
 import fr.akiramc.shared.statistics.StatisticData;
 import fr.akiramc.shared.statistics.defaults.RoleStatisticData;
@@ -151,8 +153,17 @@ public class EngineGameProfile implements GameProfile {
 
         Bukkit.getOnlinePlayers().forEach(player1 -> player1.hidePlayer(player));
         for (Item item : GameAPI.getItemHandler().getItems()) {
-            if ((item.isStaff() && !staff) && !item.isSpectator()) continue;
-            player.getInventory().setItem(item.getSlot(), item.getItemStack());
+            if (item.isDisabledInStaffMode() && staff) {
+                continue;
+            }
+
+            if ((item.isStaff() && staff) || item.isSpectator()) {
+                player.getInventory().setItem(item.getSlot(), item.getItemStack());
+            }
+        }
+
+        if (staff) {
+            LunarClientAPI.getInstance().giveAllStaffModules(player);
         }
 
         player.teleport(new Location(GameAPI.getWorldHandler().getGameWorld(), 0, 100, 0));
@@ -183,6 +194,8 @@ public class EngineGameProfile implements GameProfile {
         this.stunTask = -1;
 
         GameAPI.getGameHandler().getPlayers().remove(this.uniqueId);
+
+        this.deathTime = System.currentTimeMillis();
 
         if (module.shouldAnnounceDeath() || disconnect) {
             this.sendDeathMessage(disconnect, announceAfter);

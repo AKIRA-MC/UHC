@@ -26,6 +26,6 @@ public class PermanentEffect {
     }
 
     public PotionEffect toPotionEffect() {
-        return new PotionEffect(type, 3 * 20, amplifier, false, false);
+        return new PotionEffect(type, 7 * 20, amplifier, false, false);
     }
 }

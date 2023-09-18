@@ -29,6 +29,11 @@ public class TeleportToCenterItem extends Item {
     }
 
     @Override
+    public boolean isDisabledInStaffMode() {
+        return true;
+    }
+
+    @Override
     public ItemStack getItemStack() {
         return itemStack;
     }
