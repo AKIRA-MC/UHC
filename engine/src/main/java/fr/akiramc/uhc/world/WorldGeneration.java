@@ -47,17 +47,6 @@ public class WorldGeneration {
         orePopulator.addRule(new OrePopulator.Rule(Material.COAL_ORE, 1, 0, 128, 17));
     }
 
-    public static String getProgressBar(int current, int max, int totalBars, char symbol, ChatColor completedColor, ChatColor notCompletedColor) {
-        if (current > max) {
-            current = max;
-        }
-
-        float percent = (float) current / max;
-        int progressBars = (int) (totalBars * percent);
-
-        return Strings.repeat(completedColor.toString() + symbol, progressBars) + Strings.repeat(notCompletedColor.toString() + symbol, totalBars - progressBars);
-    }
-
     public void load() {
         new BukkitRunnable() {
             @Override
@@ -100,7 +89,7 @@ public class WorldGeneration {
                 }
 
                 for (Player player : Bukkit.getOnlinePlayers()) {
-                    float percentage = (getPercentage() > 100 ? 100 : (int) getPercentage());
+                    double percentage = Math.min(getPercentage(), 100D);
                     DecimalFormat decimalFormat = new DecimalFormat("##.#");
 
                     Title.sendActionBar(player, CC.prefix("§eGénération §8» §8[§r" + GlobalUtils.getProgressBar((int) percentage, 100, 20) +

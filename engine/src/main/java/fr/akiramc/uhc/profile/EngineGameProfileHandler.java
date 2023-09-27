@@ -2,6 +2,7 @@ package fr.akiramc.uhc.profile;
 
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
+import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.Getter;
 import org.bukkit.entity.Player;
 
@@ -43,5 +44,10 @@ public class EngineGameProfileHandler implements GameProfileHandler {
     @Nullable
     public EngineGameProfile getProfile(UUID uuid) {
         return this.profiles.get(uuid);
+    }
+
+    @Override
+    public GameProfile getProfile(String name) {
+        return this.profiles.values().stream().filter(profile -> profile.getName().equalsIgnoreCase(name)).findFirst().orElse(null);
     }
 }

@@ -199,7 +199,7 @@ public class EngineGameProfile implements GameProfile {
 
         if (module.shouldAnnounceDeath() || disconnect) {
             this.sendDeathMessage(disconnect, announceAfter);
-            Bukkit.getOnlinePlayers().forEach(player -> player.playSound(player.getLocation(), Sound.WITHER_DEATH, 1f, 1f));
+            Bukkit.getOnlinePlayers().forEach(player -> player.playSound(player.getLocation(), Sound.WITHER_DEATH, 0.5f, 1f));
         }
 
         GameAPI.getGameHandler().getWinHandler().attemptWin();
@@ -224,7 +224,7 @@ public class EngineGameProfile implements GameProfile {
         messages.add("§8§m+----------------------------------------+");
         messages.add(" §8» §fLe joueur §e" + campDisplay + this.name + " §fest mort." + disconnectDeath);
         if (this.role != null) {
-            messages.add(" §8» §fSon rôle : " + campDisplay + this.role.getName() + "§f");
+            messages.add(" §8» §fIl était : " + campDisplay + this.role.getName() + "§f.");
         }
         messages.add("§8§m+----------------------------------------+");
 
@@ -234,7 +234,6 @@ public class EngineGameProfile implements GameProfile {
             }
 
             for (String message : messages) {
-                reader.playSound(reader.getLocation(), Sound.WITHER_DEATH, 0.5f, 1f);
                 reader.sendMessage(message);
             }
         }, announceAfter * 20L);

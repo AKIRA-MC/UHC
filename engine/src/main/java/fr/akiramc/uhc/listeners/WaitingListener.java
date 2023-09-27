@@ -12,7 +12,6 @@ import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
-import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -69,7 +68,7 @@ public class WaitingListener implements Listener {
 
         Profile profile = API.getProfileHandler().getProfile(player.getUniqueId());
 
-        if(profile.isStaff()){
+        if (profile.isStaff()) {
             gameHandler.getWaitingSpectators().add(player.getUniqueId());
             Bukkit.getOnlinePlayers().forEach(online -> online.hidePlayer(player));
         } else {
@@ -80,7 +79,7 @@ public class WaitingListener implements Listener {
             gameProfile.refreshHotbar();
         }
         for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
-            if(gameHandler.getWaitingSpectators().contains(onlinePlayer.getUniqueId())){
+            if (gameHandler.getWaitingSpectators().contains(onlinePlayer.getUniqueId())) {
                 player.hidePlayer(onlinePlayer);
             }
         }

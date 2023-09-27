@@ -33,7 +33,7 @@ public class KillCheckerItem extends Item {
         player.sendMessage(CC.prefix("§fKills checker §a" + target.getName()));
         player.sendMessage(" ");
         player.sendMessage(" §8» §7Kills : §e" + kills);
-        player.sendMessage(" §8» §7Assist§8: §e" + assists);
+        player.sendMessage(" §8» §7Assist : §e" + assists);
         player.sendMessage("§8§m+----------------------------------------+");
 
     }

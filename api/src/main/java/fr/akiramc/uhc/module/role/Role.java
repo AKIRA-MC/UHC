@@ -382,9 +382,17 @@ public abstract class Role implements Listener {
     }
 
     public void giveItemToPlayer(Player player, ItemPower itemPower) {
+        this.giveItemToPlayer(player, itemPower, -1);
+    }
+
+    public void giveItemToPlayer(Player player, ItemPower itemPower, int forceAmount) {
         itemPower.onGive(player);
         ItemStack toAdd = itemPower.getItemStack();
         if (this.hasEnoughSpace(toAdd)) {
+            if (forceAmount != -1L) {
+                toAdd.setAmount(forceAmount);
+            }
+
             player.getInventory().addItem(toAdd);
         } else {
             this.notReceivedPowerItems.add(itemPower);

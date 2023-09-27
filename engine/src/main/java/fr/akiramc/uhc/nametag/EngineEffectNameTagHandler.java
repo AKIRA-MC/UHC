@@ -77,8 +77,11 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
                 }
 
                 if (data != null) {
-                    synchronized (data.getPlayers()) {
-                        for (Map.Entry<UUID, EntityArmorStand> entry : data.getPlayers().entrySet()) {
+                    synchronized (fakeEntitiesLock) {
+                        Iterator<Map.Entry<UUID, EntityArmorStand>> iterator = data.getPlayers().entrySet().iterator();
+                        while (iterator.hasNext()) {
+                            Map.Entry<UUID, EntityArmorStand> entry = iterator.next();
+
                             UUID uuid = entry.getKey();
                             EntityArmorStand hologram = entry.getValue();
 

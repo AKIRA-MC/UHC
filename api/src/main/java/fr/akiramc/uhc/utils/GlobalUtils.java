@@ -7,6 +7,7 @@ import net.minecraft.server.v1_8_R3.*;
 import org.apache.commons.lang.ArrayUtils;
 import org.bukkit.Material;
 import org.bukkit.*;
+import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
 import org.bukkit.enchantments.Enchantment;
@@ -404,8 +405,8 @@ public class GlobalUtils {
         for (int i = 150; i > 0; i--) {
             Location blockLocation = location.clone().add(0, i, 0);
             Material type = blockLocation.getBlock().getType();
-            if (isValidBlock(type)) {
-                return blockLocation.getBlock();
+            if (type != Material.AIR) {
+                return blockLocation.clone().add(0, 1, 0).getBlock();
             }
         }
 
@@ -420,8 +421,8 @@ public class GlobalUtils {
         for (int i = 150; i > 0; i--) {
             Location blockLocation = location.clone().add(0, i, 0);
             Material type = blockLocation.getBlock().getType();
-            if (isValidBlock(type)) {
-                return blockLocation.getBlockY();
+            if (type != Material.AIR) {
+                return blockLocation.getBlockY() + 1;
             }
         }
 

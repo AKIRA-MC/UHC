@@ -10,7 +10,7 @@ public class ScenarioItem extends Item {
     private final ItemStack itemStack = format(Material.BOOK, "Scénarios", ChatColor.GOLD, true);
 
     public ScenarioItem() {
-        super(5, false, "scenarios", false, false);
+        super(6, false, "scenarios", false, false);
     }
 
     @Override

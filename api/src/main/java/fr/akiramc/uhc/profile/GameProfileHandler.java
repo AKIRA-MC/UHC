@@ -31,4 +31,6 @@ public interface GameProfileHandler {
      * @return le profil du joueur
      */
     GameProfile getProfile(UUID uuid);
+
+    GameProfile getProfile(String name);
 }
