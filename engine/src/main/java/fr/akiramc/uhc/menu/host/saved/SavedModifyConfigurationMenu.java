@@ -85,7 +85,7 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
                             "§fPermet de changer le §anom§f de la",
                             "§fconfiguration",
                             " ",
-                            "§8┃ §7Nom : §e" + savedConfiguration.getName(),
+                            " §8» §7Nom : §e" + savedConfiguration.getName(),
                             " ",
                             "§6§l» §eCliquez-ici pour changer le nom"
                     ).toItemStack(),
@@ -114,7 +114,7 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
                     "§fPermet de rendre la configuration",
                     "§apublique§f.",
                     " ",
-                    "§8┃ §7Status : " + (savedConfiguration.isPublicConfiguration() ? "§aPublique" : "§cPrivée"),
+                    " §8» §7Status : " + (savedConfiguration.isPublicConfiguration() ? "§aPublique" : "§cPrivée"),
                     " ",
                     "§6§l» §eCliquez-ici pour changer le status"
             );

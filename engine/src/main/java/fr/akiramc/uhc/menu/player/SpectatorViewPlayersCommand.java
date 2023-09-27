@@ -48,9 +48,9 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
                 ));
                 for (Camp camp : GameAPI.getModuleHandler().getCurrentModule().getCamps()) {
                     if (camp.equals(onlyCamp)) {
-                        lore.add("§8┃ " + camp.getColor() + camp.getName());
+                        lore.add(" §8» " + camp.getColor() + camp.getName());
                     } else {
-                        lore.add("§8┃ §7" + camp.getName());
+                        lore.add(" §8» §7" + camp.getName());
                     }
                 }
                 lore.add(" ");
