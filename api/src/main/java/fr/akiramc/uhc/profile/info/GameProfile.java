@@ -421,6 +421,8 @@ public interface GameProfile {
      */
     void stun(int seconds);
 
+    void stun(long ticks);
+
     /**
      * Permet de rendre le joueur mobile
      */

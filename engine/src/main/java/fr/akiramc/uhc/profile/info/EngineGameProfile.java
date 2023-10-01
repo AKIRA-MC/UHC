@@ -3,7 +3,6 @@ package fr.akiramc.uhc.profile.info;
 import com.google.common.collect.Sets;
 import com.lunarclient.bukkitapi.LunarClientAPI;
 import com.mojang.authlib.properties.Property;
-import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.util.nms.access.NMS;
 import fr.akiramc.shared.statistics.StatisticData;
 import fr.akiramc.shared.statistics.defaults.RoleStatisticData;
@@ -339,6 +338,11 @@ public class EngineGameProfile implements GameProfile {
 
     @Override
     public void stun(int seconds) {
+        this.stun(seconds * 20L);
+    }
+
+    @Override
+    public void stun(long ticks) {
         Player player = this.getPlayer();
         if (player == null) return;
         if (stunTask != -1) {
@@ -359,7 +363,7 @@ public class EngineGameProfile implements GameProfile {
 
         Location actualLocation = player.getLocation().clone();
         this.stunTask = new BukkitRunnable() {
-            private int timer = seconds * 20;
+            private long timer = ticks;
 
             @Override
             public void run() {
