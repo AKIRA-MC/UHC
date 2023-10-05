@@ -8,14 +8,13 @@ import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import lombok.RequiredArgsConstructor;
+import org.bukkit.Material;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @RequiredArgsConstructor
 public class EditRolesCamp extends PaginatedMenu {
@@ -39,6 +38,37 @@ public class EditRolesCamp extends PaginatedMenu {
     }
 
     @Override
+    public Map<Integer, Button> getGlobalButtons(Player player) {
+        return Map.of(4, new Button() {
+            @Override
+            public ItemStack getItem(Player player) {
+                List<String> lore = new ArrayList<>();
+                lore.add(" ");
+                lore.add("§8┃ §7Camps :");
+                for (Camp camp : GameAPI.getModuleHandler().getCurrentModule().getCamps()) {
+                    int enabledRoles = (int) GameAPI.getGameHandler().getGameConfiguration().getEnabledRoles(camp).stream()
+                            .filter(quickRoleInfo -> quickRoleInfo.getCamp().equals(camp))
+                            .count();
+                    int totalRoles = (int) GameAPI.getModuleHandler().getCurrentModule().getRoles().stream()
+                            .filter(quickRoleInfo -> quickRoleInfo.getCamp().equals(camp))
+                            .count();
+                    lore.add(" §8» " + camp.getColor() + camp.getName() + " §8: §7" + enabledRoles + "§8/§7" + totalRoles);
+                }
+                lore.add(" ");
+                lore.add("§8┃ §7Informations :");
+                int enabledRoles = GameAPI.getGameHandler().getGameConfiguration().getEnabledRoles().size();
+                int allRoles = GameAPI.getModuleHandler().getCurrentModule().getRoles().size();
+                lore.add(" §8» §7Rôles activés : §f" + enabledRoles + "§8/§f" + allRoles);
+                lore.add(" §8» §7Joueurs : §f" + GameAPI.getGameHandler().getPlayers().size() + "§8/§f" +
+                        GameAPI.getGameHandler().getGameConfiguration().getSlots());
+
+                return new ItemBuilder(Material.REDSTONE_TORCH_ON).setName("§c§lInformations").setLore(lore)
+                        .addEnchant(Enchantment.DURABILITY, 1).toItemStack();
+            }
+        });
+    }
+
+    @Override
     public Map<Integer, Button> getAllPagesButtons(Player p0) {
         Map<Integer, Button> buttons = new HashMap<>();
 
@@ -58,12 +88,12 @@ public class EditRolesCamp extends PaginatedMenu {
         @Override
         public ItemStack getItem(Player p0) {
             int count = GameAPI.getGameHandler().getGameConfiguration().getEnabledRolesCount(role);
-            return new ItemBuilder(role.getDisplay()).setAmount(count)
-                    .setName(role.getCamp().getColor() + role.getName()).setLore(
+            return new ItemBuilder(Material.INK_SACK).setAmount(count > 0 ? 10 : 8).setAmount(count)
+                    .hideItemFlags().setName(role.getCamp().getColor() + role.getName()).setLore(
                             "§fPermet d'§aajouter §fou de §cretirer§fun",
                             "§frôle pour la partie.",
                             "",
-                            "§8┃ §fNombre : §a" + count,
+                            " §8» §fNombre : §a" + count,
                             "",
                             "§6§l» §eClic gauche pour ajouter",
                             "§6§l» §eClic droit pour retirer"

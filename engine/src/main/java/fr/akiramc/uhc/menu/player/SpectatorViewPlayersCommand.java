@@ -93,15 +93,15 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
                         "§fPermet de §achanger §fle filtrage du",
                         "§fmenu §espectateur§f.",
                         " ",
-                        "§8┃ §fUniquement les joueurs en vie",
-                        "§8┃ §fTous les joueurs depuis le début",
+                        " §8» §fUniquement les joueurs en vie",
+                        " §8» §fTous les joueurs depuis le début",
                         " ",
                         "§6§l» §eCliquez-ici pour changer"
                 ));
                 if (onlyAlivePlayers) {
-                    lore.set(3, "§8┃ §aUniquement les joueurs en vie");
+                    lore.set(3, " §8» §aUniquement les joueurs en vie");
                 } else {
-                    lore.set(4, "§8┃ §aTous les joueurs depuis le début");
+                    lore.set(4, " §8» §aTous les joueurs depuis le début");
                 }
 
                 return new ItemBuilder(Heads.VALIDATE.toItemStack()).setName("§a§lFiltrage").setLore(lore).toItemStack();

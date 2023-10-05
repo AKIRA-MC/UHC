@@ -27,7 +27,7 @@ public abstract class ScenarioConfiguration {
     public ItemStack toItemStack() {
         List<String> lore = new ArrayList<>(this.getDescription());
         lore.add(" ");
-        lore.add("§8┃ §fValeur actuelle: §e" + this.getColor() + this);
+        lore.add(" §8» §fValeur actuelle: §e" + this.getColor() + this);
         lore.add(" ");
         lore.add("§6§l» §eCliquez-ici pour changer");
 

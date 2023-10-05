@@ -45,8 +45,8 @@ public class TopLuckMenu extends PaginatedMenu {
                 lore.add("§fPermet de changer le filtre du §etop");
                 lore.add("§eluck§f");
                 lore.add(" ");
-                lore.add("§8┃ " + (diamond ? "§b" : "§7") + "Diamants");
-                lore.add("§8┃ " + (diamond ? "§7" : "§e") + "Ors");
+                lore.add(" §8» " + (diamond ? "§b" : "§7") + "Diamants");
+                lore.add(" §8» " + (diamond ? "§7" : "§e") + "Ors");
                 lore.add(" ");
                 lore.add("§6§l» §eCliquez-ici pour changer le filtre");
 

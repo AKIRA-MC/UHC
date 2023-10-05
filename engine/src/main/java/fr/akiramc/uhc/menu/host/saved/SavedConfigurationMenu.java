@@ -225,7 +225,7 @@ public class SavedConfigurationMenu extends PaginatedMenu {
             for (SavedFilter value : SavedFilter.values()) {
                 boolean hasPower = profile.getRanks().hasPermission(value.getWeight());
 
-                lore.add("§8┃ " + (!hasPower ? "§c§m" : ((savedFilter == value ? "§a" : "§7"))) + value.getName());
+                lore.add(" §8» " + (!hasPower ? "§c§m" : ((savedFilter == value ? "§a" : "§7"))) + value.getName());
             }
             lore.add(" ");
             lore.add("§6§l» §eCliquez-ici pour changer");

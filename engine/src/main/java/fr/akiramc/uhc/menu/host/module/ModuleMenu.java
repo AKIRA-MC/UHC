@@ -36,7 +36,7 @@ public class ModuleMenu extends GlassMenu {
                 "§fPermet de §aconfigurer §fle timer de",
                 "§fl'annonce des §erôles§f.",
                 "",
-                "§8┃ §fRôles : §a" + TimeUtil.niceTime(GameAPI.getGameHandler().getGameConfiguration().getTimers().getRolesTimer()),
+                " §8» §fRôles : §a" + TimeUtil.niceTime(GameAPI.getGameHandler().getGameConfiguration().getTimers().getRolesTimer()),
                 "",
                 CC.CLICK_ME
         );
@@ -85,7 +85,7 @@ public class ModuleMenu extends GlassMenu {
                     "§fPermet de §adéfinir §fsi la composition",
                     "§fsera visible par tous.",
                     "",
-                    "§8┃ §fComposition: " + (GameAPI.getGameHandler().getGameConfiguration().isHiddenComposition() ? "§cCachée" : "§aVisible"),
+                    " §8» §fComposition: " + (GameAPI.getGameHandler().getGameConfiguration().isHiddenComposition() ? "§cCachée" : "§aVisible"),
                     "",
                     CC.CLICK_ME
             ).toItemStack();
@@ -104,24 +104,29 @@ public class ModuleMenu extends GlassMenu {
 
         @Override
         public ItemStack getItem(Player p0) {
-            int count = (int) GameAPI.getModuleHandler().getCurrentModule().getRoles().stream()
-                    .filter(role -> role.getCamp().equals(camp))
-                    .count();
-            int enabledCount = (int) GameAPI.getModuleHandler().getCurrentModule().getRoles().stream()
-                    .filter(role -> role.getCamp().equals(camp))
-                    .filter(GameAPI.getGameHandler().getGameConfiguration().getEnabledRoles()::contains)
-                    .count();
-            int allCount = GameAPI.getGameHandler().getGameConfiguration().getEnabledRoles().size();
-            return new ItemBuilder(camp.getDisplay()).setName(camp.getColor() + camp.getName()).setLore(
-                    "§fPermet de configurer tous les §arôles§f",
-                    "§fdu camp.",
-                    "",
-                    "§8┃ §fNombre de rôles : §a" + count,
-                    "§8┃ §fRôles activés : §a" + enabledCount,
-                    "§8┃ §fTous les rôles : §a" + allCount,
-                    "",
-                    CC.CLICK_ME
-            ).toItemStack();
+            List<String> lore = new ArrayList<>();
+            lore.add(" ");
+            lore.add("§8┃ §7Camps :");
+            for (Camp camp : GameAPI.getModuleHandler().getCurrentModule().getCamps()) {
+                int enabledRoles = (int) GameAPI.getGameHandler().getGameConfiguration().getEnabledRoles(camp).stream()
+                        .filter(quickRoleInfo -> quickRoleInfo.getCamp().equals(camp))
+                        .count();
+                int totalRoles = (int) GameAPI.getModuleHandler().getCurrentModule().getRoles().stream()
+                        .filter(quickRoleInfo -> quickRoleInfo.getCamp().equals(camp))
+                        .count();
+                lore.add(" §8» " + camp.getColor() + camp.getName() + " §8: §7" + enabledRoles + "§8/§7" + totalRoles);
+            }
+            lore.add(" ");
+            lore.add("§8┃ §7Informations :");
+            int enabledRoles = GameAPI.getGameHandler().getGameConfiguration().getEnabledRoles().size();
+            int allRoles = GameAPI.getModuleHandler().getCurrentModule().getRoles().size();
+            lore.add(" §8» §7Rôles activés : §f" + enabledRoles + "§8/§f" + allRoles);
+            lore.add(" §8» §7Joueurs : §f" + GameAPI.getGameHandler().getPlayers().size() + "§8/§f" +
+                    GameAPI.getGameHandler().getGameConfiguration().getSlots());
+            lore.add(" ");
+            lore.add(CC.CLICK_ME);
+
+            return new ItemBuilder(camp.getDisplay()).setName(camp.getColor() + camp.getName()).setLore(lore).toItemStack();
         }
 
         @Override
@@ -137,7 +142,7 @@ public class ModuleMenu extends GlassMenu {
                     "§fPermet de §aconfigurer §ftous les timers",
                     "§fdu §emodule§f.",
                     "",
-                    "§8┃ §fNombre de timers : §a" + GameAPI.getModuleHandler().getTimers().size(),
+                    " §8» §fNombre de timers : §a" + GameAPI.getModuleHandler().getTimers().size(),
                     "",
                     CC.CLICK_ME
             ).toItemStack();
@@ -156,7 +161,7 @@ public class ModuleMenu extends GlassMenu {
                     "§fPermet de §aconfigurer §ftous les events",
                     "§fdu §emodule§f.",
                     "",
-                    "§8┃ §fNombre d'events : §a" + GameAPI.getModuleHandler().getEvents().size(),
+                    " §8» §fNombre d'events : §a" + GameAPI.getModuleHandler().getEvents().size(),
                     "",
                     CC.CLICK_ME
             ).toItemStack();
@@ -183,12 +188,29 @@ public class ModuleMenu extends GlassMenu {
     private class ViewOtherCampsButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.NETHER_STAR).setName("§e§lAutres Camps").setLore(
-                    "§fPermet de configurer tous les §arôles§f",
-                    "§fdes autres camps.",
-                    "",
-                    CC.CLICK_ME
-            ).toItemStack();
+            List<String> lore = new ArrayList<>();
+            lore.add(" ");
+            lore.add("§8┃ §7Camps :");
+            for (Camp camp : GameAPI.getModuleHandler().getCurrentModule().getCamps()) {
+                int enabledRoles = (int) GameAPI.getGameHandler().getGameConfiguration().getEnabledRoles(camp).stream()
+                        .filter(quickRoleInfo -> quickRoleInfo.getCamp().equals(camp))
+                        .count();
+                int totalRoles = (int) GameAPI.getModuleHandler().getCurrentModule().getRoles().stream()
+                        .filter(quickRoleInfo -> quickRoleInfo.getCamp().equals(camp))
+                        .count();
+                lore.add(" §8» " + camp.getColor() + camp.getName() + " §8: §7" + enabledRoles + "§8/§7" + totalRoles);
+            }
+            lore.add(" ");
+            lore.add("§8┃ §7Informations :");
+            int enabledRoles = GameAPI.getGameHandler().getGameConfiguration().getEnabledRoles().size();
+            int allRoles = GameAPI.getModuleHandler().getCurrentModule().getRoles().size();
+            lore.add(" §8» §7Rôles activés : §f" + enabledRoles + "§8/§f" + allRoles);
+            lore.add(" §8» §7Joueurs : §f" + GameAPI.getGameHandler().getPlayers().size() + "§8/§f" +
+                    GameAPI.getGameHandler().getGameConfiguration().getSlots());
+            lore.add(" ");
+            lore.add(CC.CLICK_ME);
+
+            return new ItemBuilder(Material.NETHER_STAR).setName("§eAutres Camps").setLore(lore).toItemStack();
         }
 
         @Override

@@ -29,7 +29,7 @@ public class WorldManagementMenu extends GlassMenu {
                 "§fPermet de §aconfigurer §fle taux",
                 "§fd'XP.",
                 "",
-                "§8┃ §fTaux actuel : §a" + (GameAPI.getGameHandler().getGameConfiguration().getRates().getExperienceRate() - 100) + "%",
+                " §8» §fTaux actuel : §a" + (GameAPI.getGameHandler().getGameConfiguration().getRates().getExperienceRate() - 100) + "%",
                 "",
                 CC.CLICK_ME
         );

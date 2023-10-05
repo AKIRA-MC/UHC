@@ -422,7 +422,7 @@ public class GlobalUtils {
             Location blockLocation = location.clone().add(0, i, 0);
             Material type = blockLocation.getBlock().getType();
             if (type != Material.AIR) {
-                return blockLocation.getBlockY() + 1;
+                return blockLocation.getBlockY() + 2;
             }
         }
 
