@@ -62,7 +62,7 @@ public class EditRolesCamp extends PaginatedMenu {
                 lore.add(" §8» §7Joueurs : §f" + GameAPI.getGameHandler().getPlayers().size() + "§8/§f" +
                         GameAPI.getGameHandler().getGameConfiguration().getSlots());
 
-                return new ItemBuilder(Material.REDSTONE_TORCH_ON).setName("§c§lInformations").setLore(lore)
+                return new ItemBuilder(Material.REDSTONE_TORCH_ON).setName("§c§lInformations").setLore(lore).hideItemFlags()
                         .addEnchant(Enchantment.DURABILITY, 1).toItemStack();
             }
         });
@@ -88,7 +88,7 @@ public class EditRolesCamp extends PaginatedMenu {
         @Override
         public ItemStack getItem(Player p0) {
             int count = GameAPI.getGameHandler().getGameConfiguration().getEnabledRolesCount(role);
-            return new ItemBuilder(Material.INK_SACK).setAmount(count > 0 ? 10 : 8).setAmount(count)
+            return new ItemBuilder(Material.INK_SACK).setDurability(count > 0 ? 10 : 8).setAmount(count)
                     .hideItemFlags().setName(role.getCamp().getColor() + role.getName()).setLore(
                             "§fPermet d'§aajouter §fou de §cretirer§fun",
                             "§frôle pour la partie.",
