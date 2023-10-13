@@ -78,7 +78,8 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
 
                 if (data != null) {
                     synchronized (fakeEntitiesLock) {
-                        Iterator<Map.Entry<UUID, EntityArmorStand>> iterator = data.getPlayers().entrySet().iterator();
+                        Map<UUID, EntityArmorStand> players = data.getPlayers();
+                        Iterator<Map.Entry<UUID, EntityArmorStand>> iterator = players.entrySet().iterator();
                         while (iterator.hasNext()) {
                             Map.Entry<UUID, EntityArmorStand> entry = iterator.next();
 
@@ -88,21 +89,21 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
                             Player target = Bukkit.getPlayer(uuid);
                             if (target == null || isInvalid(target)) {
                                 HologramUtils.deleteHologram(hologram, player);
-                                data.getPlayers().remove(uuid);
+                                players.remove(uuid);
                                 continue;
                             }
 
                             double distance = player.getWorld().equals(target.getWorld()) ? player.getLocation().distance(target.getLocation()) : Double.MAX_VALUE;
                             if (distance >= 20) {
                                 HologramUtils.deleteHologram(hologram, player);
-                                data.getPlayers().remove(uuid);
+                                players.remove(uuid);
                                 continue;
                             }
 
                             Optional<BufferedEffectNameTag> foundNameTag = bufferedEffectNameTags.stream().filter(bufferedEffectNameTag -> bufferedEffectNameTag.getOtherPlayer().equals(target)).findFirst();
                             if (foundNameTag.isEmpty()) {
                                 HologramUtils.deleteHologram(hologram, player);
-                                data.getPlayers().remove(uuid);
+                                players.remove(uuid);
                                 continue;
                             }
 
@@ -110,7 +111,7 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
                             String text = bufferedEffectNameTag.getText();
                             if (text == null || text.isEmpty()) {
                                 HologramUtils.deleteHologram(hologram, player);
-                                data.getPlayers().remove(uuid);
+                                players.remove(uuid);
                                 continue;
                             }
 
@@ -163,25 +164,15 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
     }
 
     @EventHandler
-    public void onDeath(PlayerDeathEvent event) {
-        synchronized (fakeEntitiesLock) {
-            Player player = event.getEntity();
-            EffectNameTagData data = this.nameTagData.get(player.getUniqueId());
-            if (data != null) {
-                data.getPlayers().values().forEach(entityArmorStand -> HologramUtils.deleteHologram(entityArmorStand, player));
-                data.getPlayers().clear();
-            }
-        }
-    }
-
-    @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         synchronized (fakeEntitiesLock) {
             Player player = event.getPlayer();
             EffectNameTagData data = this.nameTagData.get(player.getUniqueId());
             if (data != null) {
-                data.getPlayers().values().forEach(entityArmorStand -> HologramUtils.deleteHologram(entityArmorStand, player));
-                data.getPlayers().clear();
+                for (EntityArmorStand value : data.getPlayers().values()) {
+                    HologramUtils.deleteHologram(value, player);
+                    data.getPlayers().remove(player.getUniqueId());
+                }
             }
         }
     }

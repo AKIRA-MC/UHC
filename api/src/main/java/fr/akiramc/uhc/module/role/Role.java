@@ -411,10 +411,9 @@ public abstract class Role implements Listener {
         }
 
         for (Power power : this.getPowers()) {
-            if (!(power instanceof ItemPower)) {
+            if (!(power instanceof ItemPower itemPower)) {
                 continue;
             }
-            ItemPower itemPower = (ItemPower) power;
 
             if (!itemPower.shouldGiveAtDistribution()) {
                 continue;

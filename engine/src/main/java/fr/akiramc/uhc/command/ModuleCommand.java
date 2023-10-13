@@ -1,5 +1,6 @@
 package fr.akiramc.uhc.command;
 
+import com.google.common.collect.Lists;
 import fr.akiramc.bukkit.command.annotations.Command;
 import fr.akiramc.bukkit.command.annotations.MainCommand;
 import fr.akiramc.bukkit.command.annotations.Param;
@@ -8,9 +9,11 @@ import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.rank.RankWeight;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.game.timer.Timers;
 import fr.akiramc.uhc.game.timer.impl.RoleTimer;
 import fr.akiramc.uhc.module.Module;
+import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.GameProfile;
@@ -21,11 +24,79 @@ import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffectType;
 
 import java.text.DecimalFormat;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 @RequiredArgsConstructor
 @MainCommand(displayName = "Module", names = "module", description = "Commandes du mode de jeu", helpCommand = "help")
 public class ModuleCommand {
     private final GameEngine gameEngine;
+
+    @SubCommand(names = {"compo", "roles"}, description = "Affiche la composition de la partie")
+    public void seeRoles(Player sender) {
+        if (GameAPI.getGameHandler().getGameState() != GameState.PLAYING) {
+            sender.sendMessage(CC.error("Vous ne pouvez pas faire cela en dehors d'une partie."));
+            return;
+        }
+
+        boolean hasRoles = GameAPI.getProfileHandler().getProfiles().stream()
+                .anyMatch(profile -> profile.getRole() != null);
+        if (!hasRoles) {
+            sender.sendMessage(CC.error("Les rôles n'ont pas encore été distribués."));
+            return;
+        }
+
+        List<Camp> camps = GameAPI.getModuleHandler().getCurrentModule().getCamps();
+
+        Map<Camp, List<GameProfile>> campProfiles = new HashMap<>();
+        for (Camp value : camps) {
+            campProfiles.put(value, Lists.newArrayList());
+        }
+
+        Module module = GameAPI.getModuleHandler().getCurrentModule();
+        for (GameProfile profile : GameAPI.getProfileHandler().getProfiles()) {
+            if (profile.getRole() != null && profile.getOriginalCamp() != null) {
+                Camp camp = profile.getOriginalCamp().isDisplayAsSolo() ? module.getSoloCamp() : profile.getOriginalCamp();
+
+                List<GameProfile> profiles = campProfiles.get(camp);
+                profiles.add(profile);
+
+                campProfiles.put(camp, profiles);
+            }
+        }
+
+        sender.sendMessage(" §8§m+----------------------------------------+");
+        sender.sendMessage(" ");
+        sender.sendMessage(" §6§l┃§e §e§lComposition §fde la partie");
+        sender.sendMessage(" ");
+        List<GameProfile> alivePlayers = GameAPI.getGameHandler().getPlayers().stream()
+                .map(GameAPI.getProfileHandler()::getProfile)
+                .toList();
+
+        for (Camp camp : camps) {
+            List<GameProfile> profiles = campProfiles.get(camp);
+
+            if (profiles == null || profiles.isEmpty()) {
+                continue;
+            }
+
+            int aliveProfiles = (int) profiles.stream().filter(gameProfile -> GameAPI.getGameHandler().getPlayers().contains(gameProfile.getUniqueId())).count();
+
+            sender.sendMessage(" ");
+            sender.sendMessage("§f┃ " + camp.getColor() + "§l" + camp.getName() + " §8(" + camp.getColor() + aliveProfiles + "§8)");
+            for (GameProfile profile : profiles) {
+                boolean alive = alivePlayers.contains(profile);
+
+                sender.sendMessage(" §8» " + (alive ? "§f" : "§7§m") + profile.getRole().getName());
+            }
+        }
+        campProfiles.forEach((camp, profiles) -> {
+
+        });
+        sender.sendMessage(" ");
+        sender.sendMessage(" §8§m+----------------------------------------+");
+    }
 
     @SubCommand(names = {"role", "me"}, description = "Afficher votre rôle")
     public void seeRole(Player sender) {

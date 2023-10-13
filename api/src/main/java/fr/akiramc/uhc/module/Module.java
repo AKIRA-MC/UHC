@@ -91,6 +91,8 @@ public abstract class Module {
      */
     public abstract Camp getVillainsCamp();
 
+    public abstract Camp getSoloCamp();
+
     /**
      * Permet de récupérer le 3ème camp.
      * Le 3ème camp sera affiché en troisième dans le menu de configuration des rôles.

@@ -2,6 +2,7 @@ package fr.akiramc.uhc.game.timer.impl;
 
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.timer.CustomTimer;
 import fr.akiramc.uhc.module.Module;
@@ -88,11 +89,11 @@ public class RoleTimer extends CustomTimer {
         }
 
         Bukkit.getOnlinePlayers().forEach(player -> player.playSound(player.getLocation(), Sound.ENDERDRAGON_GROWL, 1, 1));
-
+        
         for (UUID uuid : gameHandler.getPlayers()) {
             Player player = Bukkit.getPlayer(uuid);
             if (player == null) {
-                return;
+                continue;
             }
 
             GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
