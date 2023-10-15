@@ -17,6 +17,7 @@ import org.bukkit.potion.PotionEffectType;
 
 import javax.annotation.Nullable;
 import java.util.*;
+import java.util.stream.Collectors;
 
 public abstract class Role implements Listener {
     protected final List<QuickRoleInfo> knownRoles = new ArrayList<>();
@@ -135,6 +136,28 @@ public abstract class Role implements Listener {
             if (gameProfile != null) {
                 if (gameProfile.getCamp() != null && gameProfile.getCamp().equals(camp)) {
                     list.add(gameProfile);
+                }
+            }
+        }
+
+        return list;
+    }
+
+    /**
+     * Permet de récupérer la liste des joueurs possédant un camp spécifique
+     *
+     * @param camp le camp
+     * @return la liste des joueurs dans le camp
+     */
+    public static List<GameProfile> getPlayersAliveInCamp(Camp camp) {
+        List<GameProfile> list = new ArrayList<>();
+        for (UUID player : GameAPI.getGameHandler().getPlayers()) {
+            GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(player);
+            if (gameProfile != null) {
+                if (gameProfile.getCamp() != null && gameProfile.getCamp().equals(camp)) {
+                    if(gameProfile.isAlive()) {
+                        list.add(gameProfile);
+                    }
                 }
             }
         }

@@ -9,6 +9,7 @@ import fr.akiramc.uhc.game.config.EngineGameConfiguration;
 import fr.akiramc.uhc.game.config.GameConfiguration;
 import fr.akiramc.uhc.game.cycle.EngineCycleHandler;
 import fr.akiramc.uhc.game.episode.EngineEpisodeHandler;
+import fr.akiramc.uhc.game.group.EngineGroupHandler;
 import fr.akiramc.uhc.game.scenario.EngineScenarioHandler;
 import fr.akiramc.uhc.game.start.EngineStartHandler;
 import fr.akiramc.uhc.game.start.task.StartTask;
@@ -39,6 +40,7 @@ public class EngineGameHandler implements GameHandler {
     private final EngineEpisodeHandler episodeHandler = new EngineEpisodeHandler(this);
     private final EngineCycleHandler cycleHandler = new EngineCycleHandler(this);
     private final EngineWinHandler winHandler = new EngineWinHandler(this);
+    private final EngineGroupHandler groupHandler = new EngineGroupHandler(this);
 
     private EngineGameConfiguration gameConfiguration = new EngineGameConfiguration(this);
 

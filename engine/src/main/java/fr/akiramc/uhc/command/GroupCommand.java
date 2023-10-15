@@ -32,7 +32,7 @@ public class GroupCommand {
         }
 
         sender.sendMessage(CC.prefix("§fVous avez défini la limite des groupes à §d" + nombre + "§f."));
-        GameAPI.getGameHandler().getGameConfiguration().setGroups(nombre);
+        GameAPI.getGameHandler().getGroupHandler().setGroups(nombre);
         this.alertGroup(sender);
     }
 
@@ -44,7 +44,7 @@ public class GroupCommand {
         }
 
         Bukkit.getOnlinePlayers().forEach(player ->
-                Title.sendTitle(player, 10, 50, 10, "§c" + CC.UNICODE_CAUTION + " Groupes de " + GameAPI.getGameHandler().getGameConfiguration().getGroups() + " " + CC.UNICODE_CAUTION, "§cVeuillez respecter les groupes")
+                Title.sendTitle(player, 10, 50, 10, "§c" + CC.UNICODE_CAUTION + " Groupes de " + GameAPI.getGameHandler().getGroupHandler().getGroups() + " " + CC.UNICODE_CAUTION, "§cVeuillez respecter les groupes")
         );
     }
 
@@ -55,6 +55,6 @@ public class GroupCommand {
             return;
         }
 
-        sender.sendMessage(CC.prefix("§fLa limite des groupes est de §e" + GameAPI.getGameHandler().getGameConfiguration().getGroups() + "§f."));
+        sender.sendMessage(CC.prefix("§fLa limite des groupes est de §e" + GameAPI.getGameHandler().getGroupHandler().getGroups() + "§f."));
     }
 }

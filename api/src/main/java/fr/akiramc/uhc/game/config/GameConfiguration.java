@@ -104,19 +104,18 @@ public interface GameConfiguration {
     void setHiddenComposition(boolean hiddenComposition);
 
     /**
-     * Permet de récupérer le nombre maximum de groupes pour la partie.
-     * Par exemple, si le nombre de groupes est de 2, alors les joueurs ne peuvent pas dépasser 2 personnes.
+     * Permet de récupérer si les groupes sont automatiques.
      *
-     * @return le nombre maximum de groupes
+     * @return si les groupes sont automatiques
      */
-    int getGroups();
+    boolean isAutomaticGroup();
 
     /**
-     * Permet de définir le nombre maximum de groupes pour la partie.
+     * Permet de définir si les groupes sont automatiques.
      *
-     * @param groups le nombre maximum de groupes
+     * @param automaticGroup si les groupes sont automatiques
      */
-    void setGroups(int groups);
+    void setAutomaticGroup(boolean automaticGroup);
 
     /**
      * Permet de récupérer la liste des rôles activés pour la partie.

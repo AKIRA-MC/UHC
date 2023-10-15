@@ -3,6 +3,7 @@ package fr.akiramc.uhc.game;
 import fr.akiramc.uhc.game.config.GameConfiguration;
 import fr.akiramc.uhc.game.cycle.CycleHandler;
 import fr.akiramc.uhc.game.episode.EpisodeHandler;
+import fr.akiramc.uhc.game.group.GroupHandler;
 import fr.akiramc.uhc.game.scenario.ScenarioHandler;
 import fr.akiramc.uhc.game.start.StartHandler;
 import fr.akiramc.uhc.game.state.GameState;
@@ -64,6 +65,13 @@ public interface GameHandler {
      * @return le handler des victoires de la partie.
      */
     WinHandler getWinHandler();
+
+    /**
+     * Permet de récupérer le handler des groupes de la partie.
+     *
+     * @return le handler des groupes de la partie.
+     */
+    GroupHandler getGroupHandler();
 
     /**
      * Permet de récupérer le host de la partie.

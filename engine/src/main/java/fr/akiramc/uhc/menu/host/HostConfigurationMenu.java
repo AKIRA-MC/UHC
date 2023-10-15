@@ -10,6 +10,9 @@ import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
+import fr.akiramc.uhc.game.GameHandler;
+import fr.akiramc.uhc.game.group.EngineGroupHandler;
+import fr.akiramc.uhc.game.group.GroupHandler;
 import fr.akiramc.uhc.game.start.task.StartTask;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.menu.host.inventory.StartInventoryMenu;
@@ -51,6 +54,9 @@ public class HostConfigurationMenu extends GlassMenu {
 
         buttons.put(43, new AnnounceHostButton());
         buttons.put(51, new PartyAccessibilityButton());
+
+        // TODO : Switch the slot of the button
+        buttons.put(37, new AutomaticGroupButton());
 
         if (GameAPI.getGameHandler().getGameState() == GameState.WAITING) {
             buttons.put(49, new StartButton());
@@ -361,6 +367,43 @@ public class HostConfigurationMenu extends GlassMenu {
 
             player.sendMessage(CC.prefix("§fVotre partie a été annoncée sur tous les §alobbies§f."));
             GameEngine.getInstance().getGameHandler().announceHost();
+        }
+    }
+
+    private static class AutomaticGroupButton extends Button {
+
+        @Override
+        public ItemStack getItem(Player player) {
+            EngineGameHandler engineGameHandler = GameEngine.getInstance().getGameHandler();
+            EngineGroupHandler engineGroupHandler = engineGameHandler.getGroupHandler();
+
+            List<String> lore = new ArrayList<>(Arrays.asList(
+                    "§fPermet d'§aactiver §fou §cdésactiver §fles",
+                    "§fgroupes automatiques.",
+                    "",
+                    " §8» §fAutomatique: " + (!engineGroupHandler.isAutomaticGroup() ? "§cDésactivée" : "§aActivée"),
+                    ""
+            ));
+
+            if(engineGroupHandler.getGroupParameters().isEmpty()) {
+                lore.add("§4§l» §c§mCliquez-ici pour y accéder");
+            } else {
+                lore.add(CC.CLICK_ME);
+            }
+
+            return new ItemBuilder(Material.LEASH).setName("§6§lAutomatisation des Groupes").setLore(lore).toItemStack();
+        }
+
+        @Override
+        public void clicked(Player player, ClickType clickType) {
+            EngineGameHandler engineGameHandler = GameEngine.getInstance().getGameHandler();
+            EngineGroupHandler engineGroupHandler = engineGameHandler.getGroupHandler();
+
+            if(engineGroupHandler.getGroupParameters().isEmpty()){
+                return;
+            }
+
+            engineGroupHandler.setAutomaticGroup(!engineGroupHandler.isAutomaticGroup());
         }
     }
 }
