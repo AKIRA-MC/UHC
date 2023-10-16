@@ -32,7 +32,7 @@ public class EngineGameConfiguration implements GameConfiguration, Cloneable {
     private int slots = 30;
     private boolean spectator = true;
     private boolean hiddenComposition = false;
-    private int groups = 5;
+    private boolean automaticGroup = false;
 
     public EngineGameConfiguration(EngineGameHandler gameHandler) {
         this.gameHandler = gameHandler;
@@ -107,7 +107,7 @@ public class EngineGameConfiguration implements GameConfiguration, Cloneable {
                 this.slots,
                 this.spectator,
                 this.hiddenComposition,
-                this.groups
+                this.automaticGroup
         );
     }
 }

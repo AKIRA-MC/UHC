@@ -2,6 +2,8 @@ package fr.akiramc.uhc.game.task;
 
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.game.GameHandler;
+import fr.akiramc.uhc.game.group.GroupHandler;
+import fr.akiramc.uhc.game.group.GroupParameter;
 import fr.akiramc.uhc.game.state.GameState;
 import org.bukkit.scheduler.BukkitRunnable;
 
@@ -26,5 +28,17 @@ public class GameTask extends BukkitRunnable {
                 moduleTimer.onEnable();
             }
         });
+
+        GroupHandler groupHandler = gameHandler.getGroupHandler();
+        if(!groupHandler.isAutomaticGroup()){
+            return;
+        }
+
+        for (GroupParameter groupParameter : groupHandler.getGroupParameters()) {
+            if (groupParameter.getPredicate().test(null)) {
+                groupHandler.setGroups(groupParameter.getGroup());
+                break;
+            }
+        }
     }
 }

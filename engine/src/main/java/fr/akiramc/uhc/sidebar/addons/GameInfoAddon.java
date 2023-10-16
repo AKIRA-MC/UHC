@@ -35,7 +35,7 @@ public class GameInfoAddon extends SidebarAddon {
                 new KeyValueSidebarEntry(sidebar, "Groupes") {
                     @Override
                     public String getValue() {
-                        return ChatColor.YELLOW.toString() + GameAPI.getGameHandler().getGameConfiguration().getGroups();
+                        return ChatColor.YELLOW.toString() + GameAPI.getGameHandler().getGroupHandler().getGroups();
                     }
                 },
                 new KeyValueSidebarEntry(sidebar, "Durée") {
