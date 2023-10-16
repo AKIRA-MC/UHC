@@ -89,7 +89,7 @@ public class RoleTimer extends CustomTimer {
         }
 
         Bukkit.getOnlinePlayers().forEach(player -> player.playSound(player.getLocation(), Sound.ENDERDRAGON_GROWL, 1, 1));
-        
+
         for (UUID uuid : gameHandler.getPlayers()) {
             Player player = Bukkit.getPlayer(uuid);
             if (player == null) {

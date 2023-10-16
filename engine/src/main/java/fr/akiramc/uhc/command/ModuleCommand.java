@@ -67,7 +67,6 @@ public class ModuleCommand {
         }
 
         sender.sendMessage(" §8§m+----------------------------------------+");
-        sender.sendMessage(" ");
         sender.sendMessage(" §6§l┃§e §e§lComposition §fde la partie");
         sender.sendMessage(" ");
         List<GameProfile> alivePlayers = GameAPI.getGameHandler().getPlayers().stream()
@@ -84,16 +83,16 @@ public class ModuleCommand {
             int aliveProfiles = (int) profiles.stream().filter(gameProfile -> GameAPI.getGameHandler().getPlayers().contains(gameProfile.getUniqueId())).count();
 
             sender.sendMessage(" ");
-            sender.sendMessage("§f┃ " + camp.getColor() + "§l" + camp.getName() + " §8(" + camp.getColor() + aliveProfiles + "§8)");
+            sender.sendMessage("§7§l┃ " + camp.getColor() + "§l" + camp.getName() + " §8(" + camp.getColor() + aliveProfiles + "§8)");
             for (GameProfile profile : profiles) {
                 boolean alive = alivePlayers.contains(profile);
+                if (profile.getRole() == null) {
+                    continue;
+                }
 
                 sender.sendMessage(" §8» " + (alive ? "§f" : "§7§m") + profile.getRole().getName());
             }
         }
-        campProfiles.forEach((camp, profiles) -> {
-
-        });
         sender.sendMessage(" ");
         sender.sendMessage(" §8§m+----------------------------------------+");
     }
