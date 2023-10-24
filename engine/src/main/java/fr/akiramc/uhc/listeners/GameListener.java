@@ -60,7 +60,6 @@ import java.util.UUID;
 
 @RequiredArgsConstructor
 public class GameListener implements Listener {
-    private static final List<UUID> HIT_COOLDOWN = Lists.newArrayList();
     private final SecureRandom RANDOM = new SecureRandom();
     private final EngineGameHandler gameHandler;
 
@@ -121,30 +120,6 @@ public class GameListener implements Listener {
                 if (blockPlacePower.isSimilar(player.getItemInHand()) && blockPlacePower.shouldCancelInteraction(player)) {
                     event.setCancelled(true);
                 }
-            }
-        }
-    }
-
-    @EventHandler
-    public void onStunDamage(EntityDamageEvent event) {
-        if (!(event.getEntity() instanceof Player)) return;
-
-        double finalDamage = event.getFinalDamage();
-
-        if (finalDamage > 0) {
-            Player player = (Player) event.getEntity();
-
-            if (player.hasMetadata("stunned")) {
-                event.setCancelled(true);
-
-                if (HIT_COOLDOWN.contains(player.getUniqueId())) {
-                    return;
-                }
-
-                HIT_COOLDOWN.add(player.getUniqueId());
-                GameAPI.getProfileHandler().getProfile(player).removeHealth((float) finalDamage);
-
-                Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> HIT_COOLDOWN.remove(player.getUniqueId()), 12);
             }
         }
     }

@@ -3,6 +3,7 @@ package fr.akiramc.uhc.profile.info;
 import com.google.common.collect.Sets;
 import com.lunarclient.bukkitapi.LunarClientAPI;
 import com.mojang.authlib.properties.Property;
+import fr.akiramc.bukkit.util.SitUtil;
 import fr.akiramc.bukkit.util.nms.access.NMS;
 import fr.akiramc.shared.statistics.StatisticData;
 import fr.akiramc.shared.statistics.defaults.RoleStatisticData;
@@ -350,45 +351,20 @@ public class EngineGameProfile implements GameProfile {
             stunTask = -1;
         }
 
-        int oldFoodLevel = player.getFoodLevel();
-        float oldWalkSpeed = player.getWalkSpeed();
-        boolean alreadyFireResistance = player.hasPotionEffect(PotionEffectType.FIRE_RESISTANCE);
-
-        player.setMetadata("stunned", new FixedMetadataValue(GameAPI.getPlugin(), true));
-        player.addPotionEffect(new PotionEffect(PotionEffectType.JUMP, Integer.MAX_VALUE, 200, false, false));
-
-        if (!alreadyFireResistance) {
-            player.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, Integer.MAX_VALUE, 255, false, false));
-        }
-
-        Location actualLocation = player.getLocation().clone();
+        SitUtil.sit(player, true);
         this.stunTask = new BukkitRunnable() {
             private long timer = ticks;
 
             @Override
             public void run() {
                 if (timer == 0) {
-                    player.removePotionEffect(PotionEffectType.JUMP);
-                    player.setFoodLevel(oldFoodLevel);
-                    player.setWalkSpeed(oldWalkSpeed);
-                    player.removeMetadata("stunned", GameAPI.getPlugin());
-
-                    if (!alreadyFireResistance) {
-                        player.removePotionEffect(PotionEffectType.FIRE_RESISTANCE);
-                    }
+                    SitUtil.sit(player, false);
 
                     stunTask = -1;
                     cancel();
                     return;
                 }
 
-                if (player.getWorld().equals(actualLocation.getWorld()) && player.getLocation().distance(actualLocation) > 0.5) {
-                    player.setFallDistance(0F);
-                    player.teleport(actualLocation);
-                }
-
-                player.setFoodLevel(1);
-                player.setWalkSpeed(0.0F);
                 timer--;
             }
         }.runTaskTimer(GameAPI.getPlugin(), 0, 1).getTaskId();
