@@ -33,7 +33,7 @@ public class GroupCommand {
 
         sender.sendMessage(CC.prefix("§fVous avez défini la limite des groupes à §d" + nombre + "§f."));
         GameAPI.getGameHandler().getGroupHandler().setGroups(nombre);
-        this.alertGroup(sender);
+        GameAPI.getGameHandler().getGroupHandler().alertGroup();
     }
 
     @SubCommand(names = "alert", description = "Permet d'alerter les joueurs")
@@ -43,9 +43,7 @@ public class GroupCommand {
             return;
         }
 
-        Bukkit.getOnlinePlayers().forEach(player ->
-                Title.sendTitle(player, 10, 50, 10, "§c" + CC.UNICODE_CAUTION + " Groupes de " + GameAPI.getGameHandler().getGroupHandler().getGroups() + " " + CC.UNICODE_CAUTION, "§cVeuillez respecter les groupes")
-        );
+        GameAPI.getGameHandler().getGroupHandler().alertGroup();
     }
 
     @SubCommand(names = "info", description = "Permet de voir la limite")

@@ -10,6 +10,14 @@ public interface GroupHandler {
 
     /**
      *
+     * Permet d'alerter les joueurs
+     *
+     * @return les camps.
+     */
+    void alertGroup();
+
+    /**
+     *
      * Permet de récupérer si le groupe est automatique.
      *
      * @return si le groupe est automatique.
