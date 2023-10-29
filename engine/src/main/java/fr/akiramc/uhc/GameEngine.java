@@ -41,6 +41,7 @@ import fr.akiramc.uhc.updater.GameServerUpdater;
 import fr.akiramc.uhc.world.EngineWorldHandler;
 import lombok.Getter;
 import org.bukkit.Bukkit;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.plugin.java.JavaPlugin;
 
 @Getter

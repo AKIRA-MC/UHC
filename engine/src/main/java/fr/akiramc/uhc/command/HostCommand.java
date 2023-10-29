@@ -99,12 +99,12 @@ public class HostCommand {
         }
 
         target.setGameMode(GameMode.SURVIVAL);
-        target.setPlayerListName("§f" + target.getName());
 
         targetProfile.getDeathLocation().getWorld().getNearbyEntities(targetProfile.getDeathLocation(), 10, 10, 10)
                 .stream()
                 .filter(entity -> entity instanceof Item)
                 .forEach(Entity::remove);
+        targetProfile.setRemainingTime(15 * 60);
 
         target.teleport(targetProfile.getDeathLocation());
         target.getInventory().setContents(targetProfile.getDeathInventory());
@@ -114,13 +114,11 @@ public class HostCommand {
 
         Bukkit.getPluginManager().callEvent(new GameHostRevivePlayerEvent(target, targetProfile));
         Bukkit.getScheduler().runTaskLater(gameEngine.getPlugin(), () -> Bukkit.getOnlinePlayers().forEach(player1 -> {
-            player1.showPlayer(target);
             if (gameEngine.getProfileHandler().getProfile(player1).isAlive()) {
                 target.showPlayer(player1);
             }
+            player1.showPlayer(target);
         }), 5L);
-
-
     }
 
     @Command(names = "heal", description = "Soigner tous les joueurs")

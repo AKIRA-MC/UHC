@@ -14,6 +14,7 @@ import fr.akiramc.uhc.item.Item;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.Role;
+import fr.akiramc.uhc.profile.info.death.EngineGameProfileDeathProcess;
 import fr.akiramc.uhc.profile.info.death.GameProfileDeathProcess;
 import fr.akiramc.uhc.profile.info.plate.GameProfileTeleportPlate;
 import fr.akiramc.uhc.utils.GlobalUtils;
@@ -48,7 +49,7 @@ public class EngineGameProfile implements GameProfile {
     private boolean powerDisabled = false;
     private String name;
     private int points = 0;
-    private int remainingTime = 10 * 60;
+    private int remainingTime = 15 * 60;
 
     private long deathTime = -1L;
     private int kills = 0;
@@ -200,6 +201,19 @@ public class EngineGameProfile implements GameProfile {
         if (module.shouldAnnounceDeath() || disconnect) {
             this.sendDeathMessage(disconnect, announceAfter);
             Bukkit.getOnlinePlayers().forEach(player -> player.playSound(player.getLocation(), Sound.WITHER_DEATH, 0.5f, 1f));
+
+            if (disconnect && role != null) {
+                ItemStack[] deathInventory = this.getDeathInventory();
+                ItemStack[] deathArmor = this.getDeathArmor();
+                Location deathLocation = this.getDeathLocation();
+
+                if (deathInventory != null && deathArmor != null && deathLocation != null) {
+                    List<ItemStack> handledInventory = EngineGameProfileDeathProcess.removePowers(this.role, new ArrayList<>(Arrays.asList(deathInventory)));
+                    List<ItemStack> handledArmor = EngineGameProfileDeathProcess.removePowers(this.role, new ArrayList<>(Arrays.asList(deathArmor)));
+
+                    EngineGameProfileDeathProcess.dropStuff(handledInventory.toArray(new ItemStack[0]), handledArmor.toArray(new ItemStack[0]), deathLocation);
+                }
+            }
         }
 
         GameAPI.getGameHandler().getWinHandler().attemptWin();

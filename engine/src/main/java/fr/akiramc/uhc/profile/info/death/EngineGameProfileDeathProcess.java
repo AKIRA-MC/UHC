@@ -8,6 +8,7 @@ import fr.akiramc.uhc.game.timer.Timers;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.module.power.defaults.ItemPower;
+import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.utils.GlobalUtils;
 import lombok.Getter;
@@ -125,25 +126,9 @@ public class EngineGameProfileDeathProcess implements GameProfileDeathProcess {
         }
         this.profile.handleDeath(killer);
 
-        List<ItemStack> itemStackClone = new ArrayList<>(Arrays.asList(this.inventory));
-        if (this.profile.getRole() != null && this.profile.getRole().getPowers() != null) {
-            for (Power power : this.profile.getRole().getPowers()) {
-                if (!(power instanceof ItemPower itemPower)) continue;
-
-                itemStackClone.removeIf(itemStack -> itemStack != null && itemStack.isSimilar(itemPower.getItemStack()));
-            }
-        }
-        inventory = itemStackClone.toArray(new ItemStack[0]);
-
+        inventory = removePowers(profile.getRole(), new ArrayList<>(Arrays.asList(this.inventory))).toArray(new ItemStack[0]);
         if (module.shouldDropDeathStuff()) {
-            for (ItemStack content : this.inventory) {
-                if (content == null || content.getType() == Material.AIR) continue;
-                this.getDeathLocation().getWorld().dropItemNaturally(this.getDeathLocation(), content);
-            }
-            for (ItemStack content : this.armor) {
-                if (content == null || content.getType() == Material.AIR) continue;
-                this.getDeathLocation().getWorld().dropItemNaturally(this.getDeathLocation(), content);
-            }
+            dropStuff(inventory, armor, deathLocation);
         }
 
         this.profile.clearInventory();
@@ -156,5 +141,27 @@ public class EngineGameProfileDeathProcess implements GameProfileDeathProcess {
                 player.teleport(this.getDeathLocation());
             }
         }, 2);
+    }
+
+    public static List<ItemStack> removePowers(Role role, List<ItemStack> stack) {
+        if (role != null && role.getPowers() != null) {
+            for (Power power : role.getPowers()) {
+                if (!(power instanceof ItemPower itemPower)) continue;
+
+                stack.removeIf(itemStack -> itemStack != null && itemStack.isSimilar(itemPower.getItemStack()));
+            }
+        }
+        return stack;
+    }
+
+    public static void dropStuff(ItemStack[] inventory, ItemStack[] armor, Location location) {
+        for (ItemStack content : inventory) {
+            if (content == null || content.getType() == Material.AIR) continue;
+            location.getWorld().dropItemNaturally(location, content);
+        }
+        for (ItemStack content : armor) {
+            if (content == null || content.getType() == Material.AIR) continue;
+            location.getWorld().dropItemNaturally(location, content);
+        }
     }
 }

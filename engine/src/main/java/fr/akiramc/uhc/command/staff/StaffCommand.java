@@ -80,4 +80,39 @@ public class StaffCommand {
         player.sendMessage(" ");
     }
 
+    @Command(names = "killoffline", weight = RankWeight.MOD)
+    public void killOffline(Player sender, @Param(name = "player") String playerName) {
+        GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(playerName);
+
+        if (gameProfile == null) {
+            sender.sendMessage(CC.error("Ce joueur n'existe pas."));
+            return;
+        }
+
+        if (!gameProfile.isAlive()) {
+            sender.sendMessage(CC.error("Ce joueur est déjà mort."));
+            return;
+        }
+
+        gameProfile.setRemainingTime(1);
+        sender.sendMessage(CC.prefix("Le joueur §c" + gameProfile.getName() + " §fva être tué dans quelques secondes."));
+    }
+
+    @Command(names = "kill", weight = RankWeight.MOD)
+    public void kill(Player sender, @Param(name = "player") Player target) {
+        GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(target);
+
+        if (gameProfile == null) {
+            sender.sendMessage(CC.error("Ce joueur n'existe pas."));
+            return;
+        }
+
+        if (!gameProfile.isAlive()) {
+            sender.sendMessage(CC.error("Ce joueur est déjà mort."));
+            return;
+        }
+
+        target.setHealth(0);
+        sender.sendMessage(CC.prefix("Le joueur §c" + gameProfile.getName() + " §fa été tué."));
+    }
 }

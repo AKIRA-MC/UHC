@@ -230,6 +230,7 @@ public class GameListener implements Listener {
         }
 
         Bukkit.broadcastMessage(CC.prefix("§a" + player.getName() + " §fs'est reconnecté."));
+        player.sendMessage("§4⚠ §8» §fIl vous reste un total de §4" + TimeUtil.niceTimeOM(gameProfile.getRemainingTime()) + " §fminutes de déconnexion.");
         gameProfile.setDeathLocation(null);
         gameProfile.setDeathArmor(null);
         gameProfile.setDeathInventory(null);

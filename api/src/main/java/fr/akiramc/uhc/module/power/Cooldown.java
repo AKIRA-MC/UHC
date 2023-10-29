@@ -12,7 +12,7 @@ import java.util.function.Consumer;
 
 public class Cooldown {
     private final Consumer<Player> consumer;
-    private String name;
+    private final String name;
     private BukkitTask runnable;
     private int seconds;
 
