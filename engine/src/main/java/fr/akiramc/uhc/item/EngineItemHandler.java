@@ -10,6 +10,7 @@ import fr.akiramc.uhc.item.list.spectator.SpectatorReturnToLobbyItem;
 import fr.akiramc.uhc.item.list.spectator.TeleportToCenterItem;
 import fr.akiramc.uhc.item.list.staff.FreezeItem;
 import fr.akiramc.uhc.item.list.staff.KillCheckerItem;
+import fr.akiramc.uhc.item.list.staff.LogItem;
 import fr.akiramc.uhc.item.list.staff.TopLuckItem;
 import lombok.Getter;
 import org.bukkit.entity.Player;
@@ -43,7 +44,8 @@ public class EngineItemHandler implements ItemHandler {
         this.items.add(new SpectatorReturnToLobbyItem());
         this.items.add(new TeleportToCenterItem());
 
-        this.items.add(new KillCheckerItem());
+        //this.items.add(new KillCheckerItem());
+        this.items.add(new LogItem());
         this.items.add(new FreezeItem());
         this.items.add(new TopLuckItem());
     }

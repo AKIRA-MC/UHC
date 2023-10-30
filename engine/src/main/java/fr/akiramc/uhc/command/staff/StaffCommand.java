@@ -8,6 +8,7 @@ import fr.akiramc.bukkit.util.block.BlockLocation;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.rank.RankWeight;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.menu.staff.LogMenu;
 import fr.akiramc.uhc.menu.staff.TopLuckMenu;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.GameProfile;
@@ -114,5 +115,10 @@ public class StaffCommand {
 
         target.setHealth(0);
         sender.sendMessage(CC.prefix("Le joueur §c" + gameProfile.getName() + " §fa été tué."));
+    }
+
+    @Command(names = "logs", weight = RankWeight.MOD)
+    public void logs(Player sender, @Param(name = "player") Player target) {
+        BukkitAPI.getMenuHandler().openMenu(sender, new LogMenu(target));
     }
 }

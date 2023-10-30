@@ -6,6 +6,7 @@ import fr.akiramc.shared.statistics.defaults.RoleStatisticData;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.death.GameProfileDeathProcess;
+import fr.akiramc.uhc.profile.info.log.AbstractGameProfileLog;
 import fr.akiramc.uhc.profile.info.plate.GameProfileTeleportPlate;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
@@ -14,6 +15,7 @@ import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.inventory.ItemStack;
 
 import javax.annotation.Nullable;
+import java.util.Collection;
 import java.util.Set;
 import java.util.UUID;
 
@@ -468,4 +470,11 @@ public interface GameProfile {
     boolean isOnlyShowAlivePlayersSpectatorMenu();
 
     void setOnlyShowAlivePlayersSpectatorMenu(boolean onlyShowAlivePlayersSpectatorMenu);
+
+    Collection<AbstractGameProfileLog> getLogs();
+
+    void addLog(AbstractGameProfileLog log);
+
+    void removeLog(AbstractGameProfileLog log);
+
 }

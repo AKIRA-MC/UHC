@@ -16,6 +16,7 @@ import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.death.EngineGameProfileDeathProcess;
 import fr.akiramc.uhc.profile.info.death.GameProfileDeathProcess;
+import fr.akiramc.uhc.profile.info.log.AbstractGameProfileLog;
 import fr.akiramc.uhc.profile.info.plate.GameProfileTeleportPlate;
 import fr.akiramc.uhc.utils.GlobalUtils;
 import lombok.Getter;
@@ -30,7 +31,6 @@ import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.metadata.FixedMetadataValue;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -73,6 +73,8 @@ public class EngineGameProfile implements GameProfile {
     private Property skinProperty;
     private boolean onlyShowAlivePlayersSpectatorMenu = true;
     private Object data;
+
+    private final List<AbstractGameProfileLog> gameProfileLogs = new ArrayList<>();
 
     public EngineGameProfile(Player player) {
         this.uniqueId = player.getUniqueId();
@@ -482,6 +484,21 @@ public class EngineGameProfile implements GameProfile {
     @Override
     public String getArrowAndDistanceToLocation(Location location) {
         return this.getArrowAndDistanceToLocation(location, true, true);
+    }
+
+    @Override
+    public Collection<AbstractGameProfileLog> getLogs() {
+        return Collections.unmodifiableCollection(this.gameProfileLogs);
+    }
+
+    @Override
+    public void addLog(AbstractGameProfileLog log) {
+        this.gameProfileLogs.add(log);
+    }
+
+    @Override
+    public void removeLog(AbstractGameProfileLog log) {
+        this.gameProfileLogs.removeIf(gameProfileLog -> gameProfileLog.getLogId().equals(log.getLogId()));
     }
 
     @Override

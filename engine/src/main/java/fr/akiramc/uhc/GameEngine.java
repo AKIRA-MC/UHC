@@ -17,6 +17,7 @@ import fr.akiramc.uhc.help.EngineHelpHandler;
 import fr.akiramc.uhc.item.EngineItemHandler;
 import fr.akiramc.uhc.listeners.GlobalListener;
 import fr.akiramc.uhc.listeners.ItemListener;
+import fr.akiramc.uhc.listeners.LogListener;
 import fr.akiramc.uhc.module.EngineModuleHandler;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
@@ -79,6 +80,7 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
         // listeners
         this.getServer().getPluginManager().registerEvents(new GlobalListener(this), this);
         this.getServer().getPluginManager().registerEvents(new ItemListener(this), this);
+        this.getServer().getPluginManager().registerEvents(new LogListener(this), this);
 
         // paste the lobby
         this.worldHandler.pasteLobby();

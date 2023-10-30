@@ -104,5 +104,10 @@ public class TopLuckMenu extends PaginatedMenu {
                     "§6§l» §eCliquez-ici pour vous téléporter à ce joueur"
             ).setName("§6§l" + gameProfile.getName()).toItemStack();
         }
+
+        @Override
+        public void clicked(Player player, ClickType clickType) {
+            player.teleport(gameProfile.getPlayer().getLocation());
+        }
     }
 }
