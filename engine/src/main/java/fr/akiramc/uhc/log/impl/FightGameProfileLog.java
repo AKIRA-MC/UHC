@@ -21,10 +21,10 @@ public class FightGameProfileLog extends AbstractLog {
         GameProfile damagerProfile = GameAPI.getProfileHandler().getProfile(damager);
 
         addPlaceholder(new PlaceholderLogValue("damager", "Attaquant", damager.getName()));
-        addPlaceholder(new PlaceholderLogValue("damager_health", "Vie", (int) damager.getHealth() + " §8(§e" + (int) damagerProfile.getAbsorptionHearts() + "§8)" + " §8(§c" + (int) damager.getMaxHealth() + "§8)"));
+        addPlaceholder(new PlaceholderLogValue("damager_health", "Vie (Attaquant)", (int) damager.getHealth() + " §8(§e" + (int) damagerProfile.getAbsorptionHearts() + "§8)" + " §8(§c" + (int) damager.getMaxHealth() + "§8)"));
 
         addPlaceholder(new PlaceholderLogValue("player", "Joueur", player.getName()));
-        addPlaceholder(new PlaceholderLogValue("player_health", "Vie", (int) player.getHealth() + " §8(§e" + (int) playerProfile.getAbsorptionHearts() + "§8)" + " §8(§c" + (int) player.getMaxHealth() + "§8)"));
+        addPlaceholder(new PlaceholderLogValue("player_health", "Vie (Joueur)", (int) player.getHealth() + " §8(§e" + (int) playerProfile.getAbsorptionHearts() + "§8)" + " §8(§c" + (int) player.getMaxHealth() + "§8)"));
     }
 
 }
