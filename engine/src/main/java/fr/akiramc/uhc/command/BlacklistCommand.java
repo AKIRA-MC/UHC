@@ -51,7 +51,7 @@ public class BlacklistCommand {
             return;
         }
 
-        if(gameEngine.getGameHandler().getGameState() != GameState.WAITING && !gameProfile.isAlive()){
+        if(gameEngine.getGameHandler().getGameState() != GameState.PLAYING && !gameProfile.isAlive()){
             Player targetPlayer = gameProfile.getPlayer();
             if (targetPlayer != null) {
                 targetPlayer.kickPlayer("Vous avez été blacklist de ce serveur.");
