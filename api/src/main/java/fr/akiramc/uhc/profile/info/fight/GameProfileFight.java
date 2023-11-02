@@ -1,0 +1,31 @@
+package fr.akiramc.uhc.profile.info.fight;
+
+import org.bukkit.entity.Player;
+
+import java.util.Set;
+import java.util.UUID;
+
+public interface GameProfileFight {
+
+    Set<UUID> getFighters();
+
+    void addFighter(UUID uuid);
+
+    void removeFighter(UUID uuid);
+
+    void startFight(Player player, Player fighter, long time);
+
+    void startFight(Player player, Player fighter);
+
+    void onFight(Player player, Player fighter);
+
+    void endFight();
+
+    void setTime(long time);
+
+    long getTime();
+
+    boolean isFighting();
+
+
+}

@@ -18,6 +18,7 @@ import fr.akiramc.uhc.item.EngineItemHandler;
 import fr.akiramc.uhc.listeners.GlobalListener;
 import fr.akiramc.uhc.listeners.ItemListener;
 import fr.akiramc.uhc.listeners.LogListener;
+import fr.akiramc.uhc.log.EngineLogHandler;
 import fr.akiramc.uhc.module.EngineModuleHandler;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
@@ -42,7 +43,6 @@ import fr.akiramc.uhc.updater.GameServerUpdater;
 import fr.akiramc.uhc.world.EngineWorldHandler;
 import lombok.Getter;
 import org.bukkit.Bukkit;
-import org.bukkit.enchantments.Enchantment;
 import org.bukkit.plugin.java.JavaPlugin;
 
 @Getter
@@ -60,6 +60,7 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
     private EngineHelpHandler helpHandler;
     private EngineAttackNPCHandler attackNPCHandler;
     private EngineEffectNameTagHandler effectNameTagHandler;
+    private EngineLogHandler logHandler;
 
     private GameSidebarHandler gameSidebarHandler;
 
@@ -115,6 +116,7 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
         this.helpHandler = new EngineHelpHandler(this);
         this.attackNPCHandler = new EngineAttackNPCHandler(this);
         this.effectNameTagHandler = new EngineEffectNameTagHandler(this);
+        this.logHandler = new EngineLogHandler(this);
 
         this.gameSidebarHandler = new GameSidebarHandler(this);
     }

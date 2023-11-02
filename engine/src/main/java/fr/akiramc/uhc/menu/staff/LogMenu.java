@@ -5,8 +5,9 @@ import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.log.LogProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
-import fr.akiramc.uhc.profile.info.log.AbstractGameProfileLog;
+import fr.akiramc.uhc.log.AbstractLog;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -17,23 +18,27 @@ import java.util.*;
 @RequiredArgsConstructor
 public class LogMenu extends PaginatedMenu {
 
-    private final Player target;
+    private final GameProfile gameProfile;
 
     @Override
     public String getPrePaginatedTitle(Player player) {
-        return "Logs de " + target.getName();
+        return "Logs de " + gameProfile.getName();
     }
 
     @Override
     public Map<Integer, Button> getAllPagesButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
-        GameProfile targetProfile = GameAPI.getProfileHandler().getProfile(target);
+        LogProfile targetProfile = GameAPI.getLogHandler().getLogProfile(gameProfile.getUniqueId());
+
+        if(targetProfile == null) {
+            return buttons;
+        }
 
         if(targetProfile.getLogs().isEmpty()) {
             return buttons;
         }
 
-        for(AbstractGameProfileLog log : targetProfile.getLogs().stream().sorted(Comparator.comparingLong(AbstractGameProfileLog::getTime).reversed()).toList()) {
+        for(AbstractLog log : targetProfile.getLogs().stream().sorted(Comparator.comparingLong(AbstractLog::getTime).reversed()).toList()) {
             buttons.put(buttons.size(), new LogButton(log));
         }
 
@@ -42,8 +47,12 @@ public class LogMenu extends PaginatedMenu {
 
     @Override
     public Map<Integer, Button> getGlobalButtons(Player player) {
-        Map<Integer, Button> buttons = super.getGlobalButtons(player);
-        GameProfile targetProfile = GameAPI.getProfileHandler().getProfile(target);
+        Map<Integer, Button> buttons = new HashMap<>();
+        LogProfile targetProfile = GameAPI.getLogHandler().getLogProfile(gameProfile.getUniqueId());
+
+        if(targetProfile == null) {
+            return buttons;
+        }
 
         if(targetProfile.getLogs().isEmpty()) {
             buttons.put(22, new EmptyButton());
@@ -65,7 +74,7 @@ public class LogMenu extends PaginatedMenu {
     @RequiredArgsConstructor
     private static class LogButton extends Button {
 
-        private final AbstractGameProfileLog log;
+        private final AbstractLog log;
 
         @Override
         public ItemStack getItem(Player player) {
@@ -81,7 +90,7 @@ public class LogMenu extends PaginatedMenu {
             if(!log.getPlaceholders().isEmpty()){
                 lore.add(" ");
                 lore.add("§8┃ §7Placeholders :");
-                for (AbstractGameProfileLog.PlaceholderLogValue placeholder : log.getPlaceholders()) {
+                for (AbstractLog.PlaceholderLogValue placeholder : log.getPlaceholders()) {
                     lore.add(" §8» §7" + placeholder.getName() + " : " + placeholder.getValue());
                 }
             }
