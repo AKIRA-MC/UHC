@@ -118,7 +118,15 @@ public class StaffCommand {
     }
 
     @Command(names = "logs", weight = RankWeight.MOD)
-    public void logs(Player sender, @Param(name = "player") Player target) {
-        BukkitAPI.getMenuHandler().openMenu(sender, new LogMenu(target));
+    public void logs(Player sender, @Param(name = "player") String playerName) {
+
+        GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(playerName);
+
+        if (gameProfile == null) {
+            sender.sendMessage(CC.error("Ce joueur n'existe pas."));
+            return;
+        }
+
+        BukkitAPI.getMenuHandler().openMenu(sender, new LogMenu(gameProfile));
     }
 }

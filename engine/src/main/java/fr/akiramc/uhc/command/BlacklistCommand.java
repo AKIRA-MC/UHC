@@ -13,6 +13,8 @@ import fr.akiramc.shared.profile.modules.blacklist.ClientProfileBlacklist;
 import fr.akiramc.shared.profile.modules.blacklist.ProfileBlacklist;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.state.GameState;
+import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -42,9 +44,18 @@ public class BlacklistCommand {
         profile.getBlacklists().addBlacklist(blacklist);
         profileHandler.saveProfile(profile);
 
-        Player targetPlayer = Bukkit.getPlayer(targetProfile.getUniqueId());
-        if (targetPlayer != null) {
-            targetPlayer.kickPlayer("Vous avez été blacklist de ce serveur.");
+        GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(targetProfile.getUniqueId());
+
+        if (gameProfile == null) {
+            sender.sendMessage(CC.error("Ce joueur n'existe pas."));
+            return;
+        }
+
+        if(gameEngine.getGameHandler().getGameState() != GameState.PLAYING && !gameProfile.isAlive()){
+            Player targetPlayer = gameProfile.getPlayer();
+            if (targetPlayer != null) {
+                targetPlayer.kickPlayer("Vous avez été blacklist de ce serveur.");
+            }
         }
 
         sender.sendMessage(CC.prefix("Vous avez ajouté §a" + targetProfile.getName() + " §fà votre liste noire."));

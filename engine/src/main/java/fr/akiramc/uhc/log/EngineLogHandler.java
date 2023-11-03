@@ -1,0 +1,66 @@
+package fr.akiramc.uhc.log;
+
+import fr.akiramc.bukkit.util.chat.CC;
+import fr.akiramc.shared.API;
+import fr.akiramc.shared.profile.Profile;
+import fr.akiramc.shared.profile.ProfileHandler;
+import fr.akiramc.uhc.GameEngine;
+import lombok.RequiredArgsConstructor;
+import net.md_5.bungee.api.chat.ClickEvent;
+import net.md_5.bungee.api.chat.TextComponent;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+
+import javax.annotation.Nullable;
+import java.util.*;
+
+@RequiredArgsConstructor
+public class EngineLogHandler implements LogHandler {
+
+    private final GameEngine gameEngine;
+    private final Map<UUID, EngineLogProfile> logProfilesMap = new HashMap<>();
+
+    @Override
+    public Collection<LogProfile> getLogProfiles() {
+        return Collections.unmodifiableCollection(logProfilesMap.values());
+    }
+
+    @Nullable
+    @Override
+    public LogProfile getLogProfile(UUID uniqueId) {
+        return logProfilesMap.get(uniqueId);
+    }
+
+    @Override
+    public LogProfile getLogProfile(Player player) {
+        return logProfilesMap.computeIfAbsent(player.getUniqueId(), uuid -> new EngineLogProfile(player));
+    }
+
+    @Override
+    public void announceLog(Player author, AbstractLog log) {
+
+        if (!log.isAnnounce()) {
+            return;
+        }
+
+        ProfileHandler profileHandler = API.getProfileHandler();
+
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            Profile profile = profileHandler.getProfile(player.getUniqueId());
+
+            if (profile == null) {
+                continue;
+            }
+
+            if (!profile.isStaff()) {
+                continue;
+            }
+
+            TextComponent message = new TextComponent(CC.prefix(log.getAnnounceMessage()));
+            message.addExtra(" ");
+            message.addExtra("§8[§eTP§8]");
+            message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/tp " + author.getName()));
+            player.spigot().sendMessage(message);
+        }
+    }
+}

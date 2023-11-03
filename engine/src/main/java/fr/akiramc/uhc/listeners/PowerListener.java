@@ -7,7 +7,6 @@ import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.module.power.defaults.*;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.GameProfile;
-import fr.akiramc.uhc.profile.info.log.PowerGameProfileLog;
 import fr.akiramc.uhc.utils.PlayerUtils;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
@@ -53,7 +52,6 @@ public class PowerListener implements Listener {
                     }
 
                     rightClickPower.usePower(event.getPlayer());
-                    profile.addLog(new PowerGameProfileLog(gameHandler.getDuration(), rightClickPower));
                 }
             }
         }
@@ -70,7 +68,6 @@ public class PowerListener implements Listener {
                     }
 
                     leftClickPower.usePower(event.getPlayer());
-                    profile.addLog(new PowerGameProfileLog(gameHandler.getDuration(), leftClickPower));
                 }
             }
         }
@@ -119,7 +116,6 @@ public class PowerListener implements Listener {
 
                 playerDamagePower.setTarget((Player) event.getEntity());
                 playerDamagePower.usePower(player);
-                profile.addLog(new PowerGameProfileLog(gameHandler.getDuration(), playerDamagePower));
             }
         }
     }
@@ -161,7 +157,6 @@ public class PowerListener implements Listener {
 
                     rightClickPlayerPower.setTarget(target);
                     rightClickPlayerPower.usePower(event.getPlayer());
-                    profile.addLog(new PowerGameProfileLog(gameHandler.getDuration(), rightClickPlayerPower));
                     break;
                 }
 
@@ -198,7 +193,6 @@ public class PowerListener implements Listener {
 
                     leftClickPlayerPower.setTarget(target);
                     leftClickPlayerPower.usePower(event.getPlayer());
-                    profile.addLog(new PowerGameProfileLog(gameHandler.getDuration(), leftClickPlayerPower));
                     break;
                 }
 
@@ -268,7 +262,6 @@ public class PowerListener implements Listener {
             }
 
             projectilePlayerHitPower.onHit(shooter, player, projectile);
-            profile.addLog(new PowerGameProfileLog(gameHandler.getDuration(), projectilePlayerHitPower));
         }
     }
 }
