@@ -472,8 +472,10 @@ public abstract class Role implements Listener {
             }
 
             boolean sameName = true;
-            if (stack.hasItemMeta() && stack.getItemMeta().hasDisplayName() && is.hasItemMeta() && is.getItemMeta().hasDisplayName()) {
+            if (stack.hasItemMeta() && is.hasItemMeta()) {
                 sameName = stack.getItemMeta().getDisplayName().equalsIgnoreCase(is.getItemMeta().getDisplayName());
+            } else {
+                sameName = !stack.hasItemMeta() && !is.hasItemMeta();
             }
 
             if (stack.getType() == is.getType() && sameName) {
