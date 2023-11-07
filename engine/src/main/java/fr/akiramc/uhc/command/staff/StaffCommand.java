@@ -27,12 +27,12 @@ public class StaffCommand {
 
     private final GameEngine gameEngine;
 
-    @Command(names = "topluck", weight = RankWeight.MOD)
+    @Command(names = "topluck", weight = RankWeight.MOD_TEST)
     public void topLuck(Player sender) {
         BukkitAPI.getMenuHandler().openMenu(sender, new TopLuckMenu());
     }
 
-    @Command(names = "diamonds", weight = RankWeight.MOD)
+    @Command(names = "diamonds", weight = RankWeight.MOD_TEST)
     public void diamonds(Player player) {
         Location location = player.getLocation().clone();
 
@@ -46,7 +46,7 @@ public class StaffCommand {
         player.sendMessage(CC.prefix("Vous avez généré des §adiamants §fautour de vous."));
     }
 
-    @Command(names = "specmode", weight = RankWeight.MOD)
+    @Command(names = "specmode", weight = RankWeight.MOD_TEST)
     public void specmode(Player player, @Param(name = "joueur") Player target) {
         if (target == null) {
             player.sendMessage(CC.error("Ce joueur n'existe pas !"));
@@ -81,7 +81,7 @@ public class StaffCommand {
         player.sendMessage(" ");
     }
 
-    @Command(names = "killoffline", weight = RankWeight.MOD)
+    @Command(names = "killoffline", weight = RankWeight.MOD_TEST)
     public void killOffline(Player sender, @Param(name = "player") String playerName) {
         GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(playerName);
 
@@ -99,7 +99,7 @@ public class StaffCommand {
         sender.sendMessage(CC.prefix("Le joueur §c" + gameProfile.getName() + " §fva être tué dans quelques secondes."));
     }
 
-    @Command(names = "kill", weight = RankWeight.MOD)
+    @Command(names = "kill", weight = RankWeight.MOD_TEST)
     public void kill(Player sender, @Param(name = "player") Player target) {
         GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(target);
 
@@ -117,7 +117,7 @@ public class StaffCommand {
         sender.sendMessage(CC.prefix("Le joueur §c" + gameProfile.getName() + " §fa été tué."));
     }
 
-    @Command(names = "logs", weight = RankWeight.MOD)
+    @Command(names = "logs", weight = RankWeight.MOD_TEST)
     public void logs(Player sender, @Param(name = "player") String playerName) {
 
         GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(playerName);
