@@ -641,7 +641,7 @@ public class GameListener implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.LOW)
     public void onDamage(PlayerDamageByPlayerEvent event) {
         Player player = event.getPlayer();
         Player damager = event.getDamager();
@@ -658,7 +658,7 @@ public class GameListener implements Listener {
         Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> damagerInfo.getRecentlyDamagedPlayers().remove(player.getUniqueId()), 15 * 20);
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.LOWEST)
     public void onResistanceDamage(EntityDamageEvent event) {
         if (!(event.getEntity() instanceof Player player)) {
             return;

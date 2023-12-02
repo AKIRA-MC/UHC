@@ -128,28 +128,18 @@ public class TicTacToeMenu extends Menu {
     }
 
     public int menuSlotToGameSlot(int number) {
-        switch (number) {
-            case 12:
-                return 0;
-            case 13:
-                return 1;
-            case 14:
-                return 2;
-            case 21:
-                return 3;
-            case 22:
-                return 4;
-            case 23:
-                return 5;
-            case 30:
-                return 6;
-            case 31:
-                return 7;
-            case 32:
-                return 8;
-            default:
-                return -1;
-        }
+        return switch (number) {
+            case 12 -> 0;
+            case 13 -> 1;
+            case 14 -> 2;
+            case 21 -> 3;
+            case 22 -> 4;
+            case 23 -> 5;
+            case 30 -> 6;
+            case 31 -> 7;
+            case 32 -> 8;
+            default -> -1;
+        };
     }
 
     @Override

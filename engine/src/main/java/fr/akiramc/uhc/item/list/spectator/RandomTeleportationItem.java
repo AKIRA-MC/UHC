@@ -30,7 +30,7 @@ public class RandomTeleportationItem extends Item {
                 .filter(Objects::nonNull)
                 .toList());
         if (validPlayers.isEmpty()) {
-            player.sendMessage(CC.prefix("Il n'y a aucun joueur en vie."));
+            player.sendMessage(CC.error("Il n'y a aucun joueur en vie."));
             return;
         }
 

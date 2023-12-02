@@ -155,7 +155,7 @@ public abstract class Role implements Listener {
             GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(player);
             if (gameProfile != null) {
                 if (gameProfile.getCamp() != null && gameProfile.getCamp().equals(camp)) {
-                    if(gameProfile.isAlive()) {
+                    if (gameProfile.isAlive()) {
                         list.add(gameProfile);
                     }
                 }
@@ -471,8 +471,9 @@ public abstract class Role implements Listener {
                 continue;
             }
 
-            boolean sameName = true;
-            if (stack.hasItemMeta() && is.hasItemMeta()) {
+            boolean sameName;
+            if (stack.hasItemMeta() && is.hasItemMeta() && stack.getItemMeta().hasDisplayName()
+                    && is.getItemMeta().hasDisplayName()) {
                 sameName = stack.getItemMeta().getDisplayName().equalsIgnoreCase(is.getItemMeta().getDisplayName());
             } else {
                 sameName = !stack.hasItemMeta() && !is.hasItemMeta();

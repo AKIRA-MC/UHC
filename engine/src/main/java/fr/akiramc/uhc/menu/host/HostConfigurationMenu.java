@@ -167,7 +167,7 @@ public class HostConfigurationMenu extends GlassMenu {
         }
     }
 
-    private static class ScenarioButton extends Button {
+    private class ScenarioButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
             return new ItemBuilder(Material.BOOK).setName("§e§lScénarios").setLore(
@@ -180,7 +180,7 @@ public class HostConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            BukkitAPI.getMenuHandler().openMenu(player, new EditScenariosMenu(new HostConfigurationMenu()));
+            BukkitAPI.getMenuHandler().openMenu(player, new EditScenariosMenu(HostConfigurationMenu.this));
         }
     }
 
