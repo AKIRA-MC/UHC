@@ -9,6 +9,7 @@ import fr.akiramc.shared.server.bukkit.impl.uhc.UHCStatus;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.GameHandler;
+import fr.akiramc.uhc.game.blacklist.BlacklistHandler;
 import fr.akiramc.uhc.game.config.GameConfiguration;
 import fr.akiramc.uhc.game.scenario.Scenario;
 import fr.akiramc.uhc.game.state.GameState;
@@ -20,8 +21,6 @@ import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 
 import java.util.ArrayList;
-import java.util.UUID;
-import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
 public class GameServerUpdater implements ServerUpdater {
@@ -33,6 +32,7 @@ public class GameServerUpdater implements ServerUpdater {
         GameHandler gameHandler = gameEngine.getGameHandler();
         GameConfiguration gameConfiguration = gameHandler.getGameConfiguration();
         WorldHandler worldHandler = gameEngine.getWorldHandler();
+        BlacklistHandler blacklistHandler = gameHandler.getBlacklistHandler();
 
         GameProfile hostProfile = gameHandler.getHostProfile();
         UHCStatus uhcStatus = this.getStatus();
@@ -61,7 +61,8 @@ public class GameServerUpdater implements ServerUpdater {
                 gameHandler.getGameConfiguration().isWhitelist(),
                 new ArrayList<>(gameHandler.getWhitelistedPlayers()),
                 gameHandler.getGameConfiguration().getEnabledScenarios().stream().map(Scenario::getName).toList(),
-                new ArrayList<>(gameHandler.getPlayers())
+                new ArrayList<>(gameHandler.getPlayers()),
+                blacklistHandler.getBlacklist()
         );
     }
 

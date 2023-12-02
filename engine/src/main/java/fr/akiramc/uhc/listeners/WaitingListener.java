@@ -37,6 +37,7 @@ public class WaitingListener implements Listener {
 
         if (gameHandler.getHost() == null) {
             gameHandler.setHost(player.getUniqueId());
+            gameHandler.getBlacklistHandler().initializeBlacklist(player.getUniqueId());
             gameHandler.getGameEngine().getWorldHandler().loadHologram(player.getName());
 
             player.sendMessage("§8§m+----------------------------------------+");
