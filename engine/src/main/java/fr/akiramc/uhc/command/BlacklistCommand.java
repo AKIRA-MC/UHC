@@ -11,6 +11,7 @@ import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.profile.ProfileHandler;
 import fr.akiramc.shared.profile.modules.blacklist.ClientProfileBlacklist;
 import fr.akiramc.shared.profile.modules.blacklist.ProfileBlacklist;
+import fr.akiramc.shared.server.bukkit.impl.uhc.ClientUHCBlacklist;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.state.GameState;
@@ -40,9 +41,11 @@ public class BlacklistCommand {
         }
 
         Profile profile = profileHandler.getProfile(sender.getUniqueId());
-        ProfileBlacklist blacklist = new ClientProfileBlacklist(targetProfile.getUniqueId(), reason, System.currentTimeMillis());
-        profile.getBlacklists().addBlacklist(blacklist);
+        long executedAt = System.currentTimeMillis();
+        gameEngine.getGameHandler().getBlacklistHandler().addBlacklist(new ClientUHCBlacklist(targetProfile.getUniqueId(), reason, executedAt));
+        profile.getBlacklists().addBlacklist(new ClientProfileBlacklist(targetProfile.getUniqueId(), reason, executedAt));
         profileHandler.saveProfile(profile);
+
 
         GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(targetProfile.getUniqueId());
 
@@ -85,6 +88,7 @@ public class BlacklistCommand {
         }
 
         profile.getBlacklists().deleteBlacklist(blacklist);
+        gameEngine.getGameHandler().getBlacklistHandler().removeBlacklist(blacklist.getUniqueId());
         profileHandler.saveProfile(profile);
 
         sender.sendMessage(CC.prefix("Vous avez retiré §c" + targetProfile.getName() + " §fde votre liste noire."));

@@ -1,5 +1,6 @@
 package fr.akiramc.uhc.game;
 
+import fr.akiramc.uhc.game.blacklist.BlacklistHandler;
 import fr.akiramc.uhc.game.config.GameConfiguration;
 import fr.akiramc.uhc.game.cycle.CycleHandler;
 import fr.akiramc.uhc.game.episode.EpisodeHandler;
@@ -72,6 +73,13 @@ public interface GameHandler {
      * @return le handler des groupes de la partie.
      */
     GroupHandler getGroupHandler();
+
+    /**
+     * Permet de récupérer le handler des blacklistés de la partie.
+     *
+     * @return le handler des blacklistés de la partie.
+     */
+    BlacklistHandler getBlacklistHandler();
 
     /**
      * Permet de récupérer le host de la partie.

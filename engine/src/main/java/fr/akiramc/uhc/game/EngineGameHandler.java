@@ -5,6 +5,7 @@ import fr.akiramc.bukkit.protocol.HostAnnouncePacket;
 import fr.akiramc.shared.API;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.blacklist.EngineBlacklistHandler;
 import fr.akiramc.uhc.game.config.EngineGameConfiguration;
 import fr.akiramc.uhc.game.config.GameConfiguration;
 import fr.akiramc.uhc.game.cycle.EngineCycleHandler;
@@ -41,6 +42,7 @@ public class EngineGameHandler implements GameHandler {
     private final EngineCycleHandler cycleHandler = new EngineCycleHandler(this);
     private final EngineWinHandler winHandler = new EngineWinHandler(this);
     private final EngineGroupHandler groupHandler = new EngineGroupHandler(this);
+    private final EngineBlacklistHandler blacklistHandler = new EngineBlacklistHandler(this);
 
     private EngineGameConfiguration gameConfiguration = new EngineGameConfiguration(this);
 
