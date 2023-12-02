@@ -15,6 +15,7 @@ import lombok.Getter;
 import lombok.Setter;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
+import net.minecraft.server.v1_8_R3.BlockPosition;
 import net.minecraft.server.v1_8_R3.ChunkSection;
 import net.minecraft.server.v1_8_R3.IBlockData;
 import org.bukkit.*;
@@ -187,29 +188,14 @@ public class EngineWorldHandler implements WorldHandler {
 
     @Override
     public void pasteLobby() {
-        Schematic schematic = new Schematic(new File(GameAPI.getPlugin().getDataFolder() + "/lobby.schematic"), new Schematic.SchematicEvent() {
+        Schematic schematic = new Schematic(new File(GameAPI.getPlugin().getDataFolder() + "/lobby.schematic"));
+        schematic.paste(new Location(Bukkit.getWorld("world"), -60, 115, -60), true, new Schematic.SchematicEvent() {
             @Override
             public Schematic.BlockInfo onPaste(Location loc, Schematic.BlockInfo info) {
-                if (info.material == Material.AIR) {
-                    return info;
-                }
-
                 pastedLocations.add(loc);
                 return info;
             }
-
-            @Override
-            public void onPasteEnd(Short width, Short length) {
-
-            }
-
-            @Override
-            public void onFileNotFound() {
-
-            }
         });
-
-        schematic.paste(new Location(Bukkit.getWorld("world"), -60, 115, -60), true);
     }
 
     @Override
@@ -222,25 +208,12 @@ public class EngineWorldHandler implements WorldHandler {
         API.getExecutorService().execute(() -> {
             World world = GameAPI.getGameHandler().getLobbyWorld();
 
-            List<Chunk> chunks = new ArrayList<>();
             for (Location location : this.pastedLocations) {
-                if (location.getBlock().getType() == Material.AIR) {
-                    continue;
-                }
-
                 if (location.getBlock().getType().name().contains("SIGN")) {
                     Bukkit.getScheduler().runTask(GameAPI.getPlugin(), () -> location.getBlock().setType(Material.AIR));
                 } else {
                     this.setBlockInNativeDataPalette(world, location.getBlockX(), location.getBlockY(), location.getBlockZ(), 0, (byte) 0);
                 }
-
-                if (!chunks.contains(location.getChunk())) {
-                    chunks.add(location.getChunk());
-                }
-            }
-
-            for (Chunk chunk : chunks) {
-                chunk.getWorld().refreshChunk(chunk.getX(), chunk.getZ());
             }
         });
 
@@ -266,6 +239,7 @@ public class EngineWorldHandler implements WorldHandler {
         }
 
         cs.setType(x & 15, y & 15, z & 15, ibd);
+        nmsWorld.notify(new BlockPosition(x, y, z));
     }
 
     @Override
