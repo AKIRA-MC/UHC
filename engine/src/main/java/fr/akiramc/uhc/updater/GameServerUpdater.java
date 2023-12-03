@@ -10,6 +10,7 @@ import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.blacklist.BlacklistHandler;
+import fr.akiramc.uhc.game.blacklist.EngineBlacklistHandler;
 import fr.akiramc.uhc.game.config.GameConfiguration;
 import fr.akiramc.uhc.game.scenario.Scenario;
 import fr.akiramc.uhc.game.state.GameState;
@@ -29,10 +30,10 @@ public class GameServerUpdater implements ServerUpdater {
     @Override
     public ServerData updateServer() {
         Module module = gameEngine.getModuleHandler().getCurrentModule();
-        GameHandler gameHandler = gameEngine.getGameHandler();
+        EngineGameHandler gameHandler = gameEngine.getGameHandler();
         GameConfiguration gameConfiguration = gameHandler.getGameConfiguration();
         WorldHandler worldHandler = gameEngine.getWorldHandler();
-        BlacklistHandler blacklistHandler = gameHandler.getBlacklistHandler();
+        EngineBlacklistHandler blacklistHandler = gameHandler.getBlacklistHandler();
 
         GameProfile hostProfile = gameHandler.getHostProfile();
         UHCStatus uhcStatus = this.getStatus();

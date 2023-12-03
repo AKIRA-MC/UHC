@@ -7,6 +7,7 @@ import fr.akiramc.bukkit.command.annotations.SubCommand;
 import fr.akiramc.bukkit.menu.impl.blacklist.BlacklistMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.API;
+import fr.akiramc.shared.guild.Guild;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.profile.ProfileHandler;
 import fr.akiramc.shared.profile.modules.blacklist.ClientProfileBlacklist;
@@ -49,15 +50,12 @@ public class BlacklistCommand {
 
         GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(targetProfile.getUniqueId());
 
-        if (gameProfile == null) {
-            sender.sendMessage(CC.error("Ce joueur n'existe pas."));
-            return;
-        }
-
-        if(gameEngine.getGameHandler().getGameState() != GameState.PLAYING && !gameProfile.isAlive()){
-            Player targetPlayer = gameProfile.getPlayer();
-            if (targetPlayer != null) {
-                targetPlayer.kickPlayer("Vous avez été blacklist de ce serveur.");
+        if (gameProfile != null) {
+            if (gameEngine.getGameHandler().getGameState() != GameState.PLAYING && !gameProfile.isAlive()) {
+                Player targetPlayer = gameProfile.getPlayer();
+                if (targetPlayer != null) {
+                    targetPlayer.kickPlayer("Vous avez été blacklist de ce serveur.");
+                }
             }
         }
 
@@ -101,7 +99,15 @@ public class BlacklistCommand {
             return;
         }
 
-        BukkitAPI.getMenuHandler().openMenu(sender, new BlacklistMenu());
-    }
+        API.getExecutorService().execute(() -> {
+            Profile profile = API.getProfileHandler().getProfile(sender.getUniqueId());
+            Guild guild = profile.getGuild();
+            if (guild == null && profile.getGuildId() != null) {
+                guild = API.getGuildHandler().loadGuildSync(profile.getGuildId());
+            }
 
+            Guild finalGuild = guild;
+            Bukkit.getScheduler().runTask(gameEngine, () -> BukkitAPI.getMenuHandler().openMenu(sender, new BlacklistMenu(finalGuild)));
+        });
+    }
 }
