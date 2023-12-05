@@ -392,8 +392,7 @@ public class EngineGameProfile implements GameProfile {
         Player player = this.getPlayer();
         if (player == null) return;
 
-        player.removePotionEffect(PotionEffectType.SLOW);
-        player.removePotionEffect(PotionEffectType.JUMP);
+        SitUtil.sit(player, false);
 
         if (stunTask != -1) {
             Bukkit.getScheduler().cancelTask(stunTask);
