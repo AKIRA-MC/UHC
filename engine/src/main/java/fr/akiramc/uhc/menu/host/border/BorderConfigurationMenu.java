@@ -8,8 +8,10 @@ import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.menu.host.border.list.BlocksPerSecondBorderMenu;
 import fr.akiramc.uhc.menu.host.border.list.FinalBorderMenu;
 import fr.akiramc.uhc.menu.host.border.list.InitialBorderMenu;
+import fr.akiramc.uhc.world.WorldConfigurationStatus;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -47,8 +49,8 @@ public class BorderConfigurationMenu extends GlassMenu {
 
     public static ItemBuilder getBorderBlocksPerSecondItem() {
         return new ItemBuilder(Material.WATCH).setName("§e§lVitesse").setLore(
-                "§fPermet de §aconfigurer §fla bordure",
-                "§ffinale.",
+                "§fPermet de §aconfigurer §fla vitesse",
+                "§fà laquelle la bordure se rétrécie.",
                 "",
                 " §8» §fBordure : §a" + GameAPI.getGameHandler().getGameConfiguration().getBorder().getBorderBlockPerSecond() + " b/s",
                 "",
@@ -89,6 +91,10 @@ public class BorderConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
+            if (GameAPI.getWorldHandler().getCurrentStatus() == WorldConfigurationStatus.GENERATED) {
+                player.sendMessage(CC.error("Vous ne pouvez pas modifier la configuration de la bordure car la map est déjà générée."));
+                return;
+            }
             BukkitAPI.getMenuHandler().openMenu(player, new InitialBorderMenu(new BorderConfigurationMenu(oldMenu)));
         }
     }
@@ -113,7 +119,7 @@ public class BorderConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            BukkitAPI.getMenuHandler().openMenu(player, new BorderConfigurationMenu(oldMenu));
+            BukkitAPI.getMenuHandler().openMenu(player, new BlocksPerSecondBorderMenu(oldMenu));
         }
     }
 }

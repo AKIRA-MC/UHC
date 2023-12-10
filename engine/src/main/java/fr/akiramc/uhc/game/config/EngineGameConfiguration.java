@@ -19,6 +19,7 @@ public class EngineGameConfiguration implements GameConfiguration, Cloneable {
 
     private List<QuickRoleInfo> enabledRoles = new ArrayList<>();
     private List<Scenario> enabledScenarios = new ArrayList<>();
+
     private EngineConfigurationBorder border = new EngineConfigurationBorder();
     private EngineConfigurationEnchantments enchantments = new EngineConfigurationEnchantments();
     private EngineConfigurationRates rates = new EngineConfigurationRates();
@@ -26,6 +27,7 @@ public class EngineGameConfiguration implements GameConfiguration, Cloneable {
     private EngineConfigurationTimers timers = new EngineConfigurationTimers();
     private EngineConfigurationRules rules = new EngineConfigurationRules();
     private EngineConfigurationInventories inventories = new EngineConfigurationInventories();
+
     private UUID uniqueId = UUID.randomUUID();
     private boolean whitelist = true;
     private String name = "UHC";
