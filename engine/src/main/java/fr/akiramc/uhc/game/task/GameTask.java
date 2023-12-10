@@ -35,12 +35,12 @@ public class GameTask extends BukkitRunnable {
         }
 
         for (GroupParameter groupParameter : groupHandler.getGroupParameters()) {
-            if(groupParameter.getGroup() >= groupHandler.getGroups()){
+            if(groupParameter.getGroup() >= groupHandler.getGroupSize()){
                 continue;
             }
 
             if (groupParameter.getPredicate().test(null)) {
-                groupHandler.setGroups(groupParameter.getGroup());
+                groupHandler.setGroupSize(groupParameter.getGroup());
                 groupHandler.alertGroup();
                 break;
             }

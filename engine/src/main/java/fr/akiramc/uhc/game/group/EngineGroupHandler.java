@@ -8,6 +8,8 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.*;
 import java.util.function.Predicate;
@@ -18,15 +20,28 @@ import java.util.function.Predicate;
 public class EngineGroupHandler implements GroupHandler {
 
     private final EngineGameHandler engineGameHandler;
-    private int groups = 5;
+    private int groupSize = 5;
     private int groupDistance = 30;
+
+    private final List<EngineGroup> groups = new ArrayList<>();
 
     private final List<EngineGroupParameter> parameters = new ArrayList<>();
 
     @Override
+    public void startGroupRunnable() {
+        new BukkitRunnable(){
+
+            @Override
+            public void run() {
+
+            }
+        }.runTaskTimer(engineGameHandler.getGameEngine(), 20L, 20L);
+    }
+
+    @Override
     public void alertGroup() {
         Bukkit.getOnlinePlayers().forEach(player ->
-                Title.sendTitle(player, 10, 50, 10, "§c" + CC.UNICODE_CAUTION + " Groupes de " + GameAPI.getGameHandler().getGroupHandler().getGroups() + " " + CC.UNICODE_CAUTION, "§cVeuillez respecter les groupes")
+                Title.sendTitle(player, 10, 50, 10, "§c" + CC.UNICODE_CAUTION + " Groupes de " + GameAPI.getGameHandler().getGroupHandler().getGroupSize() + " " + CC.UNICODE_CAUTION, "§cVeuillez respecter les groupes")
         );
     }
 
@@ -55,5 +70,23 @@ public class EngineGroupHandler implements GroupHandler {
         this.parameters.add(new EngineGroupParameter(groups, predicate));
     }
 
+    @Override
+    public Collection<Group> getGroups() {
+        return Collections.unmodifiableCollection(groups);
+    }
 
+    @Override
+    public Group getGroup(Player player) {
+        return getGroup(player.getUniqueId());
+    }
+
+    @Override
+    public Group getGroup(UUID uniqueId) {
+        for (EngineGroup group : groups) {
+            if (group.getPlayers().contains(uniqueId)) {
+                return group;
+            }
+        }
+        return null;
+    }
 }
