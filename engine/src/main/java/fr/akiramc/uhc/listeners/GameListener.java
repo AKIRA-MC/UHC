@@ -1,6 +1,5 @@
 package fr.akiramc.uhc.listeners;
 
-import com.google.common.collect.Lists;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
@@ -55,7 +54,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.metadata.FixedMetadataValue;
 
 import java.security.SecureRandom;
-import java.util.List;
 import java.util.UUID;
 
 @RequiredArgsConstructor
@@ -81,7 +79,7 @@ public class GameListener implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.LOWEST)
     public void onPowerInteract(PlayerInteractEvent event) {
         Player player = event.getPlayer();
         GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
@@ -94,7 +92,6 @@ public class GameListener implements Listener {
         ItemStack item = event.getItem();
         for (Power power : role.getPowers()) {
             if (power instanceof ItemPower itemPower && !(power instanceof BlockPlacePower)) {
-
                 if (itemPower.isSimilar(item) && itemPower.shouldCancelInteraction(player)) {
                     event.setCancelled(true);
 
@@ -295,12 +292,12 @@ public class GameListener implements Listener {
                 }
             }
             case DIAMOND_ORE -> {
-                if(block.hasMetadata("fake_ore")) {
+                if (block.hasMetadata("fake_ore")) {
                     block.setType(Material.AIR);
                     UUID uniqueId = UUID.fromString(block.getMetadata("fake_ore").get(0).asString());
 
                     Player target = Bukkit.getPlayer(uniqueId);
-                    if(target != null) {
+                    if (target != null) {
                         TextComponent component = new TextComponent(CC.prefix("§fUn §adiamant §fque vous avez posé a été §cminé §fpar §a" + player.getName() + "§f."));
                         component.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/tp " + player.getName()));
                         component.addExtra("§8 (§e« §7Clique§8)");

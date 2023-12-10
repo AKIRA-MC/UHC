@@ -84,7 +84,7 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
         this.getServer().getPluginManager().registerEvents(new LogListener(this), this);
 
         // paste the lobby
-        this.worldHandler.pasteLobby();
+        Bukkit.getScheduler().runTaskLater(this, () -> this.worldHandler.pasteLobby(), 10);
 
         // nametag adapter
         BukkitAPI.getNametagHandler().registerAdapter(new BundledWaitingAdapter());
