@@ -108,7 +108,6 @@ public class EngineGameProfileDeathProcess implements GameProfileDeathProcess {
             this.respawned = true;
             player.teleport(finalToRespawn);
             player.setHealth(player.getMaxHealth());
-            player.sendMessage(CC.prefix("§fVous avez été §aressuscité§f."));
             profile.setDeathProcess(null);
 
             Bukkit.getPluginManager().callEvent(new GameRespawnPlayerEvent(this.profile.getPlayer(), this.profile, finalToRespawn));
