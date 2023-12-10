@@ -1,12 +1,14 @@
 package fr.akiramc.uhc.game.group;
 
-import fr.akiramc.uhc.module.camp.Camp;
+import org.bukkit.entity.Player;
 
 import java.util.Collection;
-import java.util.List;
+import java.util.UUID;
 import java.util.function.Predicate;
 
 public interface GroupHandler {
+
+    void startGroupRunnable();
 
     /**
      *
@@ -54,7 +56,7 @@ public interface GroupHandler {
      *
      * @return le nombre de joueurs par groupe.
      */
-    int getGroups();
+    int getGroupSize();
 
     /**
      *
@@ -62,7 +64,7 @@ public interface GroupHandler {
      *
      * @param groups le nombre de joueurs par groupe.
      */
-    void setGroups(int groups);
+    void setGroupSize(int groups);
 
     /**
      *
@@ -75,5 +77,11 @@ public interface GroupHandler {
     void registerParameter(GroupParameter parameter);
 
     void registerParameter(int groups, Predicate<?> predicate);
+
+    Collection<Group> getGroups();
+
+    Group getGroup(Player player);
+
+    Group getGroup(UUID uniqueId);
 
 }

@@ -69,6 +69,7 @@ public class EngineStartHandler implements StartHandler {
         Timers.handleStart();
         gameHandler.getEpisodeHandler().startEpisodeCycle();
         gameHandler.getCycleHandler().startCycleRunnable();
+        gameHandler.getGroupHandler().startGroupRunnable();
 
         GameAPI.getModuleHandler().getCurrentModule().onStart();
         gameHandler.getGameEngine().getGameSidebarHandler().registerGameSidebar();
