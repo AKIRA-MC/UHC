@@ -79,10 +79,10 @@ public class EditScenariosMenu extends PaginatedMenu {
             ItemBuilder builder = new ItemBuilder(scenario.getIcon())
                     .setAmount(GameAPI.getGameHandler().getScenarioHandler().getEnabledScenarios().contains(scenario) ? 1 : 0)
                     .setName("§e§l" + scenario.getName())
+                    .hideItemFlags()
                     .setLore(lore);
             if (GameAPI.getGameHandler().getScenarioHandler().getEnabledScenarios().contains(scenario)) {
                 builder.addEnchant(Enchantment.DURABILITY, 1);
-                builder.hideItemFlags();
             }
 
             return builder.toItemStack();

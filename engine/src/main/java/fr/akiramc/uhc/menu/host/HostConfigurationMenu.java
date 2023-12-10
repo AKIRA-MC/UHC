@@ -114,14 +114,14 @@ public class HostConfigurationMenu extends GlassMenu {
     private static class SpectatorButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.FIREWORK_CHARGE).setName("§e§lSpectateur").setLore(
+            return new ItemBuilder(Material.FIREWORK_CHARGE).setName("§e§lSpectateurs").setLore(
                     "§fPermet d'§aactiver §fou §cdésactiver §fles",
                     "§fspectateurs.",
                     "",
                     " §8» §fSpectateurs: " + (GameAPI.getGameHandler().getGameConfiguration().isSpectator() ? "§aActivés" : "§cDésactivés"),
                     "",
                     CC.CLICK_ME
-            ).toItemStack();
+            ).hideItemFlags().toItemStack();
         }
 
         @Override

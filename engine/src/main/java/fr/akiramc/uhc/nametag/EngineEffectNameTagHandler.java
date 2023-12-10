@@ -52,6 +52,7 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
             try {
                 this.tick();
             } catch (Exception e) {
+                System.err.println("Error while ticking effect name tag handler see stacktrace below:");
                 e.printStackTrace();
             }
         });
@@ -89,21 +90,21 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
                             Player target = Bukkit.getPlayer(uuid);
                             if (target == null || isInvalid(target)) {
                                 HologramUtils.deleteHologram(hologram, player);
-                                players.remove(uuid);
+                                iterator.remove();
                                 continue;
                             }
 
                             double distance = player.getWorld().equals(target.getWorld()) ? player.getLocation().distance(target.getLocation()) : Double.MAX_VALUE;
                             if (distance >= 20) {
                                 HologramUtils.deleteHologram(hologram, player);
-                                players.remove(uuid);
+                                iterator.remove();
                                 continue;
                             }
 
                             Optional<BufferedEffectNameTag> foundNameTag = bufferedEffectNameTags.stream().filter(bufferedEffectNameTag -> bufferedEffectNameTag.getOtherPlayer().equals(target)).findFirst();
                             if (foundNameTag.isEmpty()) {
                                 HologramUtils.deleteHologram(hologram, player);
-                                players.remove(uuid);
+                                iterator.remove();
                                 continue;
                             }
 
@@ -111,7 +112,7 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
                             String text = bufferedEffectNameTag.getText();
                             if (text == null || text.isEmpty()) {
                                 HologramUtils.deleteHologram(hologram, player);
-                                players.remove(uuid);
+                                iterator.remove();
                                 continue;
                             }
 
@@ -119,10 +120,6 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
                             HologramUtils.teleportEntity(player, target.getLocation().add(0, 1.3, 0), hologram);
                         }
                     }
-                }
-
-                if (bufferedEffectNameTags.isEmpty()) {
-                    continue;
                 }
 
                 for (BufferedEffectNameTag bufferedEffectNameTag : bufferedEffectNameTags) {
