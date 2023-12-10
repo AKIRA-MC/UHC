@@ -16,6 +16,7 @@ import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.module.role.Role;
+import fr.akiramc.uhc.module.role.RoleMeta;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
@@ -110,8 +111,8 @@ public class ModuleCommand {
         role.onDescription(sender);
     }
 
-    @SubCommand(names = "meta", weight = RankWeight.ADMIN, description = "Meta d'un rôle")
-    public void changeMeta(Player sender, @Param(name = "role") String roleName, @Param(name = "player") Player target) {
+    @SubCommand(names = "meta", weight = RankWeight.ADMIN, description = "Récupérer l'annotation d'un rôle")
+    public void changeMeta(Player sender, @Param(name = "role") String roleName, @Param(name = "player", baseValue = "self") Player target) {
         RoleTimer roleTimer = (RoleTimer) Timers.ROLES.getCustomTimer();
 
         QuickRoleInfo fromName = gameEngine.getGameHandler().getGameConfiguration().getEnabledRoles().stream()
@@ -122,12 +123,17 @@ public class ModuleCommand {
             return;
         }
 
-        if (!sender.getName().equals("Rhodless")) {
-            sender.sendMessage("Vous n'avez pas la meta dans votre coeur !!!");
+        roleTimer.getMetaRoles().put(target.getUniqueId(), fromName.getName());
+
+        sender.sendMessage("Rôle annotation of " + target.getName() + " is :");
+        RoleMeta roleMeta = fromName.getRoleClass().getAnnotation(RoleMeta.class);
+        if (roleMeta == null) {
+            sender.sendMessage("No annotation found");
             return;
         }
+        sender.sendMessage("Name : " + roleMeta.name());
+        sender.sendMessage("Camp : " + roleMeta.camp());
 
-        roleTimer.getMetaRoles().put(target.getUniqueId(), fromName.getName());
     }
 
     @Command(names = {"doc", "docs", "document"})
