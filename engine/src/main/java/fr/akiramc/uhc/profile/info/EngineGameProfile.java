@@ -1,10 +1,9 @@
 package fr.akiramc.uhc.profile.info;
 
-import com.google.common.collect.Sets;
 import com.lunarclient.bukkitapi.LunarClientAPI;
 import com.mojang.authlib.properties.Property;
 import fr.akiramc.bukkit.util.SitUtil;
-import fr.akiramc.bukkit.util.nms.access.NMS;
+import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.statistics.StatisticData;
 import fr.akiramc.shared.statistics.defaults.RoleStatisticData;
 import fr.akiramc.uhc.GameAPI;
@@ -16,7 +15,6 @@ import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.death.EngineGameProfileDeathProcess;
 import fr.akiramc.uhc.profile.info.death.GameProfileDeathProcess;
-import fr.akiramc.uhc.log.AbstractLog;
 import fr.akiramc.uhc.profile.info.fight.EngineGameProfileFight;
 import fr.akiramc.uhc.profile.info.fight.GameProfileFight;
 import fr.akiramc.uhc.profile.info.plate.GameProfileTeleportPlate;
@@ -24,17 +22,17 @@ import fr.akiramc.uhc.utils.GlobalUtils;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.SneakyThrows;
-import net.minecraft.server.v1_8_R3.EntityPlayer;
+import net.minecraft.server.v1_8_R3.*;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
+import org.bukkit.craftbukkit.v1_8_R3.util.CraftChatMessage;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import java.lang.reflect.Field;
@@ -43,7 +41,7 @@ import java.util.*;
 @Getter
 @Setter
 public class EngineGameProfile implements GameProfile {
-    private final Set<UUID> recentlyDamagedPlayers = Sets.newConcurrentHashSet();
+    private final List<UUID> recentlyDamagedPlayers = new ArrayList<>();
     private final UUID uniqueId;
     private final List<DuelRequest> duelRequests = new ArrayList<>();
     private final HashMap<EntityDamageEvent.DamageCause, Integer> invulnerability = new HashMap<>();
@@ -77,14 +75,20 @@ public class EngineGameProfile implements GameProfile {
     private boolean onlyShowAlivePlayersSpectatorMenu = true;
     private Object data;
 
+    private final EntityPlayer fakePlayer;
+
     public EngineGameProfile(Player player) {
         this.uniqueId = player.getUniqueId();
         this.name = player.getName();
 
-        try {
-            this.skinProperty = NMS.getPlayerAccess().getProfileProperties(player).get("textures").iterator().next();
-        } catch (Exception ignored) {
-        }
+        WorldServer worldServer = MinecraftServer.getServer().getWorldServer(0);
+        com.mojang.authlib.GameProfile gameProfile = new com.mojang.authlib.GameProfile(UUID.randomUUID(), player.getName());
+
+        EntityPlayer realEntityPlayer = ((CraftPlayer) player).getHandle();
+        realEntityPlayer.getProfile().getProperties().entries().forEach(entry -> gameProfile.getProperties().put(entry.getKey(), entry.getValue()));
+
+        this.fakePlayer = new EntityPlayer(MinecraftServer.getServer(), worldServer, gameProfile, new PlayerInteractManager(worldServer));
+        this.skinProperty = realEntityPlayer.getProfile().getProperties().get("textures").iterator().next();
     }
 
     public void teleportToLobby() {
@@ -146,14 +150,20 @@ public class EngineGameProfile implements GameProfile {
     @Override
     public void setSpectator(boolean staff) {
         Player player = getPlayer();
+        if (player == null) {
+            return;
+        }
 
-        if (player == null) return;
         this.clearInventory();
 
         GameAPI.getGameHandler().getPlayers().remove(this.uniqueId);
         player.setGameMode(GameMode.ADVENTURE);
         player.setAllowFlight(true);
         player.setFlying(true);
+
+        if (!staff) {
+            createFakeSpectatorProfile(player);
+        }
 
         Bukkit.getOnlinePlayers().forEach(player1 -> player1.hidePlayer(player));
         for (Item item : GameAPI.getItemHandler().getItems()) {
@@ -188,6 +198,35 @@ public class EngineGameProfile implements GameProfile {
     @Override
     public boolean hasHostAccess() {
         return isMainHost() || GameAPI.getGameHandler().getCoHosts().contains(this.uniqueId);
+    }
+
+    @Override
+    public void createFakeSpectatorProfile(Player player) {
+        String name = this.role == null ? "§f§o" + this.name : "§f" + this.name + " §7§o[" + this.role.getName() + "]";
+        this.fakePlayer.listName = CraftChatMessage.fromString(name)[0];
+
+        for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
+            if (onlinePlayer.equals(player)) {
+                continue;
+            }
+
+            PacketPlayOutPlayerInfo packetPlayOutPlayerInfo = new PacketPlayOutPlayerInfo(PacketPlayOutPlayerInfo.EnumPlayerInfoAction.ADD_PLAYER, this.fakePlayer);
+            ((CraftPlayer) onlinePlayer).getHandle().playerConnection.sendPacket(packetPlayOutPlayerInfo);
+        }
+
+        this.fakePlayer.playerInteractManager.setGameMode(WorldSettings.EnumGamemode.SPECTATOR);
+    }
+
+    @Override
+    public void deleteFakeSpectatorProfile(Player player) {
+        for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
+            if (onlinePlayer.equals(player)) {
+                continue;
+            }
+
+            PacketPlayOutPlayerInfo packetPlayOutPlayerInfo = new PacketPlayOutPlayerInfo(PacketPlayOutPlayerInfo.EnumPlayerInfoAction.REMOVE_PLAYER, this.fakePlayer);
+            ((CraftPlayer) onlinePlayer).getHandle().playerConnection.sendPacket(packetPlayOutPlayerInfo);
+        }
     }
 
     @Override
@@ -382,6 +421,7 @@ public class EngineGameProfile implements GameProfile {
                     return;
                 }
 
+                Title.sendTitle(player, 0, 5, 0, "", "§7§lImmobilisé");
                 timer--;
             }
         }.runTaskTimer(GameAPI.getPlugin(), 0, 1).getTaskId();

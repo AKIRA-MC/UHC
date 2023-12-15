@@ -32,7 +32,7 @@ public class BorderInfoAddon extends SidebarAddon {
                         if (!border.contains(".")) {
                             border += ".0";
                         }
-                        return ChatColor.GREEN + "±" + border;
+                        return ChatColor.LIGHT_PURPLE + "±" + border;
                     }
                 },
                 new KeyValueSidebarEntry(sidebar, "Centre") {

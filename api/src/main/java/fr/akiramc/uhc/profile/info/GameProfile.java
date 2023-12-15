@@ -9,6 +9,7 @@ import fr.akiramc.uhc.profile.info.death.GameProfileDeathProcess;
 import fr.akiramc.uhc.log.AbstractLog;
 import fr.akiramc.uhc.profile.info.fight.GameProfileFight;
 import fr.akiramc.uhc.profile.info.plate.GameProfileTeleportPlate;
+import net.minecraft.server.v1_8_R3.EntityPlayer;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -17,6 +18,7 @@ import org.bukkit.inventory.ItemStack;
 
 import javax.annotation.Nullable;
 import java.util.Collection;
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
@@ -265,6 +267,10 @@ public interface GameProfile {
      */
     void handleDeath(Player killer, boolean disconnect);
 
+    void createFakeSpectatorProfile(Player player);
+
+    void deleteFakeSpectatorProfile(Player player);
+
     /**
      * @param killer        Le joueur qui a tué le joueur
      * @param disconnect    Si le joueur est mort à cause d'une déconnexion
@@ -458,7 +464,7 @@ public interface GameProfile {
 
     void setData(Object data);
 
-    Set<UUID> getRecentlyDamagedPlayers();
+    List<UUID> getRecentlyDamagedPlayers();
 
     int getAssists();
 
@@ -473,4 +479,6 @@ public interface GameProfile {
     void setOnlyShowAlivePlayersSpectatorMenu(boolean onlyShowAlivePlayersSpectatorMenu);
 
     GameProfileFight getFight();
+
+    EntityPlayer getFakePlayer();
 }

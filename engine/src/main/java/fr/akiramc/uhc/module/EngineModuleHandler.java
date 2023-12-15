@@ -98,12 +98,12 @@ public class EngineModuleHandler implements ModuleHandler {
     public void sendRoleDescription(Player player, Role role) {
         player.sendMessage(" §8§m+----------------------------------------+");
         player.sendMessage(" ");
-        player.sendMessage(" §e ▪ §fInformations");
+        player.sendMessage(" §8» §f§lInformations");
         player.sendMessage("     §8§l┃ §7Rôle : " + role.getCamp().getColor() + role.getName());
         String objective = "§fGagner avec le camp des " + role.getCamp().getColor() + role.getCamp().getName();
         player.sendMessage("     §8§l┃ §7Objectif : " + formatLine(objective, 40, 30, 8));
         player.sendMessage(" ");
-        player.sendMessage(" §e ▪ §fVotre rôle");
+        player.sendMessage(" §8» §f§lVotre rôle");
         role.getAdditionalParticularities().forEach((title, content) -> player.sendMessage("     §8§l┃ §7" + title + " : §f" + content));
         if (role.getPassives() != null) {
             player.sendMessage("     §8§l┃ §7Passifs : §f" + formatLine(role.getPassives(), 40, 30, 8));
@@ -111,7 +111,7 @@ public class EngineModuleHandler implements ModuleHandler {
 
         if (!role.getPowers().isEmpty()) {
             player.sendMessage(" ");
-            player.sendMessage(" §e ▪ §fCapacités");
+            player.sendMessage(" §8» §f§lCapacités");
 
             for (Power power : role.getPowers()) {
                 if (!power.isRoleDescriptionDisplay() || power.getDescription().isEmpty()) {
@@ -147,7 +147,7 @@ public class EngineModuleHandler implements ModuleHandler {
 
         if (!role.getParticularities().isEmpty()) {
             player.sendMessage(" ");
-            player.sendMessage(" §e ▪ §fParticularités");
+            player.sendMessage(" §8» §f§lParticularités");
             role.getParticularities().forEach(content -> player.sendMessage("     §8§l┃ §f" + formatLine(content, 37, 37, 8)));
 
             role.getOtherParticularities().forEach((name, lines) -> {

@@ -142,8 +142,10 @@ public class WaitingListener implements Listener {
             GameAPI.getGameHandler().getGameConfiguration().getInventories().setInventoryEditor(null);
         }
 
-        gameHandler.getPlayers().remove(event.getPlayer().getUniqueId());
-        Title.sendActionBar(CC.prefix("§c" + player.getName() + " §fa quitté la partie §8(§c" + GameAPI.getGameHandler().getPlayers().size() +
-                "§8/§c" + GameAPI.getGameHandler().getGameConfiguration().getSlots() + "§8)"));
+        if (gameHandler.getPlayers().contains(player.getUniqueId())) {
+            gameHandler.getPlayers().remove(player.getUniqueId());
+            Title.sendActionBar(CC.prefix("§c" + player.getName() + " §fa quitté la partie §8(§c" + GameAPI.getGameHandler().getPlayers().size() +
+                    "§8/§c" + GameAPI.getGameHandler().getGameConfiguration().getSlots() + "§8)"));
+        }
     }
 }

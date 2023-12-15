@@ -246,12 +246,17 @@ public class GameListener implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         Player player = event.getPlayer();
+        GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
 
-        if (gameHandler.getGameState() != GameState.PLAYING || !gameHandler.getPlayers().contains(player.getUniqueId())) {
+        if (gameHandler.getGameState() != GameState.PLAYING) {
             return;
         }
 
-        GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+        if (!profile.isAlive()) {
+            profile.deleteFakeSpectatorProfile(player);
+            return;
+        }
+
         Bukkit.broadcastMessage(CC.prefix("§c" + player.getName() + " §fs'est déconnecté. Il a un total de §e" + TimeUtil.niceTimeOM(profile.getRemainingTime()) + " minutes §fpour se reconnecter."));
 
         profile.setDeathArmor(player.getInventory().getArmorContents());

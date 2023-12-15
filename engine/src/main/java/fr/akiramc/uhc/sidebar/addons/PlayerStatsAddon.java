@@ -29,8 +29,8 @@ public class PlayerStatsAddon extends SidebarAddon {
                     public String getValueFor(Player player) {
                         GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
 
-                        return ChatColor.RED.toString() + profile.getKills() + " " + ChatColor.GRAY + "(" + ChatColor.RED +
-                                profile.getAssists() + ChatColor.GRAY + ")" + ChatColor.RED;
+                        return ChatColor.DARK_GREEN.toString() + profile.getKills() + " " + ChatColor.GRAY + "(" + ChatColor.DARK_GREEN +
+                                profile.getAssists() + ChatColor.GRAY + ")" + ChatColor.DARK_GREEN;
                     }
                 },
                 new KeyValueSidebarEntry(sidebar, "PvP") {
@@ -40,7 +40,7 @@ public class PlayerStatsAddon extends SidebarAddon {
                         Timers pvpTimer = Timers.PVP;
 
                         if (profile.getRole() == null) {
-                            return !pvpTimer.isLoading() ? ChatColor.GREEN + "Activé" : ChatColor.GOLD + TimeUtil.niceTime(pvpTimer.getCustomTimer().getTimer());
+                            return !pvpTimer.isLoading() ? ChatColor.GREEN + "Activé" : ChatColor.DARK_AQUA + TimeUtil.niceTime(pvpTimer.getCustomTimer().getTimer());
                         } else {
                             return null;
                         }
