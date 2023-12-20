@@ -1,6 +1,5 @@
 package fr.akiramc.uhc.module.power.defaults;
 
-
 /**
  * Ce pouvoir s'active lorsque le joueur fait un clic gauche avec l'item
  */

@@ -29,7 +29,8 @@ public abstract class ModuleTimer {
         this.maxValue = maxValue;
     }
 
-    public ModuleTimer(String name, int initialDuration, int minValue, int maxValue, int firstChangement, int secondChangement, int thirdChangement) {
+    public ModuleTimer(String name, int initialDuration, int minValue, int maxValue, int firstChangement,
+                       int secondChangement, int thirdChangement) {
         this.name = name;
         this.initialDuration = initialDuration;
         this.minValue = minValue;

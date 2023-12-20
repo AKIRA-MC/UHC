@@ -109,6 +109,7 @@ public abstract class Power implements Listener {
      * Cette méthode est appelée avant onEnable, elle permet de vérifier si le joueur peut utiliser le pouvoir.
      *
      * @param player le joueur
+     * @return true si le joueur peut utiliser le pouvoir
      */
     public boolean usePower(Player player) {
         GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(player);
@@ -136,7 +137,8 @@ public abstract class Power implements Listener {
             }
         }
 
-        if (hasRestriction(RestrictionType.COOLDOWN) && (mustSendCooldownMessage() ? cooldown.isCooldown(player) : cooldown.isCooldownNoMessage())) {
+        if (hasRestriction(RestrictionType.COOLDOWN) && (mustSendCooldownMessage() ? cooldown.isCooldown(player) :
+                cooldown.isCooldownNoMessage())) {
             return false;
         }
 
@@ -145,7 +147,8 @@ public abstract class Power implements Listener {
             return false;
         }
 
-        if (!this.onEnable(player)) return false;
+        if (!this.onEnable(player))
+            return false;
 
         uses++;
         Bukkit.getPluginManager().callEvent(new GamePowerUsePlayerEvent(player, gameProfile, this));
@@ -260,7 +263,6 @@ public abstract class Power implements Listener {
         }
         return gameProfile.getRole() != null && gameProfile.getRole().getPowers().contains(this);
     }
-
 
     public boolean hasPower(GameProfile gameProfile) {
         if (gameProfile == null) {

@@ -3,7 +3,6 @@ package fr.akiramc.uhc.module.role;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
-
 public class PermanentEffect {
     private final PotionEffectType type;
     private final int amplifier;

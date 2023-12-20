@@ -7,7 +7,6 @@ import org.bukkit.craftbukkit.v1_8_R3.CraftWorld;
 import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 
-
 public class HologramUtils {
     public static EntityArmorStand sendHologram(Player player, Location location, String text) {
         CraftWorld craftWorld = (CraftWorld) location.getWorld();
@@ -25,7 +24,8 @@ public class HologramUtils {
         entityArmorStand.setBasePlate(false);
 
         PacketPlayOutSpawnEntityLiving packetPlayOutSpawnEntityLiving = new PacketPlayOutSpawnEntityLiving(entityArmorStand);
-        PacketPlayOutEntityMetadata packetPlayOutEntityMetadata = new PacketPlayOutEntityMetadata(entityArmorStand.getId(), entityArmorStand.getDataWatcher(), true);
+        PacketPlayOutEntityMetadata packetPlayOutEntityMetadata = new PacketPlayOutEntityMetadata(entityArmorStand.getId(),
+                entityArmorStand.getDataWatcher(), true);
 
         BukkitAPI.getExecutorService().execute(() -> {
             ((CraftPlayer) player).getHandle().playerConnection.sendPacket(packetPlayOutSpawnEntityLiving);
@@ -38,7 +38,8 @@ public class HologramUtils {
     public static void renameHologram(Player player, EntityArmorStand entityArmorStand, String text) {
         entityArmorStand.setCustomName(text);
 
-        PacketPlayOutEntityMetadata metadataPacket = new PacketPlayOutEntityMetadata(entityArmorStand.getId(), entityArmorStand.getDataWatcher(), false);
+        PacketPlayOutEntityMetadata metadataPacket = new PacketPlayOutEntityMetadata(entityArmorStand.getId(),
+                entityArmorStand.getDataWatcher(), false);
         BukkitAPI.getExecutorService().execute(() -> ((CraftPlayer) player).getHandle().playerConnection.sendPacket(metadataPacket));
     }
 
@@ -46,7 +47,8 @@ public class HologramUtils {
         armorStand.setLocation(location.getX(), location.getY(), location.getZ(), location.getYaw(), location.getPitch());
 
         PacketPlayOutEntityTeleport packetPlayOutEntityTeleport = new PacketPlayOutEntityTeleport(armorStand);
-        BukkitAPI.getExecutorService().execute(() -> ((CraftPlayer) player).getHandle().playerConnection.sendPacket(packetPlayOutEntityTeleport));
+        BukkitAPI.getExecutorService().execute(() ->
+                ((CraftPlayer) player).getHandle().playerConnection.sendPacket(packetPlayOutEntityTeleport));
     }
 
     public static void deleteHologram(EntityArmorStand entityArmorStand, Player player) {

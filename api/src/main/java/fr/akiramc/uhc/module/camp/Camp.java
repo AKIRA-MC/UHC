@@ -14,8 +14,10 @@ public abstract class Camp {
     /**
      * @param name    le nom du camp
      * @param color   la couleur du camp
+     * @param darkColor   la couleur du camp
      * @param display l'item de présentation du camp
      * @param solo    si le camp est solo ou non
+     * @param displayAsSolo si le camp doit être affiché comme un camp solo
      */
     public Camp(String name, ChatColor color, ChatColor darkColor, ItemStack display, boolean solo, boolean displayAsSolo) {
         this.name = name;

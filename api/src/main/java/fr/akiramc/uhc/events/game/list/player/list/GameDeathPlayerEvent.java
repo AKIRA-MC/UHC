@@ -18,12 +18,15 @@ public class GameDeathPlayerEvent extends GamePlayerEvent {
     /**
      * Cet event est appelée quand un joueur meurt.
      *
-     * @param player      Le joueur qui meurt
-     * @param gameProfile Le profile du joueur
-     * @param killer      Le joueur qui a tué le joueur
-     * @param disconnect  Si le joueur est mort de déconnexion
+     * @param player        Le joueur qui meurt
+     * @param gameProfile   Le profile du joueur
+     * @param deathLocation L'emplacement de la mort
+     * @param process       Le processus de mort
+     * @param killer        Le joueur qui a tué le joueur
+     * @param disconnect    Si le joueur est mort de déconnexion
      */
-    public GameDeathPlayerEvent(GameProfileDeathProcess process, Location deathLocation, Player player, GameProfile gameProfile, Player killer, boolean disconnect) {
+    public GameDeathPlayerEvent(GameProfileDeathProcess process, Location deathLocation, Player player,
+                                GameProfile gameProfile, Player killer, boolean disconnect) {
         super(player, gameProfile);
         this.process = process;
         this.deathLocation = deathLocation;

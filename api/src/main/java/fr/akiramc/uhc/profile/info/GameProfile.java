@@ -325,6 +325,7 @@ public interface GameProfile {
      * Le rôle est défini lors de l'annonce des rôles.
      * Le rôle peut être une valeur nulle si le joueur n'a plus de rôle.
      *
+     * @param <T> le type du rôle
      * @return le rôle du joueur
      */
     <T extends Role> T getRole();
@@ -424,6 +425,8 @@ public interface GameProfile {
 
     /**
      * Permet d'immobiliser le joueur
+     *
+     * @param seconds le nombre de secondes pendant lesquelles le joueur est immobilisé
      */
     void stun(int seconds);
 

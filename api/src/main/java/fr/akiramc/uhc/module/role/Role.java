@@ -48,7 +48,8 @@ public abstract class Role implements Listener {
         for (UUID uuid : GameAPI.getGameHandler().getPlayers()) {
             GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(uuid);
             if (gameProfile != null) {
-                if (gameProfile.getRole() != null && gameProfile.getRole().getClass().getSimpleName().equals(info.getRoleClass().getSimpleName())) {
+                if (gameProfile.getRole() != null && gameProfile.getRole().getClass().getSimpleName().equals(
+                        info.getRoleClass().getSimpleName())) {
                     return gameProfile;
                 }
             }
@@ -258,11 +259,6 @@ public abstract class Role implements Listener {
         this.powers.remove(power);
     }
 
-    /**
-     * Méthode executée lors de la distribution du rôle
-     *
-     * @param player le joueur
-     */
     public void onDistribute(GameProfile gameProfile, Player player) {
     }
 
@@ -305,11 +301,6 @@ public abstract class Role implements Listener {
     public void onEpisode(Player player, int episode) {
     }
 
-    /**
-     * Methode appelée chaque seconde
-     *
-     * @param player le joueur
-     */
     public void onSecond(Player player, int seconds) {
     }
 
@@ -446,7 +437,8 @@ public abstract class Role implements Listener {
 
         if (!this.notReceivedPowerItems.isEmpty()) {
             Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> {
-                player.sendMessage(CC.error("Certaines de vos compétences n'ont pas pu être distribuées car vous n'avez pas assez de place dans votre inventaire. Utilisez la commande /claim pour les récupérer."));
+                player.sendMessage(CC.error("Certaines de vos compétences n'ont pas pu être distribuées car vous n'avez " +
+                        "pas assez de place dans votre inventaire. Utilisez la commande /claim pour les récupérer."));
             }, 5);
         }
     }
@@ -502,13 +494,16 @@ public abstract class Role implements Listener {
         for (GameProfile gameProfile : findPlayers(info)) {
             foundPlayers.add(gameProfile.getName());
         }
-        if (foundPlayers.isEmpty()) return;
+        if (foundPlayers.isEmpty())
+            return;
 
         String nameDisplay = String.join("§f, §a", foundPlayers);
         if (foundPlayers.size() == 1) {
-            player.sendMessage(CC.prefix("§fLe §c" + info.getCamp().getColor() + info.getName() + " §fde la partie est " + info.getCamp().getColor() + nameDisplay));
+            player.sendMessage(CC.prefix("§fLe §c" + info.getCamp().getColor() + info.getName() + " §fde la partie est " +
+                    info.getCamp().getColor() + nameDisplay));
         } else {
-            player.sendMessage(CC.prefix("§fLes §c" + info.getCamp().getColor() + info.getName() + "s §fde la partie sont §a" + info.getCamp().getColor() + nameDisplay));
+            player.sendMessage(CC.prefix("§fLes §c" + info.getCamp().getColor() + info.getName() + "s §fde la partie sont §a" +
+                    info.getCamp().getColor() + nameDisplay));
         }
 
         this.knownRoles.add(info);
@@ -561,7 +556,8 @@ public abstract class Role implements Listener {
 
     /**
      * Permet de récupérer l'amplificateur de resistance
-     * Par exemple, si l'amplificateur est de 2, le joueur aura 100% de resistance. Si l'amplificateur est de 1, le joueur aura une resistance basique.
+     * Par exemple, si l'amplificateur est de 2, le joueur aura 100% de resistance. Si l'amplificateur est de 1,
+     * le joueur aura une resistance basique.
      * Si l'amplificateur est de 0.5, le joueur prendra 50% de dégâts en plus.
      *
      * @return l'amplificateur de resistance

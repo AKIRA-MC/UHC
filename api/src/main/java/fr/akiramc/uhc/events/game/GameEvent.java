@@ -2,7 +2,6 @@ package fr.akiramc.uhc.events.game;
 
 import org.bukkit.event.Event;
 
-
 /**
  * Englobe tous les events de la partie
  */

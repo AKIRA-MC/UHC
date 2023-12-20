@@ -24,6 +24,7 @@ public interface ItemHandler {
      * @param itemStack l'item avec lequel l'interaction a été faite
      * @param player    le joueur qui a fait l'interaction
      * @param target    le joueur ciblé par l'interaction (peut être null)
+     * @param spectator si le joueur est spectateur
      */
     void handleInteraction(ItemStack itemStack, Player player, Player target, boolean spectator);
 

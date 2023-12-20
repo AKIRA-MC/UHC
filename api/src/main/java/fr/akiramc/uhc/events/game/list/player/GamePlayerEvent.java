@@ -4,7 +4,6 @@ import fr.akiramc.uhc.events.game.GameEvent;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.entity.Player;
 
-
 /**
  * Englobe tous les events qui implique un joueur de la partie.
  */

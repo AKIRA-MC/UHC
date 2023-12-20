@@ -2,7 +2,6 @@ package fr.akiramc.uhc.module.power.defaults;
 
 import org.bukkit.entity.Player;
 
-
 /**
  * Ce pouvoir s'active lorsque le joueur touche un joueur avec l'item
  */

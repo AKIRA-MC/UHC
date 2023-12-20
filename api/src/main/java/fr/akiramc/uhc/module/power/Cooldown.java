@@ -42,7 +42,8 @@ public class Cooldown {
      * @param player le joueur à passer en paramètre du consumer
      */
     public void task(@Nullable Player player) {
-        if (runnable != null) runnable.cancel();
+        if (runnable != null)
+            runnable.cancel();
 
         runnable = new BukkitRunnable() {
             @Override
@@ -53,7 +54,9 @@ public class Cooldown {
                 }
                 cancel();
 
-                if (player == null) return;
+                if (player == null)
+                    return;
+
                 onEnd(player);
             }
         }.runTaskTimer(GameAPI.getPlugin(), 0, 20);
@@ -72,7 +75,8 @@ public class Cooldown {
      * @return le message de cooldown
      */
     public String getCooldownMessage() {
-        return CC.error("Vous ne pouvez pas utiliser cette capacité. Elle sera de nouveau disponible dans " + TimeUtil.getReallyNiceTime2(this.getSeconds() * 1000L));
+        return CC.error("Vous ne pouvez pas utiliser cette capacité. Elle sera de nouveau disponible dans " +
+                TimeUtil.getReallyNiceTime2(this.getSeconds() * 1000L));
     }
 
     /**
@@ -83,7 +87,8 @@ public class Cooldown {
      * @return true si le joueur est en cooldown
      */
     public boolean isCooldown(Player player) {
-        if (this.getSeconds() <= 0) return false;
+        if (this.getSeconds() <= 0)
+            return false;
 
         player.sendMessage(getCooldownMessage());
 
@@ -107,7 +112,8 @@ public class Cooldown {
      * @param player le joueur à passer en paramètre du consumer
      */
     public void onEnd(Player player) {
-        if (this.consumer != null) this.consumer.accept(player);
+        if (this.consumer != null)
+            this.consumer.accept(player);
     }
 
     /**

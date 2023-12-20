@@ -2,7 +2,6 @@ package fr.akiramc.uhc.module.power.defaults;
 
 import fr.akiramc.uhc.module.power.Power;
 
-
 /**
  * Ce pouvoir s'active lorsque le joueur execute la commande /module argument
  */

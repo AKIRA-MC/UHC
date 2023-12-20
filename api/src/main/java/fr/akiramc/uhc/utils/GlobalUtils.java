@@ -21,11 +21,10 @@ import java.util.List;
 import java.util.UUID;
 
 public class GlobalUtils {
+    private static final DecimalFormat DECIMAL_FORMAT = new DecimalFormat("#.##");
 
-    private static final DecimalFormat decimalFormater = new DecimalFormat("#.##");
-
-    public static DecimalFormat getDecimalFormater() {
-        return decimalFormater;
+    public static DecimalFormat getDecimalFormat() {
+        return DECIMAL_FORMAT;
     }
 
     public static void spawnParticle(final Location loc, final EnumParticle particle) {
@@ -35,16 +34,18 @@ public class GlobalUtils {
     }
 
     public static String getBeautyHealth(final Player player) {
-        return getDecimalFormater().format(player.getHealth() + ((CraftPlayer) player).getHandle().getAbsorptionHearts());
+        return getDecimalFormat().format(player.getHealth() + ((CraftPlayer) player).getHandle().getAbsorptionHearts());
     }
 
-    public static void spawnParticle(final Location loc, final EnumParticle particle, final float xOffset, final float yOffset, final float zOffset, final float speed, final int count) {
+    public static void spawnParticle(final Location loc, final EnumParticle particle, final float xOffset, final float yOffset,
+                                     final float zOffset, final float speed, final int count) {
         for (final Player online : Bukkit.getOnlinePlayers()) {
             spawnParticle(online, loc, particle, xOffset, yOffset, zOffset, speed, count);
         }
     }
 
-    public static void spawnColoredParticle(final Location loc, final EnumParticle particle, final float red, final float green, final float blue) {
+    public static void spawnColoredParticle(final Location loc, final EnumParticle particle, final float red, final float green,
+                                            final float blue) {
         for (final Player online : Bukkit.getOnlinePlayers()) {
             spawnColoredParticle(online, loc, particle, red, green, blue);
         }
@@ -54,13 +55,17 @@ public class GlobalUtils {
         spawnParticle(player, loc, particle, 0.0f, 0.0f, 0.0f, 0.0f, 1);
     }
 
-    public static void spawnParticle(final Player player, final Location loc, final EnumParticle particle, final float xOffset, final float yOffset, final float zOffset, final float speed, final int count) {
-        final PacketPlayOutWorldParticles packet = new PacketPlayOutWorldParticles(particle, true, (float) loc.getX(), (float) loc.getY(), (float) loc.getZ(), xOffset, yOffset, zOffset, speed, count);
+    public static void spawnParticle(final Player player, final Location loc, final EnumParticle particle, final float xOffset,
+                                     final float yOffset, final float zOffset, final float speed, final int count) {
+        final PacketPlayOutWorldParticles packet = new PacketPlayOutWorldParticles(particle, true, (float) loc.getX(), (
+                float) loc.getY(), (float) loc.getZ(), xOffset, yOffset, zOffset, speed, count);
         ((CraftPlayer) player).getHandle().playerConnection.sendPacket(packet);
     }
 
-    public static void spawnColoredParticle(final Player player, final Location loc, final EnumParticle particle, final float red, final float green, final float blue) {
-        final PacketPlayOutWorldParticles packet = new PacketPlayOutWorldParticles(particle, true, (float) loc.getX(), (float) loc.getY(), (float) loc.getZ(), red, green, blue, 1.0f, 0);
+    public static void spawnColoredParticle(final Player player, final Location loc, final EnumParticle particle, final float red,
+                                            final float green, final float blue) {
+        final PacketPlayOutWorldParticles packet = new PacketPlayOutWorldParticles(particle, true, (float) loc.getX(),
+                (float) loc.getY(), (float) loc.getZ(), red, green, blue, 1.0f, 0);
         ((CraftPlayer) player).getHandle().playerConnection.sendPacket(packet);
     }
 
@@ -73,19 +78,19 @@ public class GlobalUtils {
     }
 
     public static void spawnFakeLightning(final Player player, final Location loc, final boolean isEffect) {
-        final EntityPlayer nmsPlayer = ((CraftPlayer) player).getHandle();
-        final EntityLightning lightning = new EntityLightning(nmsPlayer.getWorld(), loc.getX(), loc.getY(), loc.getZ(), isEffect, false);
+        EntityPlayer nmsPlayer = ((CraftPlayer) player).getHandle();
+        EntityLightning lightning = new EntityLightning(nmsPlayer.getWorld(), loc.getX(), loc.getY(), loc.getZ(), isEffect, false);
         nmsPlayer.playerConnection.sendPacket(new PacketPlayOutSpawnEntityWeather(lightning));
         player.playSound(player.getLocation(), Sound.AMBIENCE_THUNDER, 1.0f, 1.0f);
     }
 
     public static double getDistanceBetweenTwoLocations(final Location one, final Location two) {
-        final double minX = Math.min(one.getX(), two.getX());
-        final double maxX = Math.max(one.getX(), two.getX());
-        final double minZ = Math.min(one.getZ(), two.getZ());
-        final double maxZ = Math.max(one.getZ(), two.getZ());
-        final double xDiff = maxX - minX;
-        final double zDiff = maxZ - minZ;
+        double minX = Math.min(one.getX(), two.getX());
+        double maxX = Math.max(one.getX(), two.getX());
+        double minZ = Math.min(one.getZ(), two.getZ());
+        double maxZ = Math.max(one.getZ(), two.getZ());
+        double xDiff = maxX - minX;
+        double zDiff = maxZ - minZ;
         return Math.sqrt(xDiff * xDiff + zDiff * zDiff);
     }
 
@@ -107,10 +112,10 @@ public class GlobalUtils {
         List<Player> toExclude = new ArrayList<>(Arrays.asList(exclude));
         List<Player> list = new ArrayList<>();
         for (Entity entity : loc.getWorld().getNearbyEntities(loc, radius, radius, radius)) {
-            if (entity instanceof Player) {
-                Player player = (Player) entity;
+            if (entity instanceof Player player) {
 
-                if (GameAPI.getGameHandler().getPlayers().contains(player.getUniqueId()) && !toExclude.contains(player) && player.getGameMode() == GameMode.SURVIVAL) {
+                if (GameAPI.getGameHandler().getPlayers().contains(player.getUniqueId()) && !toExclude.contains(player)
+                        && player.getGameMode() == GameMode.SURVIVAL) {
                     list.add(player);
                 }
             }
@@ -122,10 +127,10 @@ public class GlobalUtils {
         List<UUID> toExclude = new ArrayList<>(Arrays.asList(exclude));
         List<Player> list = new ArrayList<>();
         for (Entity entity : loc.getWorld().getNearbyEntities(loc, radius, radius, radius)) {
-            if (entity instanceof Player) {
-                Player player = (Player) entity;
+            if (entity instanceof Player player) {
 
-                if (GameAPI.getGameHandler().getPlayers().contains(player.getUniqueId()) && !toExclude.contains(player.getUniqueId()) && player.getGameMode() == GameMode.SURVIVAL) {
+                if (GameAPI.getGameHandler().getPlayers().contains(player.getUniqueId()) && !toExclude.contains(player.getUniqueId())
+                        && player.getGameMode() == GameMode.SURVIVAL) {
                     list.add(player);
                 }
             }
@@ -140,7 +145,8 @@ public class GlobalUtils {
             if (entity instanceof Player) {
                 Player player = (Player) entity;
 
-                if (GameAPI.getGameHandler().getPlayers().contains(player.getUniqueId()) && !toExclude.contains(player.getUniqueId()) && player.getGameMode() == GameMode.SURVIVAL) {
+                if (GameAPI.getGameHandler().getPlayers().contains(player.getUniqueId()) && !toExclude.contains(player.getUniqueId())
+                        && player.getGameMode() == GameMode.SURVIVAL) {
                     list.add(player);
                 }
             }
@@ -154,7 +160,8 @@ public class GlobalUtils {
         for (Entity entity : playerToLook.getNearbyEntities(radius, radius, radius)) {
             if (entity instanceof Player player) {
 
-                if (GameAPI.getGameHandler().getPlayers().contains(player.getUniqueId()) && !toExclude.contains(player) && player.getGameMode() == GameMode.SURVIVAL) {
+                if (GameAPI.getGameHandler().getPlayers().contains(player.getUniqueId()) && !toExclude.contains(player)
+                        && player.getGameMode() == GameMode.SURVIVAL) {
                     list.add(player);
                 }
             }
@@ -163,11 +170,13 @@ public class GlobalUtils {
     }
 
     public static List<Location> generateSphere(final Location centerBlock, final int radius, final boolean hollow) {
-        if (centerBlock == null) return new ArrayList<>();
-        final List<Location> circleBlocks = new ArrayList<>();
-        final int bx = centerBlock.getBlockX();
-        final int by = centerBlock.getBlockY();
-        final int bz = centerBlock.getBlockZ();
+        if (centerBlock == null)
+            return new ArrayList<>();
+
+        List<Location> circleBlocks = new ArrayList<>();
+        int bx = centerBlock.getBlockX();
+        int by = centerBlock.getBlockY();
+        int bz = centerBlock.getBlockZ();
         for (int x = bx - radius; x <= bx + radius; ++x) {
             for (int y = by - radius; y <= by + radius; ++y) {
                 for (int z = bz - radius; z <= bz + radius; ++z) {
@@ -183,17 +192,23 @@ public class GlobalUtils {
     }
 
     public static String getArrow(Location from, Location to) {
-        if (from == null || to == null) return "?";
-        if (!from.getWorld().getName().equals(to.getWorld().getName())) return "?";
+        if (from == null || to == null)
+            return "?";
+        if (!from.getWorld().getName().equals(to.getWorld().getName()))
+            return "?";
+
         from.setY(0.0D);
         to.setY(0.0D);
         String[] arrows = {"⬆", "⬈", "➡", "⬊", "⬇", "⬋", "⬅", "⬉", "⬆"};
         Vector d = from.getDirection();
         Vector v = to.subtract(from).toVector().normalize();
+
         double a = Math.toDegrees(Math.atan2(d.getX(), d.getZ()));
         a -= Math.toDegrees(Math.atan2(v.getX(), v.getZ()));
         a = ((int) (a + 22.5D) % 360);
-        if (a < 0.0D) a += 360.0D;
+        if (a < 0.0D)
+            a += 360.0D;
+
         return arrows[(int) a / 45];
     }
 
@@ -201,12 +216,14 @@ public class GlobalUtils {
         return getProgressBar(current, max, totalBars, '|', ChatColor.GREEN, ChatColor.GOLD, ChatColor.GRAY);
     }
 
-    public static String getProgressBar(int current, int max, int totalBars, char symbol, ChatColor completedColor, ChatColor middleColor, ChatColor notCompletedColor) {
+    public static String getProgressBar(int current, int max, int totalBars, char symbol, ChatColor completedColor,
+                                        ChatColor middleColor, ChatColor notCompletedColor) {
         float percent = (float) current / max;
         int progressBars = (int) (totalBars * percent);
 
         try {
-            return Strings.repeat(completedColor.toString() + symbol, progressBars) + middleColor.toString() + symbol + Strings.repeat(notCompletedColor.toString() + symbol, totalBars - progressBars);
+            return Strings.repeat(completedColor.toString() + symbol, progressBars) + middleColor.toString() + symbol
+                    + Strings.repeat(notCompletedColor.toString() + symbol, totalBars - progressBars);
         } catch (Exception ignored) {
         }
 
@@ -264,7 +281,6 @@ public class GlobalUtils {
 
         return null;
     }
-
 
     public static String formatLine(String line, int maxChar, int firstMaxChar, int margin) {
         StringBuilder formattedLine = new StringBuilder();

@@ -124,6 +124,8 @@ public abstract class Module {
 
     /**
      * Méthode appelée à la fin de la partie
+     *
+     * @param gameDuration la durée de la partie
      */
     public void onEnd(long gameDuration) {
     }
@@ -221,6 +223,7 @@ public abstract class Module {
      * Par exemple, si vous désirez afficher le nombre de joueurs vivants + 1,
      * il faut retourner GameAPI.getGameHandler().getPlayers().size() + 1
      *
+     * @param player le joueur qui demande le nombre de joueurs à forcer
      * @return le nombre de joueurs à forcer
      */
     public int overridePlayerCount(Player player) {

@@ -34,7 +34,8 @@ public abstract class ItemPower extends Power {
      * @return true si l'item est similaire à celui du pouvoir
      */
     public boolean isSimilar(ItemStack itemStack) {
-        if (itemStack == null || !itemStack.hasItemMeta() || !itemStack.getItemMeta().hasDisplayName()) return false;
+        if (itemStack == null || !itemStack.hasItemMeta() || !itemStack.getItemMeta().hasDisplayName())
+            return false;
 
         String targetName = removeClickFormat(itemStack.getItemMeta().getDisplayName());
         String powerName = "§6§l" + this.getPowerName();
@@ -134,6 +135,7 @@ public abstract class ItemPower extends Power {
      * Permet de savoir si l'interaction avec l'item doit être annulée.
      * Par exemple, si l'item est une canne à pêche, alors le clic-droit ne lancera pas la canne à pêche.
      *
+     * @param player le joueur qui a fait l'interaction
      * @return true si l'interaction avec l'item doit être annulée
      */
     public boolean shouldCancelInteraction(Player player) {

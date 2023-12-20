@@ -5,7 +5,6 @@ import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 
-
 /**
  * Cet event est appelée quand un joueur rejoint une partie lorsqu'elle est en cours.
  * L'event n'est pas appelé si le joueur rejoint la partie en tant que spectateur

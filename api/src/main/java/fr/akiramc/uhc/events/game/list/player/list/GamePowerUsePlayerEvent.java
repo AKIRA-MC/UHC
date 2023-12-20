@@ -6,7 +6,6 @@ import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 
-
 /**
  * Event appelé quand un joueur utilise un pouvoir.
  */

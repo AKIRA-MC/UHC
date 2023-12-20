@@ -26,6 +26,4 @@ public interface GameProfileFight {
     void setTime(long time);
 
     boolean isFighting();
-
-
 }

@@ -12,8 +12,6 @@ public interface GroupHandler {
 
     /**
      * Permet d'alerter les joueurs
-     *
-     * @return les camps.
      */
     void alertGroup();
 

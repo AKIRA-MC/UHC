@@ -1,6 +1,5 @@
 package fr.akiramc.uhc.module.power.defaults;
 
-
 import org.bukkit.block.Block;
 
 /**

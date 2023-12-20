@@ -19,6 +19,7 @@ public abstract class Item {
      * @param onlyHost  si l'item est seulement pour l'hôte
      * @param command   la commande à exécuter
      * @param spectator si l'item est pour les spectateurs
+     * @param staff     si l'item est pour le staff
      */
     public Item(int slot, boolean onlyHost, String command, boolean spectator, boolean staff) {
         this.slot = slot;
