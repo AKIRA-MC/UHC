@@ -14,7 +14,6 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.util.Arrays;
 import java.util.List;
 
-
 public class LobbyInfoAddon extends SidebarAddon {
     public LobbyInfoAddon(JavaPlugin plugin) {
         super(plugin, "LobbyInfo");
@@ -28,9 +27,11 @@ public class LobbyInfoAddon extends SidebarAddon {
                     public String getValue() {
                         GameHandler gameHandler = GameAPI.getGameHandler();
 
-                        if (gameHandler.getHost() == null) return ChatColor.RED + "Aucun";
+                        if (gameHandler.getHost() == null)
+                            return ChatColor.RED + "Aucun";
                         GameProfile host = GameAPI.getProfileHandler().getProfile(gameHandler.getHost());
-                        if (host == null) return ChatColor.RED + "Aucun";
+                        if (host == null)
+                            return ChatColor.RED + "Aucun";
 
                         return ChatColor.GOLD + host.getName();
                     }

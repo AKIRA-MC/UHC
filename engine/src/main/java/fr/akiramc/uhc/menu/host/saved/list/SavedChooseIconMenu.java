@@ -24,9 +24,10 @@ import java.util.Map;
 public class SavedChooseIconMenu extends PaginatedMenu {
 
     private static final List<Material> COMPATIBLE_MATERIALS = Arrays.asList(
-            Material.DIAMOND_ORE, Material.GOLD_ORE, Material.IRON_ORE, Material.COAL_ORE, Material.LAPIS_ORE, Material.REDSTONE_ORE, Material.EMERALD_ORE,
-            Material.DIAMOND_BLOCK, Material.GOLD_BLOCK, Material.IRON_BLOCK, Material.COAL_BLOCK, Material.LAPIS_BLOCK, Material.REDSTONE_BLOCK, Material.EMERALD_BLOCK,
-            Material.DIAMOND, Material.GOLD_INGOT, Material.IRON_INGOT, Material.COAL, Material.INK_SACK, Material.REDSTONE, Material.EMERALD,
+            Material.DIAMOND_ORE, Material.GOLD_ORE, Material.IRON_ORE, Material.COAL_ORE, Material.LAPIS_ORE,
+            Material.REDSTONE_ORE, Material.EMERALD_ORE, Material.DIAMOND_BLOCK, Material.GOLD_BLOCK, Material.IRON_BLOCK,
+            Material.COAL_BLOCK, Material.LAPIS_BLOCK, Material.REDSTONE_BLOCK, Material.EMERALD_BLOCK, Material.DIAMOND,
+            Material.GOLD_INGOT, Material.IRON_INGOT, Material.COAL, Material.INK_SACK, Material.REDSTONE, Material.EMERALD,
             Material.DIAMOND_SWORD, Material.GOLD_SWORD, Material.IRON_SWORD, Material.STONE_SWORD, Material.WOOD_SWORD,
             Material.DIAMOND_PICKAXE, Material.GOLD_PICKAXE, Material.IRON_PICKAXE, Material.STONE_PICKAXE, Material.WOOD_PICKAXE,
             Material.DIAMOND_AXE, Material.GOLD_AXE, Material.IRON_AXE, Material.STONE_AXE, Material.WOOD_AXE,

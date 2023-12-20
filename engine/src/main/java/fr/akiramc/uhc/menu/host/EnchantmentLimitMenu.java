@@ -8,6 +8,7 @@ import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.game.config.GameConfiguration;
+import fr.akiramc.uhc.game.config.list.ConfigurationEnchantments;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -119,11 +120,12 @@ public class EnchantmentLimitMenu extends GlassMenu {
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
             GameConfiguration gameConfiguration = GameAPI.getGameHandler().getGameConfiguration();
+            ConfigurationEnchantments enchantments = gameConfiguration.getEnchantments();
 
-            if (gameConfiguration.getEnchantments().getDiamondProtectionLimit() >= 4) {
-                gameConfiguration.getEnchantments().setDiamondProtectionLimit(1);
+            if (enchantments.getDiamondProtectionLimit() >= 4) {
+                enchantments.setDiamondProtectionLimit(1);
             } else {
-                gameConfiguration.getEnchantments().setDiamondProtectionLimit(gameConfiguration.getEnchantments().getDiamondProtectionLimit() + 1);
+                enchantments.setDiamondProtectionLimit(enchantments.getDiamondProtectionLimit() + 1);
             }
         }
     }

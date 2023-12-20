@@ -14,7 +14,6 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.util.Arrays;
 import java.util.List;
 
-
 public class GameInfoAddon extends SidebarAddon {
     public GameInfoAddon(JavaPlugin plugin) {
         super(plugin, "GameInfo");
@@ -29,7 +28,8 @@ public class GameInfoAddon extends SidebarAddon {
                         Module module = GameAPI.getModuleHandler().getCurrentModule();
                         int normalAmount = GameAPI.getGameHandler().getPlayers().size();
 
-                        return ChatColor.GOLD.toString() + (module.overridePlayerCount(player) == -1 ? normalAmount : module.overridePlayerCount(player));
+                        return ChatColor.GOLD.toString() + (module.overridePlayerCount(player) == -1 ? normalAmount :
+                                module.overridePlayerCount(player));
                     }
                 },
                 new KeyValueSidebarEntry(sidebar, "Groupes") {

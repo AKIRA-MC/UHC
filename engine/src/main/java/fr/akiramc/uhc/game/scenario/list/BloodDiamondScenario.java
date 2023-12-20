@@ -14,7 +14,6 @@ import org.bukkit.inventory.ItemStack;
 import java.util.Arrays;
 import java.util.List;
 
-
 public class BloodDiamondScenario extends Scenario {
     public BloodDiamondScenario() {
         super(new DamageConfiguration());
@@ -51,7 +50,8 @@ public class BloodDiamondScenario extends Scenario {
     @EventHandler
     public void onBreak(BlockBreakEvent event) {
         if (event.getBlock().getType() == Material.DIAMOND_ORE) {
-            GameAPI.getProfileHandler().getProfile(event.getPlayer()).removeHealth(this.getConfiguration(DamageConfiguration.class).getValue() * 2F);
+            GameAPI.getProfileHandler().getProfile(event.getPlayer())
+                    .removeHealth(this.getConfiguration(DamageConfiguration.class).getValue() * 2F);
         }
     }
 
@@ -77,7 +77,7 @@ public class BloodDiamondScenario extends Scenario {
 
         @Override
         public List<String> getDescription() {
-            return Arrays.asList(
+            return List.of(
                     "§fDégâts infligés par le §ediamant§f."
             );
         }

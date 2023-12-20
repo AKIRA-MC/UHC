@@ -43,20 +43,14 @@ public class EngineGameHandler implements GameHandler {
     private final EngineWinHandler winHandler = new EngineWinHandler(this);
     private final EngineGroupHandler groupHandler = new EngineGroupHandler(this);
     private final EngineBlacklistHandler blacklistHandler = new EngineBlacklistHandler(this);
-
-    private EngineGameConfiguration gameConfiguration = new EngineGameConfiguration(this);
-
     private final Set<UUID> whitelistSetup = Sets.newConcurrentHashSet();
     private final Set<String> whitelistedPlayers = Sets.newConcurrentHashSet();
-
     private final Set<UUID> coHosts = Sets.newConcurrentHashSet();
     private final Set<UUID> players = Sets.newConcurrentHashSet();
     private final Set<UUID> waitingSpectators = Sets.newConcurrentHashSet();
-
     private final World lobbyWorld;
     private final Location lobbyLocation;
-
-
+    private EngineGameConfiguration gameConfiguration = new EngineGameConfiguration(this);
     private int duration = 0;
     private UUID host = null;
     private boolean chat = true;
@@ -120,6 +114,4 @@ public class EngineGameHandler implements GameHandler {
         this.announceCooldown = 120;
         API.getProtocolHandler().sendPacket(new HostAnnouncePacket(serverId));
     }
-
-
 }

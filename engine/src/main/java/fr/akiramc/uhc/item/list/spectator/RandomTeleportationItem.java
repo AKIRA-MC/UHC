@@ -14,7 +14,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
-
 public class RandomTeleportationItem extends Item {
     private final ItemStack itemStack = format(Material.WATCH, "Joueur Random", ChatColor.LIGHT_PURPLE, false);
 

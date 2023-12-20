@@ -1,11 +1,8 @@
 package fr.akiramc.uhc.game.config.list;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.bukkit.Location;
-import org.bukkit.util.Vector;
 
 @Getter
 @Setter

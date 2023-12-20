@@ -8,7 +8,6 @@ import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.UUID;
 
-
 public class DisconnectTask extends BukkitRunnable {
     private final GameEngine gameEngine;
 
@@ -22,11 +21,13 @@ public class DisconnectTask extends BukkitRunnable {
     public void run() {
         EngineGameProfileHandler corePlayerHandler = gameEngine.getProfileHandler();
         for (UUID uuid : gameEngine.getGameHandler().getPlayers()) {
-            if (Bukkit.getPlayer(uuid) != null) continue;
+            if (Bukkit.getPlayer(uuid) != null)
+                continue;
 
             if (gameEngine.getProfileHandler().getProfile(uuid) != null) {
                 GameProfile profile = corePlayerHandler.getProfile(uuid);
-                if (profile == null) continue;
+                if (profile == null)
+                    continue;
 
                 if (profile.getRemainingTime() <= 0) {
                     profile.handleDeath(null, true);

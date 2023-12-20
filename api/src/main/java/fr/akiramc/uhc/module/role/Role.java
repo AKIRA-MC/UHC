@@ -17,7 +17,6 @@ import org.bukkit.potion.PotionEffectType;
 
 import javax.annotation.Nullable;
 import java.util.*;
-import java.util.stream.Collectors;
 
 public abstract class Role implements Listener {
     protected final List<QuickRoleInfo> knownRoles = new ArrayList<>();

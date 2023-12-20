@@ -42,6 +42,4 @@ public class EngineEpisodeHandler implements EpisodeHandler {
             }
         }.runTaskTimer(GameAPI.getPlugin(), 0, 20L);
     }
-
-
 }

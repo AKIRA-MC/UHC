@@ -5,9 +5,9 @@ import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.log.AbstractLog;
 import fr.akiramc.uhc.log.LogProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
-import fr.akiramc.uhc.log.AbstractLog;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -30,15 +30,15 @@ public class LogMenu extends PaginatedMenu {
         Map<Integer, Button> buttons = new HashMap<>();
         LogProfile targetProfile = GameAPI.getLogHandler().getLogProfile(gameProfile.getUniqueId());
 
-        if(targetProfile == null) {
+        if (targetProfile == null) {
             return buttons;
         }
 
-        if(targetProfile.getLogs().isEmpty()) {
+        if (targetProfile.getLogs().isEmpty()) {
             return buttons;
         }
 
-        for(AbstractLog log : targetProfile.getLogs().stream().sorted(Comparator.comparingLong(AbstractLog::getTime).reversed()).toList()) {
+        for (AbstractLog log : targetProfile.getLogs().stream().sorted(Comparator.comparingLong(AbstractLog::getTime).reversed()).toList()) {
             buttons.put(buttons.size(), new LogButton(log));
         }
 
@@ -50,11 +50,11 @@ public class LogMenu extends PaginatedMenu {
         Map<Integer, Button> buttons = new HashMap<>();
         LogProfile targetProfile = GameAPI.getLogHandler().getLogProfile(gameProfile.getUniqueId());
 
-        if(targetProfile == null) {
+        if (targetProfile == null) {
             return buttons;
         }
 
-        if(targetProfile.getLogs().isEmpty()) {
+        if (targetProfile.getLogs().isEmpty()) {
             buttons.put(22, new EmptyButton());
         }
 
@@ -87,7 +87,7 @@ public class LogMenu extends PaginatedMenu {
                     " §8» §7Durée : " + TimeUtil.niceTimeOM(log.getTime())
             ));
 
-            if(!log.getPlaceholders().isEmpty()){
+            if (!log.getPlaceholders().isEmpty()) {
                 lore.add(" ");
                 lore.add("§8┃ §7Placeholders :");
                 for (AbstractLog.PlaceholderLogValue placeholder : log.getPlaceholders()) {

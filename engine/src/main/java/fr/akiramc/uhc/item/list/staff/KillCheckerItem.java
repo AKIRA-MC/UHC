@@ -21,7 +21,7 @@ public class KillCheckerItem extends Item {
 
     @Override
     public void clicked(Player player, Player target) {
-        if(target == null) {
+        if (target == null) {
             return;
         }
 

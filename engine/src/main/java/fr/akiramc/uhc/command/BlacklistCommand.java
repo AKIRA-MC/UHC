@@ -27,7 +27,9 @@ public class BlacklistCommand {
     private final GameEngine gameEngine;
 
     @SubCommand(names = "add", description = "Blacklist un joueur")
-    public void add(Player sender, @Param(name = "joueur", shouldTabCompletePlayers = true) String target, @Param(name = "raison", wildcard = true) String reason) {
+    public void add(Player sender,
+                    @Param(name = "joueur", shouldTabCompletePlayers = true) String target,
+                    @Param(name = "raison", wildcard = true) String reason) {
         if (!GameAPI.getProfileHandler().getProfile(sender).isMainHost()) {
             sender.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
             return;
@@ -47,9 +49,7 @@ public class BlacklistCommand {
         profile.getBlacklists().addBlacklist(new ClientProfileBlacklist(targetProfile.getUniqueId(), reason, executedAt));
         profileHandler.saveProfile(profile);
 
-
         GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(targetProfile.getUniqueId());
-
         if (gameProfile != null) {
             if (gameEngine.getGameHandler().getGameState() != GameState.PLAYING && !gameProfile.isAlive()) {
                 Player targetPlayer = gameProfile.getPlayer();

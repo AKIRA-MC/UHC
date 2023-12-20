@@ -15,7 +15,6 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.util.Arrays;
 import java.util.List;
 
-
 public class PlayerStatsAddon extends SidebarAddon {
     public PlayerStatsAddon(JavaPlugin plugin) {
         super(plugin, "PlayerStats");
@@ -40,7 +39,8 @@ public class PlayerStatsAddon extends SidebarAddon {
                         Timers pvpTimer = Timers.PVP;
 
                         if (profile.getRole() == null) {
-                            return !pvpTimer.isLoading() ? ChatColor.GREEN + "Activé" : ChatColor.DARK_AQUA + TimeUtil.niceTime(pvpTimer.getCustomTimer().getTimer());
+                            return !pvpTimer.isLoading() ? ChatColor.GREEN + "Activé" : ChatColor.DARK_AQUA +
+                                    TimeUtil.niceTime(pvpTimer.getCustomTimer().getTimer());
                         } else {
                             return null;
                         }

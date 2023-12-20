@@ -9,7 +9,6 @@ import fr.akiramc.uhc.log.impl.FightGameProfileLog;
 import fr.akiramc.uhc.log.impl.PowerGameProfileLog;
 import fr.akiramc.uhc.profile.GameProfileHandler;
 import fr.akiramc.uhc.profile.info.GameProfile;
-import fr.akiramc.uhc.profile.info.fight.EngineGameProfileFight;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;

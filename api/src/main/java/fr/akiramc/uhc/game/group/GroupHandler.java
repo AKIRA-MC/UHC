@@ -11,7 +11,6 @@ public interface GroupHandler {
     void startGroupRunnable();
 
     /**
-     *
      * Permet d'alerter les joueurs
      *
      * @return les camps.
@@ -19,7 +18,6 @@ public interface GroupHandler {
     void alertGroup();
 
     /**
-     *
      * Permet de récupérer si le groupe est automatique.
      *
      * @return si le groupe est automatique.
@@ -27,7 +25,6 @@ public interface GroupHandler {
     boolean isAutomaticGroup();
 
     /**
-     *
      * Permet de définir si le groupe est automatique.
      *
      * @param automaticGroup si le groupe est automatique.
@@ -35,7 +32,6 @@ public interface GroupHandler {
     void setAutomaticGroup(boolean automaticGroup);
 
     /**
-     *
      * Permet de récupérer la distance entre les groupes.
      *
      * @return la distance entre les groupes.
@@ -43,7 +39,6 @@ public interface GroupHandler {
     int getGroupDistance();
 
     /**
-     *
      * Permet de définir la distance entre les groupes.
      *
      * @param groupDistance la distance entre les groupes.
@@ -51,7 +46,6 @@ public interface GroupHandler {
     void setGroupDistance(int groupDistance);
 
     /**
-     *
      * Permet de récupérer le nombre de joueurs par groupe.
      *
      * @return le nombre de joueurs par groupe.
@@ -59,7 +53,6 @@ public interface GroupHandler {
     int getGroupSize();
 
     /**
-     *
      * Permet de définir le nombre de joueurs par groupe.
      *
      * @param groups le nombre de joueurs par groupe.
@@ -67,7 +60,6 @@ public interface GroupHandler {
     void setGroupSize(int groups);
 
     /**
-     *
      * Permet de récupérer les paramètres de groupe.
      *
      * @return les paramètres de groupe.

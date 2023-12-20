@@ -1,6 +1,5 @@
 package fr.akiramc.uhc.nametag;
 
-import fr.akiramc.bukkit.hologram.Hologram;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import net.minecraft.server.v1_8_R3.EntityArmorStand;

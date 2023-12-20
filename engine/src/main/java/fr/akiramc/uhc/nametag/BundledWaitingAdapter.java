@@ -1,6 +1,5 @@
 package fr.akiramc.uhc.nametag;
 
-import com.mojang.authlib.yggdrasil.response.User;
 import fr.akiramc.bukkit.nametag.BufferedNametag;
 import fr.akiramc.bukkit.nametag.NametagAdapter;
 import fr.akiramc.shared.API;

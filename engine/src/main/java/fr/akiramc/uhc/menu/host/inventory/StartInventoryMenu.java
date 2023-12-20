@@ -106,7 +106,8 @@ public class StartInventoryMenu extends Menu {
             player.sendMessage(" ");
             player.sendMessage(CC.prefix("§fVous êtes en mode §aédition§f de l'§einventaire§f de départ."));
             player.sendMessage(CC.prefix("§fAjoutez des §fitems§f dans votre inventaire pour les ajouter à l'inventaire de §adépart§f."));
-            TextComponent textComponent = new TextComponent(CC.prefix("§fPour §equitter§f le mode édition, §acliquez-ici §fou utilisez la commande §a/finish§f."));
+            TextComponent textComponent = new TextComponent(CC.prefix("§fPour §equitter§f le mode édition, §acliquez-ici §fou utilisez " +
+                    "la commande §a/finish§f."));
             textComponent.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/finish"));
             player.spigot().sendMessage(textComponent);
             player.sendMessage(" ");

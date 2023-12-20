@@ -74,8 +74,8 @@ public class WaitingListener implements Listener {
             Bukkit.getOnlinePlayers().forEach(online -> online.hidePlayer(player));
         } else {
             gameHandler.getPlayers().add(event.getPlayer().getUniqueId());
-            Title.sendActionBar(CC.prefix("§a" + player.getName() + " §fa rejoint la partie §8(§a" + GameAPI.getGameHandler().getPlayers().size() + "§8/§a"
-                    + GameAPI.getGameHandler().getGameConfiguration().getSlots() + "§8)"));
+            Title.sendActionBar(CC.prefix("§a" + player.getName() + " §fa rejoint la partie §8(§a" + gameHandler.getPlayers().size() + "§8/§a"
+                    + gameHandler.getGameConfiguration().getSlots() + "§8)"));
 
             gameProfile.refreshHotbar();
         }
@@ -111,7 +111,8 @@ public class WaitingListener implements Listener {
             return;
         }
 
-        if (gameHandler.getGameState() != GameState.WAITING || gameHandler.isWhitelisted(player.getName()) || (profile != null && profile.hasHostAccess())) {
+        if (gameHandler.getGameState() != GameState.WAITING || gameHandler.isWhitelisted(player.getName())
+                || (profile != null && profile.hasHostAccess())) {
             return;
         }
 
@@ -144,8 +145,8 @@ public class WaitingListener implements Listener {
 
         if (gameHandler.getPlayers().contains(player.getUniqueId())) {
             gameHandler.getPlayers().remove(player.getUniqueId());
-            Title.sendActionBar(CC.prefix("§c" + player.getName() + " §fa quitté la partie §8(§c" + GameAPI.getGameHandler().getPlayers().size() +
-                    "§8/§c" + GameAPI.getGameHandler().getGameConfiguration().getSlots() + "§8)"));
+            Title.sendActionBar(CC.prefix("§c" + player.getName() + " §fa quitté la partie §8(§c" + GameAPI.getGameHandler()
+                    .getPlayers().size() + "§8/§c" + GameAPI.getGameHandler().getGameConfiguration().getSlots() + "§8)"));
         }
     }
 }

@@ -15,7 +15,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.potion.PotionEffectType;
 
@@ -28,10 +27,8 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
     private final GameEngine gameEngine;
 
     private final Map<UUID, EffectNameTagData> nameTagData = new ConcurrentHashMap<>();
-
-    private EffectNameTagAdapter effectNameTagAdapter;
-
     private final Object fakeEntitiesLock = new Object();
+    private EffectNameTagAdapter effectNameTagAdapter;
 
     public EngineEffectNameTagHandler(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
@@ -94,14 +91,16 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
                                 continue;
                             }
 
-                            double distance = player.getWorld().equals(target.getWorld()) ? player.getLocation().distance(target.getLocation()) : Double.MAX_VALUE;
+                            double distance = player.getWorld().equals(target.getWorld()) ?
+                                    player.getLocation().distance(target.getLocation()) : Double.MAX_VALUE;
                             if (distance >= 20) {
                                 HologramUtils.deleteHologram(hologram, player);
                                 iterator.remove();
                                 continue;
                             }
 
-                            Optional<BufferedEffectNameTag> foundNameTag = bufferedEffectNameTags.stream().filter(bufferedEffectNameTag -> bufferedEffectNameTag.getOtherPlayer().equals(target)).findFirst();
+                            Optional<BufferedEffectNameTag> foundNameTag = bufferedEffectNameTags.stream().filter(bufferedEffectNameTag ->
+                                    bufferedEffectNameTag.getOtherPlayer().equals(target)).findFirst();
                             if (foundNameTag.isEmpty()) {
                                 HologramUtils.deleteHologram(hologram, player);
                                 iterator.remove();
@@ -128,7 +127,8 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
                     }
 
                     Player target = bufferedEffectNameTag.getOtherPlayer();
-                    double distance = player.getWorld().equals(target.getWorld()) ? player.getLocation().distance(target.getLocation()) : Double.MAX_VALUE;
+                    double distance = player.getWorld().equals(target.getWorld()) ?
+                            player.getLocation().distance(target.getLocation()) : Double.MAX_VALUE;
 
                     if (target.equals(player)) {
                         continue;
@@ -142,7 +142,8 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
                         continue;
                     }
 
-                    EntityArmorStand entityArmorStand = HologramUtils.sendHologram(player, target.getLocation().add(0, 1.3, 0), bufferedEffectNameTag.getText());
+                    EntityArmorStand entityArmorStand = HologramUtils.sendHologram(player, target.getLocation().add(0, 1.3, 0),
+                            bufferedEffectNameTag.getText());
                     if (data == null) {
                         data = new EffectNameTagData(new HashMap<>());
                         this.nameTagData.put(player.getUniqueId(), data);
@@ -157,7 +158,8 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
     private boolean isInvalid(Player target) {
         GameProfile profile = GameAPI.getProfileHandler().getProfile(target);
 
-        return target == null || target.hasPotionEffect(PotionEffectType.INVISIBILITY) || !target.isOnline() || target.isDead() || !profile.isAlive() || target.getGameMode() != GameMode.SURVIVAL;
+        return target == null || target.hasPotionEffect(PotionEffectType.INVISIBILITY) || !target.isOnline() || target.isDead()
+                || !profile.isAlive() || target.getGameMode() != GameMode.SURVIVAL;
     }
 
     @EventHandler

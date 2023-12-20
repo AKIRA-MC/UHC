@@ -8,9 +8,10 @@ public class ActionBarValue {
     private final boolean permanent;
 
     /**
-     * @param id    l'id de la valeur
-     * @param name  le nom de la valeur
-     * @param value la valeur
+     * @param id        l'id de la valeur
+     * @param name      le nom de la valeur
+     * @param value     la valeur
+     * @param permanent si la valeur est permanente
      */
     public ActionBarValue(String id, String name, String value, boolean permanent) {
         this.id = id;

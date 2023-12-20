@@ -20,16 +20,14 @@ import java.util.function.Predicate;
 public class EngineGroupHandler implements GroupHandler {
 
     private final EngineGameHandler engineGameHandler;
+    private final List<EngineGroup> groups = new ArrayList<>();
+    private final List<EngineGroupParameter> parameters = new ArrayList<>();
     private int groupSize = 5;
     private int groupDistance = 30;
 
-    private final List<EngineGroup> groups = new ArrayList<>();
-
-    private final List<EngineGroupParameter> parameters = new ArrayList<>();
-
     @Override
     public void startGroupRunnable() {
-        new BukkitRunnable(){
+        new BukkitRunnable() {
 
             @Override
             public void run() {
@@ -41,7 +39,8 @@ public class EngineGroupHandler implements GroupHandler {
     @Override
     public void alertGroup() {
         Bukkit.getOnlinePlayers().forEach(player ->
-                Title.sendTitle(player, 10, 50, 10, "§c" + CC.UNICODE_CAUTION + " Groupes de " + GameAPI.getGameHandler().getGroupHandler().getGroupSize() + " " + CC.UNICODE_CAUTION, "§cVeuillez respecter les groupes")
+                Title.sendTitle(player, 10, 50, 10, "§c" + CC.UNICODE_CAUTION + " Groupes de " +
+                        GameAPI.getGameHandler().getGroupHandler().getGroupSize() + " " + CC.UNICODE_CAUTION, "§cVeuillez respecter les groupes")
         );
     }
 

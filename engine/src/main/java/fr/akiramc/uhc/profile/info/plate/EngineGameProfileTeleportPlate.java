@@ -35,7 +35,8 @@ public class EngineGameProfileTeleportPlate implements GameProfileTeleportPlate 
             Block block = blockLocation.getBlock();
 
             if (player != null) {
-                PacketPlayOutWorldEvent packet = new PacketPlayOutWorldEvent(2001, new BlockPosition(blockLocation.getX(), blockLocation.getY(), blockLocation.getZ()), block.getTypeId(), false);
+                PacketPlayOutWorldEvent packet = new PacketPlayOutWorldEvent(2001, new BlockPosition(blockLocation.getX(), blockLocation.getY(),
+                        blockLocation.getZ()), block.getTypeId(), false);
                 ((CraftPlayer) player).getHandle().playerConnection.sendPacket(packet);
             }
             block.setType(Material.AIR);

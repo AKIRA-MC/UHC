@@ -24,7 +24,7 @@ public class EngineGameProfileFight implements GameProfileFight {
     @Override
     public void addFighter(UUID uuid) {
 
-        if(this.fighters.contains(uuid)){
+        if (this.fighters.contains(uuid)) {
             return;
         }
 
@@ -34,7 +34,7 @@ public class EngineGameProfileFight implements GameProfileFight {
     @Override
     public void removeFighter(UUID uuid) {
 
-        if(!this.fighters.contains(uuid)){
+        if (!this.fighters.contains(uuid)) {
             return;
         }
 

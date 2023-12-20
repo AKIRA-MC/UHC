@@ -34,7 +34,8 @@ public class LoadPlayersTask extends BukkitRunnable {
 
         UUID uuid = this.remaining.remove(0);
         GameProfile profile = GameAPI.getProfileHandler().getProfile(uuid);
-        if (profile == null) return;
+        if (profile == null)
+            return;
 
         int radius = GameAPI.getGameHandler().getGameConfiguration().getBorder().getInitialBorder() - 75;
         double n = 6.283185307179586 - 6.283185307179586 / initialSize * this.done;

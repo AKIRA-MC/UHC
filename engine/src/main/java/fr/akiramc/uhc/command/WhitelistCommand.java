@@ -20,20 +20,22 @@ public class WhitelistCommand {
     private final GameEngine gameEngine;
 
     @SubCommand(names = "add", description = "Ajouter un joueur à la whitelist")
-    public void addToWhitelist(Player player, @Param(name = "joueur") String target) {
+    public void addToWhitelist(Player player, @Param(name = "joueur", wildcard = true) String target) {
         GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
         if (!profile.hasHostAccess() && !API.getProfileHandler().getProfile(player.getUniqueId()).getRanks().isModerator()) {
             player.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
             return;
         }
 
-        if (GameAPI.getGameHandler().isWhitelisted(target)) {
-            player.sendMessage(CC.error("Ce joueur est déjà whitelisté."));
-            return;
-        }
+        for (String s : target.split(" ")) {
+            if (GameAPI.getGameHandler().isWhitelisted(s)) {
+                player.sendMessage(CC.error("Le joueur §4" + s + " §cest déjà whitelisté."));
+                return;
+            }
 
-        GameAPI.getGameHandler().getWhitelistedPlayers().add(target);
-        player.sendMessage(CC.prefix("§fVous avez ajouté §a" + target + " §fà la whitelist."));
+            GameAPI.getGameHandler().getWhitelistedPlayers().add(s);
+            player.sendMessage(CC.prefix("§fVous avez ajouté §a" + s + " §fà la whitelist."));
+        }
     }
 
     @SubCommand(names = "remove", description = "Retirer un joueur de la whitelist")
@@ -85,20 +87,5 @@ public class WhitelistCommand {
     @SubCommand(names = "setup", description = "Processus d'ajout de joueurs à la whitelist")
     public void setupWhitelist(Player player) {
         player.sendMessage(CC.error("Fonctionnalité temporairement désactivée."));
-//        GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
-//        if (!profile.hasHostAccess()) {
-//            player.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
-//            return;
-//        }
-//
-//        if (GameAPI.getGameHandler().getWhitelistSetup().contains(player.getUniqueId())) {
-//            GameAPI.getGameHandler().getWhitelistSetup().remove(player.getUniqueId());
-//            player.sendMessage(CC.prefix("§fVous avez §aquitté§f le processus d'ajout de joueurs à la §awhitelist§f."));
-//            return;
-//        }
-//
-//        GameAPI.getGameHandler().getWhitelistSetup().add(player.getUniqueId());
-//        player.sendMessage(CC.prefix("§fEnvoyez un pseudo dans le §achat §fpour l'ajouter à la §awhitelist§f. §f§o(Vous pouvez rajouter plusieurs pseudos dans un seul message en les séparant par un espace)"));
-//        player.sendMessage(CC.prefix("§fUtilisez §e/wl setup §fpour quitter le processus."));
     }
 }

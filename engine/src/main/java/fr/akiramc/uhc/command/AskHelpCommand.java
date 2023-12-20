@@ -47,7 +47,8 @@ public class AskHelpCommand {
                 }
 
                 String senderName = sender.getName();
-                TextComponent mainText = new TextComponent(CC.prefix("§a" + senderName + " §fa demandé de l'aide. §7\"§e" + newMessageWithAllColors + "§7\""));
+                TextComponent mainText = new TextComponent(CC.prefix("§a" + senderName + " §fa demandé de l'aide. §7\"§e" +
+                        newMessageWithAllColors + "§7\""));
                 TextComponent click = new TextComponent(" §a[§a✔ §a§lRépondre§a]");
                 click.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, "/answer " + helpId + " "));
                 mainText.addExtra(click);

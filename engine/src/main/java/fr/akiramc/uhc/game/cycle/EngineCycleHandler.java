@@ -26,16 +26,22 @@ public class EngineCycleHandler implements CycleHandler {
         new BukkitRunnable() {
             @Override
             public void run() {
-                if (toEdit != null && toEdit.equals(CycleState.DAY)) onNight();
-                else onDay();
+                if (toEdit != null && toEdit.equals(CycleState.DAY)) {
+                    onNight();
+                } else {
+                    onDay();
+                }
             }
         }.runTaskTimer(GameAPI.getPlugin(), cycleTimer * 40L, cycleTimer * 40L);
 
         new BukkitRunnable() {
             @Override
             public void run() {
-                if (toEdit != null && toEdit.equals(CycleState.NIGHT)) onDay();
-                else onNight();
+                if (toEdit != null && toEdit.equals(CycleState.NIGHT)) {
+                    onDay();
+                } else {
+                    onNight();
+                }
             }
         }.runTaskTimer(GameAPI.getPlugin(), cycleTimer * 20L, cycleTimer * 40L);
     }

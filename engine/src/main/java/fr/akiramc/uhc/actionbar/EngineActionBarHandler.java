@@ -33,7 +33,8 @@ public class EngineActionBarHandler implements ActionBarHandler {
 
     @Override
     public Set<ActionBarValue> getActionBarValues(Player player) {
-        if (!actionBarValues.containsKey(player.getUniqueId())) return Sets.newConcurrentHashSet();
+        if (!actionBarValues.containsKey(player.getUniqueId()))
+            return Sets.newConcurrentHashSet();
 
         return actionBarValues.get(player.getUniqueId());
     }
@@ -47,7 +48,8 @@ public class EngineActionBarHandler implements ActionBarHandler {
 
     @Override
     public String getFinalRender(Player player) {
-        if (!actionBarValues.containsKey(player.getUniqueId())) return "";
+        if (!actionBarValues.containsKey(player.getUniqueId()))
+            return "";
 
         StringBuilder stringBuilder = new StringBuilder();
         List<ActionBarValue> actionBarSorted = new ArrayList<>(this.actionBarValues.get(player.getUniqueId()));
@@ -59,11 +61,11 @@ public class EngineActionBarHandler implements ActionBarHandler {
                 continue;
             }
 
-            if (!stringBuilder.toString().equals("")) {
+            if (!stringBuilder.toString().isEmpty()) {
                 stringBuilder.append(" §8┃ ");
             }
             stringBuilder.append("§6§l");
-            if (!actionBarValue.getName().equals("")) {
+            if (!actionBarValue.getName().isEmpty()) {
                 stringBuilder.append(actionBarValue.getName()).append(" §8» ");
             }
             stringBuilder.append("§f");

@@ -1,8 +1,7 @@
 package fr.akiramc.uhc.game.config.list;
 
-import lombok.*;
-
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Getter

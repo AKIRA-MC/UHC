@@ -66,12 +66,12 @@ public class WhitelistPlayersMenu extends PaginatedMenu {
 
         @Override
         public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.SKULL_ITEM).setDurability(3).setSkullOwner(whitelistedPlayer).setName("§e§l" + whitelistedPlayer).setLore(
+            return new ItemBuilder(Material.SKULL_ITEM).setDurability(3).setSkullOwner(whitelistedPlayer).setLore(
                     "§fLe joueur §a" + whitelistedPlayer + "§f fait",
                     "§fpartie de la §awhitelist§f.",
                     "",
                     "§6§l» §eCliquez-ici pour le retirer"
-            ).toItemStack();
+            ).setName("§e§l" + whitelistedPlayer).toItemStack();
         }
 
         @Override

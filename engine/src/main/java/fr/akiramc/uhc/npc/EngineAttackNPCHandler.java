@@ -3,7 +3,6 @@ package fr.akiramc.uhc.npc;
 import fr.akiramc.uhc.GameEngine;
 import lombok.Getter;
 import org.bukkit.Bukkit;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.HashMap;
 import java.util.Map;

@@ -29,7 +29,8 @@ public class InvincibilityTimer extends CustomTimer {
             String progressBar = GlobalUtils.getProgressBar(defaultTimer - this.getTimer(), defaultTimer, 15);
             String timer = TimeUtil.getReallyNiceTime2(this.getTimer() * 1000L);
 
-            GameAPI.getActionBarHandler().addActionBarValue(player, new ActionBarValue("invincibility", "Invincibilité §8(§eTimer§8)", "§8[" + progressBar + "§8] §f" + timer));
+            GameAPI.getActionBarHandler().addActionBarValue(player, new ActionBarValue("invincibility",
+                    "Invincibilité §8(§eTimer§8)", "§8[" + progressBar + "§8] §f" + timer));
         });
     }
 }

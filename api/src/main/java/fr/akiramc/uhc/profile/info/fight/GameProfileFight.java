@@ -21,9 +21,9 @@ public interface GameProfileFight {
 
     void endFight();
 
-    void setTime(long time);
-
     long getTime();
+
+    void setTime(long time);
 
     boolean isFighting();
 

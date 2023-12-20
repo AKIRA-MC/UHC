@@ -8,6 +8,7 @@ import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.game.config.GameConfiguration;
 import fr.akiramc.uhc.menu.host.module.ModuleMenu;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.ChatColor;
@@ -81,7 +82,8 @@ public class RolesTimerMenu extends GlassMenu {
                 return;
             }
 
-            GameAPI.getGameHandler().getGameConfiguration().getTimers().setRolesTimer(GameAPI.getGameHandler().getGameConfiguration().getTimers().getRolesTimer() - value);
+            GameAPI.getGameHandler().getGameConfiguration().getTimers()
+                    .setRolesTimer(GameAPI.getGameHandler().getGameConfiguration().getTimers().getRolesTimer() - value);
         }
     }
 
@@ -107,13 +109,14 @@ public class RolesTimerMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            if (GameAPI.getGameHandler().getGameConfiguration().getTimers().getRolesTimer() + value > 120 * 60) {
+            GameConfiguration gameConfiguration = GameAPI.getGameHandler().getGameConfiguration();
+            if (gameConfiguration.getTimers().getRolesTimer() + value > 120 * 60) {
                 playFail(player);
-                GameAPI.getGameHandler().getGameConfiguration().getTimers().setRolesTimer(120 * 60);
+                gameConfiguration.getTimers().setRolesTimer(120 * 60);
                 return;
             }
 
-            GameAPI.getGameHandler().getGameConfiguration().getTimers().setRolesTimer(GameAPI.getGameHandler().getGameConfiguration().getTimers().getRolesTimer() + value);
+            gameConfiguration.getTimers().setRolesTimer(gameConfiguration.getTimers().getRolesTimer() + value);
         }
     }
 }

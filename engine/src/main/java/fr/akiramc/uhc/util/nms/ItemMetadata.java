@@ -7,7 +7,6 @@ import org.bukkit.craftbukkit.v1_8_R3.inventory.CraftItemStack;
 import java.lang.reflect.Field;
 import java.util.List;
 
-
 public class ItemMetadata {
     public static org.bukkit.inventory.ItemStack setMetadata(org.bukkit.inventory.ItemStack item, String metadata, Object value) {
         return CraftItemStack.asBukkitCopy(setMetadata(CraftItemStack.asNMSCopy(item), metadata, value));
@@ -34,7 +33,8 @@ public class ItemMetadata {
     }
 
     public static Object getMetadata(ItemStack item, String metadata) {
-        if (!hasMetadata(item, metadata)) return null;
+        if (!hasMetadata(item, metadata))
+            return null;
         return getObject(item.getTag().get(metadata));
     }
 
@@ -95,7 +95,8 @@ public class ItemMetadata {
             } catch (Exception e) {
                 e.printStackTrace();
             }
-            if (list == null) return null;
+            if (list == null)
+                return null;
             List<Object> toReturn = Lists.newArrayList();
             for (NBTBase base : list) {
                 toReturn.add(getObject(base));

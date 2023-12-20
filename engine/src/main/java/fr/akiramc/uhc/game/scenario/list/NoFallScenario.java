@@ -10,7 +10,6 @@ import org.bukkit.inventory.ItemStack;
 import java.util.Arrays;
 import java.util.List;
 
-
 public class NoFallScenario extends Scenario {
     @Override
     public String getName() {

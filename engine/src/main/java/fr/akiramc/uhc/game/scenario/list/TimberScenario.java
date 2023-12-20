@@ -25,6 +25,8 @@ import java.util.List;
 import java.util.Map;
 
 public class TimberScenario extends Scenario {
+    private static final int MAX_TIMER = 90;
+
     private final Map<Location, Integer> limitTimber = new HashMap<>();
 
     @Override
@@ -56,14 +58,15 @@ public class TimberScenario extends Scenario {
         return new ItemStack(Material.GOLD_AXE);
     }
 
-
     @EventHandler
     public void onBlockBreak(BlockBreakEvent event) {
         if (event.isCancelled() && !event.getPlayer().getGameMode().equals(GameMode.SURVIVAL))
             return;
 
-        if (!Timers.PVP.isLoading()) return;
-        if (!(event.getBlock().getType().name().contains("LOG"))) return;
+        if (!Timers.PVP.isLoading())
+            return;
+        if (!(event.getBlock().getType().name().contains("LOG")))
+            return;
 
         limitTimber.put(event.getBlock().getLocation(), 0);
         breakBlock(event.getBlock(), event.getBlock().getLocation(), event.getPlayer());
@@ -73,16 +76,17 @@ public class TimberScenario extends Scenario {
         JavaPlugin main = GameEngine.getInstance();
 
         if (limitTimber.containsKey(model)) {
-            int MAX_TIMER = 90;
             if (limitTimber.get(model) >= MAX_TIMER) {
                 limitTimber.remove(model);
                 return;
 
             } else limitTimber.put(model, limitTimber.get(model) + 1);
-        } else return;
+        } else {
+            return;
+        }
 
-
-        PacketPlayOutWorldEvent packet = new PacketPlayOutWorldEvent(2001, new BlockPosition(b.getX(), b.getY(), b.getZ()), b.getTypeId(), false);
+        PacketPlayOutWorldEvent packet = new PacketPlayOutWorldEvent(2001, new BlockPosition(b.getX(), b.getY(), b.getZ()),
+                b.getTypeId(), false);
         ((CraftPlayer) player).getHandle().playerConnection.sendPacket(packet);
         b.breakNaturally();
 
@@ -154,7 +158,6 @@ public class TimberScenario extends Scenario {
         Location above = new Location(b.getWorld(), loc.getBlockX() + x, loc.getBlockY() + y, loc.getBlockZ() + z);
         return above.getBlock();
     }
-
 
     private int gRi() {
         return EngineScenarioHandler.RANDOM.nextInt(100) + 1;

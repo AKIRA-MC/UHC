@@ -6,7 +6,6 @@ import fr.akiramc.shared.statistics.defaults.RoleStatisticData;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.death.GameProfileDeathProcess;
-import fr.akiramc.uhc.log.AbstractLog;
 import fr.akiramc.uhc.profile.info.fight.GameProfileFight;
 import fr.akiramc.uhc.profile.info.plate.GameProfileTeleportPlate;
 import net.minecraft.server.v1_8_R3.EntityPlayer;
@@ -17,9 +16,7 @@ import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.inventory.ItemStack;
 
 import javax.annotation.Nullable;
-import java.util.Collection;
 import java.util.List;
-import java.util.Set;
 import java.util.UUID;
 
 public interface GameProfile {

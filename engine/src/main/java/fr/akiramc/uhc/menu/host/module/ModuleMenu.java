@@ -11,6 +11,7 @@ import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.game.config.GameConfiguration;
 import fr.akiramc.uhc.menu.host.module.roles.EditRolesCamp;
 import fr.akiramc.uhc.menu.host.module.timer.ModuleTimersMenu;
 import fr.akiramc.uhc.menu.host.module.timer.RolesTimerMenu;
@@ -93,7 +94,8 @@ public class ModuleMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            GameAPI.getGameHandler().getGameConfiguration().setHiddenComposition(!GameAPI.getGameHandler().getGameConfiguration().isHiddenComposition());
+            GameConfiguration gameConfiguration = GameAPI.getGameHandler().getGameConfiguration();
+            gameConfiguration.setHiddenComposition(!gameConfiguration.isHiddenComposition());
         }
     }
 

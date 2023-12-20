@@ -45,28 +45,26 @@ public class EngineGameProfile implements GameProfile {
     private final UUID uniqueId;
     private final List<DuelRequest> duelRequests = new ArrayList<>();
     private final HashMap<EntityDamageEvent.DamageCause, Integer> invulnerability = new HashMap<>();
+    private final List<String> killedPlayers = new ArrayList<>();
+    private final GameProfileFight fight = new EngineGameProfileFight();
+    private final EntityPlayer fakePlayer;
     private boolean cantHit = false;
     private boolean powerDisabled = false;
     private String name;
     private int points = 0;
     private int remainingTime = 15 * 60;
-
     private long deathTime = -1L;
     private int kills = 0;
     private int assists = 0;
     private int minedDiamonds = 0;
     private int minedGold = 0;
     private int minedIron = 0;
-
-    private final List<String> killedPlayers = new ArrayList<>();
     private String killedBy = null;
-
     private ItemStack[] deathInventory = null;
     private ItemStack[] deathArmor = null;
     private Location deathLocation = null;
     private GameProfileDeathProcess deathProcess;
     private GameProfileTeleportPlate plate;
-    private final GameProfileFight fight = new EngineGameProfileFight();
     private Role role;
     private Camp camp;
     private Camp originalCamp;
@@ -74,8 +72,6 @@ public class EngineGameProfile implements GameProfile {
     private Property skinProperty;
     private boolean onlyShowAlivePlayersSpectatorMenu = true;
     private Object data;
-
-    private final EntityPlayer fakePlayer;
 
     public EngineGameProfile(Player player) {
         this.uniqueId = player.getUniqueId();
@@ -85,7 +81,8 @@ public class EngineGameProfile implements GameProfile {
         com.mojang.authlib.GameProfile gameProfile = new com.mojang.authlib.GameProfile(UUID.randomUUID(), player.getName());
 
         EntityPlayer realEntityPlayer = ((CraftPlayer) player).getHandle();
-        realEntityPlayer.getProfile().getProperties().entries().forEach(entry -> gameProfile.getProperties().put(entry.getKey(), entry.getValue()));
+        realEntityPlayer.getProfile().getProperties().entries().forEach(entry ->
+                gameProfile.getProperties().put(entry.getKey(), entry.getValue()));
 
         this.fakePlayer = new EntityPlayer(MinecraftServer.getServer(), worldServer, gameProfile, new PlayerInteractManager(worldServer));
         this.skinProperty = realEntityPlayer.getProfile().getProperties().get("textures").iterator().next();
@@ -95,7 +92,8 @@ public class EngineGameProfile implements GameProfile {
         Location lobby = GameAPI.getGameHandler().getLobbyLocation();
         Player player = getPlayer();
 
-        if (player == null) return;
+        if (player == null)
+            return;
 
         player.teleport(lobby);
     }
@@ -103,7 +101,8 @@ public class EngineGameProfile implements GameProfile {
     public void clearInventory() {
         Player player = getPlayer();
 
-        if (player == null) return;
+        if (player == null)
+            return;
 
         player.getInventory().clear();
         player.getInventory().setArmorContents(null);
@@ -125,7 +124,8 @@ public class EngineGameProfile implements GameProfile {
     public void refreshHotbar(boolean staff, GameMode gameMode) {
         Player player = getPlayer();
 
-        if (player == null) return;
+        if (player == null)
+            return;
         UUID inventoryEditor = GameAPI.getGameHandler().getGameConfiguration().getInventories().getInventoryEditor();
         if (inventoryEditor != null && inventoryEditor.equals(this.uniqueId)) {
             GameAPI.getGameHandler().getGameConfiguration().getInventories().setInventoryEditor(null);
@@ -134,9 +134,12 @@ public class EngineGameProfile implements GameProfile {
         this.clearInventory();
         player.setGameMode(gameMode);
         GameEngine.getInstance().getItemHandler().getItems().forEach(lobbyItem -> {
-            if (lobbyItem.isOnlyHost() && !this.hasHostAccess()) return;
-            if (lobbyItem.isStaff() && !staff) return;
-            if (lobbyItem.isSpectator()) return;
+            if (lobbyItem.isOnlyHost() && !this.hasHostAccess())
+                return;
+            if (lobbyItem.isStaff() && !staff)
+                return;
+            if (lobbyItem.isSpectator())
+                return;
 
             player.getInventory().setItem(lobbyItem.getSlot(), lobbyItem.getItemStack());
         });
@@ -210,7 +213,8 @@ public class EngineGameProfile implements GameProfile {
                 continue;
             }
 
-            PacketPlayOutPlayerInfo packetPlayOutPlayerInfo = new PacketPlayOutPlayerInfo(PacketPlayOutPlayerInfo.EnumPlayerInfoAction.ADD_PLAYER, this.fakePlayer);
+            PacketPlayOutPlayerInfo packetPlayOutPlayerInfo = new PacketPlayOutPlayerInfo(
+                    PacketPlayOutPlayerInfo.EnumPlayerInfoAction.ADD_PLAYER, this.fakePlayer);
             ((CraftPlayer) onlinePlayer).getHandle().playerConnection.sendPacket(packetPlayOutPlayerInfo);
         }
 
@@ -224,7 +228,8 @@ public class EngineGameProfile implements GameProfile {
                 continue;
             }
 
-            PacketPlayOutPlayerInfo packetPlayOutPlayerInfo = new PacketPlayOutPlayerInfo(PacketPlayOutPlayerInfo.EnumPlayerInfoAction.REMOVE_PLAYER, this.fakePlayer);
+            PacketPlayOutPlayerInfo packetPlayOutPlayerInfo = new PacketPlayOutPlayerInfo(
+                    PacketPlayOutPlayerInfo.EnumPlayerInfoAction.REMOVE_PLAYER, this.fakePlayer);
             ((CraftPlayer) onlinePlayer).getHandle().playerConnection.sendPacket(packetPlayOutPlayerInfo);
         }
     }
@@ -250,10 +255,13 @@ public class EngineGameProfile implements GameProfile {
                 Location deathLocation = this.getDeathLocation();
 
                 if (deathInventory != null && deathArmor != null && deathLocation != null) {
-                    List<ItemStack> handledInventory = EngineGameProfileDeathProcess.removePowers(this.role, new ArrayList<>(Arrays.asList(deathInventory)));
-                    List<ItemStack> handledArmor = EngineGameProfileDeathProcess.removePowers(this.role, new ArrayList<>(Arrays.asList(deathArmor)));
+                    List<ItemStack> handledInventory = EngineGameProfileDeathProcess.removePowers(this.role,
+                            new ArrayList<>(Arrays.asList(deathInventory)));
+                    List<ItemStack> handledArmor = EngineGameProfileDeathProcess.removePowers(this.role,
+                            new ArrayList<>(Arrays.asList(deathArmor)));
 
-                    EngineGameProfileDeathProcess.dropStuff(handledInventory.toArray(new ItemStack[0]), handledArmor.toArray(new ItemStack[0]), deathLocation);
+                    EngineGameProfileDeathProcess.dropStuff(handledInventory.toArray(new ItemStack[0]),
+                            handledArmor.toArray(new ItemStack[0]), deathLocation);
                 }
             }
         }
@@ -308,7 +316,8 @@ public class EngineGameProfile implements GameProfile {
     @Override
     public void removeHealth(float health) {
         Player player = this.getPlayer();
-        if (player == null) return;
+        if (player == null)
+            return;
 
         float absorption = ((CraftPlayer) player).getHandle().getAbsorptionHearts();
         if (absorption - health > 0) {
@@ -338,7 +347,8 @@ public class EngineGameProfile implements GameProfile {
     @Override
     public void addHealth(float health) {
         Player player = this.getPlayer();
-        if (player == null) return;
+        if (player == null)
+            return;
 
         double playerHealth = player.getHealth();
         player.setHealth(Math.min(playerHealth + health, player.getMaxHealth()));
@@ -352,7 +362,8 @@ public class EngineGameProfile implements GameProfile {
     @Override
     public void setAbsorptionHearts(float health) {
         Player player = this.getPlayer();
-        if (player == null) return;
+        if (player == null)
+            return;
 
         ((CraftPlayer) player).getHandle().setAbsorptionHearts(health);
     }
@@ -360,18 +371,21 @@ public class EngineGameProfile implements GameProfile {
     @Override
     public void addAbsorptionHearts(float health) {
         Player player = this.getPlayer();
-        if (player == null) return;
+        if (player == null)
+            return;
 
         ((CraftPlayer) player).getHandle().setAbsorptionHearts(((CraftPlayer) player).getHandle().getAbsorptionHearts() + health);
     }
 
     @Override
     public void addDamageInvulnerability(EntityDamageEvent.DamageCause cause, int seconds) {
-        if (this.invulnerability.containsKey(cause)) return;
+        if (this.invulnerability.containsKey(cause))
+            return;
 
         this.invulnerability.put(cause, seconds * 20);
 
-        if (seconds == -1) return;
+        if (seconds == -1)
+            return;
 
         Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> this.invulnerability.remove(cause), seconds * 20L);
     }
@@ -401,7 +415,8 @@ public class EngineGameProfile implements GameProfile {
     @Override
     public void stun(long ticks) {
         Player player = this.getPlayer();
-        if (player == null) return;
+        if (player == null)
+            return;
         if (stunTask != -1) {
             Bukkit.getScheduler().cancelTask(stunTask);
             stunTask = -1;
@@ -430,7 +445,8 @@ public class EngineGameProfile implements GameProfile {
     @Override
     public void unStun() {
         Player player = this.getPlayer();
-        if (player == null) return;
+        if (player == null)
+            return;
 
         SitUtil.sit(player, false);
 
@@ -443,7 +459,8 @@ public class EngineGameProfile implements GameProfile {
     @Override
     public void removeMaxHealth(float health) {
         Player player = this.getPlayer();
-        if (player == null) return;
+        if (player == null)
+            return;
 
         if (player.getMaxHealth() - health <= 0) {
             player.setMaxHealth(1);
@@ -455,7 +472,8 @@ public class EngineGameProfile implements GameProfile {
     @Override
     public void addMaxHealth(float health) {
         Player player = this.getPlayer();
-        if (player == null) return;
+        if (player == null)
+            return;
 
         if (player.getMaxHealth() + health >= 2048) {
             player.setMaxHealth(2048);
@@ -488,8 +506,10 @@ public class EngineGameProfile implements GameProfile {
 
     @Override
     public String getPrefix() {
-        if (this.isMainHost()) return "§cHost §8▪ §c";
-        if (this.hasHostAccess()) return "§6Co-Host §8▪ §6";
+        if (this.isMainHost())
+            return "§cHost §8▪ §c";
+        if (this.hasHostAccess())
+            return "§6Co-Host §8▪ §6";
 
         return "§f";
     }

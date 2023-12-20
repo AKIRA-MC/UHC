@@ -46,6 +46,4 @@ public class CatEyesScenario extends Scenario {
     public void onGameStart() {
         Bukkit.getOnlinePlayers().forEach(player -> player.addPotionEffect(potionEffect));
     }
-
-
 }

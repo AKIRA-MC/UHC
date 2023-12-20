@@ -5,7 +5,6 @@ import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
-
 public class ScenarioItem extends Item {
     private final ItemStack itemStack = format(Material.BOOK, "Scénarios", ChatColor.GOLD, true);
 

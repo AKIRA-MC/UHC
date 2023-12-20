@@ -10,9 +10,7 @@ import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
-import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.group.EngineGroupHandler;
-import fr.akiramc.uhc.game.group.GroupHandler;
 import fr.akiramc.uhc.game.start.task.StartTask;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.menu.host.inventory.StartInventoryMenu;
@@ -164,23 +162,6 @@ public class HostConfigurationMenu extends GlassMenu {
         @Override
         public boolean shouldUpdate(Player player, ClickType clickType) {
             return true;
-        }
-    }
-
-    private class ScenarioButton extends Button {
-        @Override
-        public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.BOOK).setName("§e§lScénarios").setLore(
-                    "§fPermet d'§aactiver §fou §cdésactiver §fles",
-                    "§fscénarios.",
-                    "",
-                    CC.CLICK_ME
-            ).toItemStack();
-        }
-
-        @Override
-        public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            BukkitAPI.getMenuHandler().openMenu(player, new EditScenariosMenu(HostConfigurationMenu.this));
         }
     }
 
@@ -360,7 +341,9 @@ public class HostConfigurationMenu extends GlassMenu {
         @Override
         public void clicked(Player player, ClickType clickType) {
             if (GameEngine.getInstance().getGameHandler().getAnnounceCooldown() > 0) {
-                player.sendMessage(CC.error("§cVous devez attendre encore §4" + TimeUtil.niceTime(GameEngine.getInstance().getGameHandler().getAnnounceCooldown()) + " §cpour pouvoir annoncer votre partie."));
+                player.sendMessage(CC.error("§cVous devez attendre encore §4" +
+                        TimeUtil.niceTime(GameEngine.getInstance().getGameHandler().getAnnounceCooldown()) +
+                        " §cpour pouvoir annoncer votre partie."));
                 Button.playFail(player);
                 return;
             }
@@ -385,7 +368,7 @@ public class HostConfigurationMenu extends GlassMenu {
                     ""
             ));
 
-            if(engineGroupHandler.getGroupParameters().isEmpty()) {
+            if (engineGroupHandler.getGroupParameters().isEmpty()) {
                 lore.add("§4§l» §c§mCliquez-ici pour y accéder");
             } else {
                 lore.add(CC.CLICK_ME);
@@ -399,11 +382,28 @@ public class HostConfigurationMenu extends GlassMenu {
             EngineGameHandler engineGameHandler = GameEngine.getInstance().getGameHandler();
             EngineGroupHandler engineGroupHandler = engineGameHandler.getGroupHandler();
 
-            if(engineGroupHandler.getGroupParameters().isEmpty()){
+            if (engineGroupHandler.getGroupParameters().isEmpty()) {
                 return;
             }
 
             engineGroupHandler.setAutomaticGroup(!engineGroupHandler.isAutomaticGroup());
+        }
+    }
+
+    private class ScenarioButton extends Button {
+        @Override
+        public ItemStack getItem(Player p0) {
+            return new ItemBuilder(Material.BOOK).setName("§e§lScénarios").setLore(
+                    "§fPermet d'§aactiver §fou §cdésactiver §fles",
+                    "§fscénarios.",
+                    "",
+                    CC.CLICK_ME
+            ).toItemStack();
+        }
+
+        @Override
+        public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
+            BukkitAPI.getMenuHandler().openMenu(player, new EditScenariosMenu(HostConfigurationMenu.this));
         }
     }
 }

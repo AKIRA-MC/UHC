@@ -17,7 +17,6 @@ public class PowerGameProfileLog extends AbstractLog {
         registerPlaceholders(power);
     }
 
-
     private void registerPlaceholders(Power power) {
         addPlaceholder(new PlaceholderLogValue("power", "Pouvoir", power.getPowerName()));
 
@@ -28,7 +27,8 @@ public class PowerGameProfileLog extends AbstractLog {
         if (power instanceof ClickPlayerPower clickPlayerPower) {
             addPlaceholder(new PlaceholderLogValue("target", "Cible", clickPlayerPower.getTarget().getName()));
         } else if (power instanceof CommandPower commandPower) {
-            addPlaceholder(new PlaceholderLogValue("command", "Commande", "§e/jjk " + commandPower.getArgument() + " " + String.join(" ", commandPower.getArgs())));
+            addPlaceholder(new PlaceholderLogValue("command", "Commande", "§e/jjk " + commandPower.getArgument() + " " +
+                    String.join(" ", commandPower.getArgs())));
         }
     }
 }

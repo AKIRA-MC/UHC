@@ -31,7 +31,7 @@ import java.util.function.Consumer;
 @Getter
 @Setter
 public class EngineGameProfileDeathProcess implements GameProfileDeathProcess {
-    private final SecureRandom RANDOM = new SecureRandom();
+    private final static SecureRandom RANDOM = new SecureRandom();
 
     private final GameProfile profile;
     private final Player killer;
@@ -50,6 +50,31 @@ public class EngineGameProfileDeathProcess implements GameProfileDeathProcess {
         this.deathLocation = deathLocation;
         this.inventory = inventory;
         this.armor = armor;
+    }
+
+    public static List<ItemStack> removePowers(Role role, List<ItemStack> stack) {
+        if (role != null && role.getPowers() != null) {
+            for (Power power : role.getPowers()) {
+                if (!(power instanceof ItemPower itemPower))
+                    continue;
+
+                stack.removeIf(itemStack -> itemStack != null && itemStack.isSimilar(itemPower.getItemStack()));
+            }
+        }
+        return stack;
+    }
+
+    public static void dropStuff(ItemStack[] inventory, ItemStack[] armor, Location location) {
+        for (ItemStack content : inventory) {
+            if (content == null || content.getType() == Material.AIR)
+                continue;
+            location.getWorld().dropItemNaturally(location, content);
+        }
+        for (ItemStack content : armor) {
+            if (content == null || content.getType() == Material.AIR)
+                continue;
+            location.getWorld().dropItemNaturally(location, content);
+        }
     }
 
     public void start() {
@@ -119,7 +144,8 @@ public class EngineGameProfileDeathProcess implements GameProfileDeathProcess {
 
         Module module = GameAPI.getModuleHandler().getCurrentModule();
         try {
-            Bukkit.getPluginManager().callEvent(new GameDeathPlayerEvent(this, this.deathLocation, this.profile.getPlayer(), this.profile, killer, false));
+            Bukkit.getPluginManager().callEvent(new GameDeathPlayerEvent(this, this.deathLocation,
+                    this.profile.getPlayer(), this.profile, killer, false));
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -140,27 +166,5 @@ public class EngineGameProfileDeathProcess implements GameProfileDeathProcess {
                 player.teleport(this.getDeathLocation());
             }
         }, 2);
-    }
-
-    public static List<ItemStack> removePowers(Role role, List<ItemStack> stack) {
-        if (role != null && role.getPowers() != null) {
-            for (Power power : role.getPowers()) {
-                if (!(power instanceof ItemPower itemPower)) continue;
-
-                stack.removeIf(itemStack -> itemStack != null && itemStack.isSimilar(itemPower.getItemStack()));
-            }
-        }
-        return stack;
-    }
-
-    public static void dropStuff(ItemStack[] inventory, ItemStack[] armor, Location location) {
-        for (ItemStack content : inventory) {
-            if (content == null || content.getType() == Material.AIR) continue;
-            location.getWorld().dropItemNaturally(location, content);
-        }
-        for (ItemStack content : armor) {
-            if (content == null || content.getType() == Material.AIR) continue;
-            location.getWorld().dropItemNaturally(location, content);
-        }
     }
 }

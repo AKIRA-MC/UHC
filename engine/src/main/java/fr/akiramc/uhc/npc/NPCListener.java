@@ -12,7 +12,6 @@ import org.bukkit.event.server.PluginDisableEvent;
 import java.util.HashMap;
 import java.util.UUID;
 
-
 public class NPCListener implements Listener {
     private final EngineAttackNPCHandler manager;
     private final HashMap<UUID, Long> times = new HashMap<>();

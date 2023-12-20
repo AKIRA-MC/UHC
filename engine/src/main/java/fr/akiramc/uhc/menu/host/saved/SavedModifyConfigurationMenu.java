@@ -135,9 +135,7 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
 
     @RequiredArgsConstructor
     private static class SaveGameConfigurationButton extends Button {
-
         private final SavedConfiguration savedConfiguration;
-
 
         @Override
         public ItemStack getItem(Player player) {
@@ -154,7 +152,8 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarSlot) {
-            player.sendMessage(CC.prefix("§fLa configuration de la partie a été chargée avec §asuccès§f à l'intérieur de cette §asauvegarde§f."));
+            player.sendMessage(CC.prefix("§fLa configuration de la partie a été chargée avec §asuccès§f à " +
+                    "l'intérieur de cette §asauvegarde§f."));
             EngineGameConfiguration gameConfiguration = GameEngine.getInstance().getGameHandler().getGameConfiguration();
             savedConfiguration.setGameConfiguration(gameConfiguration.clone());
         }

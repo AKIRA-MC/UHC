@@ -45,10 +45,10 @@ public class RockPaperScissorsMenu extends GlassMenu {
         Map<Integer, Button> buttons = new HashMap<>();
 
         if (rockPaperScissorsMatch.getState() == RockPaperScissorsState.SELECTING) {
-            buttons.put(4, new DisplayButton(new ItemBuilder(Material.WATCH).setAmount(rockPaperScissorsMatch.getTimeLeft()).setName("§e§lTemps restant").setLore(
+            buttons.put(4, new DisplayButton(new ItemBuilder(Material.WATCH).setAmount(rockPaperScissorsMatch.getTimeLeft()).setLore(
                     "§fIl reste un total de §e" + rockPaperScissorsMatch.getTimeLeft() + " §fsecondes",
                     "§favant la fin de la sélection."
-            ).toItemStack()));
+            ).setName("§e§lTemps restant").toItemStack()));
 
             buttons.put(12, new SelectorButton(RockPaperScissorsType.SCISSORS));
             buttons.put(13, new SelectorButton(RockPaperScissorsType.PAPER));
@@ -143,7 +143,8 @@ public class RockPaperScissorsMenu extends GlassMenu {
 
         @Override
         public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.SKULL_ITEM).setDurability((short) 3).setSkullOwner(matchPlayer.getProfile().getName()).setName("§e" + matchPlayer.getPlayer().getName()).toItemStack();
+            return new ItemBuilder(Material.SKULL_ITEM).setDurability((short) 3).setSkullOwner(matchPlayer.getProfile().getName())
+                    .setName("§e" + matchPlayer.getPlayer().getName()).toItemStack();
         }
     }
 

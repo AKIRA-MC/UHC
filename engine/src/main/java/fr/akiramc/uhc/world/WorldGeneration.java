@@ -1,6 +1,5 @@
 package fr.akiramc.uhc.world;
 
-import com.google.common.base.Strings;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.uhc.GameAPI;
@@ -8,7 +7,10 @@ import fr.akiramc.uhc.util.world.OrePopulator;
 import fr.akiramc.uhc.utils.GlobalUtils;
 import lombok.Getter;
 import lombok.Setter;
-import org.bukkit.*;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
@@ -18,7 +20,7 @@ import java.text.DecimalFormat;
 @Getter
 @Setter
 public class WorldGeneration {
-    private final SecureRandom RANDOM = new SecureRandom();
+    private final static SecureRandom RANDOM = new SecureRandom();
     private final Double totalChunkToLoad;
     private final int radius;
     private final World world;

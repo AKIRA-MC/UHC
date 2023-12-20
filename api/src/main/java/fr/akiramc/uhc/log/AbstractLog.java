@@ -1,13 +1,5 @@
 package fr.akiramc.uhc.log;
 
-import fr.akiramc.bukkit.util.chat.CC;
-import fr.akiramc.shared.API;
-import fr.akiramc.shared.profile.Profile;
-import fr.akiramc.shared.profile.ProfileHandler;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.TextComponent;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.*;
@@ -37,15 +29,15 @@ public abstract class AbstractLog {
         this.announceMessage = announceMessage;
     }
 
-    public UUID getLogId(){
+    public UUID getLogId() {
         return this.logId;
     }
 
-    public long getTime(){
+    public long getTime() {
         return this.time;
     }
 
-    public ItemStack getDisplay(){
+    public ItemStack getDisplay() {
         return this.display;
     }
 
@@ -57,15 +49,15 @@ public abstract class AbstractLog {
         return announceMessage;
     }
 
-    public Collection<PlaceholderLogValue> getPlaceholders(){
+    public Collection<PlaceholderLogValue> getPlaceholders() {
         return Collections.unmodifiableCollection(this.placeholders.values());
     }
 
-    public void addPlaceholder(PlaceholderLogValue placeholder){
+    public void addPlaceholder(PlaceholderLogValue placeholder) {
         this.placeholders.put(placeholder.getKey(), placeholder);
     }
 
-    public void removePlaceholder(String key){
+    public void removePlaceholder(String key) {
         this.placeholders.remove(key);
     }
 

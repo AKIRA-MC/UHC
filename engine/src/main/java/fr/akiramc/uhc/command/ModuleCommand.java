@@ -81,7 +81,9 @@ public class ModuleCommand {
                 continue;
             }
 
-            int aliveProfiles = (int) profiles.stream().filter(gameProfile -> GameAPI.getGameHandler().getPlayers().contains(gameProfile.getUniqueId())).count();
+            int aliveProfiles = (int) profiles.stream()
+                    .filter(gameProfile -> GameAPI.getGameHandler().getPlayers().contains(gameProfile.getUniqueId()))
+                    .count();
 
             sender.sendMessage(" ");
             sender.sendMessage("§7§l┃ " + camp.getColor() + "§l" + camp.getName() + " §8(" + camp.getColor() + aliveProfiles + "§8)");

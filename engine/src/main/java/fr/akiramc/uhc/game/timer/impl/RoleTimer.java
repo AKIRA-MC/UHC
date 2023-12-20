@@ -2,7 +2,6 @@ package fr.akiramc.uhc.game.timer.impl;
 
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameAPI;
-import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.timer.CustomTimer;
 import fr.akiramc.uhc.module.Module;
@@ -52,7 +51,8 @@ public class RoleTimer extends CustomTimer {
                 continue;
             }
 
-            QuickRoleInfo role = roles.stream().filter(quickRoleInfo -> quickRoleInfo.getName().replace(" ", "").equalsIgnoreCase(roleName)).findFirst().orElse(null);
+            QuickRoleInfo role = roles.stream().filter(quickRoleInfo -> quickRoleInfo.getName().replace(" ", "").equalsIgnoreCase(roleName))
+                    .findFirst().orElse(null);
             if (role == null) {
                 continue;
             }
@@ -67,7 +67,7 @@ public class RoleTimer extends CustomTimer {
 
         List<UUID> toKill = new ArrayList<>();
         for (UUID uuid : gameHandler.getPlayers()) {
-            if (roles.size() == 0) {
+            if (roles.isEmpty()) {
                 break;
             }
 

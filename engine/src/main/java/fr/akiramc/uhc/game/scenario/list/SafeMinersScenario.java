@@ -43,7 +43,6 @@ public class SafeMinersScenario extends Scenario {
         );
     }
 
-
     @Override
     public ItemStack getIcon() {
         return new ItemStack(Material.LAVA_BUCKET);

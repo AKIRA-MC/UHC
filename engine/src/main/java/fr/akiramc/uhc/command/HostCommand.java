@@ -9,7 +9,6 @@ import fr.akiramc.bukkit.command.impl.StopCommand;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.server.ServerHandler;
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.events.game.list.player.list.GameHostRevivePlayerEvent;
 import fr.akiramc.uhc.game.state.GameState;
@@ -19,7 +18,6 @@ import fr.akiramc.uhc.menu.host.HostConfigurationMenu;
 import fr.akiramc.uhc.menu.host.enchant.EnchantmentMenu;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
-import net.kyori.adventure.text.Component;
 import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TextComponent;
@@ -50,7 +48,7 @@ public class HostCommand {
             player.sendMessage(CC.error("Vous devez être l'hôte de la partie."));
             return;
         }
-        
+
         if (gameEngine.getGameHandler().getGameState() == GameState.PLAYING && !gameEngine.getGameHandler().getWinHandler().isWon()) {
             player.sendMessage(CC.error("Vous ne pouvez pas arrêter la partie en cours."));
             return;
@@ -66,7 +64,7 @@ public class HostCommand {
 
         player.getServer().shutdown();
     }
-    
+
     @SubCommand(names = "config", description = "Ouvrir le menu de configuration")
     public void config(Player player) {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
@@ -172,7 +170,8 @@ public class HostCommand {
     @SubCommand(names = "add", description = "Ajouter un hôte")
     public void addCoHost(CommandSender sender, @Param(name = "joueur") Player target) {
         if (sender instanceof Player player) {
-            if (!gameEngine.getProfileHandler().getProfile((Player) sender).isMainHost() && !API.getProfileHandler().getProfile(player.getUniqueId()).getRanks().isModerator()) {
+            if (!gameEngine.getProfileHandler().getProfile((Player) sender).isMainHost()
+                    && !API.getProfileHandler().getProfile(player.getUniqueId()).getRanks().isModerator()) {
                 sender.sendMessage(CC.error("Vous devez être hôte pour effectuer cette commande."));
                 return;
             }
@@ -274,14 +273,16 @@ public class HostCommand {
 
         ItemStack item = new ItemStack(material, amount, (short) data);
 
-        TextComponent textComponent = new TextComponent(CC.prefix("§fL'§eHôte §fvient de give un item §8(§e" + CraftItemStack.asNMSCopy(new ItemStack(material)).getName()
+        TextComponent textComponent = new TextComponent(CC.prefix("§fL'§eHôte §fvient de give un item §8(§e" +
+                CraftItemStack.asNMSCopy(new ItemStack(material)).getName()
                 + " §8x§a" + amount + "§8)"));
         HoverEvent hoverEvent = new HoverEvent(HoverEvent.Action.SHOW_ITEM, new BaseComponent[]{
                 new TextComponent(CraftItemStack.asNMSCopy(item).save(new NBTTagCompound()).toString())
         });
         textComponent.setHoverEvent(hoverEvent);
         for (UUID uuid : gameEngine.getGameHandler().getPlayers()) {
-            if (Bukkit.getPlayer(uuid) == null) continue;
+            if (Bukkit.getPlayer(uuid) == null)
+                continue;
 
             Player target = Bukkit.getPlayer(uuid);
             target.spigot().sendMessage(textComponent);
@@ -339,7 +340,8 @@ public class HostCommand {
             return;
         }
 
-        if (sender.getItemInHand() == null || Arrays.stream(Enchantment.values()).noneMatch(enchantment -> enchantment.canEnchantItem(sender.getItemInHand()))) {
+        if (sender.getItemInHand() == null || Arrays.stream(Enchantment.values())
+                .noneMatch(enchantment -> enchantment.canEnchantItem(sender.getItemInHand()))) {
             sender.sendMessage(CC.error("Vous ne pouvez pas enchant cet item."));
             return;
         }

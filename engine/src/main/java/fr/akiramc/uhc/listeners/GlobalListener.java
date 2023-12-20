@@ -13,7 +13,6 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
 
-
 @RequiredArgsConstructor
 public class GlobalListener implements Listener {
     private final GameEngine gameEngine;

@@ -129,8 +129,12 @@ public class Connect4Menu extends Menu {
 
         @Override
         public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.WOOL).setDurability((short) (connect4Win.isPlayerA() ? 14 : 11)).setName("§e§lGagnant")
-                    .setLore("§fLe gagnant est §e" + connect4Win.getWinner().getProfile().getName()).addEnchant(Enchantment.DURABILITY, 1).hideItemFlags().toItemStack();
+            return new ItemBuilder(Material.WOOL).setDurability((short) (connect4Win.isPlayerA() ? 14 : 11))
+                    .setName("§e§lGagnant")
+                    .setLore("§fLe gagnant est §e" + connect4Win.getWinner().getProfile().getName())
+                    .addEnchant(Enchantment.DURABILITY, 1)
+                    .hideItemFlags()
+                    .toItemStack();
         }
     }
 

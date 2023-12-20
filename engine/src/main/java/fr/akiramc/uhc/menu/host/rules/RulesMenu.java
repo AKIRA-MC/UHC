@@ -73,7 +73,8 @@ public class RulesMenu extends GlassMenu {
             field.setAccessible(true);
             boolean b = field.getBoolean(GameEngine.getInstance().getGameHandler().getGameConfiguration().getRules());
 
-            return new ItemBuilder(material).setAmount(b ? 1 : 0).setName("§e§l" + name + " §8(" + (b ? "§aActivé" : "§cDésactivé") + "§8)").toItemStack();
+            return new ItemBuilder(material).setAmount(b ? 1 : 0)
+                    .setName("§e§l" + name + " §8(" + (b ? "§aActivé" : "§cDésactivé") + "§8)").toItemStack();
         }
 
         @Override

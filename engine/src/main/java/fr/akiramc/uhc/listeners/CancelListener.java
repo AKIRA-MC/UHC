@@ -92,11 +92,11 @@ public class CancelListener implements Listener {
             return;
         }
 
-        if (gameHandler.getGameState() == GameState.WAITING || (!gameHandler.getPlayers().contains(event.getEntity().getUniqueId()) && event.getEntity() instanceof Player)) {
+        if (gameHandler.getGameState() == GameState.WAITING || (!gameHandler.getPlayers().contains(event.getEntity().getUniqueId())
+                && event.getEntity() instanceof Player)) {
             event.setCancelled(true);
         }
     }
-
 
     @EventHandler
     public void onDamageByEntity(EntityDamageByEntityEvent event) {
@@ -104,7 +104,8 @@ public class CancelListener implements Listener {
             return;
         }
 
-        if (gameHandler.getGameState() == GameState.WAITING || (!gameHandler.getPlayers().contains(event.getDamager().getUniqueId())) && event.getDamager() instanceof Player) {
+        if (gameHandler.getGameState() == GameState.WAITING || (!gameHandler.getPlayers().contains(event.getDamager().getUniqueId()))
+                && event.getDamager() instanceof Player) {
             event.setCancelled(true);
         }
     }

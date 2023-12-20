@@ -22,7 +22,8 @@ import java.util.Collection;
 import java.util.UUID;
 
 @RequiredArgsConstructor
-@MainCommand(displayName = "Groupes", names = {"group", "groupe", "groupes", "groups"}, description = "Permet de gérer les groupes", helpCommand = "help")
+@MainCommand(displayName = "Groupes", names = {"group", "groupe", "groupes", "groups"},
+        description = "Permet de gérer les groupes", helpCommand = "help")
 public class GroupCommand {
     private final GameEngine gameEngine;
 
@@ -67,7 +68,7 @@ public class GroupCommand {
     }
 
     @SubCommand(names = "disperse", description = "Permet de disperser le groupe")
-    public void disperseGroup(Player sender, @Param(name = "joueur") Player target){
+    public void disperseGroup(Player sender, @Param(name = "joueur") Player target) {
         if (!GameAPI.getProfileHandler().getProfile(sender).hasHostAccess()) {
             sender.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
             return;
@@ -82,15 +83,15 @@ public class GroupCommand {
         Collection<UUID> players = group.getPlayers();
         int groupSizeOfPlayers = players.size();
 
-        if(groupSize < groupSizeOfPlayers){
+        if (groupSize < groupSizeOfPlayers) {
             sender.sendMessage(CC.error("Il semblerait que vous ne pouvez pas disperser ce group."));
             return;
         }
 
-        for(UUID uuid : players){
+        for (UUID uuid : players) {
             Player player = Bukkit.getPlayer(uuid);
 
-            if(player == null){
+            if (player == null) {
                 continue;
             }
 
@@ -102,7 +103,7 @@ public class GroupCommand {
     }
 
     @SubCommand(names = "distance", description = "Permet de changer la distance de détection")
-    public void distanceGroup(Player sender, @Param(name = "nombre") int number){
+    public void distanceGroup(Player sender, @Param(name = "nombre") int number) {
         if (!GameAPI.getProfileHandler().getProfile(sender).hasHostAccess()) {
             sender.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
             return;
@@ -123,7 +124,7 @@ public class GroupCommand {
         sender.sendMessage(CC.prefix("§fVous avez défini la distance de détection à §d" + number + "§f."));
     }
 
-    private void randomTeleportation(Player player){
+    private void randomTeleportation(Player player) {
         World uhcWorld = GameAPI.getWorldHandler().getGameWorld();
         int worldBorderSize = (int) (uhcWorld.getWorldBorder().getSize() / 4);
 

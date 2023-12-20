@@ -58,7 +58,7 @@ import java.util.UUID;
 
 @RequiredArgsConstructor
 public class GameListener implements Listener {
-    private final SecureRandom RANDOM = new SecureRandom();
+    private final static SecureRandom RANDOM = new SecureRandom();
     private final EngineGameHandler gameHandler;
 
     @EventHandler
@@ -75,7 +75,8 @@ public class GameListener implements Listener {
         } else {
             entity.setMetadata("npc_hit_cooldown", new FixedMetadataValue(GameAPI.getPlugin(), true));
 
-            Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> entity.setMetadata("npc_hit_cooldown", new FixedMetadataValue(GameAPI.getPlugin(), false)), 10);
+            Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> entity.setMetadata("npc_hit_cooldown",
+                    new FixedMetadataValue(GameAPI.getPlugin(), false)), 10);
         }
     }
 
@@ -123,9 +124,11 @@ public class GameListener implements Listener {
 
     @EventHandler
     public void onDamage(EntityDamageEvent event) {
-        if (!(event.getEntity() instanceof Player)) return;
+        if (!(event.getEntity() instanceof Player))
+            return;
 
-        if (Timers.INVINCIBILITY.isLoading()) event.setCancelled(true);
+        if (Timers.INVINCIBILITY.isLoading())
+            event.setCancelled(true);
         if (GameAPI.getProfileHandler().getProfile((Player) event.getEntity()).getDeathProcess() != null)
             event.setCancelled(true);
     }
@@ -227,7 +230,8 @@ public class GameListener implements Listener {
         }
 
         Bukkit.broadcastMessage(CC.prefix("§a" + player.getName() + " §fs'est reconnecté."));
-        player.sendMessage("§4⚠ §8» §fIl vous reste un total de §4" + TimeUtil.niceTimeOM(gameProfile.getRemainingTime()) + " §fminutes de déconnexion.");
+        player.sendMessage("§4⚠ §8» §fIl vous reste un total de §4" + TimeUtil.niceTimeOM(gameProfile.getRemainingTime()) +
+                " §fminutes de déconnexion.");
         gameProfile.setDeathLocation(null);
         gameProfile.setDeathArmor(null);
         gameProfile.setDeathInventory(null);
@@ -257,7 +261,8 @@ public class GameListener implements Listener {
             return;
         }
 
-        Bukkit.broadcastMessage(CC.prefix("§c" + player.getName() + " §fs'est déconnecté. Il a un total de §e" + TimeUtil.niceTimeOM(profile.getRemainingTime()) + " minutes §fpour se reconnecter."));
+        Bukkit.broadcastMessage(CC.prefix("§c" + player.getName() + " §fs'est déconnecté. Il a un total de §e" +
+                TimeUtil.niceTimeOM(profile.getRemainingTime()) + " minutes §fpour se reconnecter."));
 
         profile.setDeathArmor(player.getInventory().getArmorContents());
         profile.setDeathInventory(player.getInventory().getContents());
@@ -293,7 +298,8 @@ public class GameListener implements Listener {
                     final int x = (int) block.getLocation().getX();
                     final int y = (int) block.getLocation().getY();
                     final int z = (int) block.getLocation().getZ();
-                    block.getWorld().dropItemNaturally(new Location(block.getWorld(), x, y, z).add(0.5, 0.0, 0.5), new ItemStack(Material.COBBLESTONE));
+                    block.getWorld().dropItemNaturally(new Location(block.getWorld(), x, y, z).add(0.5, 0.0, 0.5),
+                            new ItemStack(Material.COBBLESTONE));
                 }
             }
             case DIAMOND_ORE -> {
@@ -303,7 +309,8 @@ public class GameListener implements Listener {
 
                     Player target = Bukkit.getPlayer(uniqueId);
                     if (target != null) {
-                        TextComponent component = new TextComponent(CC.prefix("§fUn §adiamant §fque vous avez posé a été §cminé §fpar §a" + player.getName() + "§f."));
+                        TextComponent component = new TextComponent(CC.prefix("§fUn §adiamant §fque vous avez posé a été §cminé §fpar §a" +
+                                player.getName() + "§f."));
                         component.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/tp " + player.getName()));
                         component.addExtra("§8 (§e« §7Clique§8)");
                         target.spigot().sendMessage(component);
@@ -326,7 +333,8 @@ public class GameListener implements Listener {
                     break;
                 }
                 profile.setMinedDiamonds(profile.getMinedDiamonds() + 1);
-                player.sendMessage(CC.prefix("§fVous venez de miner un §ediamant§f. §8(§a" + profile.getMinedDiamonds() + "§8/§a" + limits.getDiamondLimit() + "§8)"));
+                player.sendMessage(CC.prefix("§fVous venez de miner un §ediamant§f. §8(§a" + profile.getMinedDiamonds() +
+                        "§8/§a" + limits.getDiamondLimit() + "§8)"));
             }
             case GOLD_ORE -> {
                 if (limits.getGoldLimit() > 0) {
@@ -601,7 +609,8 @@ public class GameListener implements Listener {
     }
 
     private void handleAppleRate(Block block) {
-        Location loc = new Location(block.getWorld(), (block.getLocation().getBlockX() + 0.0f), (block.getLocation().getBlockY() + 0.0f), (block.getLocation().getBlockZ() + 0.0f));
+        Location loc = new Location(block.getWorld(), (block.getLocation().getBlockX() + 0.0f), (block.getLocation().getBlockY() + 0.0f),
+                (block.getLocation().getBlockZ() + 0.0f));
         double r = RANDOM.nextDouble();
 
         if (r <= gameHandler.getGameConfiguration().getRates().getAppleRate() * 0.01 && block.getType() == Material.LEAVES) {
@@ -623,7 +632,8 @@ public class GameListener implements Listener {
         event.getDrops().clear();
 
         Block b = event.getEntity().getLocation().getBlock();
-        Location loc = new Location(b.getWorld(), b.getLocation().getBlockX() + 0.0, b.getLocation().getBlockY() + 0.0, b.getLocation().getBlockZ() + 0.0);
+        Location loc = new Location(b.getWorld(), b.getLocation().getBlockX() + 0.0,
+                b.getLocation().getBlockY() + 0.0, b.getLocation().getBlockZ() + 0.0);
         double r = RANDOM.nextDouble();
         if (r <= gameHandler.getGameConfiguration().getRates().getEnderPearlRate() * 0.01) {
             b.getWorld().dropItemNaturally(loc, new ItemStack(Material.ENDER_PEARL, 1));
@@ -657,7 +667,8 @@ public class GameListener implements Listener {
         }
 
         damagerInfo.getRecentlyDamagedPlayers().add(player.getUniqueId());
-        Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> damagerInfo.getRecentlyDamagedPlayers().remove(player.getUniqueId()), 15 * 20);
+        Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () ->
+                damagerInfo.getRecentlyDamagedPlayers().remove(player.getUniqueId()), 15 * 20);
     }
 
     @EventHandler(priority = EventPriority.LOWEST)

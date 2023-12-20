@@ -5,7 +5,6 @@ import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
-
 public class SpectatorNavigationItem extends Item {
     private final ItemStack itemStack = format(Material.COMPASS, "Spectateur", ChatColor.GREEN, false);
 

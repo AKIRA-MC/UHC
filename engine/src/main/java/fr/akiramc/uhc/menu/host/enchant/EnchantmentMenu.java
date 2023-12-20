@@ -90,7 +90,8 @@ public class EnchantmentMenu extends PaginatedMenu {
                 itemInHand.removeEnchantment(enchantment);
                 itemInHand.addUnsafeEnchantment(enchantment, old + 1);
             } else if (clickType == ClickType.RIGHT) {
-                if (!itemInHand.containsEnchantment(enchantment)) return;
+                if (!itemInHand.containsEnchantment(enchantment))
+                    return;
 
                 if (itemInHand.getEnchantmentLevel(enchantment) == 1) {
                     itemInHand.removeEnchantment(enchantment);
@@ -102,7 +103,6 @@ public class EnchantmentMenu extends PaginatedMenu {
                 itemInHand.addUnsafeEnchantment(enchantment, old - 1);
             }
         }
-
 
         @Override
         public boolean shouldUpdate(Player player, ClickType clickType) {

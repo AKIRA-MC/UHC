@@ -17,7 +17,8 @@ public class GameTask extends BukkitRunnable {
 
     @Override
     public void run() {
-        if (gameHandler.getGameState() != GameState.PLAYING) return;
+        if (gameHandler.getGameState() != GameState.PLAYING)
+            return;
 
         gameHandler.setDuration(gameHandler.getDuration() + 1);
 
@@ -30,12 +31,12 @@ public class GameTask extends BukkitRunnable {
         });
 
         GroupHandler groupHandler = gameHandler.getGroupHandler();
-        if(!groupHandler.isAutomaticGroup()){
+        if (!groupHandler.isAutomaticGroup()) {
             return;
         }
 
         for (GroupParameter groupParameter : groupHandler.getGroupParameters()) {
-            if(groupParameter.getGroup() >= groupHandler.getGroupSize()){
+            if (groupParameter.getGroup() >= groupHandler.getGroupSize()) {
                 continue;
             }
 

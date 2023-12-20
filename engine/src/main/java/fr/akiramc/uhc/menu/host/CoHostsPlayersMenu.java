@@ -35,7 +35,8 @@ public class CoHostsPlayersMenu extends PaginatedMenu {
         buttons.put(0, new AddButton());
         for (UUID coHost : GameAPI.getGameHandler().getCoHosts()) {
             OfflinePlayer offlinePlayer = Bukkit.getOfflinePlayer(coHost);
-            if (offlinePlayer == null) continue;
+            if (offlinePlayer == null)
+                continue;
             buttons.put(buttons.size(), new RemoveButton(offlinePlayer));
         }
 
@@ -71,12 +72,12 @@ public class CoHostsPlayersMenu extends PaginatedMenu {
 
         @Override
         public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.SKULL_ITEM).setDurability(3).setSkullOwner(coHost.getName()).setName("§e§l" + coHost.getName()).setLore(
+            return new ItemBuilder(Material.SKULL_ITEM).setDurability(3).setSkullOwner(coHost.getName()).setLore(
                     "§fLe joueur §a" + coHost.getName() + "§f fait",
                     "§fpartie des §aco-hosts§f.",
                     "",
                     "§6§l» §eCliquez-ici pour le retirer"
-            ).toItemStack();
+            ).setName("§e§l" + coHost.getName()).toItemStack();
         }
 
         @Override

@@ -33,8 +33,11 @@ public class EditRolesCamp extends PaginatedMenu {
 
     @Override
     public String getPrePaginatedTitle(Player p0) {
-        if (camp.size() == 1) return "Rôles du camp " + camp.get(0).getName();
-        else return "Rôles des camps";
+        if (camp.size() == 1) {
+            return "Rôles du camp " + camp.get(0).getName();
+        } else {
+            return "Rôles des camps";
+        }
     }
 
     @Override

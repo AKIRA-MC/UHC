@@ -72,17 +72,12 @@ public class SavedConfigurationMenu extends PaginatedMenu {
                 continue;
             }
 
-            if (savedConfiguration.isPublicConfiguration()) {
-                savedConfigurations.add(savedConfiguration);
-                continue;
-            }
-
+            savedConfiguration.isPublicConfiguration();
             savedConfigurations.add(savedConfiguration);
         }
 
-        savedConfigurations.stream().sorted(Comparator.comparingLong(SavedConfiguration::getCreatedAt).reversed()).forEach(savedConfiguration -> {
-            buttons.put(buttons.size(), new SavedConfigurationButton(savedConfiguration, this));
-        });
+        savedConfigurations.stream().sorted(Comparator.comparingLong(SavedConfiguration::getCreatedAt).reversed()).forEach(savedConfiguration ->
+                buttons.put(buttons.size(), new SavedConfigurationButton(savedConfiguration, this)));
 
         return buttons;
     }
@@ -117,13 +112,15 @@ public class SavedConfigurationMenu extends PaginatedMenu {
                     "",
                     "§8┃ §7Configuration :",
                     " §8» §7Slots : §e" + gameConfiguration.getSlots(),
-                    " §8» §7Bordure : §e" + TimeUtil.niceTimeOM(gameConfiguration.getTimers().getBorderTimer()) + " §8(§f±" + gameConfiguration.getBorder().getInitialBorder() + " §8)",
+                    " §8» §7Bordure : §e" + TimeUtil.niceTimeOM(gameConfiguration.getTimers().getBorderTimer()) +
+                            " §8(§f±" + gameConfiguration.getBorder().getInitialBorder() + " §8)",
                     " §8» §7PvP : §e" + TimeUtil.niceTimeOM(gameConfiguration.getTimers().getPvPTimer()),
                     " §8» §7Cycle : §e" + TimeUtil.niceTimeOM(gameConfiguration.getTimers().getCycleTimer()),
                     " ",
                     "§8┃ §7Mode de jeu :",
                     " §8» §7Annonce des rôles : §a" + TimeUtil.niceTimeOM(gameConfiguration.getTimers().getRolesTimer()),
-                    " §8» §7Rôles activés : §a" + gameConfiguration.getEnabledRoles().size() + "§8/§a" + GameAPI.getModuleHandler().getCurrentModule().getRoles().size(),
+                    " §8» §7Rôles activés : §a" + gameConfiguration.getEnabledRoles().size() + "§8/§a" +
+                            GameAPI.getModuleHandler().getCurrentModule().getRoles().size(),
                     " §8» §7Composition : §a" + (gameConfiguration.isHiddenComposition() ? "§cCachée" : "§aVisible"),
                     "",
                     "§6§l» §eClic-gauche : §fCharger"
@@ -133,7 +130,8 @@ public class SavedConfigurationMenu extends PaginatedMenu {
                 lore.add("§6§l» §eTouche-drop : §cSupprimer");
             }
 
-            return new ItemBuilder(savedConfiguration.getIcon() == Material.AIR ? Heads.CHEST_MINECART.toItemStack() : new ItemStack(savedConfiguration.getIcon())).setName("§e§l" + savedConfiguration.getName()).setLore(lore).toItemStack();
+            return new ItemBuilder(savedConfiguration.getIcon() == Material.AIR ? Heads.CHEST_MINECART.toItemStack() :
+                    new ItemStack(savedConfiguration.getIcon())).setName("§e§l" + savedConfiguration.getName()).setLore(lore).toItemStack();
         }
 
         @Override
@@ -201,7 +199,8 @@ public class SavedConfigurationMenu extends PaginatedMenu {
                 return;
             }
 
-            EngineSavedConfiguration savedConfiguration = new EngineSavedConfiguration(host, GameEngine.getInstance().getGameHandler().getGameConfiguration().clone());
+            EngineSavedConfiguration savedConfiguration = new EngineSavedConfiguration(host,
+                    GameEngine.getInstance().getGameHandler().getGameConfiguration().clone());
             GameAPI.getSavedConfigurationHandler().saveConfiguration(savedConfiguration);
             player.sendMessage(CC.prefix("§fConfiguration sauvegardée avec §asuccès§f."));
         }

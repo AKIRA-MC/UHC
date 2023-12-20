@@ -76,10 +76,12 @@ public class DuelRequestMenu extends GlassMenu {
             DuelRequest duelRequest = new DuelRequest(senderProfile, targetProfile, matchType);
             targetProfile.getDuelRequests().add(duelRequest);
 
-            ComponentBuilder componentBuilder = new ComponentBuilder(CC.prefix("§a" + player.getName() + " §fvous a envoyé une demande de duel avec le kit §e" + matchType.getName() + "§f."));
+            ComponentBuilder componentBuilder = new ComponentBuilder(CC.prefix("§a" + player.getName() + " §fvous a envoyé une demande de " +
+                    "duel avec le kit §e" + matchType.getName() + "§f."));
             componentBuilder.append("\n");
             componentBuilder.append(CC.prefix("§fCliquez §aici §fpour accepter la demande."));
-            componentBuilder.event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new ComponentBuilder("§6§l» §eCliquez-ici pour accepter la demande.").create()));
+            componentBuilder.event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new ComponentBuilder("§6§l» §eCliquez-ici pour " +
+                    "accepter la demande.").create()));
             componentBuilder.event(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/accept " + player.getName()));
 
             player.sendMessage(CC.prefix("§fVous avez envoyé une demande de duel à §a" + target.getName() + "§f."));

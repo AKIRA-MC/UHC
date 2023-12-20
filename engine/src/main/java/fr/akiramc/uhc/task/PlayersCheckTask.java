@@ -32,11 +32,13 @@ public class PlayersCheckTask extends BukkitRunnable {
             }
 
             for (UUID uuid : gameEngine.getGameHandler().getPlayers()) {
-                if (Bukkit.getPlayer(uuid) == null) continue;
+                if (Bukkit.getPlayer(uuid) == null)
+                    continue;
                 Player player = Bukkit.getPlayer(uuid);
                 GameProfile info = GameAPI.getProfileHandler().getProfile(player);
 
-                if (info.getPlate() == null) continue;
+                if (info.getPlate() == null)
+                    continue;
                 if (player.getLocation().getBlockY() < info.getPlate().getCenter().getBlockY() - 5) {
                     player.teleport(info.getPlate().getCenter());
                 }
@@ -47,7 +49,8 @@ public class PlayersCheckTask extends BukkitRunnable {
             Bukkit.getOnlinePlayers().forEach(player -> {
                 World world = GameAPI.getWorldHandler().getGameWorld();
                 WorldBorder border = world.getWorldBorder();
-                if (gameEngine.getGameHandler().getPlayers().contains(player.getUniqueId())) return;
+                if (gameEngine.getGameHandler().getPlayers().contains(player.getUniqueId()))
+                    return;
 
                 if (player.getWorld().equals(world) && (player.getLocation().getX() > border.getSize() / 2
                         || player.getLocation().getX() < -border.getSize() / 2

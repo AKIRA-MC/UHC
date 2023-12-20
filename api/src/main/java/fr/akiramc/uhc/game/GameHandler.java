@@ -13,7 +13,6 @@ import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.Location;
 import org.bukkit.World;
 
-import java.util.Collection;
 import java.util.Set;
 import java.util.UUID;
 

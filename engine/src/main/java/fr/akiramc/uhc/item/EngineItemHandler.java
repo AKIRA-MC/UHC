@@ -9,7 +9,6 @@ import fr.akiramc.uhc.item.list.spectator.SpectatorNavigationItem;
 import fr.akiramc.uhc.item.list.spectator.SpectatorReturnToLobbyItem;
 import fr.akiramc.uhc.item.list.spectator.TeleportToCenterItem;
 import fr.akiramc.uhc.item.list.staff.FreezeItem;
-import fr.akiramc.uhc.item.list.staff.KillCheckerItem;
 import fr.akiramc.uhc.item.list.staff.LogItem;
 import fr.akiramc.uhc.item.list.staff.TopLuckItem;
 import lombok.Getter;
@@ -57,19 +56,19 @@ public class EngineItemHandler implements ItemHandler {
         }
 
         for (Item lobbyItem : this.items) {
-            if (!lobbyItem.isStaff() && lobbyItem.isSpectator() != spectator) continue;
+            if (!lobbyItem.isStaff() && lobbyItem.isSpectator() != spectator)
+                continue;
 
             if (lobbyItem.getItemStack().isSimilar(itemStack)) {
                 if (lobbyItem.getCommand() != null) {
-
                     String command = lobbyItem.getCommand();
 
-                    if(!command.contains("<player>")) {
+                    if (!command.contains("<player>")) {
                         player.performCommand(command);
                         return;
                     }
 
-                    if(target != null) {
+                    if (target != null) {
                         command = command.replace("<player>", target.getName());
                         player.performCommand(command);
                     }

@@ -14,7 +14,6 @@ import fr.akiramc.uhc.sidebar.addons.PlayerStatsAddon;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 
-
 public class GameSidebarHandler {
     private final GameEngine gameEngine;
 
@@ -37,6 +36,7 @@ public class GameSidebarHandler {
     public void registerGameSidebar() {
         Sidebar uhcSidebar = BukkitAPI.getScoreboardHandler().getSidebar(GameAPI.getWorldHandler().getGameWorld());
         uhcSidebar.unregisterAddon(gameEngine);
+        this.updateTitle();
 
         uhcSidebar.registerAddon(new GameInfoAddon(gameEngine), SidebarPriority.FIRST);
         uhcSidebar.registerAddon(new SeparatorSidebarAddon(gameEngine), SidebarPriority.TOP);

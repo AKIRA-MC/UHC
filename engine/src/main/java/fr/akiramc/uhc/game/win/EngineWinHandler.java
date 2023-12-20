@@ -27,7 +27,7 @@ import java.util.stream.Collectors;
 @Getter
 @Setter
 public class EngineWinHandler implements WinHandler {
-    private final SecureRandom RANDOM = new SecureRandom();
+    private final static SecureRandom RANDOM = new SecureRandom();
     private final GameHandler gameHandler;
 
     private boolean won = false;
@@ -38,22 +38,26 @@ public class EngineWinHandler implements WinHandler {
 
     @Override
     public void attemptWin() {
-        if (won) return;
+        if (won)
+            return;
 
         // define all the numbers in the camp
         HashMap<Camp, Integer> camps = new HashMap<>();
         for (UUID uuid : gameHandler.getPlayers()) {
             Player player = Bukkit.getPlayer(uuid);
-            if (player == null) continue;
+            if (player == null)
+                continue;
 
             Role role = GameAPI.getProfileHandler().getProfile(player).getRole();
             if (role != null && GameAPI.getProfileHandler().getProfile(player).getCamp() != null) {
-                camps.put(GameAPI.getProfileHandler().getProfile(player).getCamp(), camps.getOrDefault(GameAPI.getProfileHandler().getProfile(player).getCamp(), 0) + 1);
+                camps.put(GameAPI.getProfileHandler().getProfile(player).getCamp(),
+                        camps.getOrDefault(GameAPI.getProfileHandler().getProfile(player).getCamp(), 0) + 1);
             }
         }
 
         // if there's more than 1 camp, nobody is currently winning
-        if (camps.size() != 1) return;
+        if (camps.size() != 1)
+            return;
 
         Camp winners = null;
         for (Camp camp1 : camps.keySet()) {
@@ -62,9 +66,11 @@ public class EngineWinHandler implements WinHandler {
         }
 
         // if there's no winner, nobody is currently winning
-        if (winners == null) return;
+        if (winners == null)
+            return;
         // if the camp is solo and there's more than 1 player in it, nobody is currently winning
-        if (winners.isSolo() && camps.get(winners) > 1) return;
+        if (winners.isSolo() && camps.get(winners) > 1)
+            return;
 
         // set the won variable to true so that the game won't be able to be won again
         this.setWon(true);
@@ -84,7 +90,8 @@ public class EngineWinHandler implements WinHandler {
             }
 
             String text = campText.get(profile.getCamp());
-            text += "\n" + "  §8» " + profile.getCamp().getDarkColor() + (profile.isAlive() ? "" : "§m") + profile.getName() + "§r §8[§c" + profile.getKills() + "§8] §8: " + profile.getCamp().getColor() + profile.getRole().getName();
+            text += "\n" + "  §8» " + profile.getCamp().getDarkColor() + (profile.isAlive() ? "" : "§m") + profile.getName() +
+                    "§r §8[§c" + profile.getKills() + "§8] §8: " + profile.getCamp().getColor() + profile.getRole().getName();
 
             campText.put(profile.getCamp(), text);
         }

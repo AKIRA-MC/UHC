@@ -11,7 +11,6 @@ import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.UUID;
 
-
 public class TickTask extends BukkitRunnable {
     private final GameHandler gameHandler;
     private int seconds = 0;
@@ -23,7 +22,8 @@ public class TickTask extends BukkitRunnable {
 
     @Override
     public void run() {
-        if (gameHandler.getGameState() != GameState.PLAYING) return;
+        if (gameHandler.getGameState() != GameState.PLAYING)
+            return;
 
         boolean second = ++seconds % 20 == 0;
         GameProfileHandler playerHandler = GameAPI.getProfileHandler();

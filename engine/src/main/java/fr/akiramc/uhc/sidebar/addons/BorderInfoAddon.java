@@ -14,7 +14,6 @@ import java.text.DecimalFormat;
 import java.util.Arrays;
 import java.util.List;
 
-
 public class BorderInfoAddon extends SidebarAddon {
     private static final DecimalFormat BORDER_SIZE_FORMAT = new DecimalFormat("##.#");
 

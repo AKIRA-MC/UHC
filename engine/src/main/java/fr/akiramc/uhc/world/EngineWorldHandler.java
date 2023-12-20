@@ -86,7 +86,8 @@ public class EngineWorldHandler implements WorldHandler {
         GameAPI.getProfileHandler().getProfile(player).clearInventory();
         player.setGameMode(GameMode.SPECTATOR);
 
-        TextComponent teleportBack = new TextComponent(CC.prefix("§fCliquez §aici §fpour retourner au spawn ou utilisez la commande §a/spawn§f."));
+        TextComponent teleportBack = new TextComponent(CC.prefix("§fCliquez §aici §fpour retourner au spawn ou " +
+                "utilisez la commande §a/spawn§f."));
         teleportBack.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/spawn"));
         player.spigot().sendMessage(teleportBack);
     }
@@ -247,8 +248,10 @@ public class EngineWorldHandler implements WorldHandler {
         int x = location.getBlockX();
         int z = location.getBlockZ();
 
-        if (x < 0) x *= -1;
-        if (z < 0) z *= -1;
+        if (x < 0)
+            x *= -1;
+        if (z < 0)
+            z *= -1;
 
         return Math.max(x, z);
     }

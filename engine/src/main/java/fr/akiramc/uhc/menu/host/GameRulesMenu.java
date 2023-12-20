@@ -18,7 +18,6 @@ import fr.akiramc.uhc.menu.host.timer.BorderTimerMenu;
 import fr.akiramc.uhc.menu.host.timer.CycleTimerMenu;
 import fr.akiramc.uhc.menu.host.timer.DeconnexionTimerMenu;
 import fr.akiramc.uhc.menu.host.timer.PvPTimerMenu;
-import fr.akiramc.uhc.world.WorldConfigurationStatus;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;

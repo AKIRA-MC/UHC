@@ -156,7 +156,8 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
                 commandHandler.registerCommands(moduleCommand);
             } catch (NullPointerException e) {
                 e.printStackTrace();
-                this.getLogger().severe("Il semblerait qu'aucun module n'est chargé. Veuillez vérifier que le module se charge après le plugin UHC.");
+                this.getLogger().severe("Il semblerait qu'aucun module n'est chargé. Veuillez vérifier que le module " +
+                        "se charge après le plugin UHC.");
                 this.getServer().shutdown();
             }
         }, 5L);

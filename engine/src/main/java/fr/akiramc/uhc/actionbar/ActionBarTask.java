@@ -87,7 +87,6 @@ public class ActionBarTask extends BukkitRunnable {
         return actionBarValues;
     }
 
-
     public ActionBarValue getActionBarValueFromPower(Power power, Role role) {
         String name = this.getClickTypeFromPower(power, role);
         String value;
@@ -95,7 +94,8 @@ public class ActionBarTask extends BukkitRunnable {
         if (power.hasRestriction(RestrictionType.USES) && power.getUses() >= power.getMaxUses()) {
             value = "§cAucune utilisation";
         } else if (power.hasRestriction(RestrictionType.COOLDOWN) && power.getCooldown().getSeconds() > 0) {
-            String progress = GlobalUtils.getProgressBar(power.getCooldownAmount() - power.getCooldown().getSeconds(), power.getCooldownAmount(), 15, '|', ChatColor.GREEN, ChatColor.GOLD, ChatColor.GRAY);
+            String progress = GlobalUtils.getProgressBar(power.getCooldownAmount() - power.getCooldown().getSeconds(),
+                    power.getCooldownAmount(), 15, '|', ChatColor.GREEN, ChatColor.GOLD, ChatColor.GRAY);
             String timer = TimeUtil.getReallyNiceTime2(power.getCooldown().getSeconds() * 1000L);
             value = "§8[" + progress + "§8] §f" + timer;
         } else {

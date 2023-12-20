@@ -31,7 +31,6 @@ public abstract class CustomTimer {
         }.runTaskTimer(GameAPI.getPlugin(), 0, 20);
     }
 
-
     public abstract void onEnable();
 
     public void onSecond(int timeLeft) {

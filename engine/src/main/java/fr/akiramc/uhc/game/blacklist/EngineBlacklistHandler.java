@@ -1,7 +1,6 @@
 package fr.akiramc.uhc.game.blacklist;
 
 import fr.akiramc.shared.API;
-import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.profile.ProfileHandler;
 import fr.akiramc.shared.server.bukkit.impl.uhc.ClientUHCBlacklist;
 import fr.akiramc.shared.server.bukkit.impl.uhc.UHCBlacklist;
@@ -35,9 +34,9 @@ public class EngineBlacklistHandler implements BlacklistHandler {
             }
 
             this.blacklisted.clear();
-            profile.getBlacklists().getBlacklistedPlayers().forEach(blacklist -> {
-                this.blacklisted.put(blacklist.getUniqueId(), new ClientUHCBlacklist(blacklist.getUniqueId(), blacklist.getReason(), blacklist.getExecutedAt()));
-            });
+            profile.getBlacklists().getBlacklistedPlayers().forEach(blacklist ->
+                    this.blacklisted.put(blacklist.getUniqueId(), new ClientUHCBlacklist(blacklist.getUniqueId(),
+                            blacklist.getReason(), blacklist.getExecutedAt())));
         });
     }
 
@@ -55,6 +54,4 @@ public class EngineBlacklistHandler implements BlacklistHandler {
     public void removeBlacklist(UUID uniqueId) {
         blacklisted.remove(uniqueId);
     }
-
-
 }

@@ -38,7 +38,6 @@ public class EngineModuleHandler implements ModuleHandler {
         }
 
         this.currentModule = module;
-        gameEngine.getGameSidebarHandler().updateTitle();
 
         // update saved configurations
         gameEngine.getSavedConfigurationHandler().loadSavedConfiguration();
@@ -118,8 +117,8 @@ public class EngineModuleHandler implements ModuleHandler {
                     continue;
                 }
 
-                player.spigot().sendMessage(new TextComponent("     §8§l┃ §7"), getPowerHoverComponent(power), new TextComponent(" §8(§e« §fSurvole§8)"));
-
+                player.spigot().sendMessage(new TextComponent("     §8§l┃ §7"),
+                        getPowerHoverComponent(power), new TextComponent(" §8(§e« §fSurvole§8)"));
 
                 if (power.getLinkedPowers().isEmpty()) {
                     continue;
@@ -178,7 +177,8 @@ public class EngineModuleHandler implements ModuleHandler {
         TextComponent textComponent = new TextComponent(title);
 
         String moduleCommandPrefix = currentModule.getCommandPrefix();
-        String type = power instanceof CommandPower commandPower ? "/" + moduleCommandPrefix + " " + commandPower.getArgument() : (power instanceof ItemPower ? "Item" : null);
+        String type = power instanceof CommandPower commandPower ? "/" + moduleCommandPrefix + " " +
+                commandPower.getArgument() : (power instanceof ItemPower ? "Item" : null);
         StringBuilder description = new StringBuilder("§6§l" + name + (type != null ? " §8» §7" + type : "") + "\n \n");
 
         boolean addMargin = false;

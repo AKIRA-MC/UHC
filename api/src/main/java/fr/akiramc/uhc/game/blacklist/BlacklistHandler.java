@@ -1,6 +1,5 @@
 package fr.akiramc.uhc.game.blacklist;
 
-import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.server.bukkit.impl.uhc.UHCBlacklist;
 
 import java.util.Map;

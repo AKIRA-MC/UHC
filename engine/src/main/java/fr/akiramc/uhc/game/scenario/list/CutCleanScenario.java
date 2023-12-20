@@ -47,7 +47,8 @@ public class CutCleanScenario extends Scenario {
     public void onBreakBlock(BlockBreakEvent event) {
         Player player = event.getPlayer();
         Block block = event.getBlock();
-        Location loc = new Location(block.getWorld(), block.getLocation().getBlockX() + 0.5D, block.getLocation().getBlockY() + 0.5D, block.getLocation().getBlockZ() + 0.5D);
+        Location loc = new Location(block.getWorld(), block.getLocation().getBlockX() + 0.5D, block.getLocation().getBlockY() + 0.5D,
+                block.getLocation().getBlockZ() + 0.5D);
 
         if (block.getType() == Material.IRON_ORE) {
             block.setType(Material.AIR);
@@ -87,7 +88,6 @@ public class CutCleanScenario extends Scenario {
             this.drop(player, loc, Material.EMERALD, 3 * 10);
         }
     }
-
 
     @EventHandler
     public void onKill(EntityDeathEvent event) {
@@ -147,7 +147,7 @@ public class CutCleanScenario extends Scenario {
             location.getWorld().dropItemNaturally(location, toAdd);
         }
 
-        experience *= (GameAPI.getGameHandler().getGameConfiguration().getRates().getExperienceRate() / 100F);
+        experience *= (int) (GameAPI.getGameHandler().getGameConfiguration().getRates().getExperienceRate() / 100F);
         if (experience > 0) {
             if (!forceDrop) {
                 player.giveExp(experience);

@@ -69,7 +69,8 @@ public class EngineSavedConfigurationHandler implements SavedConfigurationHandle
         this.savedConfigurations.removeIf(savedConfiguration -> savedConfiguration.getId().equals(configuration.getId()));
         this.savedConfigurations.add((EngineSavedConfiguration) configuration);
 
-        ClientAPI.getInstance().getProtocolHandler().sendPacket(new SavedUpdatePacket(configuration.getId(), (EngineSavedConfiguration) configuration));
+        ClientAPI.getInstance().getProtocolHandler().sendPacket(
+                new SavedUpdatePacket(configuration.getId(), (EngineSavedConfiguration) configuration));
     }
 
     @Override

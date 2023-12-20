@@ -101,7 +101,8 @@ public class WorldManagementMenu extends GlassMenu {
                     "§fPermet de §anettoyer §fle centre du monde en",
                     "§fsupprimant les §erivieres§f et les §elacs§f.",
                     "",
-                    "§6§l» " + (GameAPI.getWorldHandler().getCurrentStatus() == WorldConfigurationStatus.GENERATED ? "§e" : "§c§m") + "Cliquez-ici pour y accéder"
+                    "§6§l» " + (GameAPI.getWorldHandler().getCurrentStatus() == WorldConfigurationStatus.GENERATED ? "§e" : "§c§m") +
+                            "Cliquez-ici pour y accéder"
             ).toItemStack();
         }
 
