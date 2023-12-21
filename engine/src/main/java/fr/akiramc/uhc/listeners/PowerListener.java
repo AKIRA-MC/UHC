@@ -18,6 +18,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.ProjectileHitEvent;
 import org.bukkit.event.entity.ProjectileLaunchEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
@@ -272,7 +273,39 @@ public class PowerListener implements Listener {
                 event.setCancelled(true);
             }
 
-            projectilePlayerHitPower.onHit(shooter, player, projectile);
+            if(!projectilePlayerHitPower.shouldTargetCanBeNull(shooter)){
+                projectilePlayerHitPower.onHit(shooter, player, projectile);
+            }
+        }
+    }
+
+    @EventHandler
+    public void onProjectileHit(ProjectileHitEvent event){
+        Projectile projectile = event.getEntity();
+
+        if (!(projectile.getShooter() instanceof Player shooter)) {
+            return;
+        }
+
+        GameProfile profile = GameAPI.getProfileHandler().getProfile(shooter);
+        Role role = profile.getRole();
+
+        if (role == null)
+            return;
+
+        for (Power power : role.getPowers()) {
+            if (!(power instanceof ProjectilePlayerHitPower projectileHitPower)) {
+                continue;
+            }
+
+            if (!projectile.hasMetadata("power_" + projectileHitPower.getClass().getSimpleName())) {
+                continue;
+            }
+
+            projectile.remove();
+            if(projectileHitPower.shouldTargetCanBeNull(shooter)){
+                projectileHitPower.onHit(shooter, null, projectile);
+            }
         }
     }
 }
