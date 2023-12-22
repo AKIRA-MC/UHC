@@ -228,7 +228,7 @@ public class EngineWorldHandler implements WorldHandler {
         }, 15 * 20L);
     }
 
-    public void setBlockInNativeDataPalette(World world, int x, int y, int z, int blockId, byte data) {
+    public void setBlockInNativeDataPalette(org.bukkit.World world, int x, int y, int z, int blockId, byte data) {
         net.minecraft.server.v1_8_R3.World nmsWorld = ((CraftWorld) world).getHandle();
         net.minecraft.server.v1_8_R3.Chunk nmsChunk = nmsWorld.getChunkAt(x >> 4, z >> 4);
         IBlockData ibd = net.minecraft.server.v1_8_R3.Block.getByCombinedId(blockId + (data << 12));
@@ -240,7 +240,11 @@ public class EngineWorldHandler implements WorldHandler {
         }
 
         cs.setType(x & 15, y & 15, z & 15, ibd);
-        nmsWorld.notify(new BlockPosition(x, y, z));
+        world.getNearbyEntities(new Location(world, x, y, z), 128, 128, 128).forEach(entity -> {
+            if (entity instanceof Player player) {
+                player.sendBlockChange(new Location(world, x, y, z), Material.getMaterial(blockId), data);
+            }
+        });
     }
 
     @Override
