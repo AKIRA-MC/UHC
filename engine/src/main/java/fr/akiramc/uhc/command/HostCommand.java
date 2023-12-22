@@ -332,7 +332,7 @@ public class HostCommand {
         }
     }
 
-    @Command(names = "enchant", description = "Permet d'enchanter un item")
+    @SubCommand(names = "enchant", description = "Permet d'enchanter un item")
     public void enchant(Player sender) {
         UUID playerEditing = gameEngine.getGameHandler().getGameConfiguration().getInventories().getInventoryEditor();
         if (!(playerEditing != null && playerEditing.equals(sender.getUniqueId()))) {

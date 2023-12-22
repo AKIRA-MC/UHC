@@ -28,7 +28,7 @@ public class BlacklistCommand {
 
     @SubCommand(names = "add", description = "Blacklist un joueur")
     public void add(Player sender,
-                    @Param(name = "joueur", shouldTabCompletePlayers = true) String target,
+                    @Param(name = "joueur", completePlayers = true) String target,
                     @Param(name = "raison", wildcard = true) String reason) {
         if (!GameAPI.getProfileHandler().getProfile(sender).isMainHost()) {
             sender.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
