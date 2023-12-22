@@ -268,19 +268,19 @@ public class PowerListener implements Listener {
                 continue;
             }
 
-            projectile.remove();
-            if (projectilePlayerHitPower.shouldCancelInteraction(player)) {
-                event.setCancelled(true);
-            }
+            if (!projectilePlayerHitPower.shouldTargetCanBeNull(shooter)) {
+                projectile.remove();
+                if (projectilePlayerHitPower.shouldCancelInteraction(player)) {
+                    event.setCancelled(true);
+                }
 
-            if(!projectilePlayerHitPower.shouldTargetCanBeNull(shooter)){
                 projectilePlayerHitPower.onHit(shooter, player, projectile);
             }
         }
     }
 
     @EventHandler
-    public void onProjectileHit(ProjectileHitEvent event){
+    public void onProjectileHit(ProjectileHitEvent event) {
         Projectile projectile = event.getEntity();
 
         if (!(projectile.getShooter() instanceof Player shooter)) {
@@ -302,8 +302,7 @@ public class PowerListener implements Listener {
                 continue;
             }
 
-            projectile.remove();
-            if(projectileHitPower.shouldTargetCanBeNull(shooter)){
+            if (projectileHitPower.shouldTargetCanBeNull(shooter)) {
                 projectileHitPower.onHit(shooter, null, projectile);
             }
         }
