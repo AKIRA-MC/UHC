@@ -112,7 +112,7 @@ public class HostCommand {
 
         Bukkit.getPluginManager().callEvent(new GameHostRevivePlayerEvent(target, targetProfile));
         Bukkit.getScheduler().runTaskLater(gameEngine.getPlugin(), () -> {
-            profile.deleteFakeSpectatorProfile(player);
+            targetProfile.deleteFakeSpectatorProfile(target);
             Bukkit.getOnlinePlayers().forEach(player1 -> {
                 if (gameEngine.getProfileHandler().getProfile(player1).isAlive()) {
                     target.showPlayer(player1);

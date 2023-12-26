@@ -31,4 +31,8 @@ public abstract class ClickPlayerPower extends ItemPower {
     public void setTarget(Player target) {
         this.target = target;
     }
+
+    public boolean sendNoTargetMessage() {
+        return true;
+    }
 }

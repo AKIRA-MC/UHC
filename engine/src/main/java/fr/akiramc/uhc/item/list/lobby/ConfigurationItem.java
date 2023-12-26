@@ -1,19 +1,27 @@
 package fr.akiramc.uhc.item.list.lobby;
 
+import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.uhc.item.Item;
+import fr.akiramc.uhc.menu.host.HostConfigurationMenu;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 public class ConfigurationItem extends Item {
     private final ItemStack itemStack = format(Material.REDSTONE_COMPARATOR, "Configuration", ChatColor.LIGHT_PURPLE, true);
 
     public ConfigurationItem() {
-        super(1, true, "h config", false, false);
+        super(1, true, null, false, false);
     }
 
     @Override
     public ItemStack getItemStack() {
         return itemStack;
+    }
+
+    @Override
+    public void clicked(Player player, Player target) {
+        BukkitAPI.getMenuHandler().openMenu(player, new HostConfigurationMenu());
     }
 }

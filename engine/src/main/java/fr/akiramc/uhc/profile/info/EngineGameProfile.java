@@ -316,7 +316,7 @@ public class EngineGameProfile implements GameProfile {
     @Override
     public void removeHealth(float health) {
         Player player = this.getPlayer();
-        if (player == null)
+        if (player == null || player.getHealth() <= 0)
             return;
 
         float absorption = ((CraftPlayer) player).getHandle().getAbsorptionHearts();
@@ -330,11 +330,11 @@ public class EngineGameProfile implements GameProfile {
         }
 
         if (player.getHealth() - health <= 0) {
-            player.setHealth(0.1);
+            player.setHealth(0);
         } else {
             player.setHealth(player.getHealth() - health);
+            player.damage(0.00001);
         }
-        player.damage(0.00001);
     }
 
     @Override
