@@ -356,7 +356,11 @@ public class EngineGameProfile implements GameProfile {
 
     @Override
     public float getAbsorptionHearts() {
-        return ((CraftPlayer) getPlayer()).getHandle().getAbsorptionHearts();
+        Player player = this.getPlayer();
+        if (player == null)
+            return 0;
+
+        return ((CraftPlayer) player).getHandle().getAbsorptionHearts();
     }
 
     @Override

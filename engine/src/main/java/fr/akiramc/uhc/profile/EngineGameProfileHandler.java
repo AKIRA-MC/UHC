@@ -29,7 +29,7 @@ public class EngineGameProfileHandler implements GameProfileHandler {
 
     @Override
     public EngineGameProfile getProfile(Player player) {
-        if (player == null) {
+        if (player == null || player.hasMetadata("npc_hit_cooldown")) {
             return null;
         }
 
