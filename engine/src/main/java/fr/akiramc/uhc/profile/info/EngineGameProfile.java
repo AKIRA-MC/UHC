@@ -47,7 +47,7 @@ public class EngineGameProfile implements GameProfile {
     private final HashMap<EntityDamageEvent.DamageCause, Integer> invulnerability = new HashMap<>();
     private final List<String> killedPlayers = new ArrayList<>();
     private final GameProfileFight fight = new EngineGameProfileFight();
-    private final EntityPlayer fakePlayer;
+    private EntityPlayer fakePlayer;
     private boolean cantHit = false;
     private boolean powerDisabled = false;
     private String name;
@@ -73,9 +73,14 @@ public class EngineGameProfile implements GameProfile {
     private boolean onlyShowAlivePlayersSpectatorMenu = true;
     private Object data;
 
+    public EngineGameProfile(String name, UUID uniqueId) {
+        this.name = name;
+        this.uniqueId = uniqueId;
+        this.fakePlayer = null;
+    }
+
     public EngineGameProfile(Player player) {
-        this.uniqueId = player.getUniqueId();
-        this.name = player.getName();
+        this(player.getName(), player.getUniqueId());
 
         WorldServer worldServer = MinecraftServer.getServer().getWorldServer(0);
         com.mojang.authlib.GameProfile gameProfile = new com.mojang.authlib.GameProfile(UUID.randomUUID(), player.getName());

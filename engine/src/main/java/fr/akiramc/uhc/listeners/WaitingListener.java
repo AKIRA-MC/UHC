@@ -47,6 +47,8 @@ public class WaitingListener implements Listener {
             player.sendMessage(" §8» §fGérer la whitelist : §e/whitelist");
             player.sendMessage(" §8» §fGérer les groupes : §e/group");
             player.sendMessage("§8§m+----------------------------------------+");
+            player.sendMessage("§4⚠ §fLe §eMumble Link§f prend environ §c3 minutes §fà se créer. Il est conseillé de le créer le plus " +
+                    "§atôt§f possible");
 
             ClientAPI.getInstance().getProtocolHandler().sendPacket(new QueueCreatePacket(API.getServerHandler().getServerId(Bukkit.getPort())));
         } else {
