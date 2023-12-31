@@ -9,6 +9,7 @@ import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.group.Group;
 import fr.akiramc.uhc.game.group.GroupHandler;
+import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.util.Random;
 import fr.akiramc.uhc.utils.GlobalUtils;
 import lombok.RequiredArgsConstructor;
@@ -17,6 +18,7 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
+import org.bukkit.event.entity.EntityDamageEvent;
 
 import java.util.Collection;
 import java.util.UUID;
@@ -80,10 +82,15 @@ public class GroupCommand {
 
         Group group = groupHandler.getGroup(target);
 
+        if(group == null){
+            sender.sendMessage(CC.error("Ce joueur n'est pas dans un groupe."));
+            return;
+        }
+
         Collection<UUID> players = group.getPlayers();
         int groupSizeOfPlayers = players.size();
 
-        if (groupSize < groupSizeOfPlayers) {
+        if (groupSize >= groupSizeOfPlayers) {
             sender.sendMessage(CC.error("Il semblerait que vous ne pouvez pas disperser ce group."));
             return;
         }
@@ -136,5 +143,6 @@ public class GroupCommand {
 
         Location randomLocation = new Location(uhcWorld, randX, y, randZ);
         player.teleport(randomLocation);
+        GameAPI.getProfileHandler().getProfile(player).addDamageInvulnerability(EntityDamageEvent.DamageCause.FALL, 5);
     }
 }

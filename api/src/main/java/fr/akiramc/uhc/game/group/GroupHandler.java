@@ -74,4 +74,6 @@ public interface GroupHandler {
 
     Group getGroup(UUID uniqueId);
 
+    void alertSpectators();
+
 }

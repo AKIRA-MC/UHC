@@ -54,9 +54,9 @@ public class HostCommand {
             return;
         }
 
-        Bukkit.getOnlinePlayers().forEach(target -> target.kickPlayer("§cArrêt du serveur..."));
+       Bukkit.getOnlinePlayers().forEach(target -> target.kickPlayer("§cArrêt du serveur..."));
 
-        StopCommand.sendDiscordMessage();
+        API.getExecutorService().execute(StopCommand::uploadLogs);
 
         ServerHandler serverHandler = API.getServerHandler();
         serverHandler.setStopped(true);

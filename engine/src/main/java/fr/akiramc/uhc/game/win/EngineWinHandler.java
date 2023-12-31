@@ -1,7 +1,10 @@
 package fr.akiramc.uhc.game.win;
 
+import fr.akiramc.bukkit.command.impl.StopCommand;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
+import fr.akiramc.shared.API;
+import fr.akiramc.shared.server.ServerHandler;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.module.camp.Camp;
@@ -119,6 +122,22 @@ public class EngineWinHandler implements WinHandler {
         }
 
         GameAPI.getModuleHandler().getCurrentModule().onEnd(System.currentTimeMillis() - gameHandler.getStartTime());
+
+        /**
+         * TODO: supprimer le code quand le système de fin de partie sera terminé
+         */
+
+        Bukkit.broadcastMessage(CC.prefix("Votre partie est §aterminée§f, votre serveur se fermera dans §a10 secondes§f."));
+
+        API.getExecutorService().execute(StopCommand::uploadLogs);
+
+        Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> {
+            Bukkit.getOnlinePlayers().forEach(target -> target.kickPlayer("§cArrêt du serveur..."));
+            ServerHandler serverHandler = API.getServerHandler();
+            serverHandler.setStopped(true);
+            serverHandler.removeServer(Bukkit.getPort());
+            Bukkit.shutdown();
+        }, 20 * 10);
     }
 
     @Override
