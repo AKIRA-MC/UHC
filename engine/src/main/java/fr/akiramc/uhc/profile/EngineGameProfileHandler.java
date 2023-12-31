@@ -16,6 +16,8 @@ import java.util.UUID;
 public class EngineGameProfileHandler implements GameProfileHandler {
     private final GameEngine gameEngine;
 
+    private final EngineGameProfile defaultNPCProfile = new EngineGameProfile("NPC", UUID.randomUUID());
+
     private final Map<UUID, EngineGameProfile> profiles = new HashMap<>();
 
     public EngineGameProfileHandler(GameEngine gameEngine) {
@@ -30,7 +32,7 @@ public class EngineGameProfileHandler implements GameProfileHandler {
     @Override
     public EngineGameProfile getProfile(Player player) {
         if (player == null || player.hasMetadata("npc_hit_cooldown")) {
-            return null;
+            return this.defaultNPCProfile;
         }
 
         if (!profiles.containsKey(player.getUniqueId())) {

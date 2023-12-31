@@ -367,7 +367,12 @@ public abstract class Role implements Listener {
      * @return true si le joueur possède ce rôle
      */
     protected boolean hasRole(Player player) {
-        return hasRole(GameAPI.getProfileHandler().getProfile(player));
+        GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+        if (profile == null) {
+            return false;
+        }
+
+        return hasRole(profile);
     }
 
     /**
@@ -377,7 +382,7 @@ public abstract class Role implements Listener {
      * @return true si le joueur possède ce rôle
      */
     protected boolean hasRole(GameProfile gameProfile) {
-        if (gameProfile.getRole() == null || !gameProfile.isAlive()) {
+        if (gameProfile == null || gameProfile.getRole() == null || !gameProfile.isAlive()) {
             return false;
         }
 
