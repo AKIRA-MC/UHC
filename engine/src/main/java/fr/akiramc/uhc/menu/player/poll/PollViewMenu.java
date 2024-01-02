@@ -93,7 +93,7 @@ public class PollViewMenu extends SmallPaginatedMenu {
 
             lore.add(" ");
             lore.add("§8┃ §7Informations :");
-            lore.add(" §8» §7Autheur : §e" + GameAPI.getProfileHandler().getProfile(poll.getAuthor()).getName());
+            lore.add(" §8» §7Auteur : §e" + GameAPI.getProfileHandler().getProfile(poll.getAuthor()).getName());
             lore.add(" §8» §7Date : §a" + TimeUtil.formatDate(poll.getCreatedAt()));
             lore.add(" §8» §7Durée : §b" + TimeUtil.niceTime(poll.getTimeStamp()));
             lore.add(" §8» §7Status : " + (poll.isActive() ? "§a§l✔" : "§c§l✗"));
@@ -140,7 +140,7 @@ public class PollViewMenu extends SmallPaginatedMenu {
 
             lore.add(" ");
             lore.add("§8┃ §7Informations :");
-            lore.add(" §8» §7Autheur : §e" + GameAPI.getProfileHandler().getProfile(poll.getAuthor()).getName());
+            lore.add(" §8» §7Auteur : §e" + GameAPI.getProfileHandler().getProfile(poll.getAuthor()).getName());
             lore.add(" §8» §7Date : §a" + TimeUtil.formatDate(poll.getCreatedAt()));
             lore.add(" §8» §7Durée : §b" + TimeUtil.niceTime(poll.getBaseTime()));
             lore.add(" §8» §7Status : " + (poll.isActive() ? "§a§l✔" : "§c§l✗"));
