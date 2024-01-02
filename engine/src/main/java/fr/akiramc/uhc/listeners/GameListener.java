@@ -642,6 +642,10 @@ public class GameListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onPlayerDamage(EntityDamageByEntityEvent event) {
+        if (event.isCancelled()) {
+            return;
+        }
+
         if (event.getEntity() instanceof Player && event.getDamager() instanceof Player) {
             Bukkit.getPluginManager().callEvent(new PlayerDamageByPlayerEvent(event, (Player) event.getEntity(), (Player) event.getDamager()));
         }
