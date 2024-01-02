@@ -8,6 +8,7 @@ import fr.akiramc.uhc.log.LogHandler;
 import fr.akiramc.uhc.module.ModuleHandler;
 import fr.akiramc.uhc.nametag.EffectNameTagHandler;
 import fr.akiramc.uhc.npc.AttackNPCHandler;
+import fr.akiramc.uhc.poll.PollHandler;
 import fr.akiramc.uhc.profile.GameProfileHandler;
 import fr.akiramc.uhc.saves.SavedConfigurationHandler;
 import fr.akiramc.uhc.world.WorldHandler;
@@ -119,6 +120,10 @@ public class GameAPI {
         return implementation.getLogHandler();
     }
 
+    public static PollHandler getPollHandler() {
+        return implementation.getPollHandler();
+    }
+
     public interface Implementation {
         JavaPlugin getPlugin();
 
@@ -143,5 +148,7 @@ public class GameAPI {
         EffectNameTagHandler getEffectNameTagHandler();
 
         LogHandler getLogHandler();
+
+        PollHandler getPollHandler();
     }
 }

@@ -26,6 +26,7 @@ import fr.akiramc.uhc.nametag.BundledWaitingAdapter;
 import fr.akiramc.uhc.nametag.EngineEffectNameTagHandler;
 import fr.akiramc.uhc.npc.EngineAttackNPCHandler;
 import fr.akiramc.uhc.overrider.GameSubCommandOverrider;
+import fr.akiramc.uhc.poll.EnginePollHandler;
 import fr.akiramc.uhc.profile.EngineGameProfileHandler;
 import fr.akiramc.uhc.saves.EngineSavedConfigurationHandler;
 import fr.akiramc.uhc.saves.mongo.adapters.RoleTypeAdapter;
@@ -61,6 +62,7 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
     private EngineAttackNPCHandler attackNPCHandler;
     private EngineEffectNameTagHandler effectNameTagHandler;
     private EngineLogHandler logHandler;
+    private EnginePollHandler pollHandler;
 
     private GameSidebarHandler gameSidebarHandler;
 
@@ -117,6 +119,7 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
         this.attackNPCHandler = new EngineAttackNPCHandler(this);
         this.effectNameTagHandler = new EngineEffectNameTagHandler(this);
         this.logHandler = new EngineLogHandler(this);
+        this.pollHandler = new EnginePollHandler(this);
 
         this.gameSidebarHandler = new GameSidebarHandler(this);
     }
@@ -130,6 +133,7 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
         commandHandler.registerCommandWithSubCommands(new SpectatorCommand(this));
         commandHandler.registerCommandWithSubCommands(new GroupCommand(this));
         commandHandler.registerCommandWithSubCommands(new BlacklistCommand(this));
+        commandHandler.registerCommandWithSubCommands(new PollCommand(this));
 
         commandHandler.registerCommands(new PlayerCommand(this));
         commandHandler.registerCommands(new HostCommand(this));
