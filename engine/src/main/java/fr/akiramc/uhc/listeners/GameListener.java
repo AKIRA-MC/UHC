@@ -204,6 +204,7 @@ public class GameListener implements Listener {
 
         Player player = event.getPlayer();
         GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(player);
+        gameProfile.setName(player.getName());
 
         for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
             if (!gameHandler.getPlayers().contains(onlinePlayer.getUniqueId())) {
