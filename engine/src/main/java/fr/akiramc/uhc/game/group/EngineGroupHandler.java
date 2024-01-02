@@ -52,7 +52,7 @@ public class EngineGroupHandler implements GroupHandler {
 
                     for (UUID uuid2 : players) {
 
-                        if (getGroup(uuid2) != null)
+                        if (group.getPlayersList().contains(uuid2))
                             continue;
 
                         Player player2 = Bukkit.getPlayer(uuid2);

@@ -127,7 +127,7 @@ public class EngineWinHandler implements WinHandler {
          * TODO: supprimer le code quand le système de fin de partie sera terminé
          */
 
-        Bukkit.broadcastMessage(CC.prefix("Votre partie est §aterminée§f, votre serveur se fermera dans §a10 secondes§f."));
+        Bukkit.broadcastMessage(CC.prefix("Votre partie est §aterminée§f, votre serveur se fermera dans §a3 minutes§f."));
 
         API.getExecutorService().execute(StopCommand::uploadLogs);
 
@@ -137,7 +137,7 @@ public class EngineWinHandler implements WinHandler {
             serverHandler.setStopped(true);
             serverHandler.removeServer(Bukkit.getPort());
             Bukkit.shutdown();
-        }, 20 * 10);
+        }, 20 * 60 * 3);
     }
 
     @Override
