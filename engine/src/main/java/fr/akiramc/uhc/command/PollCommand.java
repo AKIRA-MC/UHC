@@ -78,7 +78,7 @@ public class PollCommand {
         Map<UUID, Boolean> voters = poll.getVoters();
 
         if(voters.containsKey(player.getUniqueId())){
-            player.sendMessage(CC.error("Il semblerait que vous ayez déjà voter pour ce sondage."));
+            player.sendMessage(CC.error("Il semblerait que vous ayez déjà voté pour ce sondage."));
             return;
         }
 

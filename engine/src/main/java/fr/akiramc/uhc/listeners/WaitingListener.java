@@ -68,6 +68,7 @@ public class WaitingListener implements Listener {
         }
 
         GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(player);
+        gameProfile.setName(player.getName());
 
         Profile profile = API.getProfileHandler().getProfile(player.getUniqueId());
 

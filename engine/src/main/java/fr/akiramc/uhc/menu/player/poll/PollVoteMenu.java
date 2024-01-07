@@ -98,7 +98,7 @@ public class PollVoteMenu extends Menu {
 
             lore.add(" ");
             lore.add("§8┃ §7Informations :");
-            lore.add(" §8» §7Autheur : §e" + GameAPI.getProfileHandler().getProfile(poll.getAuthor()).getName());
+            lore.add(" §8» §7Auteur : §e" + GameAPI.getProfileHandler().getProfile(poll.getAuthor()).getName());
             lore.add(" §8» §7Date : §a" + TimeUtil.formatDate(poll.getCreatedAt()));
             lore.add(" §8» §7Status : " + (poll.isActive() ? "§a§l✔" : "§c§l✗"));
             lore.add(" ");
