@@ -9,9 +9,12 @@ import org.bukkit.entity.Player;
 
 public class HologramUtils {
     public static EntityArmorStand sendHologram(Player player, Location location, String text) {
+        NBTTagCompound nbtTag = new NBTTagCompound();
         CraftWorld craftWorld = (CraftWorld) location.getWorld();
         EntityArmorStand entityArmorStand = new EntityArmorStand(craftWorld.getHandle(), location.getX(), location.getY(), location.getZ());
+        entityArmorStand.c(nbtTag);
 
+        nbtTag.setBoolean("Marker", true);
         entityArmorStand.setInvisible(true);
         if (text == null) {
             entityArmorStand.setCustomNameVisible(false);

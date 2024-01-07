@@ -8,10 +8,9 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 public class EngineConfigurationRules implements ConfigurationRules, Cloneable {
-    private boolean diamondHelmet = true, diamondChestplate = true, diamondLeggings = true, diamondBoots = true;
-    private boolean knockback = true, punch = false, fishingRod = false, lavaBucket = true;
-    private boolean digDown = true, towers = true, potions = false, enderPearl = true;
-    private boolean horses = false, flintAndSteel = true, flame = false;
+    private boolean diamondHelmet = true, diamondChestplate = true, diamondLeggings = true, diamondBoots = true,
+            knockback = false, punch = false, fishingRod = false, lavaBucket = true, digDown = false, towers = false,
+            potions = false, enderPearl = false, horses = false, flintAndSteel = true, flame = false;
 
     // Méthode pour cloner l'objet
     @Override

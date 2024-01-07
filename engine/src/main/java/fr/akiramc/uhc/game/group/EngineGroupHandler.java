@@ -21,8 +21,7 @@ import java.util.function.Predicate;
 @Setter
 @RequiredArgsConstructor
 public class EngineGroupHandler implements GroupHandler {
-
-    private final EngineGameHandler engineGameHandler;
+    private final EngineGameHandler gameHandler;
     private final List<EngineGroup> groupsList = new ArrayList<>();
     private final List<EngineGroupParameter> parameters = new ArrayList<>();
     private int groupSize = 5;
@@ -36,34 +35,26 @@ public class EngineGroupHandler implements GroupHandler {
             @Override
             public void run() {
                 groupsList.clear();
-                List<UUID> players = new ArrayList<>(engineGameHandler.getPlayers());
+                List<UUID> players = new ArrayList<>(gameHandler.getPlayers());
 
                 for (UUID uuid : players) {
                     Player player = Bukkit.getPlayer(uuid);
 
-                    if (player == null)
-                        continue;
-
-                    if (getGroup(uuid) != null)
+                    if (player == null || getGroup(uuid) != null)
                         continue;
 
                     EngineGroup group = new EngineGroup();
                     group.getPlayersList().add(uuid);
 
                     for (UUID uuid2 : players) {
-
                         if (group.getPlayersList().contains(uuid2))
                             continue;
 
                         Player player2 = Bukkit.getPlayer(uuid2);
-
                         if (player2 == null)
                             continue;
 
-                        if (player.getUniqueId().equals(player2.getUniqueId()))
-                            continue;
-
-                        if (!player.getWorld().getName().equals(player2.getWorld().getName()))
+                        if (player.getUniqueId().equals(player2.getUniqueId()) || !player.getWorld().getName().equals(player2.getWorld().getName()))
                             continue;
 
                         if (player.getLocation().distance(player2.getLocation()) <= groupDistance) {
@@ -73,8 +64,7 @@ public class EngineGroupHandler implements GroupHandler {
                     groupsList.add(group);
                 }
 
-                i++;
-                if (i % 1200 == 0) {
+                if (++i % 1200 == 0) {
                     alertSpectators();
                 }
             }
@@ -91,12 +81,12 @@ public class EngineGroupHandler implements GroupHandler {
 
     @Override
     public boolean isAutomaticGroup() {
-        return engineGameHandler.getGameConfiguration().isAutomaticGroup();
+        return gameHandler.getGameConfiguration().isAutomaticGroup();
     }
 
     @Override
     public void setAutomaticGroup(boolean automaticGroup) {
-        engineGameHandler.getGameConfiguration().setAutomaticGroup(automaticGroup);
+        gameHandler.getGameConfiguration().setAutomaticGroup(automaticGroup);
     }
 
     @Override
@@ -142,7 +132,6 @@ public class EngineGroupHandler implements GroupHandler {
             }
 
             for (Group group : groupsList) {
-
                 if (groupSize >= group.getPlayers().size()) {
                     continue;
                 }
@@ -153,7 +142,7 @@ public class EngineGroupHandler implements GroupHandler {
                     players.add(gameProfile.getName());
                 }
 
-                player.sendMessage(CC.prefix("§6" + group.getPlayers().size() + " joueurs dans le groupe §8(§a" + String.join(", ", players) + "§8)"));
+                player.sendMessage(CC.prefix("§6" + group.getPlayers().size() + "§f joueurs dans le groupe §8(§a" + String.join("§7,§a ", players) + "§8)"));
             }
         }
     }

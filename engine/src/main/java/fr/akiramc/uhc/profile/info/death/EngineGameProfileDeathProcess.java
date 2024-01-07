@@ -35,7 +35,7 @@ public class EngineGameProfileDeathProcess implements GameProfileDeathProcess {
 
     private final GameProfile profile;
     private final Player killer;
-    private final Location deathLocation;
+    private Location deathLocation;
     private ItemStack[] inventory;
     private ItemStack[] armor;
 
@@ -114,12 +114,13 @@ public class EngineGameProfileDeathProcess implements GameProfileDeathProcess {
 
     public void respawn(@Nullable Location toRespawn) {
         if (toRespawn == null) {
-            int x = (int) (RANDOM.nextDouble() * (GameAPI.getWorldHandler().getGameWorld().getWorldBorder().getSize() / 2));
-            int z = (int) (RANDOM.nextDouble() * (GameAPI.getWorldHandler().getGameWorld().getWorldBorder().getSize() / 2));
+            int size = (int) GameAPI.getWorldHandler().getGameWorld().getWorldBorder().getSize();
+            int x = (int) (RANDOM.nextDouble() * (size / 3));
+            int z = (int) (RANDOM.nextDouble() * (size / 3));
 
             Block block = GameAPI.getWorldHandler().getGameWorld().getBlockAt(x, 50, z);
             int y = GlobalUtils.getHighestBlockYAt(block);
-            toRespawn = new Location(GameAPI.getWorldHandler().getGameWorld(), x, y, z);
+            toRespawn = new Location(GameAPI.getWorldHandler().getGameWorld(), x, y + 1, z);
         }
 
         Player player = getProfile().getPlayer();
@@ -131,8 +132,8 @@ public class EngineGameProfileDeathProcess implements GameProfileDeathProcess {
         Location finalToRespawn = toRespawn;
         Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> {
             this.respawned = true;
-            player.teleport(finalToRespawn);
             player.setHealth(player.getMaxHealth());
+            player.teleport(finalToRespawn);
             profile.setDeathProcess(null);
 
             Bukkit.getPluginManager().callEvent(new GameRespawnPlayerEvent(this.profile.getPlayer(), this.profile, finalToRespawn));

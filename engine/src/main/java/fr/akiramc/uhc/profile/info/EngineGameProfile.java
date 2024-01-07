@@ -439,6 +439,7 @@ public class EngineGameProfile implements GameProfile {
             public void run() {
                 if (timer == 0) {
                     SitUtil.sit(player, false);
+                    player.teleport(player.getLocation().clone().add(0, 0.5, 0));
 
                     stunTask = -1;
                     cancel();
@@ -458,6 +459,7 @@ public class EngineGameProfile implements GameProfile {
             return;
 
         SitUtil.sit(player, false);
+        player.teleport(player.getLocation().clone().add(0, 0.5, 0));
 
         if (stunTask != -1) {
             Bukkit.getScheduler().cancelTask(stunTask);

@@ -161,7 +161,7 @@ public class GameListener implements Listener {
             }
         }
 
-        if (!gameHandler.getPlayers().contains(player.getUniqueId())) {
+        if (!gameHandler.getPlayers().contains(player.getUniqueId()) || profile.getDeathProcess() != null) {
             return;
         }
 
@@ -177,6 +177,7 @@ public class GameListener implements Listener {
             Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> {
                 player.spigot().respawn();
                 deathProcess.start();
+                deathProcess.setDeathLocation(player.getLocation());
             }, 15);
         } else {
             Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> {
