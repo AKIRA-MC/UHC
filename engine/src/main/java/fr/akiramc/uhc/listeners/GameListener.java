@@ -192,7 +192,7 @@ public class GameListener implements Listener {
 
     @EventHandler
     public void onPreLogin(AsyncPlayerPreLoginEvent event) {
-        if (GameAPI.getGameHandler().getStartHandler().isStarting()) {
+        if (gameHandler.getStartHandler().isStarting()) {
             event.disallow(AsyncPlayerPreLoginEvent.Result.KICK_OTHER, "Le jeu est en train de démarrer.");
         }
     }
