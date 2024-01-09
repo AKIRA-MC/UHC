@@ -175,9 +175,13 @@ public class GameListener implements Listener {
             profile.setDeathProcess(deathProcess);
 
             Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> {
+                deathProcess.setDeathLocation(player.getLocation());
+            }, 10);
+
+            Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> {
+                deathProcess.setDeathLocation(player.getLocation());
                 player.spigot().respawn();
                 deathProcess.start();
-                deathProcess.setDeathLocation(player.getLocation());
             }, 15);
         } else {
             Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> {
