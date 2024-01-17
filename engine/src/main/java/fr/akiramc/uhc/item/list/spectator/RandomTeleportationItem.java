@@ -34,7 +34,11 @@ public class RandomTeleportationItem extends Item {
         }
 
         Collections.shuffle(validPlayers);
-        player.teleport(validPlayers.get(0));
+
+        Player targetPlayer = validPlayers.get(0);
+
+        player.teleport(targetPlayer);
+        player.sendMessage(CC.prefix("Vous avez été téléporté à §e" + targetPlayer.getName() + "§7."));
     }
 
     @Override
