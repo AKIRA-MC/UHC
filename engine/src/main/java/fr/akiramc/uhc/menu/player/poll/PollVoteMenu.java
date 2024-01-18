@@ -1,6 +1,5 @@
 package fr.akiramc.uhc.menu.player.poll;
 
-import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.menu.button.GlassButton;
@@ -10,7 +9,6 @@ import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.poll.Poll;
-import fr.akiramc.uhc.poll.PollHandler;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -22,7 +20,6 @@ import java.util.*;
 
 @RequiredArgsConstructor
 public class PollVoteMenu extends Menu {
-
     private final Poll poll;
 
     @Override
@@ -107,7 +104,7 @@ public class PollVoteMenu extends Menu {
             lore.add(" §8» §7Vote : §b" + (!hasVoted ? "§6§l?" : (voters.get(player.getUniqueId()) ? "§a§l✔" : "§c§l✗")));
             lore.add(" ");
 
-            if(!hasVoted){
+            if (!hasVoted) {
                 lore.add(CC.CLICK_ME);
             } else {
                 lore.add("§4§l» §cCliquez-ici pour y accéder");

@@ -4,6 +4,8 @@ import fr.akiramc.bukkit.scheduler.Scheduler;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameEngine;
 import lombok.RequiredArgsConstructor;
+import net.md_5.bungee.api.chat.ClickEvent;
+import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
 
 import java.util.*;
@@ -29,8 +31,16 @@ public class EnginePollHandler implements PollHandler {
                 .asTask(() -> poll.setTimeStamp(poll.getTimeStamp() - 1))
                 .run();
 
-        Bukkit.broadcastMessage(CC.prefix("Le sondage §a" + id + " §fvient actuellement d'être §elancé§f."));
-        Bukkit.broadcastMessage(CC.prefix("Pour plus §ad'informations§f faites la commande §6/§epoll list"));
+        Bukkit.broadcastMessage("§8§m+---------------------------+");
+        Bukkit.broadcastMessage(CC.prefix("§6§lNOUVEAU SONDAGE"));
+        Bukkit.broadcastMessage(" ");
+        Bukkit.broadcastMessage(" §8» §e" + question);
+        TextComponent voteComponent = new TextComponent(" §8» §a[§2✔ §aVoter§a]");
+        TextComponent pollsComponent = new TextComponent(" §e[§6§l✦ §eSondages]");
+        voteComponent.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/poll open " + id));
+        pollsComponent.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/poll list"));
+        Bukkit.spigot().broadcast(voteComponent, pollsComponent);
+        Bukkit.broadcastMessage("§8§m+---------------------------+");
     }
 
     @Override

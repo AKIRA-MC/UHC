@@ -11,6 +11,7 @@ import fr.akiramc.uhc.npc.AttackNPCHandler;
 import fr.akiramc.uhc.poll.PollHandler;
 import fr.akiramc.uhc.profile.GameProfileHandler;
 import fr.akiramc.uhc.saves.SavedConfigurationHandler;
+import fr.akiramc.uhc.team.TeamHandler;
 import fr.akiramc.uhc.world.WorldHandler;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -124,6 +125,10 @@ public class GameAPI {
         return implementation.getPollHandler();
     }
 
+    public static TeamHandler getTeamHandler() {
+        return implementation.getTeamHandler();
+    }
+
     public interface Implementation {
         JavaPlugin getPlugin();
 
@@ -150,5 +155,7 @@ public class GameAPI {
         LogHandler getLogHandler();
 
         PollHandler getPollHandler();
+
+        TeamHandler getTeamHandler();
     }
 }

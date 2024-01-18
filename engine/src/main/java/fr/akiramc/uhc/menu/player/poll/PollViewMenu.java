@@ -2,7 +2,6 @@ package fr.akiramc.uhc.menu.player.poll;
 
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.menu.Button;
-import fr.akiramc.bukkit.menu.defaults.ConfirmationMenu;
 import fr.akiramc.bukkit.menu.pagination.small.SmallPaginatedMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.Heads;
@@ -11,7 +10,6 @@ import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.poll.Poll;
 import fr.akiramc.uhc.poll.PollHandler;
-import fr.akiramc.uhc.utils.GlobalUtils;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -103,7 +101,7 @@ public class PollViewMenu extends SmallPaginatedMenu {
             lore.add(" §8» §7Vote : §b" + (!hasVoted ? "§6§l?" : (voters.get(player.getUniqueId()) ? "§a§l✔" : "§c§l✗")));
             lore.add(" ");
 
-            if(!hasVoted){
+            if (!hasVoted) {
                 lore.add(CC.CLICK_ME);
             } else {
                 lore.add("§4§l» §c§mCliquez-ici pour y accéder");
@@ -119,7 +117,7 @@ public class PollViewMenu extends SmallPaginatedMenu {
         @Override
         public void clicked(Player player, ClickType clickType) {
             Map<UUID, Boolean> voters = poll.getVoters();
-            if(voters.containsKey(player.getUniqueId())){
+            if (voters.containsKey(player.getUniqueId())) {
                 Button.playFail(player);
                 return;
             }
