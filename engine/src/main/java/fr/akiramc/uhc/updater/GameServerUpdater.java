@@ -40,6 +40,7 @@ public class GameServerUpdater implements ServerUpdater {
         return API.getServerHandler().createUHCServerData(
                 getServerId(Bukkit.getPort()),
                 module == null ? "..." : module.getDisplayName(),
+                SERVER_ID,
                 ServerType.BUKKIT,
                 Bukkit.getPort(),
                 gameHandler.getPlayers().size(),
