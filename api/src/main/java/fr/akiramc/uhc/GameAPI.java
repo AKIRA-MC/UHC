@@ -125,9 +125,9 @@ public class GameAPI {
         return implementation.getPollHandler();
     }
 
-    public static TeamHandler getTeamHandler() {
-        return implementation.getTeamHandler();
-    }
+//    public static TeamHandler getTeamHandler() {
+//        return implementation.getTeamHandler();
+//    }
 
     public interface Implementation {
         JavaPlugin getPlugin();
@@ -156,6 +156,6 @@ public class GameAPI {
 
         PollHandler getPollHandler();
 
-        TeamHandler getTeamHandler();
+//        TeamHandler getTeamHandler();
     }
 }
