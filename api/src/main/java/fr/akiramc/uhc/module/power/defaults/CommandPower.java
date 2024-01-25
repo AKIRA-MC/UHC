@@ -1,10 +1,8 @@
 package fr.akiramc.uhc.module.power.defaults;
 
 import fr.akiramc.uhc.module.power.Power;
+import org.bukkit.entity.Player;
 
-/**
- * Ce pouvoir s'active lorsque le joueur execute la commande /module argument
- */
 public abstract class CommandPower extends Power {
     private String[] args;
 
@@ -12,27 +10,15 @@ public abstract class CommandPower extends Power {
         super(cooldown, maxUses, metadata);
     }
 
-    /**
-     * Permet de récupérer l'argument de la commande.
-     *
-     * @return l'argument de la commande
-     */
-    public abstract String getArgument();
-
-    /**
-     * Permet de récupérer les arguments de la commande.
-     *
-     * @return les arguments de la commande
-     */
-    public String[] getArgs() {
-        return args;
+    @Override
+    public boolean onEnable(Player player) {
+        return this.onEnable(player, args);
     }
 
-    /**
-     * Permet de définir les arguments de la commande.
-     *
-     * @param args les arguments de la commande
-     */
+    public abstract boolean onEnable(Player player, String[] args);
+
+    public abstract String getArgument();
+
     public void setArgs(String[] args) {
         this.args = args;
     }

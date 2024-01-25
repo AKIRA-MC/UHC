@@ -6,7 +6,6 @@ import org.bukkit.Material;
 import java.util.UUID;
 
 public interface SavedConfiguration {
-
     String getId();
 
     UUID getAuthorId();
@@ -34,5 +33,4 @@ public interface SavedConfiguration {
     GameConfiguration getGameConfiguration();
 
     void setGameConfiguration(GameConfiguration gameConfiguration);
-
 }

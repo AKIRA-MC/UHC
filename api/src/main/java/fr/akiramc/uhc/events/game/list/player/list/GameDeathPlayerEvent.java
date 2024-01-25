@@ -15,16 +15,6 @@ public class GameDeathPlayerEvent extends GamePlayerEvent {
     private final Player killer;
     private final boolean disconnect;
 
-    /**
-     * Cet event est appelée quand un joueur meurt.
-     *
-     * @param player        Le joueur qui meurt
-     * @param gameProfile   Le profile du joueur
-     * @param deathLocation L'emplacement de la mort
-     * @param process       Le processus de mort
-     * @param killer        Le joueur qui a tué le joueur
-     * @param disconnect    Si le joueur est mort de déconnexion
-     */
     public GameDeathPlayerEvent(ProfileDeath process, Location deathLocation, Player player,
                                 GameProfile gameProfile, Player killer, boolean disconnect) {
         super(player, gameProfile);
@@ -42,20 +32,10 @@ public class GameDeathPlayerEvent extends GamePlayerEvent {
         return process;
     }
 
-    /**
-     * Permet de récupérer le joueur qui a tué le joueur.
-     *
-     * @return Le joueur qui a tué le joueur
-     */
     public Player getKiller() {
         return killer;
     }
 
-    /**
-     * Permet de savoir si le joueur est mort de déconnexion.
-     *
-     * @return Si le joueur est mort de déconnexion
-     */
     public boolean isDisconnect() {
         return disconnect;
     }

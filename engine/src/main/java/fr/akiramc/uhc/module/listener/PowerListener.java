@@ -51,7 +51,7 @@ public class PowerListener implements Listener {
                 }
 
                 if (rightClickPower.isSimilar(itemStack)) {
-                    if (rightClickPower.shouldCancelInteraction(player)) {
+                    if (rightClickPower.isCancelInteraction(player)) {
                         event.setCancelled(true);
                     }
 
@@ -67,7 +67,7 @@ public class PowerListener implements Listener {
                 }
 
                 if (leftClickPower.isSimilar(itemStack)) {
-                    if (leftClickPower.shouldCancelInteraction(player)) {
+                    if (leftClickPower.isCancelInteraction(player)) {
                         event.setCancelled(true);
                     }
 
@@ -93,7 +93,7 @@ public class PowerListener implements Listener {
             if (blockPlacePower.isSimilar(player.getItemInHand())) {
                 blockPlacePower.setBlock(event.getBlock());
 
-                if (!blockPlacePower.usePower(event.getPlayer()) || blockPlacePower.shouldCancelInteraction(player)) {
+                if (!blockPlacePower.usePower(event.getPlayer()) || blockPlacePower.isCancelInteraction(player)) {
                     event.setCancelled(true);
                 }
             }
@@ -118,7 +118,7 @@ public class PowerListener implements Listener {
             }
 
             if (playerDamagePower.isSimilar(player.getItemInHand())) {
-                if (playerDamagePower.shouldCancelInteraction(player)) {
+                if (playerDamagePower.isCancelInteraction(player)) {
                     event.setCancelled(true);
                 }
 
@@ -161,7 +161,7 @@ public class PowerListener implements Listener {
 
                     foundTarget = true;
 
-                    if (rightClickPlayerPower.shouldCancelInteraction(player)) {
+                    if (rightClickPlayerPower.isCancelInteraction(player)) {
                         event.setCancelled(true);
                     }
 
@@ -170,7 +170,7 @@ public class PowerListener implements Listener {
                     break;
                 }
 
-                if (!foundTarget && rightClickPlayerPower.sendNoTargetMessage()) {
+                if (!foundTarget && rightClickPlayerPower.isSendMissMessage()) {
                     player.sendMessage(CC.error("Vous devez viser un joueur pour utiliser ce pouvoir"));
                 }
             }
@@ -199,7 +199,7 @@ public class PowerListener implements Listener {
 
                     foundTarget = true;
 
-                    if (leftClickPlayerPower.shouldCancelInteraction(player)) {
+                    if (leftClickPlayerPower.isCancelInteraction(player)) {
                         event.setCancelled(true);
                     }
 
@@ -208,7 +208,7 @@ public class PowerListener implements Listener {
                     break;
                 }
 
-                if (!foundTarget && leftClickPlayerPower.sendNoTargetMessage()) {
+                if (!foundTarget && leftClickPlayerPower.isSendMissMessage()) {
                     player.sendMessage(CC.error("Vous devez viser un joueur pour utiliser ce pouvoir"));
                 }
             }
@@ -271,9 +271,9 @@ public class PowerListener implements Listener {
                 continue;
             }
 
-            if (!projectilePlayerHitPower.shouldTargetCanBeNull(shooter)) {
+            if (!projectilePlayerHitPower.isTargetCanBeNull(shooter)) {
                 projectile.remove();
-                if (projectilePlayerHitPower.shouldCancelInteraction(player)) {
+                if (projectilePlayerHitPower.isCancelInteraction(player)) {
                     event.setCancelled(true);
                 }
 
@@ -305,7 +305,7 @@ public class PowerListener implements Listener {
                 continue;
             }
 
-            if (projectileHitPower.shouldTargetCanBeNull(shooter)) {
+            if (projectileHitPower.isTargetCanBeNull(shooter)) {
                 projectileHitPower.onHit(shooter, null, projectile);
             }
         }

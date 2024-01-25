@@ -1,6 +1,7 @@
 package fr.akiramc.uhc;
 
 import fr.akiramc.uhc.actionbar.ActionBarHandler;
+import fr.akiramc.uhc.configuration.SavedConfigurationHandler;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.help.HelpHandler;
 import fr.akiramc.uhc.item.ItemHandler;
@@ -10,7 +11,6 @@ import fr.akiramc.uhc.nametag.EffectNameTagHandler;
 import fr.akiramc.uhc.npc.AttackNPCHandler;
 import fr.akiramc.uhc.poll.PollHandler;
 import fr.akiramc.uhc.profile.GameProfileHandler;
-import fr.akiramc.uhc.configuration.SavedConfigurationHandler;
 import fr.akiramc.uhc.world.WorldHandler;
 import org.bukkit.plugin.java.JavaPlugin;
 

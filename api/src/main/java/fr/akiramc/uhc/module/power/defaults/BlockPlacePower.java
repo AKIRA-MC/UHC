@@ -1,10 +1,8 @@
 package fr.akiramc.uhc.module.power.defaults;
 
 import org.bukkit.block.Block;
+import org.bukkit.entity.Player;
 
-/**
- * Ce pouvoir s'active lorsque le joueur pose un bloc avec l'item
- */
 public abstract class BlockPlacePower extends ItemPower {
     private Block block;
 
@@ -12,9 +10,12 @@ public abstract class BlockPlacePower extends ItemPower {
         super(cooldown, maxUses, metadata);
     }
 
-    public Block getBlock() {
-        return block;
+    @Override
+    public boolean onEnable(Player player) {
+        return this.onEnable(player, block);
     }
+
+    public abstract boolean onEnable(Player player, Block block);
 
     public void setBlock(Block block) {
         this.block = block;

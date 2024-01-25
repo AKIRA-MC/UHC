@@ -13,7 +13,7 @@ public abstract class EmptyPower extends ItemPower {
     }
 
     @Override
-    public boolean shouldGiveAtDistribution() {
+    public boolean isGive() {
         return false;
     }
 }

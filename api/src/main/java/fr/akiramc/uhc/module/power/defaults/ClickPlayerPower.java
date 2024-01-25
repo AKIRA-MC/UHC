@@ -9,30 +9,21 @@ public abstract class ClickPlayerPower extends ItemPower {
         super(cooldown, maxUses, metadata);
     }
 
-    /**
-     * @return la distance maximale pour le click
-     */
-    public abstract int getDistance();
 
-    /**
-     * Permet de récupérer le joueur ciblé
-     *
-     * @return le joueur ciblé
-     */
-    public Player getTarget() {
-        return target;
+    @Override
+    public boolean onEnable(Player player) {
+        return this.onEnable(player, target);
     }
 
-    /**
-     * Permet de définir le joueur ciblé
-     *
-     * @param target le joueur ciblé
-     */
+    public abstract boolean onEnable(Player player, Player target);
+
+    public abstract int getDistance();
+
     public void setTarget(Player target) {
         this.target = target;
     }
 
-    public boolean sendNoTargetMessage() {
+    public boolean isSendMissMessage() {
         return true;
     }
 }

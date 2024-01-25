@@ -93,7 +93,7 @@ public class GameListener implements Listener {
         ItemStack item = event.getItem();
         for (Power power : role.getPowers()) {
             if (power instanceof ItemPower itemPower && !(power instanceof BlockPlacePower)) {
-                if (itemPower.isSimilar(item) && itemPower.shouldCancelInteraction(player)) {
+                if (itemPower.isSimilar(item) && itemPower.isCancelInteraction(player)) {
                     event.setCancelled(true);
 
                     Bukkit.getScheduler().runTaskLater(gameEngine, player::updateInventory, 1);
@@ -115,7 +115,7 @@ public class GameListener implements Listener {
         for (Power power : role.getPowers()) {
             if (power instanceof BlockPlacePower blockPlacePower) {
 
-                if (blockPlacePower.isSimilar(player.getItemInHand()) && blockPlacePower.shouldCancelInteraction(player)) {
+                if (blockPlacePower.isSimilar(player.getItemInHand()) && blockPlacePower.isCancelInteraction(player)) {
                     event.setCancelled(true);
                 }
             }
@@ -169,7 +169,7 @@ public class GameListener implements Listener {
         profile.setDeathArmor(player.getInventory().getArmorContents());
         profile.setDeathInventory(player.getInventory().getContents());
 
-        if (module.shouldWaitBeforeGameDeath()) {
+        if (module.isWaitBeforeDeath()) {
             EngineProfileDeath deathProcess = new EngineProfileDeath(profile, player.getKiller(), player.getLocation(),
                     player.getInventory().getContents(), player.getInventory().getArmorContents());
             profile.setDeathProcess(deathProcess);

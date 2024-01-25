@@ -10,7 +10,7 @@ public abstract class ProjectilePlayerHitPower extends ItemPower {
 
     public abstract void onHit(Player player, Player target, Projectile projectile);
 
-    public boolean shouldTargetCanBeNull(Player player) {
+    public boolean isTargetCanBeNull(Player player) {
         return false;
     }
 }

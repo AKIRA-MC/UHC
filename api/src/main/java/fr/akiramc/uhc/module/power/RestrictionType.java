@@ -1,6 +1,5 @@
 package fr.akiramc.uhc.module.power;
 
 public enum RestrictionType {
-    USES,
-    COOLDOWN
+    USES, COOLDOWN
 }

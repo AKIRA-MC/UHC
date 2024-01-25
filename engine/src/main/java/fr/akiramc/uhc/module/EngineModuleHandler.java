@@ -217,7 +217,7 @@ public class EngineModuleHandler implements ModuleHandler {
     }
 
     public TextComponent getPowerHoverComponent(Power power) {
-        String name = (power.getShortName() != null ? power.getShortName() : power.getPowerName());
+        String name = power.getPowerName();
         String title = "§7" + name;
         TextComponent textComponent = new TextComponent(title);
 

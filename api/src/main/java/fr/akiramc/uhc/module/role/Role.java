@@ -8,17 +8,19 @@ import fr.akiramc.uhc.module.power.defaults.ItemPower;
 import fr.akiramc.uhc.nametag.BufferedEffectNameTag;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
-import javax.annotation.Nullable;
 import java.util.*;
 
+import static fr.akiramc.uhc.utils.RoleUtils.findPlayers;
+
 public abstract class Role implements Listener {
-    private final GameProfile gameProfile;
+    private final GameProfile profile;
 
     private final List<Power> powers = new ArrayList<>();
     private final List<PermanentEffect> permanentEffects = new ArrayList<>();
@@ -30,11 +32,8 @@ public abstract class Role implements Listener {
 
     private int seconds = 0;
 
-    /**
-     * @param powers les pouvoirs du rôle
-     */
-    public Role(GameProfile gameProfile, Power... powers) {
-        this.gameProfile = gameProfile;
+    public Role(GameProfile profile, Power... powers) {
+        this.profile = profile;
 
         for (Power power : powers) {
             this.powers.add(power);
@@ -121,9 +120,8 @@ public abstract class Role implements Listener {
             }
 
             if (currentEffect != null) {
-                if (currentEffect.getDuration() < 10 * 20 || currentEffect.getAmplifier() < effect.getAmplifier()) {
-                    player.removePotionEffect(effect.getType());
-                    player.addPotionEffect(effect.toPotionEffect());
+                if (currentEffect.getDuration() < 3 * 20 || currentEffect.getAmplifier() < effect.getAmplifier()) {
+                    player.addPotionEffect(effect.toPotionEffect(), true);
                 }
             } else {
                 player.addPotionEffect(effect.toPotionEffect());
@@ -131,32 +129,10 @@ public abstract class Role implements Listener {
         }
     }
 
-    @Nullable
-    protected GameProfile getProfile() {
-        for (GameProfile gameProfile : GameAPI.getProfileHandler().getProfiles()) {
-            if (gameProfile.isAlive() && this.equals(gameProfile.getRole())) {
-                return gameProfile;
-            }
-        }
-        return null;
-    }
-
-    /**
-     * Permet de récupérer le profil du joueur possédant ce rôle
-     *
-     * @return le profil du joueur possédant ce rôle
-     */
-    @Nullable
     protected Player getPlayer() {
-        return this.getProfile() == null ? null : this.getProfile().getPlayer();
+        return this.profile.getPlayer();
     }
 
-    /**
-     * Permet de vérifier si un joueur possède ce rôle
-     *
-     * @param player le joueur
-     * @return true si le joueur possède ce rôle
-     */
     protected boolean hasRole(Player player) {
         GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
         if (profile == null) {
@@ -166,12 +142,6 @@ public abstract class Role implements Listener {
         return hasRole(profile);
     }
 
-    /**
-     * Permet de vérifier si un joueur possède ce rôle
-     *
-     * @param gameProfile le profile
-     * @return true si le joueur possède ce rôle
-     */
     protected boolean hasRole(GameProfile gameProfile) {
         if (gameProfile == null || gameProfile.getRole() == null || !gameProfile.isAlive()) {
             return false;
@@ -180,12 +150,6 @@ public abstract class Role implements Listener {
         return gameProfile.getRole().equals(this);
     }
 
-    /**
-     * Permet de récupérer si le joueur possède une épée dans sa main
-     *
-     * @param player le joueur
-     * @return true si le joueur possède une épée dans sa main
-     */
     protected boolean hasSword(Player player) {
         return player.getItemInHand() != null && player.getItemInHand().getType().name().contains("SWORD");
     }
@@ -204,15 +168,10 @@ public abstract class Role implements Listener {
 
             player.getInventory().addItem(toAdd);
         } else {
-            this.notReceivedPowerItems.add(itemPower);
+            itemPower.setGiven(false);
         }
     }
 
-    /**
-     * Distribue les objets de type ItemPower au joueur associé à cette instance de pouvoir.
-     * Les objets doivent être pris en compte selon la valeur de shouldGiveAtDistribution().
-     * Si un nombre d'objets ne peut être distribué faute de place dans l'inventaire, une notification est envoyée au joueur.
-     */
     public void giveItemsToPlayer() {
         Player player = this.getPlayer();
         if (player == null) {
@@ -220,60 +179,37 @@ public abstract class Role implements Listener {
         }
 
         for (Power power : this.getPowers()) {
-            if (!(power instanceof ItemPower itemPower)) {
-                continue;
-            }
-
-            if (!itemPower.shouldGiveAtDistribution()) {
+            if (!(power instanceof ItemPower itemPower) || !itemPower.isGive()) {
                 continue;
             }
 
             this.giveItemToPlayer(player, itemPower);
         }
 
-        if (!this.notReceivedPowerItems.isEmpty()) {
-            Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> {
-                player.sendMessage(CC.error("Certaines de vos compétences n'ont pas pu être distribuées car vous n'avez " +
-                        "pas assez de place dans votre inventaire. Utilisez la commande /claim pour les récupérer."));
-            }, 5);
+        boolean notReceivedItems = this.getPowers().stream()
+                .filter(power -> power instanceof ItemPower)
+                .map(power -> (ItemPower) power)
+                .anyMatch(itemPower -> !itemPower.isGiven());
+        if (notReceivedItems) {
+            Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> player.sendMessage(CC.error("Certaines de vos compétences n'ont pas pu être " +
+                    "distribuées car vous n'avez pas assez de place dans votre inventaire. Utilisez la commande /claim pour les récupérer.")), 5);
         }
     }
 
-    /**
-     * Vérifie si le joueur possède suffisamment d'espace pour l'item donné dans son inventaire
-     *
-     * @param is l'item à vérifier
-     * @return true si le joueur possède suffisamment d'espace, false sinon
-     */
     public boolean hasEnoughSpace(ItemStack is) {
         Player player = this.getPlayer();
         if (player == null) {
             return false;
         }
 
-        int foundcount = is.getAmount();
+        int freeSlots = is.getAmount();
         for (ItemStack stack : player.getInventory().getContents()) {
-            if (stack == null) {
-                foundcount -= is.getMaxStackSize();
-                continue;
-            }
-
-            boolean sameName;
-            if (stack.hasItemMeta() && is.hasItemMeta() && stack.getItemMeta().hasDisplayName()
-                    && is.getItemMeta().hasDisplayName()) {
-                sameName = stack.getItemMeta().getDisplayName().equalsIgnoreCase(is.getItemMeta().getDisplayName());
-            } else {
-                sameName = !stack.hasItemMeta() && !is.hasItemMeta();
-            }
-
-            if (stack.getType() == is.getType() && sameName) {
-                if (stack.getDurability() == is.getDurability()) {
-                    foundcount -= is.getMaxStackSize() - stack.getAmount();
-                }
+            if (stack == null || stack.getType() == Material.AIR) {
+                freeSlots++;
             }
         }
 
-        return foundcount <= 0;
+        return freeSlots > 0;
     }
 
     public List<QuickRoleInfo> getKnownRoles() {
@@ -305,13 +241,6 @@ public abstract class Role implements Listener {
         this.knownRoles.add(info);
     }
 
-    /**
-     * Permet de récupérer un pouvoir par son type
-     *
-     * @param power le pouvoir
-     * @param <T>   le type du pouvoir
-     * @return le pouvoir
-     */
     public <T extends Power> T getPower(Class<T> power) {
         for (Power power1 : this.powers) {
             if (power1.getClass().getSimpleName().equals(power.getSimpleName())) {
@@ -321,82 +250,36 @@ public abstract class Role implements Listener {
         return null;
     }
 
-    /**
-     * Permet de récupérer les pouvoirs du rôle
-     *
-     * @return les pouvoirs du rôle
-     */
-    public Set<Power> getPowers() {
+    public List<Power> getPowers() {
         return powers;
     }
 
-    /**
-     * Permet de récupérer l'amplificateur de force
-     * Par exemple, si l'amplificateur est de 2, le joueur aura 100% de force. Si l'amplificateur est de 1, le joueur aura une force basique.
-     * Si l'amplificateur est de 0.5, le joueur aura 50% de weakness.
-     *
-     * @return l'amplificateur de force
-     */
     public double getStrengthAmplifier() {
         return strengthAmplifier;
     }
 
-    /**
-     * Permet de définir l'amplificateur de force
-     *
-     * @param strengthAmplifier l'amplificateur de force
-     */
     public void setStrengthAmplifier(double strengthAmplifier) {
         this.strengthAmplifier = strengthAmplifier;
     }
 
-    /**
-     * Permet de récupérer l'amplificateur de resistance
-     * Par exemple, si l'amplificateur est de 2, le joueur aura 100% de resistance. Si l'amplificateur est de 1,
-     * le joueur aura une resistance basique.
-     * Si l'amplificateur est de 0.5, le joueur prendra 50% de dégâts en plus.
-     *
-     * @return l'amplificateur de resistance
-     */
     public double getResistanceAmplifier() {
         return resistanceAmplifier;
     }
 
-    /**
-     * Permet de définir l'amplificateur de resistance
-     *
-     * @param resistanceAmplifier l'amplificateur de resistance
-     */
     public void setResistanceAmplifier(double resistanceAmplifier) {
         this.resistanceAmplifier = resistanceAmplifier;
     }
 
-    /**
-     * Permet de récupérer l'amplificateur de vitesse.
-     * Par exemple, si l'amplificateur est de 2, le joueur aura 100% de vitesse. Si l'amplificateur est de 1, le joueur aura une vitesse basique.
-     * Si l'amplificateur est de 0.5, le joueur aura 50% de ralentissement.
-     *
-     * @return l'amplificateur de vitesse
-     */
     public float getSpeedAmplifier() {
         return speedAmplifier;
     }
 
-    /**
-     * Permet de définir l'amplificateur de vitesse
-     *
-     * @param speedAmplifier l'amplificateur de vitesse
-     */
     public void setSpeedAmplifier(float speedAmplifier) {
         this.speedAmplifier = speedAmplifier;
     }
 
-    public boolean isCanSeeHealth() {
+    public boolean isSeeHealth() {
         return false;
-    }
-
-    public Set<ItemPower> getNotReceivedPowerItems() {
-        return notReceivedPowerItems;
     }
 
     // Description
@@ -414,131 +297,5 @@ public abstract class Role implements Listener {
 
     public String getPassives() {
         return null;
-    }
-
-    @Nullable
-    public static GameProfile findPlayer(QuickRoleInfo info) {
-        if (info.getRoleClass() == null) {
-            return null;
-        }
-
-        for (UUID uuid : GameAPI.getGameHandler().getPlayers()) {
-            GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(uuid);
-            if (gameProfile != null) {
-                if (gameProfile.getRole() != null && gameProfile.getRole().getClass().getSimpleName().equals(
-                        info.getRoleClass().getSimpleName())) {
-                    return gameProfile;
-                }
-            }
-        }
-        return null;
-    }
-
-    /**
-     * Permet de récupérer les joueurs possédant un rôle
-     *
-     * @param info le rôle à trouver
-     * @return les joueurs possédant le rôle
-     */
-    public static List<GameProfile> findPlayers(QuickRoleInfo info) {
-        List<GameProfile> list = new ArrayList<>();
-        for (UUID uuid : GameAPI.getGameHandler().getPlayers()) {
-            GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(uuid);
-            if (gameProfile == null) {
-                continue;
-            }
-
-            if (info.getRoleClass() == null) {
-                continue;
-            }
-
-            if (gameProfile.getRole() != null && gameProfile.getRole().getClass().getSimpleName().equals(info.getRoleClass().getSimpleName())) {
-                list.add(gameProfile);
-            }
-
-        }
-        return list;
-    }
-
-    /**
-     * Permet de vérifier si un joueur possède un rôle
-     *
-     * @param uniqueId l'uuid du joueur
-     * @param info     le rôle à vérifier
-     * @return true si le joueur possède le rôle
-     */
-    public static boolean hasRole(UUID uniqueId, QuickRoleInfo info) {
-        for (GameProfile gameProfile : findPlayers(info)) {
-            if (gameProfile.getUniqueId().equals(uniqueId)) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    public static boolean hasRole(GameProfile gameProfile, QuickRoleInfo info) {
-        return hasRole(gameProfile.getUniqueId(), info);
-    }
-
-    public static boolean hasRole(Player player, QuickRoleInfo info) {
-        return hasRole(player.getUniqueId(), info);
-    }
-
-    /**
-     * Permet d'envoyer à un joueur l'identité d'un autre joueur possédant un rôle particulier
-     *
-     * @param player le joueur
-     * @param info   le rôle
-     */
-    public static void knowsRole(Player player, QuickRoleInfo info) {
-        Role role = GameAPI.getProfileHandler().getProfile(player).getRole();
-        if (role == null) {
-            return;
-        }
-
-        role.knowsRole(info);
-    }
-
-    /**
-     * Permet de récupérer la liste des joueurs possédant un camp spécifique
-     *
-     * @param camp le camp
-     * @return la liste des joueurs dans le camp
-     */
-    public static List<GameProfile> getPlayersInCamp(Camp camp) {
-        List<GameProfile> list = new ArrayList<>();
-        for (UUID player : GameAPI.getGameHandler().getPlayers()) {
-            GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(player);
-            if (gameProfile != null) {
-                if (gameProfile.getCamp() != null && gameProfile.getCamp().equals(camp)) {
-                    list.add(gameProfile);
-                }
-            }
-        }
-
-        return list;
-    }
-
-    /**
-     * Permet de récupérer la liste des joueurs possédant un camp spécifique
-     *
-     * @param camp le camp
-     * @return la liste des joueurs dans le camp
-     */
-    public static List<GameProfile> getPlayersAliveInCamp(Camp camp) {
-        List<GameProfile> list = new ArrayList<>();
-        for (UUID player : GameAPI.getGameHandler().getPlayers()) {
-            GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(player);
-            if (gameProfile != null) {
-                if (gameProfile.getCamp() != null && gameProfile.getCamp().equals(camp)) {
-                    if (gameProfile.isAlive()) {
-                        list.add(gameProfile);
-                    }
-                }
-            }
-        }
-
-        return list;
     }
 }

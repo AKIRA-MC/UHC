@@ -260,7 +260,7 @@ public class EngineGameProfile implements GameProfile {
 
         this.deathTime = System.currentTimeMillis();
 
-        if (module.shouldAnnounceDeath() || disconnect) {
+        if (module.isAnnounceDeath() || disconnect) {
             this.sendDeathMessage(disconnect, announceAfter);
             Bukkit.getOnlinePlayers().forEach(player -> player.playSound(player.getLocation(), Sound.WITHER_DEATH, 0.5f, 1f));
 

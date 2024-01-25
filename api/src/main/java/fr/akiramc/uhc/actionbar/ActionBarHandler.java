@@ -3,7 +3,6 @@ package fr.akiramc.uhc.actionbar;
 import org.bukkit.entity.Player;
 
 import java.util.Collection;
-import java.util.Set;
 
 public interface ActionBarHandler {
     void addActionBarValue(Player player, ActionBarValue actionBarValue);

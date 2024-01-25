@@ -97,8 +97,8 @@ public class ActionBarTask extends BukkitRunnable {
 
         if (power.hasRestriction(RestrictionType.USES) && power.getUses() >= power.getMaxUses()) {
             value = "§cAucune utilisation";
-        } else if (power.hasRestriction(RestrictionType.COOLDOWN) && power.getCooldown().getSeconds() > 0) {
-            value = color + TimeUtil.compactedDuration(power.getCooldown().getSeconds() * 1000L);
+        } else if (power.hasRestriction(RestrictionType.COOLDOWN) && power.getCooldown().getCooldown() > 0) {
+            value = color + TimeUtil.compactedDuration(power.getCooldown().getCooldown() * 1000L);
         } else {
             return null;
         }
@@ -121,7 +121,7 @@ public class ActionBarTask extends BukkitRunnable {
         }
 
         if (power instanceof ItemPower itemPower) {
-            if (itemPower.onlyWorksWhileSneaking()) {
+            if (itemPower.isOnlySneaking()) {
                 clickType += " §8(§eSneak§8)";
             }
         }

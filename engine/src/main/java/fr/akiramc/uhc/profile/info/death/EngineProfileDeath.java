@@ -141,7 +141,7 @@ public class EngineProfileDeath implements ProfileDeath {
         this.profile.handleDeath(killer);
 
         inventory = removePowers(profile.getRole(), new ArrayList<>(Arrays.asList(this.inventory))).toArray(new ItemStack[0]);
-        if (module.shouldDropDeathStuff()) {
+        if (module.isDropStuff()) {
             dropStuff(inventory, armor, deathLocation);
         }
 
