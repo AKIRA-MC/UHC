@@ -102,7 +102,7 @@ public class HostCommand {
                 .stream()
                 .filter(entity -> entity instanceof Item)
                 .forEach(Entity::remove);
-        targetProfile.setRemainingTime(15 * 60);
+        targetProfile.setOfflineRemainingTime(15 * 60);
 
         target.teleport(targetProfile.getDeathLocation());
         target.getInventory().setContents(targetProfile.getDeathInventory());

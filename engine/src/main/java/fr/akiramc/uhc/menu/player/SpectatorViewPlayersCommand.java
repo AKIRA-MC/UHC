@@ -110,7 +110,7 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
             @Override
             public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
                 GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
-                profile.setOnlyShowAlivePlayersSpectatorMenu(!onlyAlivePlayers);
+                profile.setHideDeadPlayers(!onlyAlivePlayers);
 
                 player.playSound(player.getLocation(), Sound.WOOD_CLICK, 1f, 1f);
                 BukkitAPI.getMenuHandler().openMenu(player, new SpectatorViewPlayersCommand(!onlyAlivePlayers));

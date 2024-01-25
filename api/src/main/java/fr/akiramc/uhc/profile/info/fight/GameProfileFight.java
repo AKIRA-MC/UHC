@@ -6,7 +6,6 @@ import java.util.Set;
 import java.util.UUID;
 
 public interface GameProfileFight {
-
     Set<UUID> getFighters();
 
     void addFighter(UUID uuid);

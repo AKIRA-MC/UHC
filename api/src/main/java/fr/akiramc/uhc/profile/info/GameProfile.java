@@ -48,14 +48,14 @@ public interface GameProfile {
      *
      * @return le temps restant avant que le joueur meure de déconnexion
      */
-    int getRemainingTime();
+    int getOfflineRemainingTime();
 
     /**
      * Permet de définir le temps restant avant que le joueur meure de déconnexion.
      *
-     * @param remainingTime le temps restant avant que le joueur meure de déconnexion
+     * @param offlineRemainingTime le temps restant avant que le joueur meure de déconnexion
      */
-    void setRemainingTime(int remainingTime);
+    void setOfflineRemainingTime(int offlineRemainingTime);
 
     /**
      * Permet de récupérer le prefix du joueur.
@@ -235,11 +235,6 @@ public interface GameProfile {
 
     void setSpectator(boolean staff);
 
-    /**
-     * Permet de récupérer le joueur bukkit.
-     *
-     * @return le joueur bukkit
-     */
     Player getPlayer();
 
     /**
@@ -474,9 +469,9 @@ public interface GameProfile {
 
     String getArrowAndDistanceToLocation(Location location);
 
-    boolean isOnlyShowAlivePlayersSpectatorMenu();
+    boolean isHideDeadPlayers();
 
-    void setOnlyShowAlivePlayersSpectatorMenu(boolean onlyShowAlivePlayersSpectatorMenu);
+    void setHideDeadPlayers(boolean hideDeadPlayers);
 
     GameProfileFight getFight();
 

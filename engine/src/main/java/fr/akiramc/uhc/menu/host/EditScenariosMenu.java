@@ -58,8 +58,7 @@ public class EditScenariosMenu extends PaginatedMenu {
             List<String> lore = new ArrayList<>();
             lore.add("§fCe scénario est " + (GameAPI.getGameHandler().getScenarioHandler().getEnabledScenarios().contains(scenario) ?
                     "§aactivé" : "§cdésactivé") + " §fet fait partie");
-            lore.add("§fde la catégorie " + GameAPI.getModuleHandler().getCurrentModule().getMainColor() +
-                    scenario.getCategory().getName() + "§f.");
+            lore.add("§fde la catégorie §e" + scenario.getCategory().getName() + "§f.");
             lore.add(" ");
             lore.add("§8Description :");
             for (String s : scenario.getDescription()) {

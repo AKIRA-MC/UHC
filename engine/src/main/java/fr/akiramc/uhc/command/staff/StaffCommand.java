@@ -95,7 +95,7 @@ public class StaffCommand {
             return;
         }
 
-        gameProfile.setRemainingTime(1);
+        gameProfile.setOfflineRemainingTime(1);
         sender.sendMessage(CC.prefix("Le joueur §c" + gameProfile.getName() + " §fva être tué dans quelques secondes."));
     }
 

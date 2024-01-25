@@ -29,12 +29,12 @@ public class DisconnectTask extends BukkitRunnable {
                 if (profile == null)
                     continue;
 
-                if (profile.getRemainingTime() <= 0) {
+                if (profile.getOfflineRemainingTime() <= 0) {
                     profile.handleDeath(null, true);
                     continue;
                 }
 
-                profile.setRemainingTime(profile.getRemainingTime() - 1);
+                profile.setOfflineRemainingTime(profile.getOfflineRemainingTime() - 1);
             }
         }
     }

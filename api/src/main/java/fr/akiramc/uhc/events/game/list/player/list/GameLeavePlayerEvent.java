@@ -11,7 +11,7 @@ import org.bukkit.event.HandlerList;
  *
  * @see GameSpectatorJoinPlayerEvent
  * @see GameProfile#isAlive()
- * @see GameProfile#getRemainingTime()
+ * @see GameProfile#getOfflineRemainingTime()
  */
 public class GameLeavePlayerEvent extends GamePlayerEvent {
     public static final HandlerList HANDLERS = new HandlerList();

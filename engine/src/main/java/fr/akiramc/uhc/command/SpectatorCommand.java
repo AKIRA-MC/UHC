@@ -33,7 +33,7 @@ public class SpectatorCommand {
             return;
         }
 
-        BukkitAPI.getMenuHandler().openMenu(sender, new SpectatorViewPlayersCommand(profile.isOnlyShowAlivePlayersSpectatorMenu()));
+        BukkitAPI.getMenuHandler().openMenu(sender, new SpectatorViewPlayersCommand(profile.isHideDeadPlayers()));
     }
 
     @SubCommand(names = "add", description = "Ajouter un spectateur")

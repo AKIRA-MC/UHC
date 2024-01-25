@@ -148,7 +148,7 @@ public class GameListener implements Listener {
             killerProfile.setKills(killerProfile.getKills() + 1);
             killerProfile.getKilledPlayers().add(player.getName());
 
-            profile.setKilledBy(player.getKiller().getName());
+            profile.setKiller(player.getKiller().getName());
         }
 
         for (GameProfile targetProfile : GameAPI.getProfileHandler().getProfiles()) {
@@ -236,7 +236,7 @@ public class GameListener implements Listener {
         }
 
         Bukkit.broadcastMessage(CC.prefix("§a" + player.getName() + " §fs'est reconnecté."));
-        player.sendMessage("§4⚠ §8» §fIl vous reste un total de §4" + TimeUtil.niceTimeOM(gameProfile.getRemainingTime()) +
+        player.sendMessage("§4⚠ §8» §fIl vous reste un total de §4" + TimeUtil.niceTimeOM(gameProfile.getOfflineRemainingTime()) +
                 " §fminutes de déconnexion.");
         gameProfile.setDeathLocation(null);
         gameProfile.setDeathArmor(null);
@@ -268,13 +268,13 @@ public class GameListener implements Listener {
         }
 
         Bukkit.broadcastMessage(CC.prefix("§c" + player.getName() + " §fs'est déconnecté. Il a un total de §e" +
-                TimeUtil.niceTimeOM(profile.getRemainingTime()) + " minutes §fpour se reconnecter."));
+                TimeUtil.niceTimeOM(profile.getOfflineRemainingTime()) + " minutes §fpour se reconnecter."));
 
         profile.setDeathArmor(player.getInventory().getArmorContents());
         profile.setDeathInventory(player.getInventory().getContents());
         profile.setDeathLocation(player.getLocation());
 
-        GameLeavePlayerEvent gameLeavePlayerEvent = new GameLeavePlayerEvent(player, profile, profile.getRemainingTime());
+        GameLeavePlayerEvent gameLeavePlayerEvent = new GameLeavePlayerEvent(player, profile, profile.getOfflineRemainingTime());
         Bukkit.getPluginManager().callEvent(gameLeavePlayerEvent);
     }
 

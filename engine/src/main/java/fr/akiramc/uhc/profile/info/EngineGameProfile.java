@@ -41,36 +41,48 @@ import java.util.*;
 @Getter
 @Setter
 public class EngineGameProfile implements GameProfile {
-    private final List<UUID> recentlyDamagedPlayers = new ArrayList<>();
     private final UUID uniqueId;
-    private final List<DuelRequest> duelRequests = new ArrayList<>();
-    private final HashMap<EntityDamageEvent.DamageCause, Integer> invulnerability = new HashMap<>();
-    private final List<String> killedPlayers = new ArrayList<>();
-    private final GameProfileFight fight = new EngineGameProfileFight();
+    private String name;
+
+    private Role role;
+    private Camp camp;
+    private Camp originalCamp;
+
+    private Player tempPlayer = null;
+    private Property skinProperty;
     private EntityPlayer fakePlayer;
+
+    private final List<UUID> recentlyDamagedPlayers = new ArrayList<>();
+    private final List<GameProfile> killedPlayers = new ArrayList<>();
+
+    private final List<DuelRequest> duelRequests = new ArrayList<>();
+
+    private final Map<EntityDamageEvent.DamageCause, Integer> invulnerability = new HashMap<>();
+    private final GameProfileFight fight = new EngineGameProfileFight();
+    private int stunTask = -1;
+
     private boolean cantHit = false;
     private boolean powerDisabled = false;
-    private String name;
-    private int points = 0;
-    private int remainingTime = 15 * 60;
+    private boolean hideDeadPlayers = true;
+
+    private int offlineRemainingTime = 15 * 60;
     private long deathTime = -1L;
+
     private int kills = 0;
     private int assists = 0;
     private int minedDiamonds = 0;
     private int minedGold = 0;
     private int minedIron = 0;
-    private String killedBy = null;
+
+    private GameProfile killer = null;
+
     private ItemStack[] deathInventory = null;
     private ItemStack[] deathArmor = null;
     private Location deathLocation = null;
+
     private GameProfileDeathProcess deathProcess;
     private GameProfileTeleportPlate plate;
-    private Role role;
-    private Camp camp;
-    private Camp originalCamp;
-    private int stunTask = -1;
-    private Property skinProperty;
-    private boolean onlyShowAlivePlayersSpectatorMenu = true;
+
     private Object data;
 
     public EngineGameProfile(String name, UUID uniqueId) {
@@ -139,20 +151,15 @@ public class EngineGameProfile implements GameProfile {
         this.clearInventory();
         player.setGameMode(gameMode);
         GameEngine.getInstance().getItemHandler().getItems().forEach(lobbyItem -> {
-            if (lobbyItem.isOnlyHost() && !this.hasHostAccess())
-                return;
-            if (lobbyItem.isStaff() && !staff)
-                return;
-            if (lobbyItem.isSpectator())
-                return;
-
-            player.getInventory().setItem(lobbyItem.getSlot(), lobbyItem.getItemStack());
+            if (!((lobbyItem.isOnlyHost() && !this.hasHostAccess()) || (lobbyItem.isStaff() && !staff) || lobbyItem.isSpectator())) {
+                player.getInventory().setItem(lobbyItem.getSlot(), lobbyItem.getItemStack());
+            }
         });
     }
 
     @Override
     public void setSpectator() {
-        setSpectator(false);
+        this.setSpectator(false);
     }
 
     @Override
@@ -193,7 +200,10 @@ public class EngineGameProfile implements GameProfile {
 
     @Override
     public Player getPlayer() {
-        return Bukkit.getPlayer(this.uniqueId);
+        if (tempPlayer == null || !tempPlayer.isOnline()) {
+            tempPlayer = Bukkit.getPlayer(this.uniqueId);
+        }
+        return tempPlayer;
     }
 
     @Override
@@ -594,8 +604,8 @@ public class EngineGameProfile implements GameProfile {
         data.setPlayTime(data.getPlayTime() + timeMatch);
         data.setMatches(data.getMatches() + 1);
 
-        if (this.killedBy != null) {
-            data.addPlayerDeath(this.killedBy);
+        if (this.killer != null) {
+            data.addPlayerDeath(this.killer);
         }
 
         this.killedPlayers.forEach(data::addPlayerKill);
