@@ -2,10 +2,12 @@ package fr.akiramc.uhc.log;
 
 import org.bukkit.inventory.ItemStack;
 
-import java.util.*;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 
 public abstract class AbstractLog {
-
     private final UUID logId = UUID.randomUUID();
 
     private final long time;
@@ -50,7 +52,7 @@ public abstract class AbstractLog {
     }
 
     public Collection<PlaceholderLogValue> getPlaceholders() {
-        return Collections.unmodifiableCollection(this.placeholders.values());
+        return this.placeholders.values();
     }
 
     public void addPlaceholder(PlaceholderLogValue placeholder) {
@@ -61,8 +63,7 @@ public abstract class AbstractLog {
         this.placeholders.remove(key);
     }
 
-    public class PlaceholderLogValue {
-
+    public static class PlaceholderLogValue {
         private final String key;
         private final String name;
         private final String value;
@@ -85,5 +86,4 @@ public abstract class AbstractLog {
             return value;
         }
     }
-
 }

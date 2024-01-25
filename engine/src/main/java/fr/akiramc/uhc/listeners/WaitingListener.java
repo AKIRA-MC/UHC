@@ -6,7 +6,7 @@ import fr.akiramc.shared.API;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.server.protocol.queue.QueueCreatePacket;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.profile.info.GameProfile;
@@ -23,6 +23,7 @@ import java.util.UUID;
 
 @RequiredArgsConstructor
 public class WaitingListener implements Listener {
+    private final GameEngine gameEngine;
     private final EngineGameHandler gameHandler;
 
     @EventHandler
@@ -60,14 +61,14 @@ public class WaitingListener implements Listener {
             player.sendMessage("§8§m+----------------------------------------+");
             player.sendMessage(CC.prefix("§fBienvenue sur le serveur de §c" + hostProfile.getName() + "§F."));
             player.sendMessage(" ");
-            player.sendMessage(" §8» §fMode de jeu : §c" + GameAPI.getModuleHandler().getCurrentModule().getDisplayName());
+            player.sendMessage(" §8» §fMode de jeu : §c" + gameEngine.getModuleHandler().getCurrentModule().getDisplayName());
             player.sendMessage(" §8» §fRègles de la partie : §e/rules");
             player.sendMessage(" §8» §fScénarios : §e/scenarios");
             player.sendMessage(" §8» §fAide & infos : §e/helpop §7& §e/aide");
             player.sendMessage("§8§m+----------------------------------------+");
         }
 
-        GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(player);
+        GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
         gameProfile.setName(player.getName());
 
         Profile profile = API.getProfileHandler().getProfile(player.getUniqueId());
@@ -94,7 +95,7 @@ public class WaitingListener implements Listener {
     @EventHandler
     public void onPlayerLogin(PlayerLoginEvent event) {
         Player player = event.getPlayer();
-        GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
 
         if (gameHandler.getHost() == null) {
             return;
@@ -141,15 +142,15 @@ public class WaitingListener implements Listener {
             return;
         }
 
-        UUID playerEditing = GameAPI.getGameHandler().getGameConfiguration().getInventories().getInventoryEditor();
+        UUID playerEditing = gameHandler.getGameConfiguration().getInventories().getInventoryEditor();
         if (playerEditing != null && playerEditing.equals(player.getUniqueId())) {
-            GameAPI.getGameHandler().getGameConfiguration().getInventories().setInventoryEditor(null);
+            gameHandler.getGameConfiguration().getInventories().setInventoryEditor(null);
         }
 
         if (gameHandler.getPlayers().contains(player.getUniqueId())) {
             gameHandler.getPlayers().remove(player.getUniqueId());
-            Title.sendActionBar(CC.prefix("§c" + player.getName() + " §fa quitté la partie §8(§c" + GameAPI.getGameHandler()
-                    .getPlayers().size() + "§8/§c" + GameAPI.getGameHandler().getGameConfiguration().getSlots() + "§8)"));
+            Title.sendActionBar(CC.prefix("§c" + player.getName() + " §fa quitté la partie §8(§c" + gameHandler
+                    .getPlayers().size() + "§8/§c" + gameHandler.getGameConfiguration().getSlots() + "§8)"));
         }
     }
 }

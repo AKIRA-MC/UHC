@@ -10,17 +10,17 @@ import org.bukkit.inventory.ItemStack;
 public abstract class Item {
     private final int slot;
     private final boolean onlyHost;
-    private final String command;
     private final boolean spectator;
     private final boolean staff;
 
-    public Item(int slot, boolean onlyHost, String command, boolean spectator, boolean staff) {
+    public Item(int slot, boolean onlyHost, boolean spectator, boolean staff) {
         this.slot = slot;
         this.onlyHost = onlyHost;
-        this.command = command;
         this.spectator = spectator;
         this.staff = staff;
     }
+
+    public abstract void clicked(Player player, Player target);
 
     public boolean isDisabledInStaffMode() {
         return false;
@@ -36,10 +36,6 @@ public abstract class Item {
         return onlyHost;
     }
 
-    public String getCommand() {
-        return command;
-    }
-
     public boolean isSpectator() {
         return spectator;
     }
@@ -48,8 +44,6 @@ public abstract class Item {
         return staff;
     }
 
-    public void clicked(Player player, Player target) {
-    }
 
     public ItemStack format(Material material, String name, ChatColor color, boolean glow) {
         return format(new ItemStack(material), name, color, glow);

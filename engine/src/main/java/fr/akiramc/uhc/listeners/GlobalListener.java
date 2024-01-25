@@ -1,8 +1,8 @@
 package fr.akiramc.uhc.listeners;
 
 import fr.akiramc.bukkit.util.chat.CC;
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
@@ -16,17 +16,18 @@ import org.bukkit.event.player.AsyncPlayerChatEvent;
 @RequiredArgsConstructor
 public class GlobalListener implements Listener {
     private final GameEngine gameEngine;
+    private final GameHandler gameHandler;
 
     @EventHandler(priority = EventPriority.LOWEST)
-    public void onPreTalk(AsyncPlayerChatEvent event) {
+    public void onChat(AsyncPlayerChatEvent event) {
         Player player = event.getPlayer();
-        GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         if (!profile.isAlive()) {
             event.setCancelled(true);
             String spectatorMessage = "§7[Spectateur] " + player.getName() + " §8» §f" + event.getMessage();
 
             for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
-                GameProfile onlineProfile = GameAPI.getProfileHandler().getProfile(onlinePlayer);
+                GameProfile onlineProfile = gameEngine.getProfileHandler().getProfile(onlinePlayer);
                 if (!onlineProfile.isAlive()) {
                     onlinePlayer.sendMessage(spectatorMessage);
                 }
@@ -38,7 +39,7 @@ public class GlobalListener implements Listener {
             return;
         }
 
-        if (!gameEngine.getGameHandler().isChat()) {
+        if (!gameHandler.isChat()) {
             event.setCancelled(true);
             player.sendMessage(CC.error("Le chat est actuellement désactivé"));
             return;

@@ -1,11 +1,12 @@
 package fr.akiramc.uhc.listeners;
 
 import fr.akiramc.bukkit.util.chat.CC;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.module.power.defaults.*;
 import fr.akiramc.uhc.module.role.Role;
+import fr.akiramc.uhc.profile.GameProfileHandler;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.utils.PlayerUtils;
 import lombok.RequiredArgsConstructor;
@@ -28,12 +29,14 @@ import java.util.UUID;
 
 @RequiredArgsConstructor
 public class PowerListener implements Listener {
+    private final GameEngine gameEngine;
     private final GameHandler gameHandler;
+    private final GameProfileHandler profileHandler;
 
     @EventHandler
     public void onInteract(PlayerInteractEvent event) {
         Player player = event.getPlayer();
-        GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+        GameProfile profile = profileHandler.getProfile(player);
         Role role = profile.getRole();
         ItemStack itemStack = event.getItem();
 
@@ -77,7 +80,7 @@ public class PowerListener implements Listener {
     @EventHandler
     public void onPlace(BlockPlaceEvent event) {
         Player player = event.getPlayer();
-        GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+        GameProfile profile = profileHandler.getProfile(player);
         Role role = profile.getRole();
 
         if (role == null)
@@ -104,7 +107,7 @@ public class PowerListener implements Listener {
         if (!(event.getEntity() instanceof Player))
             return;
 
-        GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+        GameProfile profile = profileHandler.getProfile(player);
         Role role = profile.getRole();
 
         if (role == null)
@@ -128,7 +131,7 @@ public class PowerListener implements Listener {
     @EventHandler
     public void onInteractAtPlayer(PlayerInteractEvent event) {
         Player player = event.getPlayer();
-        GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+        GameProfile profile = profileHandler.getProfile(player);
         Role role = profile.getRole();
 
         if (role == null)
@@ -219,7 +222,7 @@ public class PowerListener implements Listener {
             return;
         }
 
-        GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+        GameProfile profile = profileHandler.getProfile(player);
         Role role = profile.getRole();
 
         if (role == null)
@@ -232,7 +235,7 @@ public class PowerListener implements Listener {
 
                 if (projectilePlayerHitPower.usePower(player)) {
                     projectile.setMetadata("power_" + projectilePlayerHitPower.getClass().getSimpleName(),
-                            new FixedMetadataValue(GameAPI.getPlugin(), true));
+                            new FixedMetadataValue(gameEngine, true));
                 } else {
                     event.setCancelled(true);
                 }
@@ -254,7 +257,7 @@ public class PowerListener implements Listener {
             return;
         }
 
-        GameProfile profile = GameAPI.getProfileHandler().getProfile(shooter);
+        GameProfile profile = profileHandler.getProfile(shooter);
         Role role = profile.getRole();
 
         if (role == null)
@@ -287,7 +290,7 @@ public class PowerListener implements Listener {
             return;
         }
 
-        GameProfile profile = GameAPI.getProfileHandler().getProfile(shooter);
+        GameProfile profile = profileHandler.getProfile(shooter);
         Role role = profile.getRole();
 
         if (role == null)

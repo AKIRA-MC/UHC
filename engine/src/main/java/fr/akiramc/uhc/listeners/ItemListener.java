@@ -1,7 +1,7 @@
 package fr.akiramc.uhc.listeners;
 
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.state.GameState;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.entity.Entity;
@@ -16,6 +16,7 @@ import org.bukkit.inventory.ItemStack;
 @RequiredArgsConstructor
 public class ItemListener implements Listener {
     private final GameEngine gameEngine;
+    private final GameHandler gameHandler;
 
     @EventHandler
     public void onInteract(PlayerInteractEvent event) {
@@ -26,11 +27,11 @@ public class ItemListener implements Listener {
             return;
         }
 
-        if (gameEngine.getGameHandler().getGameState() == GameState.WAITING) {
+        if (gameHandler.getGameState() == GameState.WAITING) {
             gameEngine.getItemHandler().handleInteraction(item, player, false);
         }
 
-        if (gameEngine.getGameHandler().getGameState() == GameState.PLAYING && !GameAPI.getProfileHandler().getProfile(player).isAlive()) {
+        if (gameHandler.getGameState() == GameState.PLAYING && !gameEngine.getProfileHandler().getProfile(player).isAlive()) {
             gameEngine.getItemHandler().handleInteraction(item, player, true);
 
         }
@@ -45,11 +46,11 @@ public class ItemListener implements Listener {
             return;
         }
 
-        if (gameEngine.getGameHandler().getGameState() == GameState.WAITING) {
+        if (gameHandler.getGameState() == GameState.WAITING) {
             gameEngine.getItemHandler().handleInteraction(item, player, false);
         }
 
-        if (gameEngine.getGameHandler().getGameState() == GameState.PLAYING) {
+        if (gameHandler.getGameState() == GameState.PLAYING) {
             gameEngine.getItemHandler().handleInteraction(item, player, true);
 
         }
@@ -69,11 +70,11 @@ public class ItemListener implements Listener {
             return;
         }
 
-        if (gameEngine.getGameHandler().getGameState() == GameState.WAITING) {
+        if (gameHandler.getGameState() == GameState.WAITING) {
             gameEngine.getItemHandler().handleInteraction(item, player, target, false);
         }
 
-        if (gameEngine.getGameHandler().getGameState() == GameState.PLAYING) {
+        if (gameHandler.getGameState() == GameState.PLAYING) {
             gameEngine.getItemHandler().handleInteraction(item, player, target, true);
         }
     }

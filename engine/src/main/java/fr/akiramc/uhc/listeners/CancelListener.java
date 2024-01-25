@@ -1,6 +1,6 @@
 package fr.akiramc.uhc.listeners;
 
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.state.GameState;
 import lombok.RequiredArgsConstructor;
@@ -19,6 +19,7 @@ import java.util.UUID;
 
 @RequiredArgsConstructor
 public class CancelListener implements Listener {
+    private final GameEngine gameEngine;
     private final GameHandler gameHandler;
 
     @EventHandler
@@ -121,7 +122,7 @@ public class CancelListener implements Listener {
             return;
         }
 
-        UUID inventoryEditor = GameAPI.getGameHandler().getGameConfiguration().getInventories().getInventoryEditor();
+        UUID inventoryEditor = gameHandler.getGameConfiguration().getInventories().getInventoryEditor();
         if (inventoryEditor != null && inventoryEditor.equals(event.getWhoClicked().getUniqueId())) {
             return;
         }

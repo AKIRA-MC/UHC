@@ -4,7 +4,7 @@ import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.util.TimeUtil;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.events.game.list.player.list.GameJoinPlayerEvent;
 import fr.akiramc.uhc.events.game.list.player.list.GameLeavePlayerEvent;
 import fr.akiramc.uhc.events.game.list.player.list.GameSpectatorJoinPlayerEvent;
@@ -24,6 +24,7 @@ import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.profile.info.death.EngineGameProfileDeathProcess;
+import fr.akiramc.uhc.util.Random;
 import lombok.RequiredArgsConstructor;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
@@ -53,12 +54,11 @@ import org.bukkit.event.player.*;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.metadata.FixedMetadataValue;
 
-import java.security.SecureRandom;
 import java.util.UUID;
 
 @RequiredArgsConstructor
 public class GameListener implements Listener {
-    private final static SecureRandom RANDOM = new SecureRandom();
+    private final GameEngine gameEngine;
     private final EngineGameHandler gameHandler;
 
     @EventHandler
@@ -73,17 +73,17 @@ public class GameListener implements Listener {
         if (hitCooldown) {
             event.setCancelled(true);
         } else {
-            entity.setMetadata("npc_hit_cooldown", new FixedMetadataValue(GameAPI.getPlugin(), true));
+            entity.setMetadata("npc_hit_cooldown", new FixedMetadataValue(gameEngine, true));
 
-            Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> entity.setMetadata("npc_hit_cooldown",
-                    new FixedMetadataValue(GameAPI.getPlugin(), false)), 10);
+            Bukkit.getScheduler().runTaskLater(gameEngine, () -> entity.setMetadata("npc_hit_cooldown",
+                    new FixedMetadataValue(gameEngine, false)), 10);
         }
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void onPowerInteract(PlayerInteractEvent event) {
         Player player = event.getPlayer();
-        GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         Role role = profile.getRole();
 
         if (role == null) {
@@ -96,7 +96,7 @@ public class GameListener implements Listener {
                 if (itemPower.isSimilar(item) && itemPower.shouldCancelInteraction(player)) {
                     event.setCancelled(true);
 
-                    Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), player::updateInventory, 1);
+                    Bukkit.getScheduler().runTaskLater(gameEngine, player::updateInventory, 1);
                 }
             }
         }
@@ -105,7 +105,7 @@ public class GameListener implements Listener {
     @EventHandler
     public void onPowerPlace(BlockPlaceEvent event) {
         Player player = event.getPlayer();
-        GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         Role role = profile.getRole();
 
         if (role == null) {
@@ -129,29 +129,29 @@ public class GameListener implements Listener {
 
         if (Timers.INVINCIBILITY.isLoading())
             event.setCancelled(true);
-        if (GameAPI.getProfileHandler().getProfile((Player) event.getEntity()).getDeathProcess() != null)
+        if (gameEngine.getProfileHandler().getProfile((Player) event.getEntity()).getDeathProcess() != null)
             event.setCancelled(true);
     }
 
     @EventHandler
     public void onDeath(PlayerDeathEvent event) {
         Player player = event.getEntity();
-        EngineGameProfile profile = gameHandler.getGameEngine().getProfileHandler().getProfile(player);
-        Module module = GameAPI.getModuleHandler().getCurrentModule();
+        EngineGameProfile profile = gameEngine.getProfileHandler().getProfile(player);
+        Module module = gameEngine.getModuleHandler().getCurrentModule();
 
         event.setDeathMessage(null);
         event.setKeepInventory(true);
 
         if (player.getKiller() != null) {
-            EngineGameProfile killerProfile = gameHandler.getGameEngine().getProfileHandler().getProfile(player.getKiller());
+            EngineGameProfile killerProfile = gameEngine.getProfileHandler().getProfile(player.getKiller());
 
             killerProfile.setKills(killerProfile.getKills() + 1);
-            killerProfile.getKilledPlayers().add(player.getName());
+            killerProfile.getKilledPlayers().add(profile);
 
-            profile.setKiller(player.getKiller().getName());
+            profile.setKiller(killerProfile);
         }
 
-        for (GameProfile targetProfile : GameAPI.getProfileHandler().getProfiles()) {
+        for (GameProfile targetProfile : gameEngine.getProfileHandler().getProfiles()) {
             if (player.getKiller() != null && player.getKiller().getUniqueId().equals(targetProfile.getUniqueId())) {
                 continue;
             }
@@ -174,17 +174,17 @@ public class GameListener implements Listener {
                     player.getInventory().getContents(), player.getInventory().getArmorContents());
             profile.setDeathProcess(deathProcess);
 
-            Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> {
+            Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
                 deathProcess.setDeathLocation(player.getLocation());
             }, 10);
 
-            Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> {
+            Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
                 deathProcess.setDeathLocation(player.getLocation());
                 player.spigot().respawn();
                 deathProcess.start();
             }, 15);
         } else {
-            Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> {
+            Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
                 player.spigot().respawn();
 
                 new EngineGameProfileDeathProcess(profile, player.getKiller(), player.getLocation(), player.getInventory().getContents(),
@@ -208,7 +208,7 @@ public class GameListener implements Listener {
         }
 
         Player player = event.getPlayer();
-        GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(player);
+        GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
         gameProfile.setName(player.getName());
 
         for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
@@ -248,7 +248,7 @@ public class GameListener implements Listener {
 
     @EventHandler
     public void onPlace(BlockPlaceEvent event) {
-        if (GameAPI.getProfileHandler().getProfile(event.getPlayer()).getDeathProcess() != null) {
+        if (gameEngine.getProfileHandler().getProfile(event.getPlayer()).getDeathProcess() != null) {
             event.setCancelled(true);
         }
     }
@@ -256,7 +256,7 @@ public class GameListener implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         Player player = event.getPlayer();
-        GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
 
         if (gameHandler.getGameState() != GameState.PLAYING) {
             return;
@@ -283,10 +283,10 @@ public class GameListener implements Listener {
         Player player = event.getPlayer();
         Block block = event.getBlock();
         Material material = block.getType();
-        GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         ConfigurationLimits limits = gameHandler.getGameConfiguration().getLimits();
 
-        if (GameAPI.getProfileHandler().getProfile(event.getPlayer()).getDeathProcess() != null) {
+        if (gameEngine.getProfileHandler().getProfile(event.getPlayer()).getDeathProcess() != null) {
             event.setCancelled(true);
             return;
         }
@@ -582,7 +582,7 @@ public class GameListener implements Listener {
         Player player = event.getPlayer();
         ConfigurationRules rules = gameHandler.getGameConfiguration().getRules();
 
-        if (GameAPI.getProfileHandler().getProfile(event.getPlayer()).getDeathProcess() != null) {
+        if (gameEngine.getProfileHandler().getProfile(event.getPlayer()).getDeathProcess() != null) {
             event.setCancelled(true);
             return;
         }
@@ -599,7 +599,7 @@ public class GameListener implements Listener {
 
     @EventHandler
     public void onClick(InventoryClickEvent event) {
-        if (GameAPI.getProfileHandler().getProfile((Player) event.getWhoClicked()).getDeathProcess() != null) {
+        if (gameEngine.getProfileHandler().getProfile((Player) event.getWhoClicked()).getDeathProcess() != null) {
             event.setCancelled(true);
         }
     }
@@ -617,7 +617,7 @@ public class GameListener implements Listener {
     private void handleAppleRate(Block block) {
         Location loc = new Location(block.getWorld(), (block.getLocation().getBlockX() + 0.0f), (block.getLocation().getBlockY() + 0.0f),
                 (block.getLocation().getBlockZ() + 0.0f));
-        double r = RANDOM.nextDouble();
+        double r = Random.RANDOM.nextDouble();
 
         if (r <= gameHandler.getGameConfiguration().getRates().getAppleRate() * 0.01 && block.getType() == Material.LEAVES) {
             block.setType(Material.AIR);
@@ -640,7 +640,7 @@ public class GameListener implements Listener {
         Block b = event.getEntity().getLocation().getBlock();
         Location loc = new Location(b.getWorld(), b.getLocation().getBlockX() + 0.0,
                 b.getLocation().getBlockY() + 0.0, b.getLocation().getBlockZ() + 0.0);
-        double r = RANDOM.nextDouble();
+        double r = Random.RANDOM.nextDouble();
         if (r <= gameHandler.getGameConfiguration().getRates().getEnderPearlRate() * 0.01) {
             b.getWorld().dropItemNaturally(loc, new ItemStack(Material.ENDER_PEARL, 1));
         }
@@ -668,7 +668,7 @@ public class GameListener implements Listener {
         Player player = event.getPlayer();
         Player damager = event.getDamager();
 
-        GameProfile damagerInfo = GameAPI.getProfileHandler().getProfile(damager);
+        GameProfile damagerInfo = gameEngine.getProfileHandler().getProfile(damager);
 
         if (event.getEntityEvent().getDamage() > 0) {
             if (damagerInfo.getRole() != null && damagerInfo.getRole().getStrengthAmplifier() != 1D) {
@@ -677,7 +677,7 @@ public class GameListener implements Listener {
         }
 
         damagerInfo.getRecentlyDamagedPlayers().add(player.getUniqueId());
-        Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () ->
+        Bukkit.getScheduler().runTaskLater(gameEngine, () ->
                 damagerInfo.getRecentlyDamagedPlayers().remove(player.getUniqueId()), 15 * 20);
     }
 
@@ -687,7 +687,7 @@ public class GameListener implements Listener {
             return;
         }
 
-        GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         Role role = profile.getRole();
 
         if (role == null) {
@@ -702,14 +702,14 @@ public class GameListener implements Listener {
     @EventHandler
     public void onDrop(PlayerDropItemEvent event) {
         Player player = event.getPlayer();
-        GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         ItemStack hand = event.getItemDrop().getItemStack();
 
         if (profile.getRole() == null) {
             return;
         }
 
-        if (GameAPI.getProfileHandler().getProfile(event.getPlayer()).getDeathProcess() != null) {
+        if (gameEngine.getProfileHandler().getProfile(event.getPlayer()).getDeathProcess() != null) {
             event.setCancelled(true);
         }
 
@@ -746,7 +746,7 @@ public class GameListener implements Listener {
             return;
         }
 
-        EngineGameProfile profile = (EngineGameProfile) GameAPI.getProfileHandler().getProfile(player);
+        EngineGameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         EntityDamageEvent.DamageCause damageCause = event.getCause();
 
         if (profile.getInvulnerability().containsKey(damageCause)) {
@@ -760,7 +760,7 @@ public class GameListener implements Listener {
             return;
         }
 
-        EngineGameProfile damagerInfo = (EngineGameProfile) GameAPI.getProfileHandler().getProfile(damager);
+        EngineGameProfile damagerInfo = gameEngine.getProfileHandler().getProfile(damager);
         if (damagerInfo.isCantHit()) {
             event.setCancelled(true);
         }

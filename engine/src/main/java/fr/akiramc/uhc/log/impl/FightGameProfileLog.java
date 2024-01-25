@@ -8,7 +8,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 public class FightGameProfileLog extends AbstractLog {
-
     public static final ItemStack DISPLAY = new ItemStack(Material.IRON_SWORD);
 
     public FightGameProfileLog(long time, Player damager, Player player) {
@@ -28,5 +27,4 @@ public class FightGameProfileLog extends AbstractLog {
         addPlaceholder(new PlaceholderLogValue("player_health", "Vie (Joueur)", (int) player.getHealth() +
                 " §8(§e" + (int) playerProfile.getAbsorptionHearts() + "§8)" + " §8(§c" + (int) player.getMaxHealth() + "§8)"));
     }
-
 }
