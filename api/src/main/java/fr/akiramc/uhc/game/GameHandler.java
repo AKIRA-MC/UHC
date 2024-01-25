@@ -1,7 +1,7 @@
 package fr.akiramc.uhc.game;
 
 import fr.akiramc.uhc.game.blacklist.BlacklistHandler;
-import fr.akiramc.uhc.game.config.GameConfiguration;
+import fr.akiramc.uhc.game.configuration.GameConfiguration;
 import fr.akiramc.uhc.game.cycle.CycleHandler;
 import fr.akiramc.uhc.game.episode.EpisodeHandler;
 import fr.akiramc.uhc.game.group.GroupHandler;

@@ -1,18 +1,29 @@
 package fr.akiramc.uhc.module;
 
+import fr.akiramc.bukkit.BukkitEngine;
+import fr.akiramc.bukkit.command.EngineCommandHandler;
+import fr.akiramc.shared.API;
+import fr.akiramc.shared.protocol.ProtocolHandler;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.module.command.ModuleCommand;
 import fr.akiramc.uhc.module.event.ModuleEvent;
+import fr.akiramc.uhc.module.listener.PowerListener;
 import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.module.power.defaults.CommandPower;
 import fr.akiramc.uhc.module.power.defaults.ItemPower;
+import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.module.timer.ModuleTimer;
+import fr.akiramc.uhc.module.overrider.GameCommandOverrider;
+import fr.akiramc.uhc.configuration.mongo.adapters.RoleTypeAdapter;
 import lombok.Getter;
 import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.chat.ComponentBuilder;
 import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TextComponent;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.PluginManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,8 +33,10 @@ import static fr.akiramc.uhc.utils.GlobalUtils.formatLine;
 @Getter
 public class EngineModuleHandler implements ModuleHandler {
     private final GameEngine gameEngine;
+
     private final List<ModuleTimer> timers = new ArrayList<>();
     private final List<ModuleEvent> events = new ArrayList<>();
+
     private Object otherCommands;
     private Module currentModule;
 
@@ -38,6 +51,38 @@ public class EngineModuleHandler implements ModuleHandler {
         }
 
         this.currentModule = module;
+
+        PluginManager pluginManager = gameEngine.getServer().getPluginManager();
+        pluginManager.registerEvents(new PowerListener(gameEngine, gameEngine.getGameHandler(), gameEngine.getProfileHandler()), gameEngine);
+
+        ProtocolHandler protocolHandler = API.getProtocolHandler();
+        protocolHandler.registerTypeAdapter(QuickRoleInfo.class, new RoleTypeAdapter(gameEngine));
+
+        EngineCommandHandler commandHandler = BukkitEngine.getInstance().getCommandHandler();
+
+        commandHandler.registerSubCommandOverrider(new GameCommandOverrider(gameEngine));
+
+        // disable plugin if no module is loaded
+        Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
+            try {
+                String commandPrefix = module.getCommandPrefix();
+                commandHandler.getNonFixedCommands().put("module", commandPrefix);
+
+                if (otherCommands != null) {
+                    commandHandler.getNonFixedObjects().put("module", otherCommands);
+
+                    commandHandler.registerCommands(otherCommands);
+                }
+
+                ModuleCommand moduleCommand = new ModuleCommand(gameEngine);
+                commandHandler.registerCommandWithSubCommands(moduleCommand);
+                commandHandler.registerCommands(moduleCommand);
+            } catch (NullPointerException ignored) {
+                API.getLogger().severe("Il semblerait qu'aucun module n'est chargé. Veuillez vérifier que le module " +
+                        "se charge après le plugin UHC.");
+                gameEngine.getServer().shutdown();
+            }
+        }, 5L);
 
         // update saved configurations
         gameEngine.getSavedConfigurationHandler().loadSavedConfiguration();

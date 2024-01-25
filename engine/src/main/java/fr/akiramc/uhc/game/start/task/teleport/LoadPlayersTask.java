@@ -1,0 +1,58 @@
+package fr.akiramc.uhc.game.start.task.teleport;
+
+import fr.akiramc.bukkit.util.chat.CC;
+import fr.akiramc.bukkit.util.nms.Title;
+import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.profile.info.GameProfile;
+import fr.akiramc.uhc.profile.info.plate.EngineProfilePlate;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.scheduler.BukkitRunnable;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+public class LoadPlayersTask extends BukkitRunnable {
+    private final GameEngine gameEngine;
+
+    private final int initialSize;
+    private final List<UUID> remaining;
+    private int done = 0;
+
+    public LoadPlayersTask(GameEngine gameEngine) {
+        this.runTaskTimer(gameEngine.getPlugin(), 0, 2);
+
+        this.gameEngine = gameEngine;
+        this.initialSize = gameEngine.getGameHandler().getPlayers().size();
+        this.remaining = new ArrayList<>(gameEngine.getGameHandler().getPlayers());
+    }
+
+    @Override
+    public void run() {
+        if (this.remaining.isEmpty()) {
+            Bukkit.getScheduler().runTaskLater(gameEngine.getPlugin(), () -> new TeleportPlayersTask(gameEngine), 40);
+            this.cancel();
+            return;
+        }
+
+        this.done++;
+
+        UUID uuid = this.remaining.remove(0);
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(uuid);
+        if (profile == null) return;
+
+        int radius = gameEngine.getGameHandler().getGameConfiguration().getBorder().getInitialBorder() - 75;
+        double n = 6.283185307179586 - 6.283185307179586 / initialSize * this.done;
+        double x = radius * Math.cos(n);
+        double z = radius * Math.sin(n);
+        Location location = new Location(gameEngine.getWorldHandler().getGameWorld(), x, 175, z);
+
+        EngineProfilePlate plate = new EngineProfilePlate(location);
+        profile.setPlate(plate);
+        plate.create();
+
+        Title.sendActionBar(CC.prefix("§aCréations§f des points de spawn §8(§a" + this.done + "§8/§a" + this.initialSize + "§8)"));
+
+    }
+}

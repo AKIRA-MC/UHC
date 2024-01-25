@@ -5,15 +5,20 @@ import fr.akiramc.bukkit.nametag.NametagAdapter;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.rank.Rank;
+import fr.akiramc.uhc.GameEngine;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import java.util.*;
 
 public class BundledWaitingAdapter implements NametagAdapter {
+    private final GameEngine gameEngine;
+
     private final Map<Rank, String> alphabetRank = new HashMap<>();
 
-    public BundledWaitingAdapter() {
+    public BundledWaitingAdapter(GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
+
         List<Rank> allRanks = new ArrayList<>(API.getRankHandler().getRanks());
         allRanks.sort(Comparator.comparingInt(Rank::getWeight).reversed());
 

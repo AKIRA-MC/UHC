@@ -1,5 +1,7 @@
 package fr.akiramc.uhc.game.group;
 
+import fr.akiramc.bukkit.BukkitAPI;
+import fr.akiramc.bukkit.command.CommandHandler;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.API;
@@ -7,6 +9,7 @@ import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
+import fr.akiramc.uhc.game.group.command.GroupCommand;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.Getter;
 import lombok.Setter;
@@ -32,6 +35,9 @@ public class EngineGroupHandler implements GroupHandler {
     public EngineGroupHandler(GameEngine gameEngine, EngineGameHandler gameHandler) {
         this.gameEngine = gameEngine;
         this.gameHandler = gameHandler;
+
+        CommandHandler commandHandler = BukkitAPI.getCommandHandler();
+        commandHandler.registerCommands(new GroupCommand(gameEngine));
     }
 
     @Override

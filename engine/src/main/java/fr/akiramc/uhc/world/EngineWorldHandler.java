@@ -1,21 +1,29 @@
 package fr.akiramc.uhc.world;
 
+import fr.akiramc.bukkit.BukkitAPI;
+import fr.akiramc.bukkit.command.CommandHandler;
 import fr.akiramc.bukkit.hologram.Hologram;
 import fr.akiramc.bukkit.hologram.HologramBuilder;
 import fr.akiramc.bukkit.hologram.line.SpacerLine;
 import fr.akiramc.bukkit.hologram.line.TextLine;
+import fr.akiramc.bukkit.nametag.NametagHandler;
 import fr.akiramc.bukkit.util.Cuboid;
 import fr.akiramc.bukkit.util.block.BlockLocation;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.schematics.Schematic;
 import fr.akiramc.shared.API;
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.world.command.WorldCommand;
+import fr.akiramc.uhc.game.task.PlayersCheckTask;
+import fr.akiramc.uhc.nametag.BundledWaitingAdapter;
+import fr.akiramc.uhc.world.listener.CancelListener;
+import fr.akiramc.uhc.world.listener.GlobalListener;
+import fr.akiramc.uhc.world.task.SecondTask;
+import fr.akiramc.uhc.world.updater.GameServerUpdater;
 import lombok.Getter;
 import lombok.Setter;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
-import net.minecraft.server.v1_8_R3.BlockPosition;
 import net.minecraft.server.v1_8_R3.ChunkSection;
 import net.minecraft.server.v1_8_R3.IBlockData;
 import org.bukkit.*;
@@ -24,6 +32,7 @@ import org.bukkit.block.BlockFace;
 import org.bukkit.craftbukkit.v1_8_R3.CraftWorld;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.PluginManager;
 
 import java.io.File;
 import java.security.SecureRandom;
@@ -46,6 +55,24 @@ public class EngineWorldHandler implements WorldHandler {
         this.gameEngine = gameEngine;
 
         this.gameWorld = Bukkit.getWorld("world");
+
+        // tasks
+        new PlayersCheckTask(gameEngine);
+        new SecondTask(gameEngine);
+
+        NametagHandler nametagHandler = BukkitAPI.getNametagHandler();
+        nametagHandler.registerAdapter(new BundledWaitingAdapter(gameEngine));
+
+        CommandHandler commandHandler = BukkitAPI.getCommandHandler();
+        commandHandler.registerCommandWithSubCommands(new WorldCommand(gameEngine));
+
+        // listeners
+        PluginManager pluginManager = Bukkit.getPluginManager();
+        pluginManager.registerEvents(new CancelListener(gameEngine, gameEngine.getGameHandler()), gameEngine);
+        pluginManager.registerEvents(new GlobalListener(gameEngine, gameEngine.getGameHandler()), gameEngine);
+
+        Bukkit.getScheduler().runTaskLater(gameEngine, this::pasteLobby, 10);
+        Bukkit.getScheduler().runTaskLater(gameEngine, () -> API.getServerHandler().setServerUpdater(new GameServerUpdater(gameEngine)), 3 * 20);
 
         this.loadWorld();
     }
@@ -83,7 +110,7 @@ public class EngineWorldHandler implements WorldHandler {
     public void teleportToWorld(Player player) {
         player.teleport(gameWorld.getSpawnLocation());
 
-        GameAPI.getProfileHandler().getProfile(player).clearInventory();
+        gameEngine.getProfileHandler().getProfile(player).clearInventory();
         player.setGameMode(GameMode.SPECTATOR);
 
         TextComponent teleportBack = new TextComponent(CC.prefix("§fCliquez §aici §fpour retourner au spawn ou " +
@@ -189,7 +216,7 @@ public class EngineWorldHandler implements WorldHandler {
 
     @Override
     public void pasteLobby() {
-        Schematic schematic = new Schematic(new File(GameAPI.getPlugin().getDataFolder() + "/lobby.schematic"));
+        Schematic schematic = new Schematic(new File(gameEngine.getPlugin().getDataFolder() + "/lobby.schematic"));
         schematic.paste(new Location(Bukkit.getWorld("world"), -60, 115, -60), true, new Schematic.SchematicEvent() {
             @Override
             public Schematic.BlockInfo onPaste(Location loc, Schematic.BlockInfo info) {
@@ -207,19 +234,19 @@ public class EngineWorldHandler implements WorldHandler {
         }
 
         API.getExecutorService().execute(() -> {
-            World world = GameAPI.getGameHandler().getLobbyWorld();
+            World world = gameEngine.getGameHandler().getLobbyWorld();
 
             for (Location location : this.pastedLocations) {
                 if (location.getBlock().getType().name().contains("SIGN")) {
-                    Bukkit.getScheduler().runTask(GameAPI.getPlugin(), () -> location.getBlock().setType(Material.AIR));
+                    Bukkit.getScheduler().runTask(gameEngine, () -> location.getBlock().setType(Material.AIR));
                 } else {
                     this.setBlockInNativeDataPalette(world, location.getBlockX(), location.getBlockY(), location.getBlockZ(), 0, (byte) 0);
                 }
             }
         });
 
-        Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> {
-            Location lobbyLocation = GameAPI.getGameHandler().getLobbyLocation();
+        Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
+            Location lobbyLocation = gameEngine.getGameHandler().getLobbyLocation();
 
             Cuboid cuboid = new Cuboid(lobbyLocation.clone().add(5, 4, 5), lobbyLocation.clone().add(-5, -1, -5));
             for (BlockLocation blockLocation : cuboid.getBlockList(true)) {

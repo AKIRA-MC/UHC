@@ -1,9 +1,12 @@
 package fr.akiramc.uhc.game.scenario;
 
+import fr.akiramc.shared.API;
+import fr.akiramc.shared.protocol.ProtocolHandler;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.scenario.list.*;
+import fr.akiramc.uhc.configuration.mongo.adapters.ScenarioTypeAdapter;
 import lombok.Getter;
 import org.bukkit.Bukkit;
 
@@ -22,6 +25,9 @@ public class EngineScenarioHandler implements ScenarioHandler {
     public EngineScenarioHandler(GameEngine gameEngine, GameHandler gameHandler) {
         this.gameEngine = gameEngine;
         this.gameHandler = gameHandler;
+
+        ProtocolHandler protocolHandler = API.getProtocolHandler();
+        protocolHandler.registerTypeAdapter(Scenario.class, new ScenarioTypeAdapter(gameEngine));
 
         this.registerScenarios();
     }

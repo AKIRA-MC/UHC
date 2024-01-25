@@ -1,0 +1,45 @@
+package fr.akiramc.uhc.game.configuration.list;
+
+public interface ConfigurationBorder {
+    /**
+     * Permet de récupérer la taille de la bordure au début de la partie.
+     *
+     * @return La taille de la bordure au début de la partie
+     */
+    int getInitialBorder();
+
+    /**
+     * Permet de définir la taille de la bordure au début de la partie.
+     *
+     * @param initialBorder La taille de la bordure au début de la partie
+     */
+    void setInitialBorder(int initialBorder);
+
+    /**
+     * Permet de récupérer jusqu'à quelle taille la bordure doit rétrécir.
+     *
+     * @return Jusqu'à quelle taille la bordure doit rétrécir
+     */
+    int getFinalBorder();
+
+    /**
+     * Permet de définir jusqu'à quelle taille la bordure doit rétrécir.
+     *
+     * @param finalBorder Jusqu'à quelle taille la bordure doit rétrécir
+     */
+    void setFinalBorder(int finalBorder);
+
+    /**
+     * Permet de récupérer le nombre de blocs par seconde que la bordure doit rétrécir.
+     *
+     * @return Le nombre de blocs par seconde que la bordure doit rétrécir
+     */
+    double getBorderBlockPerSecond();
+
+    /**
+     * Permet de définir le nombre de blocs par seconde que la bordure doit rétrécir.
+     *
+     * @param borderBlockPerSecond Le nombre de blocs par seconde que la bordure doit rétrécir
+     */
+    void setBorderBlockPerSecond(double borderBlockPerSecond);
+}

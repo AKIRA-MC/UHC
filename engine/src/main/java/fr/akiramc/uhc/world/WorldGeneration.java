@@ -3,6 +3,7 @@ package fr.akiramc.uhc.world;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.util.Random;
 import fr.akiramc.uhc.util.world.OrePopulator;
 import fr.akiramc.uhc.utils.GlobalUtils;
 import lombok.Getter;
@@ -14,20 +15,21 @@ import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
-import java.security.SecureRandom;
 import java.text.DecimalFormat;
 
 @Getter
 @Setter
 public class WorldGeneration {
-    private final static SecureRandom RANDOM = new SecureRandom();
-    private final Double totalChunkToLoad;
-    private final int radius;
     private final World world;
     private final OrePopulator orePopulator = new OrePopulator();
+
+    private final int radius;
+
     public boolean finished;
     private double percentage;
-    private Double currentChunkLoad;
+    private double currentChunkLoad;
+    private final double totalChunkToLoad;
+
     private int cx;
     private int cz;
 
@@ -53,13 +55,13 @@ public class WorldGeneration {
         new BukkitRunnable() {
             @Override
             public void run() {
-                for (int i = 0; i < 75 && !finished; i++) {
+                for (int i = 0; i < 30 && !finished; i++) {
                     Location loc = new Location(world, cx, 0.0D, cz);
 
                     if (!loc.getChunk().isLoaded()) {
                         loc.getWorld().loadChunk(loc.getChunk().getX(), loc.getChunk().getZ(), true);
                     }
-                    orePopulator.populate(world, RANDOM, loc.getChunk());
+                    orePopulator.populate(world, Random.RANDOM, loc.getChunk());
 
                     cx = cx + 16;
                     currentChunkLoad = currentChunkLoad + 1.0D;
@@ -78,7 +80,7 @@ public class WorldGeneration {
                     cancel();
                 }
             }
-        }.runTaskTimer(GameAPI.getPlugin(), 0, 7);
+        }.runTaskTimer(GameAPI.getPlugin(), 0, 1);
         sendMessage();
     }
 
@@ -98,6 +100,6 @@ public class WorldGeneration {
                             "§8] §a" + decimalFormat.format(percentage) + "%"));
                 }
             }
-        }.runTaskTimer(GameAPI.getPlugin(), 0, 4);
+        }.runTaskTimer(GameAPI.getPlugin(), 0, 1);
     }
 }

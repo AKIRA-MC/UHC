@@ -5,20 +5,27 @@ import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.profile.ProfileHandler;
 import fr.akiramc.uhc.GameEngine;
-import lombok.RequiredArgsConstructor;
+import fr.akiramc.uhc.log.listener.LogListener;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.PluginManager;
 
 import javax.annotation.Nullable;
 import java.util.*;
 
-@RequiredArgsConstructor
 public class EngineLogHandler implements LogHandler {
-
     private final GameEngine gameEngine;
+
     private final Map<UUID, EngineLogProfile> logProfilesMap = new HashMap<>();
+
+    public EngineLogHandler(GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
+
+        PluginManager pluginManager = gameEngine.getServer().getPluginManager();
+        pluginManager.registerEvents(new LogListener(gameEngine, gameEngine.getGameHandler(), this), gameEngine);
+    }
 
     @Override
     public Collection<LogProfile> getLogProfiles() {

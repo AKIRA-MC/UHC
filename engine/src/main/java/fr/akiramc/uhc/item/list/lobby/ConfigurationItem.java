@@ -3,7 +3,7 @@ package fr.akiramc.uhc.item.list.lobby;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.item.Item;
-import fr.akiramc.uhc.menu.host.HostConfigurationMenu;
+import fr.akiramc.uhc.game.configuration.menu.HostConfigurationMenu;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;

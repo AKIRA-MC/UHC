@@ -5,7 +5,6 @@ import fr.akiramc.bukkit.scoreboard.sidebar.Sidebar;
 import fr.akiramc.bukkit.scoreboard.sidebar.SidebarAddon;
 import fr.akiramc.bukkit.scoreboard.sidebar.SidebarPriority;
 import fr.akiramc.bukkit.scoreboard.sidebar.addons.SeparatorSidebarAddon;
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.sidebar.addons.BorderInfoAddon;
 import fr.akiramc.uhc.sidebar.addons.GameInfoAddon;
@@ -24,7 +23,7 @@ public class GameSidebarHandler {
     }
 
     private void registerLobbySidebar() {
-        World lobbyWorld = GameAPI.getGameHandler().getLobbyWorld();
+        World lobbyWorld = gameEngine.getGameHandler().getLobbyWorld();
         Sidebar lobbySidebar = BukkitAPI.getScoreboardHandler().getSidebar(lobbyWorld);
         lobbySidebar.registerAddon(new LobbyInfoAddon(gameEngine), SidebarPriority.FIRST);
 
@@ -34,7 +33,7 @@ public class GameSidebarHandler {
     }
 
     public void registerGameSidebar() {
-        Sidebar uhcSidebar = BukkitAPI.getScoreboardHandler().getSidebar(GameAPI.getWorldHandler().getGameWorld());
+        Sidebar uhcSidebar = BukkitAPI.getScoreboardHandler().getSidebar(gameEngine.getWorldHandler().getGameWorld());
         uhcSidebar.unregisterAddon(gameEngine);
         this.updateTitle();
 
@@ -42,7 +41,7 @@ public class GameSidebarHandler {
         uhcSidebar.registerAddon(new SeparatorSidebarAddon(gameEngine), SidebarPriority.TOP);
 
         uhcSidebar.registerAddon(new PlayerStatsAddon(gameEngine), SidebarPriority.NORMAL);
-        SidebarAddon moduleAddon = GameAPI.getModuleHandler().getCurrentModule().getModuleAddon();
+        SidebarAddon moduleAddon = gameEngine.getModuleHandler().getCurrentModule().getModuleAddon();
         if (moduleAddon != null) {
             uhcSidebar.registerAddon(moduleAddon, SidebarPriority.NORMAL);
         }
@@ -56,8 +55,8 @@ public class GameSidebarHandler {
     }
 
     public void updateTitle() {
-        Sidebar lobbySidebar = BukkitAPI.getScoreboardHandler().getSidebar(GameAPI.getGameHandler().getLobbyWorld());
+        Sidebar lobbySidebar = BukkitAPI.getScoreboardHandler().getSidebar(gameEngine.getGameHandler().getLobbyWorld());
 
-        lobbySidebar.updateTitle(GameAPI.getModuleHandler().getCurrentModule().getColoredName());
+        lobbySidebar.updateTitle(gameEngine.getModuleHandler().getCurrentModule().getColoredName());
     }
 }

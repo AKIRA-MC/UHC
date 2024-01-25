@@ -1,11 +1,14 @@
 package fr.akiramc.uhc.game.blacklist;
 
+import fr.akiramc.bukkit.BukkitAPI;
+import fr.akiramc.bukkit.command.CommandHandler;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.ProfileHandler;
 import fr.akiramc.shared.server.bukkit.impl.uhc.ClientUHCBlacklist;
 import fr.akiramc.shared.server.bukkit.impl.uhc.UHCBlacklist;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
+import fr.akiramc.uhc.game.blacklist.command.BlacklistCommand;
 import lombok.Getter;
 
 import java.util.Collections;
@@ -23,6 +26,9 @@ public class EngineBlacklistHandler implements BlacklistHandler {
     public EngineBlacklistHandler(GameEngine gameEngine, EngineGameHandler gameHandler) {
         this.gameEngine = gameEngine;
         this.gameHandler = gameHandler;
+
+        CommandHandler commandHandler = BukkitAPI.getCommandHandler();
+        commandHandler.registerCommands(new BlacklistCommand(gameEngine));
     }
 
     @Override

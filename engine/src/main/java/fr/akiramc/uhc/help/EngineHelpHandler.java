@@ -1,6 +1,9 @@
 package fr.akiramc.uhc.help;
 
+import fr.akiramc.bukkit.BukkitAPI;
+import fr.akiramc.bukkit.command.CommandHandler;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.help.command.AskHelpCommand;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.entity.Player;
 
@@ -16,6 +19,9 @@ public class EngineHelpHandler implements HelpHandler {
 
     public EngineHelpHandler(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
+
+        CommandHandler commandHandler = BukkitAPI.getCommandHandler();
+        commandHandler.registerCommands(new AskHelpCommand(gameEngine));
     }
 
     @Override

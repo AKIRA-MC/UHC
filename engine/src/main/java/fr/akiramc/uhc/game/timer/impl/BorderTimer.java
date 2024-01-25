@@ -3,7 +3,7 @@ package fr.akiramc.uhc.game.timer.impl;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.GameHandler;
-import fr.akiramc.uhc.game.config.list.ConfigurationBorder;
+import fr.akiramc.uhc.game.configuration.list.ConfigurationBorder;
 import fr.akiramc.uhc.game.timer.CustomTimer;
 import lombok.Getter;
 import lombok.Setter;

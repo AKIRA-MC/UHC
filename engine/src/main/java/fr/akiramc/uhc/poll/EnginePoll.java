@@ -1,7 +1,6 @@
 package fr.akiramc.uhc.poll;
 
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 
 import java.util.Collections;
@@ -11,7 +10,6 @@ import java.util.UUID;
 
 @Getter
 @Setter
-@RequiredArgsConstructor
 public class EnginePoll implements Poll {
     private final String id;
     private final UUID author;
@@ -25,6 +23,12 @@ public class EnginePoll implements Poll {
     private int no = 0;
     private boolean active = true;
     private boolean forcedStop = false;
+
+    public EnginePoll(String id, UUID author, String question) {
+        this.id = id;
+        this.author = author;
+        this.question = question;
+    }
 
     @Override
     public void addYes() {

@@ -11,9 +11,11 @@ import fr.akiramc.uhc.item.list.spectator.TeleportToCenterItem;
 import fr.akiramc.uhc.item.list.staff.InventoryItem;
 import fr.akiramc.uhc.item.list.staff.LogItem;
 import fr.akiramc.uhc.item.list.staff.TopLuckItem;
+import fr.akiramc.uhc.item.listener.ItemListener;
 import lombok.Getter;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.plugin.PluginManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -47,6 +49,9 @@ public class EngineItemHandler implements ItemHandler {
         this.items.add(new LogItem(gameEngine));
         this.items.add(new InventoryItem(gameEngine));
         this.items.add(new TopLuckItem(gameEngine));
+
+        PluginManager pluginManager = gameEngine.getServer().getPluginManager();
+        pluginManager.registerEvents(new ItemListener(gameEngine, gameEngine.getGameHandler(), this), gameEngine);
     }
 
     @Override

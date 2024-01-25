@@ -1,24 +1,28 @@
 package fr.akiramc.uhc.game;
 
+import fr.akiramc.bukkit.BukkitAPI;
+import fr.akiramc.bukkit.command.CommandHandler;
 import fr.akiramc.bukkit.protocol.HostAnnouncePacket;
 import fr.akiramc.shared.API;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.blacklist.EngineBlacklistHandler;
-import fr.akiramc.uhc.game.config.EngineGameConfiguration;
-import fr.akiramc.uhc.game.config.GameConfiguration;
+import fr.akiramc.uhc.game.command.HostCommand;
+import fr.akiramc.uhc.game.command.SpectatorCommand;
+import fr.akiramc.uhc.game.command.StaffCommand;
+import fr.akiramc.uhc.game.command.WhitelistCommand;
+import fr.akiramc.uhc.game.configuration.EngineGameConfiguration;
+import fr.akiramc.uhc.game.configuration.GameConfiguration;
 import fr.akiramc.uhc.game.cycle.EngineCycleHandler;
 import fr.akiramc.uhc.game.episode.EngineEpisodeHandler;
 import fr.akiramc.uhc.game.group.EngineGroupHandler;
+import fr.akiramc.uhc.game.listener.GameListener;
+import fr.akiramc.uhc.game.listener.WaitingListener;
 import fr.akiramc.uhc.game.scenario.EngineScenarioHandler;
 import fr.akiramc.uhc.game.start.EngineStartHandler;
 import fr.akiramc.uhc.game.start.task.StartTask;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.game.win.EngineWinHandler;
-import fr.akiramc.uhc.listeners.CancelListener;
-import fr.akiramc.uhc.listeners.GameListener;
-import fr.akiramc.uhc.listeners.PowerListener;
-import fr.akiramc.uhc.listeners.WaitingListener;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.Getter;
 import lombok.Setter;
@@ -79,16 +83,19 @@ public class EngineGameHandler implements GameHandler {
         this.lobbyWorld = Bukkit.getWorld("world");
         this.lobbyLocation = new Location(lobbyWorld, 0.5, 180, 0.5, 90, 0);
 
-        this.registerListeners();
-    }
+        PluginManager pluginManager = Bukkit.getPluginManager();
+        pluginManager.registerEvents(new GameListener(gameEngine, this), gameEngine);
+        pluginManager.registerEvents(new WaitingListener(gameEngine, this), gameEngine);
 
-    private void registerListeners() {
-        PluginManager pluginManager = Bukkit.getServer().getPluginManager();
+        CommandHandler commandHandler = BukkitAPI.getCommandHandler();
+        HostCommand hostCommand = new HostCommand(gameEngine);
 
-        pluginManager.registerEvents(new WaitingListener(this), gameEngine);
-        pluginManager.registerEvents(new CancelListener(this), gameEngine);
-        pluginManager.registerEvents(new GameListener(this), gameEngine);
-        pluginManager.registerEvents(new PowerListener(this), gameEngine);
+        commandHandler.registerCommandWithSubCommands(hostCommand);
+        commandHandler.registerCommands(hostCommand);
+
+        commandHandler.registerCommandWithSubCommands(new WhitelistCommand(gameEngine));
+        commandHandler.registerCommandWithSubCommands(new SpectatorCommand(gameEngine));
+        commandHandler.registerCommands(new StaffCommand(gameEngine));
     }
 
     public Location getLobbyLocation() {

@@ -4,11 +4,10 @@ import fr.akiramc.bukkit.scoreboard.sidebar.Sidebar;
 import fr.akiramc.bukkit.scoreboard.sidebar.SidebarAddon;
 import fr.akiramc.bukkit.scoreboard.sidebar.entries.KeyValueSidebarEntry;
 import fr.akiramc.bukkit.scoreboard.sidebar.entries.SidebarEntry;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.text.DecimalFormat;
 import java.util.Arrays;
@@ -17,8 +16,11 @@ import java.util.List;
 public class BorderInfoAddon extends SidebarAddon {
     private static final DecimalFormat BORDER_SIZE_FORMAT = new DecimalFormat("##.#");
 
-    public BorderInfoAddon(JavaPlugin plugin) {
-        super(plugin, "BorderInfo");
+    private final GameEngine gameEngine;
+
+    public BorderInfoAddon(GameEngine gameEngine) {
+        super(gameEngine, "BorderInfo");
+        this.gameEngine = gameEngine;
     }
 
     @Override
@@ -27,7 +29,7 @@ public class BorderInfoAddon extends SidebarAddon {
                 new KeyValueSidebarEntry(sidebar, "Bordure") {
                     @Override
                     public String getValue() {
-                        String border = BORDER_SIZE_FORMAT.format(GameAPI.getWorldHandler().getGameWorld().getWorldBorder().getSize() / 2);
+                        String border = BORDER_SIZE_FORMAT.format(gameEngine.getWorldHandler().getGameWorld().getWorldBorder().getSize() / 2);
                         if (!border.contains(".")) {
                             border += ".0";
                         }
@@ -37,8 +39,8 @@ public class BorderInfoAddon extends SidebarAddon {
                 new KeyValueSidebarEntry(sidebar, "Centre") {
                     @Override
                     public String getValueFor(Player player) {
-                        return ChatColor.RED + GameAPI.getProfileHandler().getProfile(player).getArrowAndDistanceToLocation(
-                                new Location(GameAPI.getWorldHandler().getGameWorld(), 0, 100, 0));
+                        return ChatColor.RED + gameEngine.getProfileHandler().getProfile(player).getArrowString(
+                                new Location(gameEngine.getWorldHandler().getGameWorld(), 0, 100, 0));
                     }
                 }
         );
