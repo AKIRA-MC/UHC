@@ -1,4 +1,4 @@
-package fr.akiramc.uhc.games.match.impl.rockpaperscissors;
+package fr.akiramc.uhc.minigame.match.impl.rockpaperscissors;
 
 public abstract class AbstractRockPaperScissors {
     public abstract RockPaperScissorsType getDraw();

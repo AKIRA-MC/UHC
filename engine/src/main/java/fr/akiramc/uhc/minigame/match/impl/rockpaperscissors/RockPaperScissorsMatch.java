@@ -1,10 +1,10 @@
-package fr.akiramc.uhc.games.match.impl.rockpaperscissors;
+package fr.akiramc.uhc.minigame.match.impl.rockpaperscissors;
 
 import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.uhc.GameAPI;
-import fr.akiramc.uhc.games.match.Match;
-import fr.akiramc.uhc.games.match.MatchPlayer;
-import fr.akiramc.uhc.games.match.MatchType;
+import fr.akiramc.uhc.minigame.match.Match;
+import fr.akiramc.uhc.minigame.match.MatchPlayer;
+import fr.akiramc.uhc.minigame.match.MatchType;
 import lombok.Getter;
 import lombok.Setter;
 import org.bukkit.Sound;

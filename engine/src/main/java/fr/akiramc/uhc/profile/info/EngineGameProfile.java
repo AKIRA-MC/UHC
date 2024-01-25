@@ -8,7 +8,7 @@ import fr.akiramc.shared.statistics.StatisticData;
 import fr.akiramc.shared.statistics.defaults.RoleStatisticData;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.games.DuelRequest;
+import fr.akiramc.uhc.minigame.DuelRequest;
 import fr.akiramc.uhc.item.Item;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.camp.Camp;

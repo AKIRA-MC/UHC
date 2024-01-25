@@ -1,6 +1,6 @@
-package fr.akiramc.uhc.games.match.impl.connect4;
+package fr.akiramc.uhc.minigame.match.impl.connect4;
 
-import fr.akiramc.uhc.games.match.MatchPlayer;
+import fr.akiramc.uhc.minigame.match.MatchPlayer;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 

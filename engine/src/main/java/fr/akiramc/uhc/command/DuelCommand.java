@@ -5,7 +5,7 @@ import fr.akiramc.bukkit.command.annotations.Command;
 import fr.akiramc.bukkit.command.annotations.Param;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.games.DuelRequest;
+import fr.akiramc.uhc.minigame.DuelRequest;
 import fr.akiramc.uhc.menu.duel.DuelRequestMenu;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import lombok.RequiredArgsConstructor;

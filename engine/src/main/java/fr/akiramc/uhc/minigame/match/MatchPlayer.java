@@ -1,7 +1,7 @@
-package fr.akiramc.uhc.games.match;
+package fr.akiramc.uhc.minigame.match;
 
 import fr.akiramc.uhc.GameAPI;
-import fr.akiramc.uhc.games.match.impl.rockpaperscissors.RockPaperScissorsType;
+import fr.akiramc.uhc.minigame.match.impl.rockpaperscissors.RockPaperScissorsType;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.Getter;
 import lombok.Setter;

@@ -1,6 +1,6 @@
-package fr.akiramc.uhc.games.match.impl.tictactoe;
+package fr.akiramc.uhc.minigame.match.impl.tictactoe;
 
-import fr.akiramc.uhc.games.match.MatchPlayer;
+import fr.akiramc.uhc.minigame.match.MatchPlayer;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 

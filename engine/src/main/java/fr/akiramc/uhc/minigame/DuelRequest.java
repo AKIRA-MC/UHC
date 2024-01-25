@@ -1,8 +1,8 @@
-package fr.akiramc.uhc.games;
+package fr.akiramc.uhc.minigame;
 
 import fr.akiramc.bukkit.util.chat.CC;
-import fr.akiramc.uhc.games.match.Match;
-import fr.akiramc.uhc.games.match.MatchType;
+import fr.akiramc.uhc.minigame.match.Match;
+import fr.akiramc.uhc.minigame.match.MatchType;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.Getter;
 import lombok.Setter;

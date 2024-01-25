@@ -1,4 +1,4 @@
-package fr.akiramc.uhc.games.match;
+package fr.akiramc.uhc.minigame.match;
 
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.menu.Menu;

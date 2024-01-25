@@ -1,4 +1,4 @@
-package fr.akiramc.uhc.games.match.impl.rockpaperscissors;
+package fr.akiramc.uhc.minigame.match.impl.rockpaperscissors;
 
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.button.DisplayButton;
@@ -7,7 +7,7 @@ import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.GameAPI;
-import fr.akiramc.uhc.games.match.MatchPlayer;
+import fr.akiramc.uhc.minigame.match.MatchPlayer;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;

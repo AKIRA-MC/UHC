@@ -1,4 +1,4 @@
-package fr.akiramc.uhc.games.match.impl.tictactoe;
+package fr.akiramc.uhc.minigame.match.impl.tictactoe;
 
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
@@ -6,7 +6,7 @@ import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.GameAPI;
-import fr.akiramc.uhc.games.match.MatchPlayer;
+import fr.akiramc.uhc.minigame.match.MatchPlayer;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
