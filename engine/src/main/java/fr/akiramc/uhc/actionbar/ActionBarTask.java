@@ -92,7 +92,7 @@ public class ActionBarTask extends BukkitRunnable {
     }
 
     public ActionBarValue getActionBarValueFromPower(Power power, Role role, boolean doubloon) {
-        ChatColor color = power.getColor();
+        String color = power.getColor().toString() + ChatColor.BOLD;
         String value;
 
         if (power.hasRestriction(RestrictionType.USES) && power.getUses() >= power.getMaxUses()) {

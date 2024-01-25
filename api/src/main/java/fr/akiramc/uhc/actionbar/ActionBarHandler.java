@@ -13,4 +13,6 @@ public interface ActionBarHandler {
     Collection<ActionBarValue> getActionBarValues(Player player);
 
     String getFinalRender(Player player);
+
+    void startActionBarTask();
 }

@@ -74,4 +74,9 @@ public class EngineActionBarHandler implements ActionBarHandler {
         stringBuilder.append(" §8«");
         return stringBuilder.toString();
     }
+
+    @Override
+    public void startActionBarTask() {
+        new ActionBarTask(gameEngine, this);
+    }
 }
