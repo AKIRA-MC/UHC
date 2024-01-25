@@ -14,13 +14,6 @@ public abstract class Item {
     private final boolean spectator;
     private final boolean staff;
 
-    /**
-     * @param slot      la position de l'item
-     * @param onlyHost  si l'item est seulement pour l'hôte
-     * @param command   la commande à exécuter
-     * @param spectator si l'item est pour les spectateurs
-     * @param staff     si l'item est pour le staff
-     */
     public Item(int slot, boolean onlyHost, String command, boolean spectator, boolean staff) {
         this.slot = slot;
         this.onlyHost = onlyHost;
@@ -33,36 +26,16 @@ public abstract class Item {
         return false;
     }
 
-    /**
-     * Permet de récupérer l'item.
-     *
-     * @return l'item
-     */
     public abstract ItemStack getItemStack();
 
-    /**
-     * Permet de récupérer la position de l'item.
-     *
-     * @return la position de l'item
-     */
     public int getSlot() {
         return slot;
     }
 
-    /**
-     * Permet de savoir si l'item est seulement pour l'hôte.
-     *
-     * @return si l'item est seulement pour l'hôte
-     */
     public boolean isOnlyHost() {
         return onlyHost;
     }
 
-    /**
-     * Permet de récupérer la commande à exécuter.
-     *
-     * @return la commande à exécuter
-     */
     public String getCommand() {
         return command;
     }

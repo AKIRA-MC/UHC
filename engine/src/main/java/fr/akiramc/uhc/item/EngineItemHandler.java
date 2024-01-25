@@ -8,7 +8,7 @@ import fr.akiramc.uhc.item.list.spectator.RandomTeleportationItem;
 import fr.akiramc.uhc.item.list.spectator.SpectatorNavigationItem;
 import fr.akiramc.uhc.item.list.spectator.SpectatorReturnToLobbyItem;
 import fr.akiramc.uhc.item.list.spectator.TeleportToCenterItem;
-import fr.akiramc.uhc.item.list.staff.FreezeItem;
+import fr.akiramc.uhc.item.list.staff.InventoryItem;
 import fr.akiramc.uhc.item.list.staff.LogItem;
 import fr.akiramc.uhc.item.list.staff.TopLuckItem;
 import lombok.Getter;
@@ -45,7 +45,7 @@ public class EngineItemHandler implements ItemHandler {
 
         //this.items.add(new KillCheckerItem());
         this.items.add(new LogItem());
-        this.items.add(new FreezeItem());
+        this.items.add(new InventoryItem());
         this.items.add(new TopLuckItem());
     }
 
