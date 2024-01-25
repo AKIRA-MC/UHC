@@ -5,7 +5,6 @@ import fr.akiramc.shared.server.bukkit.impl.uhc.UHCGameMode;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.profile.info.GameProfile;
-import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 
 import java.util.HashMap;
@@ -40,40 +39,12 @@ public abstract class Module {
     public abstract boolean hasRoles();
 
     /**
-     * Permet de récupérer la couleur principale du module
-     *
-     * @return la couleur principale du module
-     */
-    public abstract ChatColor getMainColor();
-
-    /**
      * Permet de récupérer le préfixe des commandes du module
      * Par exemple, si vous faites un Loup-Garou, le préfixe sera "lg", et les commandes seront "lg me", "lg roles", etc...
      *
      * @return le préfixe des commandes du module
      */
     public abstract String getCommandPrefix();
-
-    /**
-     * Permet de récupérer les développeurs du module
-     *
-     * @return les développeurs du module
-     */
-    public abstract String[] getDevelopers();
-
-    /**
-     * Permet de récupérer les game designers du module
-     *
-     * @return les game designers du module
-     */
-    public abstract String[] getGameDesigners();
-
-    /**
-     * Permet de récupérer les contributeurs du module
-     *
-     * @return les contributeurs du module
-     */
-    public abstract String[] getContributors();
 
     /**
      * Permet de récupérer le camp des héros.

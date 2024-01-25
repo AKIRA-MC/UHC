@@ -1,6 +1,5 @@
 package fr.akiramc.uhc.module.role;
 
-import com.google.common.collect.Sets;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.module.camp.Camp;
@@ -19,151 +18,43 @@ import javax.annotation.Nullable;
 import java.util.*;
 
 public abstract class Role implements Listener {
-    protected final List<QuickRoleInfo> knownRoles = new ArrayList<>();
-    private final Set<Power> powers = Sets.newConcurrentHashSet();
-    private final Set<PermanentEffect> permanentEffects = Sets.newConcurrentHashSet();
-    private final Set<ItemPower> notReceivedPowerItems = Sets.newConcurrentHashSet();
+    private final GameProfile gameProfile;
+
+    private final List<Power> powers = new ArrayList<>();
+    private final List<PermanentEffect> permanentEffects = new ArrayList<>();
+    private final List<QuickRoleInfo> knownRoles = new ArrayList<>();
+
     private double strengthAmplifier = 1D;
     private double resistanceAmplifier = 1D;
     private float speedAmplifier = 1F;
+
     private int seconds = 0;
 
     /**
      * @param powers les pouvoirs du rôle
      */
-    public Role(Power... powers) {
+    public Role(GameProfile gameProfile, Power... powers) {
+        this.gameProfile = gameProfile;
+
         for (Power power : powers) {
             this.powers.add(power);
-
             power.setRoleDescriptionDisplay(true);
         }
     }
 
-    @Nullable
-    public static GameProfile findPlayer(QuickRoleInfo info) {
-        if (info.getRoleClass() == null) {
-            return null;
-        }
+    public abstract void onDistribute(GameProfile gameProfile, Player player);
 
-        for (UUID uuid : GameAPI.getGameHandler().getPlayers()) {
-            GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(uuid);
-            if (gameProfile != null) {
-                if (gameProfile.getRole() != null && gameProfile.getRole().getClass().getSimpleName().equals(
-                        info.getRoleClass().getSimpleName())) {
-                    return gameProfile;
-                }
-            }
-        }
-        return null;
-    }
+    public abstract void onDescription(Player player);
 
-    /**
-     * Permet de récupérer les joueurs possédant un rôle
-     *
-     * @param info le rôle à trouver
-     * @return les joueurs possédant le rôle
-     */
-    public static List<GameProfile> findPlayers(QuickRoleInfo info) {
-        List<GameProfile> list = new ArrayList<>();
-        for (UUID uuid : GameAPI.getGameHandler().getPlayers()) {
-            GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(uuid);
-            if (gameProfile == null) {
-                continue;
-            }
+    public abstract void onDay(Player player);
 
-            if (info.getRoleClass() == null) {
-                continue;
-            }
+    public abstract void onNight(Player player);
 
-            if (gameProfile.getRole() != null && gameProfile.getRole().getClass().getSimpleName().equals(info.getRoleClass().getSimpleName())) {
-                list.add(gameProfile);
-            }
+    public abstract void onEpisode(Player player, int episode);
 
-        }
-        return list;
-    }
+    public abstract void onSecond(Player player, int seconds);
 
-    /**
-     * Permet de vérifier si un joueur possède un rôle
-     *
-     * @param uniqueId l'uuid du joueur
-     * @param info     le rôle à vérifier
-     * @return true si le joueur possède le rôle
-     */
-    public static boolean hasRole(UUID uniqueId, QuickRoleInfo info) {
-        for (GameProfile gameProfile : findPlayers(info)) {
-            if (gameProfile.getUniqueId().equals(uniqueId)) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    public static boolean hasRole(GameProfile gameProfile, QuickRoleInfo info) {
-        return hasRole(gameProfile.getUniqueId(), info);
-    }
-
-    public static boolean hasRole(Player player, QuickRoleInfo info) {
-        return hasRole(player.getUniqueId(), info);
-    }
-
-    /**
-     * Permet d'envoyer à un joueur l'identité d'un autre joueur possédant un rôle particulier
-     *
-     * @param player le joueur
-     * @param info   le rôle
-     */
-    public static void knowsRole(Player player, QuickRoleInfo info) {
-        Role role = GameAPI.getProfileHandler().getProfile(player).getRole();
-        if (role == null) {
-            return;
-        }
-
-        role.knowsRole(info);
-    }
-
-    /**
-     * Permet de récupérer la liste des joueurs possédant un camp spécifique
-     *
-     * @param camp le camp
-     * @return la liste des joueurs dans le camp
-     */
-    public static List<GameProfile> getPlayersInCamp(Camp camp) {
-        List<GameProfile> list = new ArrayList<>();
-        for (UUID player : GameAPI.getGameHandler().getPlayers()) {
-            GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(player);
-            if (gameProfile != null) {
-                if (gameProfile.getCamp() != null && gameProfile.getCamp().equals(camp)) {
-                    list.add(gameProfile);
-                }
-            }
-        }
-
-        return list;
-    }
-
-    /**
-     * Permet de récupérer la liste des joueurs possédant un camp spécifique
-     *
-     * @param camp le camp
-     * @return la liste des joueurs dans le camp
-     */
-    public static List<GameProfile> getPlayersAliveInCamp(Camp camp) {
-        List<GameProfile> list = new ArrayList<>();
-        for (UUID player : GameAPI.getGameHandler().getPlayers()) {
-            GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(player);
-            if (gameProfile != null) {
-                if (gameProfile.getCamp() != null && gameProfile.getCamp().equals(camp)) {
-                    if (gameProfile.isAlive()) {
-                        list.add(gameProfile);
-                    }
-                }
-            }
-        }
-
-        return list;
-    }
+    public abstract void onTick(Player player);
 
     public Collection<BufferedEffectNameTag> getPlate(Player player) {
         return Collections.emptyList();
@@ -181,38 +72,18 @@ public abstract class Role implements Listener {
         this.addPermanentEffect(new PermanentEffect(type, 0));
     }
 
-    /**
-     * Permet de récupérer le rôle méta
-     *
-     * @return la role méta du rôle
-     */
     public RoleMeta getMeta() {
         return this.getClass().getAnnotation(RoleMeta.class);
     }
 
-    /**
-     * Permet de récupérer le nom du rôle
-     *
-     * @return le nom du rôle
-     */
     public String getName() {
         return this.getMeta().name();
     }
 
-    /**
-     * Permet de récupérer le camp du rôle
-     *
-     * @return le camp du rôle
-     */
     public Class<? extends Camp> getCampClass() {
         return this.getMeta().camp();
     }
 
-    /**
-     * Permet de récupérer le camp du rôle
-     *
-     * @return le camp du rôle
-     */
     public Camp getCamp() {
         for (Camp camp : GameAPI.getModuleHandler().getCurrentModule().getCamps()) {
             if (camp.getClass().equals(this.getCampClass())) {
@@ -222,92 +93,20 @@ public abstract class Role implements Listener {
         return null;
     }
 
-    /**
-     * Permet de récupérer les auteurs du rôle
-     *
-     * @return les auteurs du rôle
-     */
-    public abstract List<String> getAuthors();
-
-    /**
-     * Permet de créer une liste beaucoup plus rapidement
-     *
-     * @param t   les éléments à ajouter
-     * @param <T> le type des éléments
-     * @return une liste contenant les éléments
-     */
-    @SafeVarargs
-    protected final <T> List<T> of(T... t) {
-        return new ArrayList<>(Arrays.asList(t));
-    }
-
-    /**
-     * Permet d'ajouter un pouvoir au rôle
-     *
-     * @param power le pouvoir à ajouter
-     */
     public void addPower(Power power) {
         this.powers.add(power);
     }
 
-    /**
-     * Permet de retirer un pouvoir du rôle
-     *
-     * @param power le pouvoir à retirer
-     */
     public void removePower(Power power) {
         this.powers.remove(power);
     }
 
-    public void onDistribute(GameProfile gameProfile, Player player) {
-    }
-
-    public Set<PermanentEffect> getPermanentEffects() {
+    public List<PermanentEffect> getPermanentEffects() {
         return permanentEffects;
     }
 
-    /**
-     * Methode executée lorsque le joueur reçoit la description du rôle.
-     * Cette méthode est donc appelée lors de la distribution du rôle mais aussi
-     * lorsqu'il utilise la commande /module me
-     *
-     * @param player le joueur
-     */
-    public void onDescription(Player player) {
-    }
-
-    /**
-     * Methode executée lors du jour
-     *
-     * @param player le joueur
-     */
-    public void onDay(Player player) {
-    }
-
-    /**
-     * Methode executée lors de la nuit
-     *
-     * @param player le joueur
-     */
-    public void onNight(Player player) {
-    }
-
-    /**
-     * Methode executée lors d'un épisode
-     *
-     * @param player  le joueur
-     * @param episode l'épisode
-     */
-    public void onEpisode(Player player, int episode) {
-    }
-
-    public void onSecond(Player player, int seconds) {
-    }
-
     public final void onSecond(Player player) {
-        this.seconds++;
-
-        this.onSecond(player, this.seconds);
+        this.onSecond(player, this.seconds++);
     }
 
     public void updatePermanentEffects(Player player) {
@@ -332,14 +131,6 @@ public abstract class Role implements Listener {
         }
     }
 
-    public void onTick(Player player) {
-    }
-
-    /**
-     * Permet de récupérer le joueur possédant ce rôle
-     *
-     * @return permet de récupérer le joueur possédant ce rôle
-     */
     @Nullable
     protected GameProfile getProfile() {
         for (GameProfile gameProfile : GameAPI.getProfileHandler().getProfiles()) {
@@ -623,5 +414,131 @@ public abstract class Role implements Listener {
 
     public String getPassives() {
         return null;
+    }
+
+    @Nullable
+    public static GameProfile findPlayer(QuickRoleInfo info) {
+        if (info.getRoleClass() == null) {
+            return null;
+        }
+
+        for (UUID uuid : GameAPI.getGameHandler().getPlayers()) {
+            GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(uuid);
+            if (gameProfile != null) {
+                if (gameProfile.getRole() != null && gameProfile.getRole().getClass().getSimpleName().equals(
+                        info.getRoleClass().getSimpleName())) {
+                    return gameProfile;
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Permet de récupérer les joueurs possédant un rôle
+     *
+     * @param info le rôle à trouver
+     * @return les joueurs possédant le rôle
+     */
+    public static List<GameProfile> findPlayers(QuickRoleInfo info) {
+        List<GameProfile> list = new ArrayList<>();
+        for (UUID uuid : GameAPI.getGameHandler().getPlayers()) {
+            GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(uuid);
+            if (gameProfile == null) {
+                continue;
+            }
+
+            if (info.getRoleClass() == null) {
+                continue;
+            }
+
+            if (gameProfile.getRole() != null && gameProfile.getRole().getClass().getSimpleName().equals(info.getRoleClass().getSimpleName())) {
+                list.add(gameProfile);
+            }
+
+        }
+        return list;
+    }
+
+    /**
+     * Permet de vérifier si un joueur possède un rôle
+     *
+     * @param uniqueId l'uuid du joueur
+     * @param info     le rôle à vérifier
+     * @return true si le joueur possède le rôle
+     */
+    public static boolean hasRole(UUID uniqueId, QuickRoleInfo info) {
+        for (GameProfile gameProfile : findPlayers(info)) {
+            if (gameProfile.getUniqueId().equals(uniqueId)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public static boolean hasRole(GameProfile gameProfile, QuickRoleInfo info) {
+        return hasRole(gameProfile.getUniqueId(), info);
+    }
+
+    public static boolean hasRole(Player player, QuickRoleInfo info) {
+        return hasRole(player.getUniqueId(), info);
+    }
+
+    /**
+     * Permet d'envoyer à un joueur l'identité d'un autre joueur possédant un rôle particulier
+     *
+     * @param player le joueur
+     * @param info   le rôle
+     */
+    public static void knowsRole(Player player, QuickRoleInfo info) {
+        Role role = GameAPI.getProfileHandler().getProfile(player).getRole();
+        if (role == null) {
+            return;
+        }
+
+        role.knowsRole(info);
+    }
+
+    /**
+     * Permet de récupérer la liste des joueurs possédant un camp spécifique
+     *
+     * @param camp le camp
+     * @return la liste des joueurs dans le camp
+     */
+    public static List<GameProfile> getPlayersInCamp(Camp camp) {
+        List<GameProfile> list = new ArrayList<>();
+        for (UUID player : GameAPI.getGameHandler().getPlayers()) {
+            GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(player);
+            if (gameProfile != null) {
+                if (gameProfile.getCamp() != null && gameProfile.getCamp().equals(camp)) {
+                    list.add(gameProfile);
+                }
+            }
+        }
+
+        return list;
+    }
+
+    /**
+     * Permet de récupérer la liste des joueurs possédant un camp spécifique
+     *
+     * @param camp le camp
+     * @return la liste des joueurs dans le camp
+     */
+    public static List<GameProfile> getPlayersAliveInCamp(Camp camp) {
+        List<GameProfile> list = new ArrayList<>();
+        for (UUID player : GameAPI.getGameHandler().getPlayers()) {
+            GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(player);
+            if (gameProfile != null) {
+                if (gameProfile.getCamp() != null && gameProfile.getCamp().equals(camp)) {
+                    if (gameProfile.isAlive()) {
+                        list.add(gameProfile);
+                    }
+                }
+            }
+        }
+
+        return list;
     }
 }
