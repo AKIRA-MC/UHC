@@ -131,7 +131,7 @@ public class HostConfigurationMenu extends GlassMenu {
     private static class StartButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
-            if (GameEngine.getInstance().getGameHandler().getStartExecutorRunnable() == null)
+            if (GameEngine.getInstance().getGameHandler().getStartTask() == null)
                 return new ItemBuilder(Material.EMERALD_BLOCK).setName("§a§lLancer").setLore(
                         "§fPermet de §alancer §fla partie. Vous pouvez",
                         "§cannuler §fle lancement.",
@@ -151,11 +151,11 @@ public class HostConfigurationMenu extends GlassMenu {
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
             EngineGameHandler gameHandler = GameEngine.getInstance().getGameHandler();
 
-            if (gameHandler.getStartExecutorRunnable() == null) {
-                gameHandler.setStartExecutorRunnable(new StartTask());
+            if (gameHandler.getStartTask() == null) {
+                gameHandler.setStartTask(new StartTask());
             } else {
-                gameHandler.getStartExecutorRunnable().cancel();
-                gameHandler.setStartExecutorRunnable(null);
+                gameHandler.getStartTask().cancel();
+                gameHandler.setStartTask(null);
             }
         }
 
