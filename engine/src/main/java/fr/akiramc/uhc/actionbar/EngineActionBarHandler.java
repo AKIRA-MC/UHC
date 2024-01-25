@@ -1,16 +1,14 @@
 package fr.akiramc.uhc.actionbar;
 
-import com.google.common.collect.Sets;
 import fr.akiramc.uhc.GameEngine;
 import org.bukkit.entity.Player;
 
 import java.util.*;
-import java.util.concurrent.ConcurrentHashMap;
 
 public class EngineActionBarHandler implements ActionBarHandler {
     private final GameEngine gameEngine;
 
-    private final Map<UUID, Set<ActionBarValue>> actionBarValues = new ConcurrentHashMap<>();
+    private final Map<UUID, List<ActionBarValue>> actionBarValues = new HashMap<>();
 
     public EngineActionBarHandler(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
@@ -18,25 +16,17 @@ public class EngineActionBarHandler implements ActionBarHandler {
 
     @Override
     public void addActionBarValue(Player player, ActionBarValue actionBarValue) {
-        if (actionBarValues.containsKey(player.getUniqueId())) {
-            Set<ActionBarValue> values = this.actionBarValues.get(player.getUniqueId());
+        UUID uniqueId = player.getUniqueId();
+        if (actionBarValues.containsKey(uniqueId)) {
+            List<ActionBarValue> values = this.actionBarValues.get(uniqueId);
 
             values.removeIf(actionBarValue1 -> actionBarValue1.getId().equals(actionBarValue.getId()));
             values.add(actionBarValue);
 
-            actionBarValues.put(player.getUniqueId(), values);
+            actionBarValues.put(uniqueId, values);
         } else {
-            actionBarValues.put(player.getUniqueId(), Sets.newConcurrentHashSet());
-            actionBarValues.get(player.getUniqueId()).add(actionBarValue);
+            actionBarValues.put(uniqueId, Collections.singletonList(actionBarValue));
         }
-    }
-
-    @Override
-    public Set<ActionBarValue> getActionBarValues(Player player) {
-        if (!actionBarValues.containsKey(player.getUniqueId()))
-            return Sets.newConcurrentHashSet();
-
-        return actionBarValues.get(player.getUniqueId());
     }
 
     @Override
@@ -47,11 +37,20 @@ public class EngineActionBarHandler implements ActionBarHandler {
     }
 
     @Override
+    public Collection<ActionBarValue> getActionBarValues(Player player) {
+        UUID uniqueId = player.getUniqueId();
+        if (!actionBarValues.containsKey(uniqueId)) {
+            return Collections.emptySet();
+        }
+        return Collections.unmodifiableCollection(actionBarValues.get(uniqueId));
+    }
+
+    @Override
     public String getFinalRender(Player player) {
         if (!actionBarValues.containsKey(player.getUniqueId()))
             return "";
 
-        StringBuilder stringBuilder = new StringBuilder();
+        StringBuilder stringBuilder = new StringBuilder("§8»");
         List<ActionBarValue> actionBarSorted = new ArrayList<>(this.actionBarValues.get(player.getUniqueId()));
         actionBarSorted.sort(Comparator.comparing(ActionBarValue::getName));
 
@@ -64,14 +63,15 @@ public class EngineActionBarHandler implements ActionBarHandler {
             if (!stringBuilder.toString().isEmpty()) {
                 stringBuilder.append(" §8┃ ");
             }
-            stringBuilder.append("§6§l");
+            stringBuilder.append("§f");
             if (!actionBarValue.getName().isEmpty()) {
-                stringBuilder.append(actionBarValue.getName()).append(" §8» ");
+                stringBuilder.append(actionBarValue.getName()).append(": ");
             }
             stringBuilder.append("§f");
             stringBuilder.append(actionBarValue.getValue());
         }
 
+        stringBuilder.append(" §8«");
         return stringBuilder.toString();
     }
 }
