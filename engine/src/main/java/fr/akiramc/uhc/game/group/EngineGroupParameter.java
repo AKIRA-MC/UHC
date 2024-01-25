@@ -8,8 +8,6 @@ import java.util.function.Predicate;
 @Getter
 @RequiredArgsConstructor
 public class EngineGroupParameter implements GroupParameter {
-
     private final int group;
     private final Predicate<?> predicate;
-
 }

@@ -4,7 +4,7 @@ import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.uhc.GameAPI;
-import fr.akiramc.uhc.actionbar.ActionBarTask;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.events.game.list.GameStartEvent;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.config.list.ConfigurationInventories;
@@ -25,11 +25,14 @@ import java.util.UUID;
 @Getter
 @Setter
 public class EngineStartHandler implements StartHandler {
+    private final GameEngine gameEngine;
     private final EngineGameHandler gameHandler;
+
     private boolean starting;
 
-    public EngineStartHandler(EngineGameHandler engineGameHandler) {
-        this.gameHandler = engineGameHandler;
+    public EngineStartHandler(GameEngine gameEngine, EngineGameHandler gameHandler) {
+        this.gameEngine = gameEngine;
+        this.gameHandler = gameHandler;
     }
 
     @Override
@@ -55,35 +58,31 @@ public class EngineStartHandler implements StartHandler {
     @Override
     public void startGame() {
         for (GameProfile profile : GameAPI.getProfileHandler().getProfiles()) {
-            if (profile.getPlayer() != null) {
-                if (profile.getPlate() == null) {
-                    continue;
-                }
-
+            if (profile.getPlayer() != null && profile.getPlate() != null) {
                 profile.getPlate().remove(profile.getPlayer());
                 profile.setPlate(null);
             }
         }
 
         // Handles all the different start methods of the game
-        Timers.handleStart();
-        gameHandler.getEpisodeHandler().startEpisodeCycle();
-        gameHandler.getCycleHandler().startCycleRunnable();
-        gameHandler.getGroupHandler().startGroupRunnable();
+        Timers.handleStart(gameEngine, gameHandler);
+        gameHandler.getEpisodeHandler().startEpisodeTask();
+        gameHandler.getCycleHandler().startCycleTask();
+        gameHandler.getGroupHandler().startGroupTask();
+        gameEngine.getActionBarHandler().startActionBarTask();
 
-        GameAPI.getModuleHandler().getCurrentModule().onStart();
+        gameEngine.getModuleHandler().getCurrentModule().onStart();
         gameHandler.getGameEngine().getGameSidebarHandler().registerGameSidebar();
 
         // Call the event
         Bukkit.getPluginManager().callEvent(new GameStartEvent());
 
         // other stuff
-        new GameTask(gameHandler);
-        new TickTask(gameHandler);
-        new ActionBarTask(gameHandler);
+        new GameTask(gameEngine, gameHandler);
+        new TickTask(gameEngine, gameHandler);
 
         this.setStarting(false);
-        this.gameHandler.setGameState(GameState.PLAYING);
+        gameHandler.setGameState(GameState.PLAYING);
 
         // give the starter inventory to everyone
         for (UUID uuid : gameHandler.getPlayers()) {
@@ -92,13 +91,13 @@ public class EngineStartHandler implements StartHandler {
                 continue;
             }
 
-            GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+            GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
             profile.clearInventory();
             ConfigurationInventories inventories = gameHandler.getGameConfiguration().getInventories();
             player.getInventory().setContents(inventories.getStartInventory());
             player.getInventory().setArmorContents(inventories.getStartArmor());
         }
-        this.gameHandler.getScenarioHandler().handleStart();
+        gameHandler.getScenarioHandler().handleStart();
 
         // start the disconnect timer (10 minutes by default)
         new DisconnectTask(gameHandler.getGameEngine());

@@ -1,12 +1,12 @@
 package fr.akiramc.uhc.game.scenario;
 
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.scenario.list.*;
 import lombok.Getter;
 import org.bukkit.Bukkit;
 
-import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -14,13 +14,15 @@ import java.util.List;
 
 @Getter
 public class EngineScenarioHandler implements ScenarioHandler {
-    public static final SecureRandom RANDOM = new SecureRandom();
-
+    private final GameEngine gameEngine;
     private final GameHandler gameHandler;
+
     private final List<Scenario> scenarios = new ArrayList<>();
 
-    public EngineScenarioHandler(GameHandler gameHandler) {
+    public EngineScenarioHandler(GameEngine gameEngine, GameHandler gameHandler) {
+        this.gameEngine = gameEngine;
         this.gameHandler = gameHandler;
+
         this.registerScenarios();
     }
 

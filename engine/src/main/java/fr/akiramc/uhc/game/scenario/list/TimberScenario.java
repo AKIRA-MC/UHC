@@ -1,10 +1,10 @@
 package fr.akiramc.uhc.game.scenario.list;
 
 import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.game.scenario.EngineScenarioHandler;
 import fr.akiramc.uhc.game.scenario.Scenario;
 import fr.akiramc.uhc.game.scenario.ScenarioType;
 import fr.akiramc.uhc.game.timer.Timers;
+import fr.akiramc.uhc.util.Random;
 import net.minecraft.server.v1_8_R3.BlockPosition;
 import net.minecraft.server.v1_8_R3.PacketPlayOutWorldEvent;
 import org.bukkit.GameMode;
@@ -159,11 +159,11 @@ public class TimberScenario extends Scenario {
         return above.getBlock();
     }
 
-    private int gRi() {
-        return EngineScenarioHandler.RANDOM.nextInt(100) + 1;
+    private int getRandom() {
+        return Random.RANDOM.nextInt(100) + 1;
     }
 
     public boolean percentChance(int zeroAcent) {
-        return gRi() <= zeroAcent;
+        return getRandom() <= zeroAcent;
     }
 }

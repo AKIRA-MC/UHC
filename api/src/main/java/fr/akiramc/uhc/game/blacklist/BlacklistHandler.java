@@ -6,14 +6,11 @@ import java.util.Map;
 import java.util.UUID;
 
 public interface BlacklistHandler {
+    void initializeBlacklist(UUID uniqueId);
 
     Map<UUID, UHCBlacklist> getBlacklist();
 
-    void initializeBlacklist(UUID uniqueId);
-
     void addBlacklist(UHCBlacklist blacklist);
-
-    void removeBlacklist(UHCBlacklist blacklist);
 
     void removeBlacklist(UUID uniqueId);
 }

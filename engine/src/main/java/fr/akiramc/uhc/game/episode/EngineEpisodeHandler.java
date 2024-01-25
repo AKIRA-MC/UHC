@@ -1,6 +1,7 @@
 package fr.akiramc.uhc.game.episode;
 
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.Getter;
@@ -12,15 +13,20 @@ import org.bukkit.scheduler.BukkitRunnable;
 
 @Getter
 @Setter
-@RequiredArgsConstructor
 public class EngineEpisodeHandler implements EpisodeHandler {
+    private final GameEngine gameEngine;
     private final EngineGameHandler gameHandler;
 
     private int episode = 1;
     private int timeBeforeNextEpisode = 20 * 60;
 
+    public EngineEpisodeHandler(GameEngine gameEngine, EngineGameHandler gameHandler) {
+        this.gameEngine = gameEngine;
+        this.gameHandler = gameHandler;
+    }
+
     @Override
-    public void startEpisodeCycle() {
+    public void startEpisodeTask() {
         new BukkitRunnable() {
             @Override
             public void run() {

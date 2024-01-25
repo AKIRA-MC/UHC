@@ -19,7 +19,7 @@ public interface EpisodeHandler {
     /**
      * Cette méthode est appelée lors du début de la partie.
      */
-    void startEpisodeCycle();
+    void startEpisodeTask();
 
     /**
      * Permet de récupérer le temps avant le prochain épisode en secondes.

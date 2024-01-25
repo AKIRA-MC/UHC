@@ -2,6 +2,7 @@ package fr.akiramc.uhc.game.timer.impl;
 
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.timer.CustomTimer;
 import fr.akiramc.uhc.module.Module;
@@ -20,8 +21,8 @@ import java.util.*;
 public class RoleTimer extends CustomTimer {
     private final Map<UUID, String> metaRoles = new HashMap<>();
 
-    public RoleTimer() {
-        super(GameAPI.getGameHandler().getGameConfiguration().getTimers().getRolesTimer());
+    public RoleTimer(GameEngine gameEngine, GameHandler gameHandler) {
+        super(gameEngine, gameHandler, gameHandler.getGameConfiguration().getTimers().getRolesTimer());
     }
 
     @Override

@@ -5,10 +5,10 @@ import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -19,16 +19,23 @@ import java.util.function.Predicate;
 
 @Getter
 @Setter
-@RequiredArgsConstructor
 public class EngineGroupHandler implements GroupHandler {
+    private final GameEngine gameEngine;
     private final EngineGameHandler gameHandler;
+
     private final List<EngineGroup> groupsList = new ArrayList<>();
     private final List<EngineGroupParameter> parameters = new ArrayList<>();
+
     private int groupSize = 5;
     private int groupDistance = 30;
 
+    public EngineGroupHandler(GameEngine gameEngine, EngineGameHandler gameHandler) {
+        this.gameEngine = gameEngine;
+        this.gameHandler = gameHandler;
+    }
+
     @Override
-    public void startGroupRunnable() {
+    public void startGroupTask() {
         new BukkitRunnable() {
             private int i = 0;
 
@@ -47,11 +54,8 @@ public class EngineGroupHandler implements GroupHandler {
                     group.getPlayersList().add(uuid);
 
                     for (UUID uuid2 : players) {
-                        if (group.getPlayersList().contains(uuid2))
-                            continue;
-
                         Player player2 = Bukkit.getPlayer(uuid2);
-                        if (player2 == null)
+                        if (group.getPlayersList().contains(uuid2) || player2 == null)
                             continue;
 
                         if (player.getUniqueId().equals(player2.getUniqueId()) || !player.getWorld().getName().equals(player2.getWorld().getName()))

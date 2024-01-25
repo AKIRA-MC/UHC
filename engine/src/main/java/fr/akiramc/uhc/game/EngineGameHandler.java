@@ -1,6 +1,5 @@
 package fr.akiramc.uhc.game;
 
-import com.google.common.collect.Sets;
 import fr.akiramc.bukkit.protocol.HostAnnouncePacket;
 import fr.akiramc.shared.API;
 import fr.akiramc.uhc.GameAPI;
@@ -28,7 +27,8 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.plugin.PluginManager;
 
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Setter
@@ -36,34 +36,45 @@ import java.util.UUID;
 public class EngineGameHandler implements GameHandler {
     private final GameEngine gameEngine;
 
-    private final EngineScenarioHandler scenarioHandler = new EngineScenarioHandler(this);
-    private final EngineStartHandler startHandler = new EngineStartHandler(this);
-    private final EngineEpisodeHandler episodeHandler = new EngineEpisodeHandler(this);
-    private final EngineCycleHandler cycleHandler = new EngineCycleHandler(this);
-    private final EngineWinHandler winHandler = new EngineWinHandler(this);
-    private final EngineGroupHandler groupHandler = new EngineGroupHandler(this);
-    private final EngineBlacklistHandler blacklistHandler = new EngineBlacklistHandler(this);
-    private final Set<UUID> whitelistSetup = Sets.newConcurrentHashSet();
-    private final Set<String> whitelistedPlayers = Sets.newConcurrentHashSet();
-    private final Set<UUID> coHosts = Sets.newConcurrentHashSet();
-    private final Set<UUID> players = Sets.newConcurrentHashSet();
-    private final Set<UUID> waitingSpectators = Sets.newConcurrentHashSet();
-    private final World lobbyWorld;
-    private final Location lobbyLocation;
-    private EngineGameConfiguration gameConfiguration = new EngineGameConfiguration(this);
+    private final EngineScenarioHandler scenarioHandler;
+    private final EngineStartHandler startHandler;
+    private final EngineEpisodeHandler episodeHandler;
+    private final EngineCycleHandler cycleHandler;
+    private final EngineWinHandler winHandler;
+    private final EngineGroupHandler groupHandler;
+    private final EngineBlacklistHandler blacklistHandler;
+    private EngineGameConfiguration gameConfiguration;
+
+    private GameState gameState = GameState.WAITING;
     private int duration = 0;
+
     private UUID host = null;
+    private int announceCooldown = 0;
     private boolean chat = true;
 
-    private StartTask startExecutorRunnable = null;
-    private GameState gameState = GameState.WAITING;
+    private final List<UUID> whitelistSetup = new ArrayList<>();
+    private final List<String> whitelistedPlayers = new ArrayList<>();
+    private final List<UUID> coHosts = new ArrayList<>();
+    private final List<UUID> players = new ArrayList<>();
+    private final List<UUID> waitingSpectators = new ArrayList<>();
 
-    private int announceCooldown = 0;
+    private final World lobbyWorld;
+    private final Location lobbyLocation;
 
+    private StartTask startTask = null;
     private long startTime = -1L;
 
     public EngineGameHandler(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
+
+        this.scenarioHandler = new EngineScenarioHandler(gameEngine, this);
+        this.startHandler = new EngineStartHandler(gameEngine, this);
+        this.episodeHandler = new EngineEpisodeHandler(gameEngine, this);
+        this.cycleHandler = new EngineCycleHandler(gameEngine, this);
+        this.winHandler = new EngineWinHandler(gameEngine, this);
+        this.groupHandler = new EngineGroupHandler(gameEngine, this);
+        this.blacklistHandler = new EngineBlacklistHandler(gameEngine, this);
+        this.gameConfiguration = new EngineGameConfiguration(gameEngine, this);
 
         this.lobbyWorld = Bukkit.getWorld("world");
         this.lobbyLocation = new Location(lobbyWorld, 0.5, 180, 0.5, 90, 0);

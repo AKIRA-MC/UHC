@@ -1,5 +1,6 @@
 package fr.akiramc.uhc.game.config;
 
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.config.list.*;
 import fr.akiramc.uhc.game.scenario.Scenario;
@@ -15,7 +16,10 @@ import java.util.*;
 @Setter
 @AllArgsConstructor
 public class EngineGameConfiguration implements GameConfiguration, Cloneable {
+    private transient final GameEngine gameEngine;
     private transient final EngineGameHandler gameHandler;
+
+    private UUID uniqueId = UUID.randomUUID();
 
     private List<QuickRoleInfo> enabledRoles = new ArrayList<>();
     private List<Scenario> enabledScenarios = new ArrayList<>();
@@ -28,16 +32,42 @@ public class EngineGameConfiguration implements GameConfiguration, Cloneable {
     private EngineConfigurationRules rules = new EngineConfigurationRules();
     private EngineConfigurationInventories inventories = new EngineConfigurationInventories();
 
-    private UUID uniqueId = UUID.randomUUID();
     private boolean whitelist = true;
     private String name = "UHC";
     private int slots = 30;
     private boolean spectator = true;
+
     private boolean hiddenComposition = false;
     private boolean automaticGroup = false;
 
-    public EngineGameConfiguration(EngineGameHandler gameHandler) {
+    public EngineGameConfiguration(GameEngine gameEngine, EngineGameHandler gameHandler) {
+        this.gameEngine = gameEngine;
         this.gameHandler = gameHandler;
+    }
+
+    // deserialization
+    public EngineGameConfiguration(UUID uniqueId, List<QuickRoleInfo> enabledRoles, List<Scenario> enabledScenarios, EngineConfigurationBorder border,
+                                   EngineConfigurationEnchantments enchantments, EngineConfigurationRates rates, EngineConfigurationLimits limits,
+                                   EngineConfigurationTimers timers, EngineConfigurationRules rules, EngineConfigurationInventories inventories,
+                                   boolean whitelist, String name, int slots, boolean spectator, boolean hiddenComposition, boolean automaticGroup) {
+        this.gameEngine = GameEngine.getInstance();
+        this.gameHandler = this.gameEngine.getGameHandler();
+        this.uniqueId = uniqueId;
+        this.enabledRoles = enabledRoles;
+        this.enabledScenarios = enabledScenarios;
+        this.border = border;
+        this.enchantments = enchantments;
+        this.rates = rates;
+        this.limits = limits;
+        this.timers = timers;
+        this.rules = rules;
+        this.inventories = inventories;
+        this.whitelist = whitelist;
+        this.name = name;
+        this.slots = slots;
+        this.spectator = spectator;
+        this.hiddenComposition = hiddenComposition;
+        this.automaticGroup = automaticGroup;
     }
 
     @Override
@@ -85,6 +115,7 @@ public class EngineGameConfiguration implements GameConfiguration, Cloneable {
 
     @Override
     public Collection<Scenario> getEnabledScenarios() {
+        // in case scenarios get deleted (we never know)
         this.enabledScenarios.removeIf(Objects::isNull);
 
         return Collections.unmodifiableCollection(this.enabledScenarios);
@@ -93,23 +124,24 @@ public class EngineGameConfiguration implements GameConfiguration, Cloneable {
     @Override
     public EngineGameConfiguration clone() {
         return new EngineGameConfiguration(
-                this.gameHandler,
-                new ArrayList<>(this.enabledRoles),
-                new ArrayList<>(this.enabledScenarios),
-                this.border.clone(),
-                this.enchantments.clone(),
-                this.rates.clone(),
-                this.limits.clone(),
-                this.timers.clone(),
-                this.rules.clone(),
-                this.inventories.clone(),
-                this.uniqueId,
-                this.whitelist,
-                this.name,
-                this.slots,
-                this.spectator,
-                this.hiddenComposition,
-                this.automaticGroup
+                gameEngine,
+                gameHandler,
+                uniqueId,
+                new ArrayList<>(enabledRoles),
+                new ArrayList<>(enabledScenarios),
+                border.clone(),
+                enchantments.clone(),
+                rates.clone(),
+                limits.clone(),
+                timers.clone(),
+                rules.clone(),
+                inventories.clone(),
+                whitelist,
+                name,
+                slots,
+                spectator,
+                hiddenComposition,
+                automaticGroup
         );
     }
 }

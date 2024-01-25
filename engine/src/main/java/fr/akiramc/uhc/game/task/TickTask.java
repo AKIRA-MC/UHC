@@ -1,6 +1,6 @@
 package fr.akiramc.uhc.game.task;
 
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.module.role.Role;
@@ -12,25 +12,30 @@ import org.bukkit.scheduler.BukkitRunnable;
 import java.util.UUID;
 
 public class TickTask extends BukkitRunnable {
+    private final GameEngine gameEngine;
     private final GameHandler gameHandler;
+
     private int seconds = 0;
 
-    public TickTask(GameHandler gameHandler) {
+    public TickTask(GameEngine gameEngine, GameHandler gameHandler) {
+        this.gameEngine = gameEngine;
         this.gameHandler = gameHandler;
-        this.runTaskTimer(GameAPI.getPlugin(), 0, 1);
+
+        this.runTaskTimer(gameEngine, 0, 1);
     }
 
     @Override
     public void run() {
-        if (gameHandler.getGameState() != GameState.PLAYING)
+        if (gameHandler.getGameState() != GameState.PLAYING) {
             return;
+        }
 
         boolean second = ++seconds % 20 == 0;
-        GameProfileHandler playerHandler = GameAPI.getProfileHandler();
+        GameProfileHandler playerHandler = gameEngine.getProfileHandler();
 
-        for (UUID uuid : GameAPI.getGameHandler().getPlayers()) {
+        for (UUID uuid : gameEngine.getGameHandler().getPlayers()) {
             GameProfile profile = playerHandler.getProfile(uuid);
-            Player player = profile.getPlayer();
+            Player player = profile == null ? null : profile.getPlayer();
             if (player == null) {
                 continue;
             }

@@ -8,7 +8,7 @@ import java.util.function.Predicate;
 
 public interface GroupHandler {
 
-    void startGroupRunnable();
+    void startGroupTask();
 
     /**
      * Permet d'alerter les joueurs

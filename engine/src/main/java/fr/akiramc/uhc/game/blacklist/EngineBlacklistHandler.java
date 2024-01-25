@@ -4,9 +4,9 @@ import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.ProfileHandler;
 import fr.akiramc.shared.server.bukkit.impl.uhc.ClientUHCBlacklist;
 import fr.akiramc.shared.server.bukkit.impl.uhc.UHCBlacklist;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 
 import java.util.Collections;
 import java.util.HashMap;
@@ -14,15 +14,15 @@ import java.util.Map;
 import java.util.UUID;
 
 @Getter
-@RequiredArgsConstructor
 public class EngineBlacklistHandler implements BlacklistHandler {
-
+    private final GameEngine gameEngine;
     private final EngineGameHandler gameHandler;
-    private final Map<UUID, ClientUHCBlacklist> blacklisted = new HashMap<>();
 
-    @Override
-    public Map<UUID, UHCBlacklist> getBlacklist() {
-        return Collections.unmodifiableMap(blacklisted);
+    private final Map<UUID, ClientUHCBlacklist> blacklists = new HashMap<>();
+
+    public EngineBlacklistHandler(GameEngine gameEngine, EngineGameHandler gameHandler) {
+        this.gameEngine = gameEngine;
+        this.gameHandler = gameHandler;
     }
 
     @Override
@@ -33,25 +33,26 @@ public class EngineBlacklistHandler implements BlacklistHandler {
                 return;
             }
 
-            this.blacklisted.clear();
-            profile.getBlacklists().getBlacklistedPlayers().forEach(blacklist ->
-                    this.blacklisted.put(blacklist.getUniqueId(), new ClientUHCBlacklist(blacklist.getUniqueId(),
-                            blacklist.getReason(), blacklist.getExecutedAt())));
+            this.blacklists.clear();
+            profile.getBlacklists().getBlacklistedPlayers().forEach(blacklist -> {
+                ClientUHCBlacklist uhcBlacklist = new ClientUHCBlacklist(blacklist.getUniqueId(), blacklist.getReason(), blacklist.getExecutedAt());
+                this.blacklists.put(blacklist.getUniqueId(), uhcBlacklist);
+            });
         });
     }
 
     @Override
-    public void addBlacklist(UHCBlacklist blacklist) {
-        blacklisted.put(blacklist.getUniqueId(), (ClientUHCBlacklist) blacklist);
+    public Map<UUID, UHCBlacklist> getBlacklist() {
+        return Collections.unmodifiableMap(blacklists);
     }
 
     @Override
-    public void removeBlacklist(UHCBlacklist blacklist) {
-        blacklisted.remove(blacklist.getUniqueId());
+    public void addBlacklist(UHCBlacklist blacklist) {
+        blacklists.put(blacklist.getUniqueId(), (ClientUHCBlacklist) blacklist);
     }
 
     @Override
     public void removeBlacklist(UUID uniqueId) {
-        blacklisted.remove(uniqueId);
+        blacklists.remove(uniqueId);
     }
 }

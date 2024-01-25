@@ -1,11 +1,11 @@
 package fr.akiramc.uhc.game.cycle;
 
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -13,15 +13,19 @@ import org.bukkit.scheduler.BukkitRunnable;
 
 @Getter
 @Setter
-@RequiredArgsConstructor
 public class EngineCycleHandler implements CycleHandler {
+    private final GameEngine gameEngine;
     private final EngineGameHandler gameHandler;
 
     private CycleState cycleState;
     private CycleState toEdit;
 
-    @Override
-    public void startCycleRunnable() {
+    public EngineCycleHandler(GameEngine gameEngine, EngineGameHandler gameHandler) {
+        this.gameEngine = gameEngine;
+        this.gameHandler = gameHandler;
+    }
+
+    public void startCycleTask() {
         int cycleTimer = gameHandler.getGameConfiguration().getTimers().getCycleTimer();
         new BukkitRunnable() {
             @Override
@@ -80,9 +84,5 @@ public class EngineCycleHandler implements CycleHandler {
             }
         }
         GameAPI.getWorldHandler().getGameWorld().setTime(0);
-    }
-
-    public void changeNextCycle(CycleState cycleState) {
-        this.toEdit = cycleState;
     }
 }
