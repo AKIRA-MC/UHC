@@ -72,7 +72,7 @@ public class GameServerUpdater implements ServerUpdater {
     private UHCStatus getStatus() {
         EngineGameHandler gameHandler = gameEngine.getGameHandler();
 
-        if (gameHandler.getStartExecutorRunnable() != null) {
+        if (gameHandler.getStartTask() != null) {
             return UHCStatus.STARTING;
         }
 
