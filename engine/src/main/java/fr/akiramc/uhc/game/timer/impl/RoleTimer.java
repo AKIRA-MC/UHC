@@ -51,6 +51,7 @@ public class RoleTimer extends CustomTimer {
             if (player == null) {
                 continue;
             }
+            GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
 
             QuickRoleInfo role = roles.stream().filter(quickRoleInfo -> quickRoleInfo.getName().replace(" ", "").equalsIgnoreCase(roleName))
                     .findFirst().orElse(null);
@@ -59,10 +60,10 @@ public class RoleTimer extends CustomTimer {
             }
 
             alreadyDistributed.add(uuid);
-            Role roleClass = role.getRoleClass().getDeclaredConstructor().newInstance();
+            Role roleClass = role.getRoleClass().getDeclaredConstructor(module.getPlugin().getClass(), GameProfile.class)
+                    .newInstance(module.getPlugin(), profile);
             roles.remove(role);
 
-            GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
             this.handleDistribution(profile, roleClass);
         }
 
@@ -77,14 +78,14 @@ public class RoleTimer extends CustomTimer {
             }
 
             Player player = Bukkit.getPlayer(uuid);
-
             if (player == null) {
                 toKill.add(uuid);
                 continue;
             }
-
-            Role role = roles.remove(0).getRoleClass().getDeclaredConstructor().newInstance();
             GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+
+            Role role = roles.remove(0).getRoleClass().getDeclaredConstructor(module.getPlugin().getClass(), GameProfile.class)
+                    .newInstance(module.getPlugin(), profile);
 
             this.handleDistribution(profile, role);
         }

@@ -1,10 +1,12 @@
 package fr.akiramc.uhc.module.power.defaults;
 
+import fr.akiramc.uhc.profile.info.GameProfile;
+
 /**
  * Ce pouvoir s'active lorsque le joueur fait un clic gauche avec l'item
  */
 public abstract class LeftClickPower extends ItemPower {
-    public LeftClickPower(int cooldown, int maxUses, String... metadata) {
-        super(cooldown, maxUses, metadata);
+    public LeftClickPower(GameProfile gameProfile, int cooldown, int maxUses) {
+        super(gameProfile, cooldown, maxUses);
     }
 }

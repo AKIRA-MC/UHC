@@ -12,7 +12,7 @@ public class SavedDeleteListener implements PacketListener {
 
     @IncomingPacketHandler
     public void onReceive(SavedDeletePacket packet) {
-        gameEngine.getSavedConfigurationHandler().removeSavedConfiguration(packet.getId());
+        gameEngine.getConfigurationHandler().removeSavedConfiguration(packet.getId());
     }
 
 }

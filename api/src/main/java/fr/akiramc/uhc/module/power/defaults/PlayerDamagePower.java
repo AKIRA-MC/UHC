@@ -1,12 +1,13 @@
 package fr.akiramc.uhc.module.power.defaults;
 
+import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.entity.Player;
 
 public abstract class PlayerDamagePower extends ItemPower {
     private Player target;
 
-    public PlayerDamagePower(int cooldown, int maxUses, String... metadata) {
-        super(cooldown, maxUses, metadata);
+    public PlayerDamagePower(GameProfile gameProfile, int cooldown, int maxUses) {
+        super(gameProfile, cooldown, maxUses);
     }
 
     @Override

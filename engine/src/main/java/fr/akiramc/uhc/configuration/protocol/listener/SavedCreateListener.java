@@ -12,6 +12,6 @@ public class SavedCreateListener implements PacketListener {
 
     @IncomingPacketHandler
     public void onReceive(SavedCreatePacket packet) {
-        gameEngine.getSavedConfigurationHandler().addSavedConfiguration(packet.getSavedConfiguration());
+        gameEngine.getConfigurationHandler().addSavedConfiguration(packet.getSavedConfiguration());
     }
 }

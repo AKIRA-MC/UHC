@@ -51,7 +51,7 @@ public class EngineStartHandler implements StartHandler {
         }
         gameHandler.getWaitingSpectators().clear();
 
-        new LoadPlayersTask();
+        new LoadPlayersTask(gameEngine);
         this.setStarting(true);
     }
 

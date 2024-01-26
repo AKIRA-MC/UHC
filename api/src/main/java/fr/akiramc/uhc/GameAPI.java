@@ -78,7 +78,7 @@ public class GameAPI {
      * @return le gestionnaire de configuration
      */
     public static SavedConfigurationHandler getSavedConfigurationHandler() {
-        return implementation.getSavedConfigurationHandler();
+        return implementation.getConfigurationHandler();
     }
 
     /**
@@ -139,7 +139,7 @@ public class GameAPI {
 
         ModuleHandler getModuleHandler();
 
-        SavedConfigurationHandler getSavedConfigurationHandler();
+        SavedConfigurationHandler getConfigurationHandler();
 
         ActionBarHandler getActionBarHandler();
 

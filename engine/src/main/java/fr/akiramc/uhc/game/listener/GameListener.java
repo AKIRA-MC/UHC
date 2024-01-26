@@ -7,6 +7,7 @@ import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.events.game.list.player.list.GameJoinPlayerEvent;
 import fr.akiramc.uhc.events.game.list.player.list.GameLeavePlayerEvent;
+import fr.akiramc.uhc.events.game.list.player.list.GamePreDeathPlayerEvent;
 import fr.akiramc.uhc.events.game.list.player.list.GameSpectatorJoinPlayerEvent;
 import fr.akiramc.uhc.events.other.PlayerDamageByPlayerEvent;
 import fr.akiramc.uhc.events.other.PlayerShootEvent;
@@ -182,6 +183,7 @@ public class GameListener implements Listener {
                 deathProcess.setDeathLocation(player.getLocation());
                 player.spigot().respawn();
                 deathProcess.start();
+                Bukkit.getPluginManager().callEvent(new GamePreDeathPlayerEvent(deathProcess, player, profile));
             }, 15);
         } else {
             Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
@@ -208,7 +210,7 @@ public class GameListener implements Listener {
         }
 
         Player player = event.getPlayer();
-        GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
+        EngineGameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
         gameProfile.setName(player.getName());
 
         for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {

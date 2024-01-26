@@ -20,7 +20,7 @@ import java.util.*;
 import static fr.akiramc.uhc.utils.RoleUtils.findPlayers;
 
 public abstract class Role implements Listener {
-    private final GameProfile profile;
+    protected final GameProfile profile;
 
     private final List<Power> powers = new ArrayList<>();
     private final List<PermanentEffect> permanentEffects = new ArrayList<>();

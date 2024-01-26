@@ -7,7 +7,9 @@ import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.module.camp.Camp;
+import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
@@ -112,7 +114,7 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
 
             @Override
             public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-                GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+                EngineGameProfile profile = GameEngine.getInstance().getProfileHandler().getProfile(player);
                 profile.setHideDeadPlayers(!onlyAlivePlayers);
 
                 player.playSound(player.getLocation(), Sound.WOOD_CLICK, 1f, 1f);

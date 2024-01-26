@@ -6,6 +6,7 @@ import fr.akiramc.uhc.events.game.list.player.list.GamePowerUsePlayerEvent;
 import fr.akiramc.uhc.module.power.defaults.ItemPower;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 
@@ -14,7 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public abstract class Power implements Listener {
-    private final GameProfile profile;
+    protected final GameProfile profile;
 
     private final List<RestrictionType> restrictions = new ArrayList<>();
     private final Cooldown cooldown;
@@ -49,6 +50,8 @@ public abstract class Power implements Listener {
     public abstract boolean onEnable(Player player);
 
     public abstract String getPowerName();
+
+    public abstract ChatColor getColor();
 
     public boolean isSpectatorAccessible() {
         return false;

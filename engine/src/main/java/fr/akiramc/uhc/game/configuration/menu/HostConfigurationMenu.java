@@ -10,14 +10,15 @@ import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
+import fr.akiramc.uhc.game.configuration.menu.configuration.SavedConfigurationMenu;
+import fr.akiramc.uhc.game.configuration.menu.configuration.SavedFilter;
+import fr.akiramc.uhc.game.configuration.menu.inventory.StartInventoryMenu;
 import fr.akiramc.uhc.game.group.EngineGroupHandler;
 import fr.akiramc.uhc.game.scenario.menu.EditScenariosMenu;
 import fr.akiramc.uhc.game.start.task.StartTask;
 import fr.akiramc.uhc.game.state.GameState;
-import fr.akiramc.uhc.game.configuration.menu.inventory.StartInventoryMenu;
 import fr.akiramc.uhc.module.menu.ModuleMenu;
-import fr.akiramc.uhc.game.configuration.menu.configuration.SavedConfigurationMenu;
-import fr.akiramc.uhc.game.configuration.menu.configuration.SavedFilter;
+import lombok.RequiredArgsConstructor;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -36,7 +37,7 @@ public class HostConfigurationMenu extends GlassMenu {
     public Map<Integer, Button> getAllButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
-        buttons.put(13, new ChangeSlotsButton());
+        buttons.put(13, new ChangeSlotsButton(this));
         buttons.put(22, new GameRulesButton());
 
         buttons.put(10, new SpectatorButton());
@@ -73,7 +74,10 @@ public class HostConfigurationMenu extends GlassMenu {
         return true;
     }
 
-    public class ChangeSlotsButton extends Button {
+    @RequiredArgsConstructor
+    public static class ChangeSlotsButton extends Button {
+        private final HostConfigurationMenu menu;
+
         @Override
         public ItemStack getItem(Player p0) {
             return new ItemBuilder(Material.SKULL_ITEM).setDurability(3).setName("§e§lSlots").setLore(
@@ -87,7 +91,9 @@ public class HostConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            BukkitAPI.getMenuHandler().openMenu(player, new ChangeSlotsMenu(HostConfigurationMenu.this));
+            if (menu != null) {
+                BukkitAPI.getMenuHandler().openMenu(player, new ChangeSlotsMenu(menu));
+            }
         }
     }
 

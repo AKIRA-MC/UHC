@@ -5,13 +5,14 @@ import fr.akiramc.bukkit.command.annotations.Command;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.game.configuration.menu.inventory.StartInventoryMenu;
-import fr.akiramc.uhc.profile.menu.PlayerGameRulesMenu;
-import fr.akiramc.uhc.profile.menu.ViewClaimMenu;
 import fr.akiramc.uhc.game.scenario.menu.ViewScenariosMenu;
+import fr.akiramc.uhc.game.state.GameState;
+import fr.akiramc.uhc.module.power.defaults.ItemPower;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.GameProfile;
+import fr.akiramc.uhc.profile.menu.PlayerGameRulesMenu;
+import fr.akiramc.uhc.profile.menu.ViewClaimMenu;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.entity.Player;
 
@@ -45,7 +46,11 @@ public class ProfileCommand {
             return;
         }
 
-        if (role.getNotReceivedPowerItems().isEmpty()) {
+        boolean match = role.getPowers().stream()
+                .filter(power -> power instanceof ItemPower)
+                .map(power -> (ItemPower) power)
+                .anyMatch(itemPower -> !itemPower.isGiven());
+        if (!match) {
             player.sendMessage(CC.error("Vous n'avez aucun item à claim."));
             return;
         }

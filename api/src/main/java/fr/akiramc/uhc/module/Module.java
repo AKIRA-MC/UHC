@@ -6,6 +6,7 @@ import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.HashMap;
 import java.util.List;
@@ -41,6 +42,8 @@ public abstract class Module {
     public abstract List<Camp> getCamps();
 
     public abstract List<QuickRoleInfo> getRoles();
+
+    public abstract <T extends JavaPlugin> T getPlugin();
 
     public void onStart() {
     }

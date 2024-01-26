@@ -3,7 +3,7 @@ package fr.akiramc.uhc.configuration.protocol.listener;
 import fr.akiramc.shared.protocol.IncomingPacketHandler;
 import fr.akiramc.shared.protocol.PacketListener;
 import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.configuration.EngineSavedConfigurationHandler;
+import fr.akiramc.uhc.configuration.EngineConfigurationHandler;
 import fr.akiramc.uhc.configuration.protocol.packet.SavedUpdatePacket;
 import lombok.RequiredArgsConstructor;
 
@@ -13,7 +13,7 @@ public class SavedUpdateListener implements PacketListener {
 
     @IncomingPacketHandler
     public void onReceive(SavedUpdatePacket packet) {
-        EngineSavedConfigurationHandler savedConfigurationHandler = gameEngine.getSavedConfigurationHandler();
+        EngineConfigurationHandler savedConfigurationHandler = gameEngine.getConfigurationHandler();
 
         savedConfigurationHandler.addSavedConfiguration(packet.getSavedConfiguration());
     }

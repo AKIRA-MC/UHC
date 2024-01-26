@@ -37,7 +37,7 @@ public class ChangeSlotsMenu extends GlassMenu {
         buttons.put(11, new RemoveChangeSlotsValue(DyeColor.ORANGE, ChatColor.GOLD, -5));
         buttons.put(12, new RemoveChangeSlotsValue(DyeColor.YELLOW, ChatColor.YELLOW, -1));
 
-        buttons.put(13, new HostConfigurationMenu.ChangeSlotsButton());
+        buttons.put(13, new HostConfigurationMenu.ChangeSlotsButton(null));
 
         buttons.put(14, new AddChangeSlotsValue(DyeColor.LIGHT_BLUE, ChatColor.AQUA, 1));
         buttons.put(15, new AddChangeSlotsValue(DyeColor.LIME, ChatColor.GREEN, 5));

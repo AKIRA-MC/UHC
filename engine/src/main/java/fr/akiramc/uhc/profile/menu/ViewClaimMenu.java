@@ -13,6 +13,7 @@ import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @RequiredArgsConstructor
@@ -28,7 +29,12 @@ public class ViewClaimMenu extends PaginatedMenu {
     public Map<Integer, Button> getAllPagesButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
-        for (ItemPower notReceivedPower : role.getNotReceivedPowerItems()) {
+        List<ItemPower> powers = role.getPowers().stream()
+                .filter(power -> power instanceof ItemPower)
+                .map(power -> (ItemPower) power)
+                .filter(itemPower -> !itemPower.isGiven())
+                .toList();
+        for (ItemPower notReceivedPower : powers) {
             buttons.put(buttons.size(), new ClaimButton(notReceivedPower));
         }
 
@@ -54,13 +60,9 @@ public class ViewClaimMenu extends PaginatedMenu {
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
             if (role.hasEnoughSpace(itemPower.getItemStack())) {
                 player.getInventory().addItem(itemPower.getItemStack());
-                role.getNotReceivedPowerItems().remove(itemPower);
+                itemPower.setGiven(true);
 
-                if (role.getNotReceivedPowerItems().isEmpty()) {
-                    player.closeInventory();
-                } else {
-                    BukkitAPI.getMenuHandler().openMenu(player, new ViewClaimMenu(role));
-                }
+                BukkitAPI.getMenuHandler().openMenu(player, new ViewClaimMenu(role));
             } else {
                 player.sendMessage(CC.error("Vous n'avez pas assez de place dans votre inventaire."));
                 Button.playFail(player);

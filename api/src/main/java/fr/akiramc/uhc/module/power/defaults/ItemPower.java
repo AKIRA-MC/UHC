@@ -2,6 +2,7 @@ package fr.akiramc.uhc.module.power.defaults;
 
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.module.power.Power;
+import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.utils.GlobalUtils;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -19,11 +20,9 @@ public abstract class ItemPower extends Power {
 
     private boolean given = true;
 
-    public ItemPower(int cooldown, int maxUses, String... metadata) {
-        super(cooldown, maxUses, metadata);
+    public ItemPower(GameProfile gameProfile, int cooldown, int maxUses) {
+        super(gameProfile, cooldown, maxUses);
     }
-
-    public abstract ChatColor getColor();
 
     public abstract Material getMaterial();
 

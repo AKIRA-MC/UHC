@@ -2,7 +2,6 @@ package fr.akiramc.uhc.game.configuration;
 
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
-import fr.akiramc.uhc.game.config.list.*;
 import fr.akiramc.uhc.game.configuration.list.*;
 import fr.akiramc.uhc.game.scenario.Scenario;
 import fr.akiramc.uhc.module.camp.Camp;

@@ -85,7 +85,7 @@ public class EngineModuleHandler implements ModuleHandler {
         }, 5L);
 
         // update saved configurations
-        gameEngine.getSavedConfigurationHandler().loadSavedConfiguration();
+        gameEngine.getConfigurationHandler().loadSavedConfiguration();
     }
 
     @Override

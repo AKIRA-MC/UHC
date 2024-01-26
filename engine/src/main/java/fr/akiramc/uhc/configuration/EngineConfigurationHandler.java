@@ -8,23 +8,23 @@ import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.configuration.mongo.SavedCollection;
 import fr.akiramc.uhc.configuration.mongo.adapters.RoleTypeAdapter;
+import fr.akiramc.uhc.configuration.mongo.adapters.ScenarioTypeAdapter;
 import fr.akiramc.uhc.configuration.protocol.listener.SavedCreateListener;
 import fr.akiramc.uhc.configuration.protocol.listener.SavedDeleteListener;
 import fr.akiramc.uhc.configuration.protocol.listener.SavedUpdateListener;
 import fr.akiramc.uhc.configuration.protocol.packet.SavedCreatePacket;
 import fr.akiramc.uhc.configuration.protocol.packet.SavedDeletePacket;
+import fr.akiramc.uhc.configuration.protocol.packet.SavedUpdatePacket;
 import fr.akiramc.uhc.game.configuration.EngineGameConfiguration;
 import fr.akiramc.uhc.game.scenario.Scenario;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
-import fr.akiramc.uhc.configuration.mongo.adapters.ScenarioTypeAdapter;
-import fr.akiramc.uhc.configuration.protocol.packet.SavedUpdatePacket;
 import lombok.Getter;
 import lombok.SneakyThrows;
 
 import java.util.*;
 
 @Getter
-public class EngineSavedConfigurationHandler implements SavedConfigurationHandler {
+public class EngineConfigurationHandler implements SavedConfigurationHandler {
     private final GameEngine gameEngine;
 
     private final Gson gson;
@@ -33,7 +33,7 @@ public class EngineSavedConfigurationHandler implements SavedConfigurationHandle
     private final SavedCollection savedCollection;
 
     @SneakyThrows
-    public EngineSavedConfigurationHandler(GameEngine gameEngine) {
+    public EngineConfigurationHandler(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
 
         this.gson = new GsonBuilder()
@@ -92,11 +92,6 @@ public class EngineSavedConfigurationHandler implements SavedConfigurationHandle
                 .findFirst();
 
         return optionalSavedConfiguration.orElse(null);
-    }
-
-    @Override
-    public boolean exists(SavedConfiguration configuration) {
-        return getSavedConfiguration(configuration.getId()) != null;
     }
 
     @Override

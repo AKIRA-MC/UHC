@@ -1,12 +1,14 @@
 package fr.akiramc.uhc.module.power.defaults;
 
+import fr.akiramc.uhc.log.AbstractLog;
+import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.entity.Player;
 
 public abstract class ClickPlayerPower extends ItemPower {
     private Player target;
 
-    public ClickPlayerPower(int cooldown, int maxUses, String... metadata) {
-        super(cooldown, maxUses, metadata);
+    public ClickPlayerPower(GameProfile gameProfile, int cooldown, int maxUses) {
+        super(gameProfile, cooldown, maxUses);
     }
 
 
@@ -18,6 +20,10 @@ public abstract class ClickPlayerPower extends ItemPower {
     public abstract boolean onEnable(Player player, Player target);
 
     public abstract int getDistance();
+
+    public Player getTarget() {
+        return target;
+    }
 
     public void setTarget(Player target) {
         this.target = target;

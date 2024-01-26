@@ -1,13 +1,14 @@
 package fr.akiramc.uhc.module.power.defaults;
 
 import fr.akiramc.uhc.module.power.Power;
+import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.entity.Player;
 
 public abstract class CommandPower extends Power {
     private String[] args;
 
-    public CommandPower(int cooldown, int maxUses, String... metadata) {
-        super(cooldown, maxUses, metadata);
+    public CommandPower(GameProfile gameProfile, int cooldown, int maxUses) {
+        super(gameProfile, cooldown, maxUses);
     }
 
     @Override
@@ -18,6 +19,10 @@ public abstract class CommandPower extends Power {
     public abstract boolean onEnable(Player player, String[] args);
 
     public abstract String getArgument();
+
+    public String[] getArgs() {
+        return args;
+    }
 
     public void setArgs(String[] args) {
         this.args = args;

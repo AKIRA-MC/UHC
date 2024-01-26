@@ -13,7 +13,7 @@ import fr.akiramc.uhc.nametag.EngineEffectNameTagHandler;
 import fr.akiramc.uhc.npc.EngineAttackNPCHandler;
 import fr.akiramc.uhc.poll.EnginePollHandler;
 import fr.akiramc.uhc.profile.EngineProfileHandler;
-import fr.akiramc.uhc.configuration.EngineSavedConfigurationHandler;
+import fr.akiramc.uhc.configuration.EngineConfigurationHandler;
 import fr.akiramc.uhc.sidebar.GameSidebarHandler;
 import fr.akiramc.uhc.world.EngineWorldHandler;
 import lombok.Getter;
@@ -29,7 +29,7 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
     private EngineProfileHandler profileHandler;
     private EngineWorldHandler worldHandler;
     private EngineModuleHandler moduleHandler;
-    private EngineSavedConfigurationHandler savedConfigurationHandler;
+    private EngineConfigurationHandler configurationHandler;
     private EngineActionBarHandler actionBarHandler;
     private EngineItemHandler itemHandler;
     private EngineHelpHandler helpHandler;
@@ -49,7 +49,7 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
         this.profileHandler = new EngineProfileHandler(this);
         this.worldHandler = new EngineWorldHandler(this);
         this.moduleHandler = new EngineModuleHandler(this);
-        this.savedConfigurationHandler = new EngineSavedConfigurationHandler(this);
+        this.configurationHandler = new EngineConfigurationHandler(this);
         this.actionBarHandler = new EngineActionBarHandler(this);
         this.itemHandler = new EngineItemHandler(this);
         this.helpHandler = new EngineHelpHandler(this);
