@@ -1,11 +1,11 @@
 package fr.akiramc.uhc.npc;
 
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import lombok.Getter;
 import net.citizensnpcs.api.CitizensAPI;
 import net.citizensnpcs.api.ai.EntityTarget;
 import net.citizensnpcs.api.ai.Navigator;
-import net.citizensnpcs.api.npc.NPC;
+import net.citizensnpcs.api.ai.NavigatorParameters;
 import net.citizensnpcs.api.trait.trait.Equipment;
 import net.citizensnpcs.trait.SkinTrait;
 import net.minecraft.server.v1_8_R3.EntityPlayer;
@@ -21,15 +21,19 @@ import org.bukkit.metadata.FixedMetadataValue;
 import java.util.UUID;
 
 @Getter
-public class EngineAttackNPC implements AttackNPC {
+public class EngineNPC implements NPC {
+    private final GameEngine gameEngine;
+
     private final UUID id;
-    private final NPC npc;
-    private final EngineAttackNPCHandler npcHandler;
+    private final net.citizensnpcs.api.npc.NPC npc;
+    private final EngineNPCHandler npcHandler;
     private int cps = 12;
     private int reach = 3;
 
-    public EngineAttackNPC(EngineAttackNPCHandler npcHandler, String name, String skinName) {
+    public EngineNPC(GameEngine gameEngine, EngineNPCHandler npcHandler, String name, String skinName) {
+        this.gameEngine = gameEngine;
         this.npcHandler = npcHandler;
+
         this.npc = CitizensAPI.getNPCRegistry().createNPC(EntityType.PLAYER, name);
         this.npc.getTrait(SkinTrait.class).setSkinName(skinName);
 
@@ -41,9 +45,9 @@ public class EngineAttackNPC implements AttackNPC {
 
     public void spawn(Location location) {
         this.npc.spawn(location);
-        this.npc.getEntity().setMetadata("npc_hit_cooldown", new FixedMetadataValue(GameAPI.getPlugin(), false));
+        this.npc.getEntity().setMetadata("npc_hit_cooldown", new FixedMetadataValue(gameEngine, false));
 
-        Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> {
+        Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
             Navigator navigator = this.npc.getNavigator();
             // get the location where he is going
             EntityTarget targetPlayer = navigator.getEntityTarget();
@@ -135,11 +139,12 @@ public class EngineAttackNPC implements AttackNPC {
             return;
         }
 
-        getNavigator().cancelNavigation();
-        getNavigator().setTarget(player, true);
-        getNavigator().getLocalParameters().attackRange(this.reach).attackDelayTicks(getDelayTicks());
+        Navigator navigator = getNavigator();
+        navigator.cancelNavigation();
+        navigator.setTarget(player, true);
+        navigator.getLocalParameters().attackRange(this.reach).attackDelayTicks(getDelayTicks());
 
-        Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> this.attack(player), 30);
+        Bukkit.getScheduler().runTaskLater(gameEngine, () -> this.attack(player), 30);
     }
 
     @Override
@@ -168,17 +173,19 @@ public class EngineAttackNPC implements AttackNPC {
     public void setCps(int cps) {
         this.cps = cps;
 
+        NavigatorParameters parameters = getNavigator().getDefaultParameters();
         if (hasSpawned() && this.npc.getNavigator().isNavigating()) {
-            getNavigator().getLocalParameters().updatePathRate(getDelayTicks());
-            getNavigator().getLocalParameters().attackRange(this.reach).attackDelayTicks(getDelayTicks());
+            parameters.updatePathRate(getDelayTicks());
+            parameters.attackRange(this.reach).attackDelayTicks(getDelayTicks());
         }
     }
 
     public void setReach(int reach) {
         this.reach = reach;
+        NavigatorParameters parameters = getNavigator().getDefaultParameters();
         if (hasSpawned() && this.npc.getNavigator().isNavigating()) {
-            getNavigator().getLocalParameters().updatePathRate(getDelayTicks());
-            getNavigator().getLocalParameters().attackRange(this.reach).attackDelayTicks(getDelayTicks());
+            parameters.updatePathRate(getDelayTicks());
+            parameters.attackRange(this.reach).attackDelayTicks(getDelayTicks());
         }
     }
 }

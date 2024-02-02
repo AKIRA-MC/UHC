@@ -5,7 +5,7 @@ import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.menu.button.BackButton;
 import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.configuration.GameConfiguration;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.ChatColor;
@@ -22,6 +22,7 @@ import java.util.Map;
 
 @RequiredArgsConstructor
 public class ChangeSlotsMenu extends GlassMenu {
+    private final GameEngine gameEngine;
     private final Menu oldMenu;
 
     @Override
@@ -37,7 +38,7 @@ public class ChangeSlotsMenu extends GlassMenu {
         buttons.put(11, new RemoveChangeSlotsValue(DyeColor.ORANGE, ChatColor.GOLD, -5));
         buttons.put(12, new RemoveChangeSlotsValue(DyeColor.YELLOW, ChatColor.YELLOW, -1));
 
-        buttons.put(13, new HostConfigurationMenu.ChangeSlotsButton(null));
+        buttons.put(13, new HostConfigurationMenu.ChangeSlotsButton(gameEngine, null));
 
         buttons.put(14, new AddChangeSlotsValue(DyeColor.LIGHT_BLUE, ChatColor.AQUA, 1));
         buttons.put(15, new AddChangeSlotsValue(DyeColor.LIME, ChatColor.GREEN, 5));
@@ -56,7 +57,7 @@ public class ChangeSlotsMenu extends GlassMenu {
     }
 
     @RequiredArgsConstructor
-    private static class RemoveChangeSlotsValue extends Button {
+    private class RemoveChangeSlotsValue extends Button {
         private final DyeColor color;
         private final ChatColor chatColor;
         private final int value;
@@ -73,7 +74,7 @@ public class ChangeSlotsMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            GameConfiguration gameConfiguration = GameAPI.getGameHandler().getGameConfiguration();
+            GameConfiguration gameConfiguration = gameEngine.getGameHandler().getGameConfiguration();
             if (gameConfiguration.getSlots() + value <= 2) {
                 playFail(player);
                 gameConfiguration.setSlots(2);
@@ -85,7 +86,7 @@ public class ChangeSlotsMenu extends GlassMenu {
     }
 
     @RequiredArgsConstructor
-    private static class AddChangeSlotsValue extends Button {
+    private class AddChangeSlotsValue extends Button {
         private final DyeColor color;
         private final ChatColor chatColor;
         private final int value;
@@ -106,7 +107,7 @@ public class ChangeSlotsMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            GameConfiguration gameConfiguration = GameAPI.getGameHandler().getGameConfiguration();
+            GameConfiguration gameConfiguration = gameEngine.getGameHandler().getGameConfiguration();
             if (gameConfiguration.getSlots() + value > 60) {
                 playFail(player);
                 gameConfiguration.setSlots(60);

@@ -5,6 +5,7 @@ import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.module.power.defaults.ItemPower;
 import fr.akiramc.uhc.module.role.Role;
 import lombok.RequiredArgsConstructor;
@@ -18,6 +19,7 @@ import java.util.Map;
 
 @RequiredArgsConstructor
 public class ViewClaimMenu extends PaginatedMenu {
+    private final GameEngine gameEngine;
     private final Role role;
 
     @Override
@@ -62,7 +64,7 @@ public class ViewClaimMenu extends PaginatedMenu {
                 player.getInventory().addItem(itemPower.getItemStack());
                 itemPower.setGiven(true);
 
-                BukkitAPI.getMenuHandler().openMenu(player, new ViewClaimMenu(role));
+                BukkitAPI.getMenuHandler().openMenu(player, new ViewClaimMenu(gameEngine, role));
             } else {
                 player.sendMessage(CC.error("Vous n'avez pas assez de place dans votre inventaire."));
                 Button.playFail(player);

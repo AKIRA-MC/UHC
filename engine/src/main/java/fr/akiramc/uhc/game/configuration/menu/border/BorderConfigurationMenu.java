@@ -7,7 +7,7 @@ import fr.akiramc.bukkit.menu.button.BackButton;
 import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.configuration.menu.border.list.BlocksPerSecondBorderMenu;
 import fr.akiramc.uhc.game.configuration.menu.border.list.FinalBorderMenu;
 import fr.akiramc.uhc.game.configuration.menu.border.list.InitialBorderMenu;
@@ -23,40 +23,8 @@ import java.util.Map;
 
 @RequiredArgsConstructor
 public class BorderConfigurationMenu extends GlassMenu {
+    private final GameEngine gameEngine;
     private final Menu oldMenu;
-
-    public static ItemBuilder getInitialBorderItem() {
-        return new ItemBuilder(Material.STAINED_GLASS).setDurability(9).setName("§e§lBordure initial").setLore(
-                "§fPermet de §aconfigurer §fla bordure",
-                "§finitiale.",
-                "",
-                " §8» §fBordure : §a" + "±" + GameAPI.getGameHandler().getGameConfiguration().getBorder().getInitialBorder(),
-                "",
-                CC.CLICK_ME
-        );
-    }
-
-    public static ItemBuilder getFinalBorderItem() {
-        return new ItemBuilder(Material.STAINED_GLASS).setDurability(14).setName("§e§lBordure finale").setLore(
-                "§fPermet de §aconfigurer §fla bordure",
-                "§ffinale.",
-                "",
-                " §8» §fBordure : §a" + "±" + GameAPI.getGameHandler().getGameConfiguration().getBorder().getFinalBorder(),
-                "",
-                CC.CLICK_ME
-        );
-    }
-
-    public static ItemBuilder getBorderBlocksPerSecondItem() {
-        return new ItemBuilder(Material.WATCH).setName("§e§lVitesse").setLore(
-                "§fPermet de §aconfigurer §fla vitesse",
-                "§fà laquelle la bordure se rétrécie.",
-                "",
-                " §8» §fBordure : §a" + GameAPI.getGameHandler().getGameConfiguration().getBorder().getBorderBlockPerSecond() + " b/s",
-                "",
-                CC.CLICK_ME
-        );
-    }
 
     @Override
     public int getGlassColor() {
@@ -86,40 +54,73 @@ public class BorderConfigurationMenu extends GlassMenu {
     private class ChangeInitialBorderButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
-            return getInitialBorderItem().toItemStack();
+            return getInitialBorderItem(gameEngine).toItemStack();
         }
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            if (GameAPI.getWorldHandler().getCurrentStatus() == WorldConfigurationStatus.GENERATED) {
+            if (gameEngine.getWorldHandler().getCurrentStatus() == WorldConfigurationStatus.GENERATED) {
                 player.sendMessage(CC.error("Vous ne pouvez pas modifier la configuration de la bordure car la map est déjà générée."));
                 return;
             }
-            BukkitAPI.getMenuHandler().openMenu(player, new InitialBorderMenu(BorderConfigurationMenu.this));
+            BukkitAPI.getMenuHandler().openMenu(player, new InitialBorderMenu(gameEngine, BorderConfigurationMenu.this));
         }
     }
 
     private class ChangeFinalBorderButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
-            return getFinalBorderItem().toItemStack();
+            return getFinalBorderItem(gameEngine).toItemStack();
         }
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            BukkitAPI.getMenuHandler().openMenu(player, new FinalBorderMenu(BorderConfigurationMenu.this));
+            BukkitAPI.getMenuHandler().openMenu(player, new FinalBorderMenu(gameEngine, BorderConfigurationMenu.this));
         }
     }
 
     private class ChangeBorderSpeedButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
-            return getBorderBlocksPerSecondItem().toItemStack();
+            return getBorderBlocksPerSecondItem(gameEngine).toItemStack();
         }
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            BukkitAPI.getMenuHandler().openMenu(player, new BlocksPerSecondBorderMenu(BorderConfigurationMenu.this));
+            BukkitAPI.getMenuHandler().openMenu(player, new BlocksPerSecondBorderMenu(gameEngine, BorderConfigurationMenu.this));
         }
+    }
+
+    public static ItemBuilder getInitialBorderItem(GameEngine gameEngine) {
+        return new ItemBuilder(Material.STAINED_GLASS).setDurability(9).setName("§e§lBordure initial").setLore(
+                "§fPermet de §aconfigurer §fla bordure",
+                "§finitiale.",
+                "",
+                " §8» §fBordure : §a" + "±" + gameEngine.getGameHandler().getGameConfiguration().getBorder().getInitialBorder(),
+                "",
+                CC.CLICK_ME
+        );
+    }
+
+    public static ItemBuilder getFinalBorderItem(GameEngine gameEngine) {
+        return new ItemBuilder(Material.STAINED_GLASS).setDurability(14).setName("§e§lBordure finale").setLore(
+                "§fPermet de §aconfigurer §fla bordure",
+                "§ffinale.",
+                "",
+                " §8» §fBordure : §a" + "±" + gameEngine.getGameHandler().getGameConfiguration().getBorder().getFinalBorder(),
+                "",
+                CC.CLICK_ME
+        );
+    }
+
+    public static ItemBuilder getBorderBlocksPerSecondItem(GameEngine gameEngine) {
+        return new ItemBuilder(Material.WATCH).setName("§e§lVitesse").setLore(
+                "§fPermet de §aconfigurer §fla vitesse",
+                "§fà laquelle la bordure se rétrécie.",
+                "",
+                " §8» §fBordure : §a" + gameEngine.getGameHandler().getGameConfiguration().getBorder().getBorderBlockPerSecond() + " b/s",
+                "",
+                CC.CLICK_ME
+        );
     }
 }

@@ -1,7 +1,7 @@
 package fr.akiramc.uhc.profile.info.death;
 
 import fr.akiramc.bukkit.util.chat.CC;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.events.game.list.player.list.GameDeathPlayerEvent;
 import fr.akiramc.uhc.events.game.list.player.list.GameRespawnPlayerEvent;
 import fr.akiramc.uhc.game.timer.Timers;
@@ -10,7 +10,7 @@ import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.module.power.defaults.ItemPower;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.GameProfile;
-import fr.akiramc.uhc.util.Random;
+import fr.akiramc.uhc.utils.Random;
 import fr.akiramc.uhc.utils.GlobalUtils;
 import lombok.Getter;
 import lombok.Setter;
@@ -30,6 +30,8 @@ import java.util.List;
 @Getter
 @Setter
 public class EngineProfileDeath implements ProfileDeath {
+    private final GameEngine gameEngine;
+
     private final GameProfile profile;
     private final Player killer;
 
@@ -38,8 +40,10 @@ public class EngineProfileDeath implements ProfileDeath {
     private ItemStack[] armor;
 
     private boolean respawned = false;
+    private boolean ended = false;
 
-    public EngineProfileDeath(GameProfile profile, Player killer, Location deathLocation, ItemStack[] inventory, ItemStack[] armor) {
+    public EngineProfileDeath(GameEngine gameEngine, GameProfile profile, Player killer, Location deathLocation, ItemStack[] inventory, ItemStack[] armor) {
+        this.gameEngine = gameEngine;
         this.profile = profile;
         this.killer = killer;
         this.deathLocation = deathLocation;
@@ -80,13 +84,13 @@ public class EngineProfileDeath implements ProfileDeath {
             return;
         }
 
-        player.teleport(GameAPI.getGameHandler().getLobbyLocation());
+        player.teleport(gameEngine.getGameHandler().getLobbyLocation());
         player.sendMessage(CC.error("Vous êtes mort. Il reste 10 secondes avant que votre mort soit définitive."));
 
         new BukkitRunnable() {
             @Override
             public void run() {
-                if (respawned) {
+                if (respawned || ended) {
                     return;
                 }
 
@@ -97,18 +101,18 @@ public class EngineProfileDeath implements ProfileDeath {
                 }
                 end();
             }
-        }.runTaskLater(GameAPI.getPlugin(), 10 * 20);
+        }.runTaskLater(gameEngine, 10 * 20);
     }
 
     public void respawn(@Nullable Location nullableLocation) {
         if (nullableLocation == null) {
-            int size = (int) GameAPI.getWorldHandler().getGameWorld().getWorldBorder().getSize();
+            int size = (int) gameEngine.getWorldHandler().getGameWorld().getWorldBorder().getSize();
             int x = (int) (Random.RANDOM.nextDouble() * (size / 3));
             int z = (int) (Random.RANDOM.nextDouble() * (size / 3));
 
-            Block block = GameAPI.getWorldHandler().getGameWorld().getBlockAt(x, 50, z);
+            Block block = gameEngine.getWorldHandler().getGameWorld().getBlockAt(x, 50, z);
             int y = GlobalUtils.getHighestBlockYAt(block);
-            nullableLocation = new Location(GameAPI.getWorldHandler().getGameWorld(), x, y + 1, z);
+            nullableLocation = new Location(gameEngine.getWorldHandler().getGameWorld(), x, y + 1, z);
         }
 
         Player player = getProfile().getPlayer();
@@ -118,7 +122,7 @@ public class EngineProfileDeath implements ProfileDeath {
         }
 
         Location finalToRespawn = nullableLocation;
-        Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> {
+        Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
             this.respawned = true;
             player.setHealth(player.getMaxHealth());
             player.teleport(finalToRespawn);
@@ -130,8 +134,9 @@ public class EngineProfileDeath implements ProfileDeath {
 
     public void end() {
         profile.setDeathProcess(null);
+        this.ended = true;
 
-        Module module = GameAPI.getModuleHandler().getCurrentModule();
+        Module module = gameEngine.getModuleHandler().getCurrentModule();
         try {
             Bukkit.getPluginManager().callEvent(new GameDeathPlayerEvent(this, this.deathLocation,
                     this.profile.getPlayer(), this.profile, killer, false));
@@ -147,7 +152,7 @@ public class EngineProfileDeath implements ProfileDeath {
 
         this.profile.clearInventory();
 
-        Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> {
+        Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
             profile.setSpectator();
 
             Player player = this.profile.getPlayer();

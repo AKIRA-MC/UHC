@@ -25,7 +25,7 @@ import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.profile.info.death.EngineProfileDeath;
-import fr.akiramc.uhc.util.Random;
+import fr.akiramc.uhc.utils.Random;
 import lombok.RequiredArgsConstructor;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
@@ -171,7 +171,7 @@ public class GameListener implements Listener {
         profile.setDeathInventory(player.getInventory().getContents());
 
         if (module.isWaitBeforeDeath()) {
-            EngineProfileDeath deathProcess = new EngineProfileDeath(profile, player.getKiller(), player.getLocation(),
+            EngineProfileDeath deathProcess = new EngineProfileDeath(gameEngine, profile, player.getKiller(), player.getLocation(),
                     player.getInventory().getContents(), player.getInventory().getArmorContents());
             profile.setDeathProcess(deathProcess);
 
@@ -189,7 +189,7 @@ public class GameListener implements Listener {
             Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
                 player.spigot().respawn();
 
-                new EngineProfileDeath(profile, player.getKiller(), player.getLocation(), player.getInventory().getContents(),
+                new EngineProfileDeath(gameEngine, profile, player.getKiller(), player.getLocation(), player.getInventory().getContents(),
                         player.getInventory().getArmorContents()).end();
             }, 15);
         }

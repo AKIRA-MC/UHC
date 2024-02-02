@@ -4,7 +4,6 @@ import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.utils.GlobalUtils;
-import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
@@ -74,17 +73,18 @@ public abstract class ItemPower extends Power {
     }
 
     public boolean isSimilar(ItemStack itemStack) {
-        if (itemStack == null || !itemStack.hasItemMeta() || !itemStack.getItemMeta().hasDisplayName())
+        if (itemStack == null || !itemStack.hasItemMeta() || !itemStack.getItemMeta().hasDisplayName()) {
             return false;
+        }
 
-        String targetName = removeClickFormat(itemStack.getItemMeta().getDisplayName());
-        String powerName = "§6§l" + this.getPowerName();
+        String targetName = itemStack.getItemMeta().getDisplayName();
+        String powerName = getColor() + getPowerName();
 
         return this.getMaterial() == itemStack.getType() && targetName.equals(powerName);
     }
 
     protected ItemBuilder format(ItemStack it, String name) {
-        ItemBuilder itemBuilder = new ItemBuilder(it).setDurability(this.getData()).setName("§6§l" + name + " §8▪ §f" + this.getClickFormat());
+        ItemBuilder itemBuilder = new ItemBuilder(it).setDurability(this.getData()).setName(getColor() + name);
         if (this.isGlow()) {
             itemBuilder.addEnchant(Enchantment.DURABILITY, 1);
         }
@@ -103,28 +103,6 @@ public abstract class ItemPower extends Power {
         itemBuilder.setLore(description);
 
         return itemBuilder;
-    }
-
-    public String getClickFormat() {
-        if (this instanceof LeftClickPower || this instanceof LeftClickPlayerPower || this instanceof PlayerDamagePower) {
-            return "Clic-gauche";
-        }
-
-        if (this instanceof RightClickPower || this instanceof RightClickPlayerPower) {
-            return "Clic-droit";
-        }
-
-        return "Clic";
-    }
-
-    protected String removeClickFormat(String name) {
-        String[] split = name.split(" §8▪ §f");
-
-        if (split.length == 2) {
-            return split[0];
-        }
-
-        return name;
     }
 
     protected ItemBuilder format(Material material, String name) {

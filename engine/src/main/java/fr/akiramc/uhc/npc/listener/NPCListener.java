@@ -1,6 +1,7 @@
 package fr.akiramc.uhc.npc.listener;
 
-import fr.akiramc.uhc.npc.EngineAttackNPCHandler;
+import fr.akiramc.uhc.npc.EngineNPCHandler;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -14,11 +15,11 @@ import java.util.HashMap;
 import java.util.UUID;
 
 public class NPCListener implements Listener {
-    private final EngineAttackNPCHandler manager;
+    private final EngineNPCHandler npcHandler;
     private final HashMap<UUID, Long> times = new HashMap<>();
 
-    public NPCListener(EngineAttackNPCHandler manager) {
-        this.manager = manager;
+    public NPCListener(EngineNPCHandler manager) {
+        this.npcHandler = manager;
     }
 
     @EventHandler(ignoreCancelled = true, priority = EventPriority.NORMAL)
@@ -35,7 +36,7 @@ public class NPCListener implements Listener {
                 }
             }
 
-            if (this.manager.getNpcs().containsKey(uuid)) {
+            if (this.npcHandler.getNpcs().containsKey(uuid)) {
                 this.times.put(uuid, System.currentTimeMillis());
             }
         }
@@ -43,21 +44,22 @@ public class NPCListener implements Listener {
 
     @EventHandler
     private void onPlayerDeath(EntityDeathEvent event) {
-        if (this.manager.getNpcs().containsKey(event.getEntity().getUniqueId())) {
-            this.manager.delete(event.getEntity().getUniqueId());
+        LivingEntity entity = event.getEntity();
+        if (this.npcHandler.getNpcs().containsKey(entity.getUniqueId())) {
+            this.npcHandler.delete(entity.getUniqueId());
         }
     }
 
     @EventHandler
     private void onPlayerDeath(PlayerDeathEvent event) {
         Player player = event.getEntity();
-        if (this.manager.getNpcs().containsKey(player.getUniqueId())) {
-            this.manager.delete(player.getUniqueId());
+        if (this.npcHandler.getNpcs().containsKey(player.getUniqueId())) {
+            this.npcHandler.delete(player.getUniqueId());
         }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onServerShutdown(PluginDisableEvent evt) {
-        this.manager.clear();
+        this.npcHandler.clear();
     }
 }

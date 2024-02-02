@@ -6,7 +6,6 @@ import fr.akiramc.bukkit.menu.impl.staff.ViewInventoryMenu;
 import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
@@ -21,11 +20,15 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.*;
 
+@RequiredArgsConstructor
 public class SpectatorViewPlayersCommand extends PaginatedMenu {
+    private final GameEngine gameEngine;
+
     private boolean onlyAlivePlayers;
     private Camp onlyCamp = null;
 
-    public SpectatorViewPlayersCommand(boolean onlyAlivePlayers) {
+    public SpectatorViewPlayersCommand(GameEngine gameEngine, boolean onlyAlivePlayers) {
+        this.gameEngine = gameEngine;
         this.onlyAlivePlayers = onlyAlivePlayers;
     }
 
@@ -51,7 +54,7 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
                         "§fmenu §espectateur§f.",
                         " "
                 ));
-                for (Camp camp : GameAPI.getModuleHandler().getCurrentModule().getCamps()) {
+                for (Camp camp : gameEngine.getModuleHandler().getCurrentModule().getCamps()) {
                     if (camp.equals(onlyCamp)) {
                         lore.add(" §8» " + camp.getColor() + camp.getName());
                     } else {
@@ -66,7 +69,7 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
 
             @Override
             public void clicked(Player player, ClickType clickType) {
-                List<Camp> possibleCamps = new ArrayList<>(GameAPI.getModuleHandler().getCurrentModule().getCamps());
+                List<Camp> possibleCamps = new ArrayList<>(gameEngine.getModuleHandler().getCurrentModule().getCamps());
 
                 if (onlyCamp == null) {
                     player.playSound(player.getLocation(), Sound.WOOD_CLICK, 1f, 1f);
@@ -114,7 +117,7 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
 
             @Override
             public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-                EngineGameProfile profile = GameEngine.getInstance().getProfileHandler().getProfile(player);
+                EngineGameProfile profile = gameEngine.getProfileHandler().getProfile(player);
                 profile.setHideDeadPlayers(!onlyAlivePlayers);
 
                 player.playSound(player.getLocation(), Sound.WOOD_CLICK, 1f, 1f);
@@ -131,7 +134,7 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
         Map<Integer, Button> buttons = new HashMap<>();
 
         List<GameProfile> validProfiles = new ArrayList<>();
-        for (GameProfile profile : GameAPI.getProfileHandler().getProfiles()) {
+        for (GameProfile profile : gameEngine.getProfileHandler().getProfiles()) {
             if (onlyCamp != null && profile.getCamp() == null) {
                 continue;
             }
@@ -170,7 +173,7 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
     }
 
     @RequiredArgsConstructor
-    private static class PlayerSpectatorButton extends Button {
+    private class PlayerSpectatorButton extends Button {
         private final GameProfile profile;
 
         @Override
@@ -190,7 +193,7 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
             lore.add("§8┃ §7Rôle :");
             lore.add(" §8» §7Rôle : " + roleFormat);
             lore.add(" §8» §7Camp : " + (profile.getCamp() == null ? "§cAucun" : profile.getCamp().getColor() + profile.getCamp().getName()));
-            GameAPI.getModuleHandler().getCurrentModule().getAdditionalInformation(profile).forEach((key, value) -> {
+            gameEngine.getModuleHandler().getCurrentModule().getAdditionalInformation(profile).forEach((key, value) -> {
                 lore.add(" §8» §7" + key + " : §e" + value);
             });
             lore.add(" ");

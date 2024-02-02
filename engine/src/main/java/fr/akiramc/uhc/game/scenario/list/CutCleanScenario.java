@@ -1,8 +1,8 @@
 package fr.akiramc.uhc.game.scenario.list;
 
-import fr.akiramc.uhc.GameAPI;
-import fr.akiramc.uhc.game.scenario.Scenario;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.scenario.ScenarioType;
+import fr.akiramc.uhc.game.scenario.WrappedScenario;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -17,7 +17,11 @@ import org.bukkit.inventory.ItemStack;
 import java.util.Arrays;
 import java.util.List;
 
-public class CutCleanScenario extends Scenario {
+public class CutCleanScenario extends WrappedScenario {
+    public CutCleanScenario(GameEngine gameEngine) {
+        super(gameEngine);
+    }
+
     @Override
     public String getName() {
         return "CutClean";
@@ -147,7 +151,7 @@ public class CutCleanScenario extends Scenario {
             location.getWorld().dropItemNaturally(location, toAdd);
         }
 
-        experience *= (int) (GameAPI.getGameHandler().getGameConfiguration().getRates().getExperienceRate() / 100F);
+        experience *= (int) (gameEngine.getGameHandler().getGameConfiguration().getRates().getExperienceRate() / 100F);
         if (experience > 0) {
             if (!forceDrop) {
                 player.giveExp(experience);

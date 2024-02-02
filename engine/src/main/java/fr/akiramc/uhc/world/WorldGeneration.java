@@ -2,8 +2,8 @@ package fr.akiramc.uhc.world;
 
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
-import fr.akiramc.uhc.GameAPI;
-import fr.akiramc.uhc.util.Random;
+import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.utils.Random;
 import fr.akiramc.uhc.util.world.OrePopulator;
 import fr.akiramc.uhc.utils.GlobalUtils;
 import lombok.Getter;
@@ -20,20 +20,22 @@ import java.text.DecimalFormat;
 @Getter
 @Setter
 public class WorldGeneration {
+    private final GameEngine gameEngine;
+
     private final World world;
     private final OrePopulator orePopulator = new OrePopulator();
 
     private final int radius;
-
+    private final double totalChunkToLoad;
     public boolean finished;
     private double percentage;
     private double currentChunkLoad;
-    private final double totalChunkToLoad;
-
     private int cx;
     private int cz;
 
-    public WorldGeneration(World world, int r) {
+    public WorldGeneration(GameEngine gameEngine, World world, int r) {
+        this.gameEngine = gameEngine;
+
         this.finished = false;
         this.percentage = 0.0D;
         this.totalChunkToLoad = Math.pow(r, 2.0D) / 64.0D;
@@ -43,11 +45,11 @@ public class WorldGeneration {
         this.world = world;
         this.radius = r;
 
-        orePopulator.addRule(new OrePopulator.Rule(Material.DIAMOND_ORE, 1, 0, 16, 3));
-        orePopulator.addRule(new OrePopulator.Rule(Material.GOLD_ORE, 1, 5, 30, 4));
+        orePopulator.addRule(new OrePopulator.Rule(Material.DIAMOND_ORE, 1, 0, 16, 1));
+        orePopulator.addRule(new OrePopulator.Rule(Material.GOLD_ORE, 1, 5, 30, 2));
         orePopulator.addRule(new OrePopulator.Rule(Material.REDSTONE_ORE, 1, 0, 16, 8));
         orePopulator.addRule(new OrePopulator.Rule(Material.LAPIS_ORE, 1, 0, 32, 7));
-        orePopulator.addRule(new OrePopulator.Rule(Material.IRON_ORE, 1, 0, 64, 9));
+        orePopulator.addRule(new OrePopulator.Rule(Material.IRON_ORE, 1, 0, 64, 6));
         orePopulator.addRule(new OrePopulator.Rule(Material.COAL_ORE, 1, 0, 128, 17));
     }
 
@@ -80,7 +82,7 @@ public class WorldGeneration {
                     cancel();
                 }
             }
-        }.runTaskTimer(GameAPI.getPlugin(), 0, 1);
+        }.runTaskTimer(gameEngine, 0, 1);
         sendMessage();
     }
 
@@ -100,6 +102,6 @@ public class WorldGeneration {
                             "§8] §a" + decimalFormat.format(percentage) + "%"));
                 }
             }
-        }.runTaskTimer(GameAPI.getPlugin(), 0, 1);
+        }.runTaskTimer(gameEngine, 0, 1);
     }
 }

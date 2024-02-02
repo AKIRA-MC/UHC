@@ -5,7 +5,7 @@ import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.minigame.match.MatchPlayer;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -26,6 +26,9 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class TicTacToeMenu extends Menu {
     public static final List<Integer> RESERVED_SLOTS = Arrays.asList(12, 13, 14, 21, 22, 23, 30, 31, 32);
+
+    private final GameEngine gameEngine;
+
     private final TicTacToeMatch ticTacToeMatch;
     private boolean broadcast = false;
 
@@ -106,7 +109,7 @@ public class TicTacToeMenu extends Menu {
 
             ticTacToeMatch.broadcast(Sound.EXPLODE);
             ticTacToeMatch.broadcast(CC.prefix("§fLa partie est terminée. Il n'y a §caucun §fgagnant."));
-            Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), ticTacToeMatch::closeInventories, 20);
+            Bukkit.getScheduler().runTaskLater(gameEngine.getPlugin(), ticTacToeMatch::closeInventories, 20);
         }
 
         return buttons;
@@ -154,7 +157,7 @@ public class TicTacToeMenu extends Menu {
         }
     }
 
-    public static class QuitButton extends Button {
+    public class QuitButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
             return new ItemBuilder(Material.BARRIER).setName("§c§lQuitter").setLore(

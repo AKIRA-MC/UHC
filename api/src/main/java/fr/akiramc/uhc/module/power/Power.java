@@ -47,11 +47,11 @@ public abstract class Power implements Listener {
         Bukkit.getPluginManager().registerEvents(this, GameAPI.getPlugin());
     }
 
-    public abstract boolean onEnable(Player player);
-
     public abstract String getPowerName();
 
     public abstract ChatColor getColor();
+
+    public abstract boolean onEnable(Player player);
 
     public boolean isSpectatorAccessible() {
         return false;

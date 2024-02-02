@@ -25,14 +25,14 @@ public class EngineActionBarHandler implements ActionBarHandler {
 
             actionBarValues.put(uniqueId, values);
         } else {
-            actionBarValues.put(uniqueId, Collections.singletonList(actionBarValue));
+            actionBarValues.put(uniqueId, new ArrayList<>(Collections.singletonList(actionBarValue)));
         }
     }
 
     @Override
     public void removeActionBarValue(Player player, String id) {
         if (actionBarValues.containsKey(player.getUniqueId())) {
-            actionBarValues.get(player.getUniqueId()).removeIf(actionBarValue -> actionBarValue.getId().equals(id));
+            actionBarValues.get(player.getUniqueId()).removeIf(actionBarValue -> id.equals(actionBarValue.getId()));
         }
     }
 
@@ -47,20 +47,24 @@ public class EngineActionBarHandler implements ActionBarHandler {
 
     @Override
     public String getFinalRender(Player player) {
-        if (!actionBarValues.containsKey(player.getUniqueId()))
+        if (!actionBarValues.containsKey(player.getUniqueId())) {
             return "";
+        }
 
-        StringBuilder stringBuilder = new StringBuilder("§8»");
         List<ActionBarValue> actionBarSorted = new ArrayList<>(this.actionBarValues.get(player.getUniqueId()));
         actionBarSorted.sort(Comparator.comparing(ActionBarValue::getName));
 
+        if (actionBarSorted.isEmpty()) {
+            return "";
+        }
+        StringBuilder stringBuilder = new StringBuilder("§8» ");
         for (ActionBarValue actionBarValue : actionBarSorted) {
-            if (!actionBarValue.isPermanent() && System.currentTimeMillis() - actionBarValue.getTime() > 10 * 1000) {
+            if (!actionBarValue.isPermanent() && System.currentTimeMillis() - actionBarValue.getTime() > 3 * 1000) {
                 removeActionBarValue(player, actionBarValue.getId());
                 continue;
             }
 
-            if (!stringBuilder.toString().isEmpty()) {
+            if (stringBuilder.toString().length() > 4) {
                 stringBuilder.append(" §8┃ ");
             }
             stringBuilder.append("§f");

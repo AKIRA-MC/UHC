@@ -6,7 +6,6 @@ import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.scenario.Scenario;
 import fr.akiramc.uhc.game.scenario.ScenarioHandler;
@@ -26,6 +25,7 @@ import java.util.Map;
 
 @RequiredArgsConstructor
 public class EditScenariosMenu extends PaginatedMenu {
+    private final GameEngine gameEngine;
     private final Menu oldMenu;
 
     @Override
@@ -37,7 +37,7 @@ public class EditScenariosMenu extends PaginatedMenu {
     public Map<Integer, Button> getAllPagesButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
-        for (Scenario scenario : GameEngine.getInstance().getGameHandler().getScenarioHandler().getScenarios()) {
+        for (Scenario scenario : gameEngine.getGameHandler().getScenarioHandler().getScenarios()) {
             buttons.put(buttons.size(), new ScenarioButton(scenario));
         }
 
@@ -56,7 +56,7 @@ public class EditScenariosMenu extends PaginatedMenu {
         @Override
         public ItemStack getItem(Player p0) {
             List<String> lore = new ArrayList<>();
-            lore.add("§fCe scénario est " + (GameAPI.getGameHandler().getScenarioHandler().getEnabledScenarios().contains(scenario) ?
+            lore.add("§fCe scénario est " + (gameEngine.getGameHandler().getScenarioHandler().getEnabledScenarios().contains(scenario) ?
                     "§aactivé" : "§cdésactivé") + " §fet fait partie");
             lore.add("§fde la catégorie §e" + scenario.getCategory().getName() + "§f.");
             lore.add(" ");
@@ -72,18 +72,18 @@ public class EditScenariosMenu extends PaginatedMenu {
                 }
             }
             lore.add(" ");
-            lore.add("§6§l» §eCliquez-ici pour " + (GameAPI.getGameHandler().getScenarioHandler().getEnabledScenarios().contains(scenario) ?
+            lore.add("§6§l» §eCliquez-ici pour " + (gameEngine.getGameHandler().getScenarioHandler().getEnabledScenarios().contains(scenario) ?
                     "le désactiver" : "l'activer"));
             if (!scenario.getConfigurations().isEmpty()) {
                 lore.add("§6§l» §eClique-droit pour le configurer");
             }
 
             ItemBuilder builder = new ItemBuilder(scenario.getIcon())
-                    .setAmount(GameAPI.getGameHandler().getScenarioHandler().getEnabledScenarios().contains(scenario) ? 1 : 0)
+                    .setAmount(gameEngine.getGameHandler().getScenarioHandler().getEnabledScenarios().contains(scenario) ? 1 : 0)
                     .setName("§e§l" + scenario.getName())
                     .hideItemFlags()
                     .setLore(lore);
-            if (GameAPI.getGameHandler().getScenarioHandler().getEnabledScenarios().contains(scenario)) {
+            if (gameEngine.getGameHandler().getScenarioHandler().getEnabledScenarios().contains(scenario)) {
                 builder.addEnchant(Enchantment.DURABILITY, 1);
             }
 
@@ -92,11 +92,11 @@ public class EditScenariosMenu extends PaginatedMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            ScenarioHandler scenarioHandler = GameAPI.getGameHandler().getScenarioHandler();
+            ScenarioHandler scenarioHandler = gameEngine.getGameHandler().getScenarioHandler();
 
             if (clickType.name().contains("LEFT")) {
                 if (scenarioHandler.getEnabledScenarios().contains(scenario)) {
-                    if (GameAPI.getGameHandler().getGameState() == GameState.PLAYING) {
+                    if (gameEngine.getGameHandler().getGameState() == GameState.PLAYING) {
                         player.sendMessage(CC.error("Vous ne pouvez pas désactiver un scénario en cours de partie."));
                         return;
                     }
@@ -105,8 +105,8 @@ public class EditScenariosMenu extends PaginatedMenu {
                 } else {
                     scenarioHandler.addEnabledScenario(scenario);
 
-                    if (GameAPI.getGameHandler().getGameState() == GameState.PLAYING) {
-                        Bukkit.getPluginManager().registerEvents(scenario, GameAPI.getPlugin());
+                    if (gameEngine.getGameHandler().getGameState() == GameState.PLAYING) {
+                        Bukkit.getPluginManager().registerEvents(scenario, gameEngine.getPlugin());
                     }
                 }
             }
@@ -120,7 +120,7 @@ public class EditScenariosMenu extends PaginatedMenu {
                 if (scenario.getConfigurations().size() == 1) {
                     scenario.getConfigurations().get(0).onClick(EditScenariosMenu.this, player);
                 } else {
-                    BukkitAPI.getMenuHandler().openMenu(player, new ScenarioConfigurationMenu(EditScenariosMenu.this, scenario));
+                    BukkitAPI.getMenuHandler().openMenu(player, new ScenarioConfigurationMenu(gameEngine, EditScenariosMenu.this, scenario));
                 }
             }
         }

@@ -4,7 +4,7 @@ import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
@@ -18,7 +18,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+@RequiredArgsConstructor
 public class TopLuckMenu extends PaginatedMenu {
+    private final GameEngine gameEngine;
     private boolean diamond = false;
 
     @Override
@@ -69,7 +71,7 @@ public class TopLuckMenu extends PaginatedMenu {
     public Map<Integer, Button> getAllPagesButtons(Player p0) {
         Map<Integer, Button> buttons = new HashMap<>();
 
-        GameAPI.getProfileHandler().getProfiles().stream()
+        gameEngine.getProfileHandler().getProfiles().stream()
                 .filter(gameProfile -> gameProfile.getMinedDiamonds() > 0 || gameProfile.getMinedGold() > 0)
                 .sorted((o1, o2) -> {
                     int o1Total;
@@ -89,7 +91,7 @@ public class TopLuckMenu extends PaginatedMenu {
     }
 
     @RequiredArgsConstructor
-    private static class TopLuckButton extends Button {
+    private class TopLuckButton extends Button {
         private final GameProfile gameProfile;
 
         @Override

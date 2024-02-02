@@ -4,7 +4,6 @@ import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.command.CommandHandler;
 import fr.akiramc.bukkit.protocol.HostAnnouncePacket;
 import fr.akiramc.shared.API;
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.blacklist.EngineBlacklistHandler;
 import fr.akiramc.uhc.game.command.HostCommand;
@@ -47,24 +46,19 @@ public class EngineGameHandler implements GameHandler {
     private final EngineWinHandler winHandler;
     private final EngineGroupHandler groupHandler;
     private final EngineBlacklistHandler blacklistHandler;
-    private EngineGameConfiguration gameConfiguration;
-
-    private GameState gameState = GameState.WAITING;
-    private int duration = 0;
-
-    private UUID host = null;
-    private int announceCooldown = 0;
-    private boolean chat = true;
-
     private final List<UUID> whitelistSetup = new ArrayList<>();
     private final List<String> whitelistedPlayers = new ArrayList<>();
     private final List<UUID> coHosts = new ArrayList<>();
     private final List<UUID> players = new ArrayList<>();
     private final List<UUID> waitingSpectators = new ArrayList<>();
-
     private final World lobbyWorld;
     private final Location lobbyLocation;
-
+    private EngineGameConfiguration gameConfiguration;
+    private GameState gameState = GameState.WAITING;
+    private int duration = 0;
+    private UUID host = null;
+    private int announceCooldown = 0;
+    private boolean chat = true;
     private StartTask startTask = null;
     private long startTime = -1L;
 
@@ -109,7 +103,7 @@ public class EngineGameHandler implements GameHandler {
 
     @Override
     public boolean isWhitelisted(String target) {
-        for (String s : GameAPI.getGameHandler().getWhitelistedPlayers()) {
+        for (String s : gameEngine.getGameHandler().getWhitelistedPlayers()) {
             if (s.equalsIgnoreCase(target)) {
                 return true;
             }
@@ -124,7 +118,7 @@ public class EngineGameHandler implements GameHandler {
             return null;
         }
 
-        return GameAPI.getProfileHandler().getProfile(this.host);
+        return gameEngine.getProfileHandler().getProfile(this.host);
     }
 
     public void announceHost() {

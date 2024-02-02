@@ -2,7 +2,7 @@ package fr.akiramc.uhc.minigame.match.impl.tictactoe;
 
 import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.util.chat.CC;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.minigame.match.Match;
 import fr.akiramc.uhc.minigame.match.MatchPlayer;
 import fr.akiramc.uhc.minigame.match.MatchType;
@@ -16,13 +16,16 @@ import java.util.List;
 
 @Getter
 public class TicTacToeMatch extends Match {
+    private final GameEngine gameEngine;
+
     private final TicTacToeMenu menu;
     private TicTacToeWin ticTacToeWin = null;
 
-    public TicTacToeMatch(Player playerA, Player playerB) {
-        super(playerA, playerB);
+    public TicTacToeMatch(GameEngine gameEngine, Player playerA, Player playerB) {
+        super(gameEngine, playerA, playerB);
+        this.gameEngine = gameEngine;
 
-        this.menu = new TicTacToeMenu(this);
+        this.menu = new TicTacToeMenu(gameEngine, this);
     }
 
     @Override
@@ -44,11 +47,11 @@ public class TicTacToeMatch extends Match {
             this.ticTacToeWin = matchPlayerWinner;
 
             broadcast(CC.prefix("§a" + matchPlayerWinner.getWinner().getPlayer().getName() + " §fa gagné la partie."));
-            Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), this::closeInventories, 100);
+            Bukkit.getScheduler().runTaskLater(gameEngine, this::closeInventories, 100);
 
-            Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> broadcast(Sound.FIREWORK_LAUNCH), 10);
-            Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> broadcast(Sound.FIREWORK_LARGE_BLAST), 20);
-            Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> broadcast(Sound.FIREWORK_TWINKLE), 25);
+            Bukkit.getScheduler().runTaskLater(gameEngine, () -> broadcast(Sound.FIREWORK_LAUNCH), 10);
+            Bukkit.getScheduler().runTaskLater(gameEngine, () -> broadcast(Sound.FIREWORK_LARGE_BLAST), 20);
+            Bukkit.getScheduler().runTaskLater(gameEngine, () -> broadcast(Sound.FIREWORK_TWINKLE), 25);
             return;
         }
 

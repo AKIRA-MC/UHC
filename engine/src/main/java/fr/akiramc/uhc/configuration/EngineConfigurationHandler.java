@@ -4,7 +4,6 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.protocol.ProtocolHandler;
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.configuration.mongo.SavedCollection;
 import fr.akiramc.uhc.configuration.mongo.adapters.RoleTypeAdapter;
@@ -24,7 +23,7 @@ import lombok.SneakyThrows;
 import java.util.*;
 
 @Getter
-public class EngineConfigurationHandler implements SavedConfigurationHandler {
+public class EngineConfigurationHandler implements ConfigurationHandler {
     private final GameEngine gameEngine;
 
     private final Gson gson;
@@ -70,7 +69,7 @@ public class EngineConfigurationHandler implements SavedConfigurationHandler {
 
     @Override
     public void loadConfiguration(SavedConfiguration configuration) {
-        GameAPI.getGameHandler().setGameConfiguration(((EngineGameConfiguration) configuration.getGameConfiguration()).clone());
+        gameEngine.getGameHandler().setGameConfiguration(((EngineGameConfiguration) configuration.getGameConfiguration()).clone());
     }
 
     @Override

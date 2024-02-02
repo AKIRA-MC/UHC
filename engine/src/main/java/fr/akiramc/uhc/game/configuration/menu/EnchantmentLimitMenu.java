@@ -6,7 +6,7 @@ import fr.akiramc.bukkit.menu.button.BackButton;
 import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.configuration.GameConfiguration;
 import fr.akiramc.uhc.game.configuration.list.ConfigurationEnchantments;
 import lombok.RequiredArgsConstructor;
@@ -20,6 +20,7 @@ import java.util.Map;
 
 @RequiredArgsConstructor
 public class EnchantmentLimitMenu extends GlassMenu {
+    private final GameEngine gameEngine;
     private final Menu oldMenu;
 
     @Override
@@ -49,15 +50,15 @@ public class EnchantmentLimitMenu extends GlassMenu {
         return buttons;
     }
 
-    private static class PowerLimitButton extends Button {
+    private class PowerLimitButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
             return new ItemBuilder(Material.BOW).setName("§e§lPower")
-                    .setAmount(GameAPI.getGameHandler().getGameConfiguration().getEnchantments().getPowerLimit()).setLore(
+                    .setAmount(gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getPowerLimit()).setLore(
                             "§fPermet de définir la §alimite §fde",
                             "§fl'enchantement §apower§f.",
                             "",
-                            " §8» §fLimite : §a" + GameAPI.getGameHandler().getGameConfiguration().getEnchantments().getPowerLimit(),
+                            " §8» §fLimite : §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getPowerLimit(),
                             "",
                             CC.CLICK_ME
                     ).toItemStack();
@@ -65,7 +66,7 @@ public class EnchantmentLimitMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            GameConfiguration gameConfiguration = GameAPI.getGameHandler().getGameConfiguration();
+            GameConfiguration gameConfiguration = gameEngine.getGameHandler().getGameConfiguration();
 
             if (gameConfiguration.getEnchantments().getPowerLimit() >= 5) {
                 gameConfiguration.getEnchantments().setPowerLimit(1);
@@ -75,16 +76,16 @@ public class EnchantmentLimitMenu extends GlassMenu {
         }
     }
 
-    private static class IronProtectionLimit extends Button {
+    private class IronProtectionLimit extends Button {
         @Override
         public ItemStack getItem(Player p0) {
             return new ItemBuilder(Material.IRON_CHESTPLATE).setName("§e§lIron Protection")
-                    .setAmount(GameAPI.getGameHandler().getGameConfiguration().getEnchantments().getIronProtectionLimit()).setLore(
+                    .setAmount(gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getIronProtectionLimit()).setLore(
                             "§fPermet de définir la §alimite §fde",
                             "§fl'enchantement §aprotection §fsur le",
                             "§ffer.",
                             "",
-                            " §8» §fLimite : §a" + GameAPI.getGameHandler().getGameConfiguration().getEnchantments().getIronProtectionLimit(),
+                            " §8» §fLimite : §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getIronProtectionLimit(),
                             "",
                             CC.CLICK_ME
                     ).toItemStack();
@@ -92,7 +93,7 @@ public class EnchantmentLimitMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            GameConfiguration gameConfiguration = GameAPI.getGameHandler().getGameConfiguration();
+            GameConfiguration gameConfiguration = gameEngine.getGameHandler().getGameConfiguration();
 
             if (gameConfiguration.getEnchantments().getIronProtectionLimit() >= 4) {
                 gameConfiguration.getEnchantments().setIronProtectionLimit(1);
@@ -102,16 +103,16 @@ public class EnchantmentLimitMenu extends GlassMenu {
         }
     }
 
-    private static class DiamondProtectionLimit extends Button {
+    private class DiamondProtectionLimit extends Button {
         @Override
         public ItemStack getItem(Player p0) {
             return new ItemBuilder(Material.DIAMOND_CHESTPLATE).setName("§e§lDiamond Protection")
-                    .setAmount(GameAPI.getGameHandler().getGameConfiguration().getEnchantments().getDiamondProtectionLimit()).setLore(
+                    .setAmount(gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getDiamondProtectionLimit()).setLore(
                             "§fPermet de définir la §alimite §fde",
                             "§fl'enchantement §aprotection §fsur le",
                             "§fdiamant.",
                             "",
-                            " §8» §fLimite : §a" + GameAPI.getGameHandler().getGameConfiguration().getEnchantments().getDiamondProtectionLimit(),
+                            " §8» §fLimite : §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getDiamondProtectionLimit(),
                             "",
                             CC.CLICK_ME
                     ).toItemStack();
@@ -119,7 +120,7 @@ public class EnchantmentLimitMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            GameConfiguration gameConfiguration = GameAPI.getGameHandler().getGameConfiguration();
+            GameConfiguration gameConfiguration = gameEngine.getGameHandler().getGameConfiguration();
             ConfigurationEnchantments enchantments = gameConfiguration.getEnchantments();
 
             if (enchantments.getDiamondProtectionLimit() >= 4) {
@@ -130,16 +131,16 @@ public class EnchantmentLimitMenu extends GlassMenu {
         }
     }
 
-    private static class IronSharpnessLimit extends Button {
+    private class IronSharpnessLimit extends Button {
         @Override
         public ItemStack getItem(Player p0) {
             return new ItemBuilder(Material.IRON_SWORD).setName("§e§lIron Sharpness")
-                    .setAmount(GameAPI.getGameHandler().getGameConfiguration().getEnchantments().getIronSharpnessLimit()).setLore(
+                    .setAmount(gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getIronSharpnessLimit()).setLore(
                             "§fPermet de définir la §alimite §fde",
                             "§fl'enchantement §asharpness §fsur le",
                             "§ffer.",
                             "",
-                            " §8» §fLimite : §a" + GameAPI.getGameHandler().getGameConfiguration().getEnchantments().getIronSharpnessLimit(),
+                            " §8» §fLimite : §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getIronSharpnessLimit(),
                             "",
                             CC.CLICK_ME
                     ).toItemStack();
@@ -147,7 +148,7 @@ public class EnchantmentLimitMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            GameConfiguration gameConfiguration = GameAPI.getGameHandler().getGameConfiguration();
+            GameConfiguration gameConfiguration = gameEngine.getGameHandler().getGameConfiguration();
 
             if (gameConfiguration.getEnchantments().getIronSharpnessLimit() >= 5) {
                 gameConfiguration.getEnchantments().setIronSharpnessLimit(1);
@@ -157,16 +158,16 @@ public class EnchantmentLimitMenu extends GlassMenu {
         }
     }
 
-    private static class DiamondSharpnessLimit extends Button {
+    private class DiamondSharpnessLimit extends Button {
         @Override
         public ItemStack getItem(Player p0) {
             return new ItemBuilder(Material.DIAMOND_SWORD).setName("§e§lDiamond Sharpness")
-                    .setAmount(GameAPI.getGameHandler().getGameConfiguration().getEnchantments().getDiamondSharpnessLimit()).setLore(
+                    .setAmount(gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getDiamondSharpnessLimit()).setLore(
                             "§fPermet de définir la §alimite §fde",
                             "§fl'enchantement §asharpness §fsur le",
                             "§fdiamant.",
                             "",
-                            " §8» §fLimite : §a" + GameAPI.getGameHandler().getGameConfiguration().getEnchantments().getDiamondSharpnessLimit(),
+                            " §8» §fLimite : §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getDiamondSharpnessLimit(),
                             "",
                             CC.CLICK_ME
                     ).toItemStack();
@@ -174,7 +175,7 @@ public class EnchantmentLimitMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            GameConfiguration gameConfiguration = GameAPI.getGameHandler().getGameConfiguration();
+            GameConfiguration gameConfiguration = gameEngine.getGameHandler().getGameConfiguration();
 
             if (gameConfiguration.getEnchantments().getDiamondSharpnessLimit() >= 5) {
                 gameConfiguration.getEnchantments().setDiamondSharpnessLimit(1);

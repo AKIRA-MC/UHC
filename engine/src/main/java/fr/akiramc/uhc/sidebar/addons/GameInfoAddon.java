@@ -5,7 +5,6 @@ import fr.akiramc.bukkit.scoreboard.sidebar.SidebarAddon;
 import fr.akiramc.bukkit.scoreboard.sidebar.entries.KeyValueSidebarEntry;
 import fr.akiramc.bukkit.scoreboard.sidebar.entries.SidebarEntry;
 import fr.akiramc.shared.util.TimeUtil;
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.module.Module;
 import org.bukkit.ChatColor;
@@ -28,8 +27,8 @@ public class GameInfoAddon extends SidebarAddon {
                 new KeyValueSidebarEntry(sidebar, "Joueurs") {
                     @Override
                     public String getValueFor(Player player) {
-                        Module module = GameAPI.getModuleHandler().getCurrentModule();
-                        int normalAmount = GameAPI.getGameHandler().getPlayers().size();
+                        Module module = gameEngine.getModuleHandler().getCurrentModule();
+                        int normalAmount = gameEngine.getGameHandler().getPlayers().size();
 
                         return ChatColor.GOLD.toString() + (module.getOverridePlayerCount(player) == -1 ? normalAmount :
                                 module.getOverridePlayerCount(player));
@@ -38,13 +37,13 @@ public class GameInfoAddon extends SidebarAddon {
                 new KeyValueSidebarEntry(sidebar, "Groupes") {
                     @Override
                     public String getValue() {
-                        return ChatColor.YELLOW.toString() + GameAPI.getGameHandler().getGroupHandler().getGroupSize();
+                        return ChatColor.YELLOW.toString() + gameEngine.getGameHandler().getGroupHandler().getGroupSize();
                     }
                 },
                 new KeyValueSidebarEntry(sidebar, "Durée") {
                     @Override
                     public String getValue() {
-                        return ChatColor.GREEN + TimeUtil.niceTimeOM(GameAPI.getGameHandler().getDuration());
+                        return ChatColor.GREEN + TimeUtil.niceTimeOM(gameEngine.getGameHandler().getDuration());
                     }
                 }
         );

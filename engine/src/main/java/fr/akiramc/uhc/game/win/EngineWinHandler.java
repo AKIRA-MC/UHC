@@ -5,14 +5,14 @@ import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.server.ServerHandler;
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.GameHandler;
+import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.module.win.WinHandler;
 import fr.akiramc.uhc.profile.info.GameProfile;
-import fr.akiramc.uhc.util.Random;
+import fr.akiramc.uhc.utils.Random;
 import lombok.Getter;
 import lombok.Setter;
 import org.bukkit.*;
@@ -47,7 +47,7 @@ public class EngineWinHandler implements WinHandler {
             return;
         }
 
-        // define all the numbers in the camp
+        Module module = gameEngine.getModuleHandler().getCurrentModule();
         HashMap<Camp, Integer> camps = new HashMap<>();
         for (UUID uuid : gameHandler.getPlayers()) {
             Player player = Bukkit.getPlayer(uuid);
@@ -56,9 +56,14 @@ public class EngineWinHandler implements WinHandler {
             }
 
             GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
+            Camp camp = gameProfile.getCamp();
             Role role = gameProfile.getRole();
-            if (role != null && gameProfile.getCamp() != null) {
-                camps.put(gameProfile.getCamp(), camps.getOrDefault(gameProfile.getCamp(), 0) + 1);
+            if (gameProfile.isSoloButInCamp()) {
+                camp = module.getSoloCamp();
+            }
+
+            if (role != null && camp != null) {
+                camps.put(camp, camps.getOrDefault(camp, 0) + 1);
             }
         }
 
@@ -84,7 +89,7 @@ public class EngineWinHandler implements WinHandler {
                 .collect(Collectors.toList());
 
         Map<Camp, String> campText = new HashMap<>();
-        for (Camp camp : gameEngine.getModuleHandler().getCurrentModule().getCamps()) {
+        for (Camp camp : module.getCamps()) {
             campText.put(camp, "\n §7• " + camp.getColor() + ChatColor.BOLD + camp.getName() + " §7:");
         }
 
@@ -104,7 +109,7 @@ public class EngineWinHandler implements WinHandler {
         Bukkit.broadcastMessage(" ");
         Bukkit.broadcastMessage(CC.prefix("§fVictoire des " + winners.getColor() + ChatColor.BOLD + winners.getName()));
 
-        for (Camp camp : gameEngine.getModuleHandler().getCurrentModule().getCamps()) {
+        for (Camp camp : module.getCamps()) {
             if (campText.get(camp).isEmpty()) {
                 continue;
             }
@@ -122,13 +127,13 @@ public class EngineWinHandler implements WinHandler {
                     " §8(§a" + gameHandler.getPlayers().size() + "§8/§a" + validProfiles.size() + "§8)");
         }
 
-        GameAPI.getModuleHandler().getCurrentModule().onEnd(System.currentTimeMillis() - gameHandler.getStartTime());
+        module.onEnd(System.currentTimeMillis() - gameHandler.getStartTime());
 
         Bukkit.broadcastMessage(CC.prefix("Votre partie est §aterminée§f, votre serveur se fermera dans §a3 minutes§f."));
 
         API.getExecutorService().execute(StopCommand::uploadLogs);
 
-        Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> {
+        Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
             Bukkit.getOnlinePlayers().forEach(target -> target.kickPlayer("§cArrêt du serveur..."));
             ServerHandler serverHandler = API.getServerHandler();
             serverHandler.setStopped(true);

@@ -7,16 +7,13 @@ import fr.akiramc.bukkit.command.annotations.Param;
 import fr.akiramc.bukkit.command.annotations.SubCommand;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.rank.RankWeight;
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.state.GameState;
-import fr.akiramc.uhc.game.timer.Timers;
-import fr.akiramc.uhc.game.timer.impl.RoleTimer;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.module.role.Role;
-import fr.akiramc.uhc.module.role.RoleMeta;
+import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
@@ -36,27 +33,27 @@ public class ModuleCommand {
 
     @SubCommand(names = {"compo", "roles"}, description = "Affiche la composition de la partie")
     public void seeRoles(Player sender) {
-        if (GameAPI.getGameHandler().getGameState() != GameState.PLAYING) {
+        if (gameEngine.getGameHandler().getGameState() != GameState.PLAYING) {
             sender.sendMessage(CC.error("Vous ne pouvez pas faire cela en dehors d'une partie."));
             return;
         }
 
-        boolean hasRoles = GameAPI.getProfileHandler().getProfiles().stream()
+        boolean hasRoles = gameEngine.getProfileHandler().getProfiles().stream()
                 .anyMatch(profile -> profile.getRole() != null);
         if (!hasRoles) {
             sender.sendMessage(CC.error("Les rôles n'ont pas encore été distribués."));
             return;
         }
 
-        List<Camp> camps = GameAPI.getModuleHandler().getCurrentModule().getCamps();
+        List<Camp> camps = gameEngine.getModuleHandler().getCurrentModule().getCamps();
 
         Map<Camp, List<GameProfile>> campProfiles = new HashMap<>();
         for (Camp value : camps) {
             campProfiles.put(value, Lists.newArrayList());
         }
 
-        Module module = GameAPI.getModuleHandler().getCurrentModule();
-        for (GameProfile profile : GameAPI.getProfileHandler().getProfiles()) {
+        Module module = gameEngine.getModuleHandler().getCurrentModule();
+        for (GameProfile profile : gameEngine.getProfileHandler().getProfiles()) {
             if (profile.getRole() != null && profile.getOriginalCamp() != null) {
                 Camp camp = profile.getOriginalCamp().isDisplayAsSolo() ? module.getSoloCamp() : profile.getOriginalCamp();
 
@@ -70,8 +67,8 @@ public class ModuleCommand {
         sender.sendMessage(" §8§m+----------------------------------------+");
         sender.sendMessage(" §6§l┃§e §e§lComposition §fde la partie");
         sender.sendMessage(" ");
-        List<GameProfile> alivePlayers = GameAPI.getGameHandler().getPlayers().stream()
-                .map(GameAPI.getProfileHandler()::getProfile)
+        List<EngineGameProfile> alivePlayers = gameEngine.getGameHandler().getPlayers().stream()
+                .map(gameEngine.getProfileHandler()::getProfile)
                 .toList();
 
         for (Camp camp : camps) {
@@ -82,7 +79,7 @@ public class ModuleCommand {
             }
 
             int aliveProfiles = (int) profiles.stream()
-                    .filter(gameProfile -> GameAPI.getGameHandler().getPlayers().contains(gameProfile.getUniqueId()))
+                    .filter(gameProfile -> gameEngine.getGameHandler().getPlayers().contains(gameProfile.getUniqueId()))
                     .count();
 
             sender.sendMessage(" ");
@@ -102,53 +99,28 @@ public class ModuleCommand {
 
     @SubCommand(names = {"role", "me"}, description = "Afficher votre rôle")
     public void seeRole(Player sender) {
-        GameProfile profile = GameAPI.getProfileHandler().getProfile(sender);
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(sender);
         if (profile.getRole() == null) {
             sender.sendMessage(CC.error("Il semblerait que vous n'avez pas de rôle"));
             return;
         }
 
         Role role = profile.getRole();
-        GameAPI.getModuleHandler().sendRoleDescription(profile.getPlayer(), role);
+        gameEngine.getModuleHandler().sendRoleDescription(profile.getPlayer(), role);
         role.onDescription(sender);
-    }
-
-    @SubCommand(names = "meta", weight = RankWeight.ADMIN, description = "Récupérer l'annotation d'un rôle")
-    public void changeMeta(Player sender, @Param(name = "role") String roleName, @Param(name = "player", baseValue = "self") Player target) {
-        RoleTimer roleTimer = (RoleTimer) Timers.ROLES.getCustomTimer();
-
-        QuickRoleInfo fromName = gameEngine.getGameHandler().getGameConfiguration().getEnabledRoles().stream()
-                .filter(quickRoleInfo -> quickRoleInfo.getName().replace(" ", "").equalsIgnoreCase(roleName))
-                .findFirst().orElse(null);
-        if (fromName == null) {
-            sender.sendMessage(CC.error("Ce rôle n'existe pas."));
-            return;
-        }
-
-        roleTimer.getMetaRoles().put(target.getUniqueId(), fromName.getName());
-
-        sender.sendMessage("Rôle annotation of " + target.getName() + " is :");
-        RoleMeta roleMeta = fromName.getRoleClass().getAnnotation(RoleMeta.class);
-        if (roleMeta == null) {
-            sender.sendMessage("No annotation found");
-            return;
-        }
-        sender.sendMessage("Name : " + roleMeta.name());
-        sender.sendMessage("Camp : " + roleMeta.camp());
-
     }
 
     @Command(names = {"doc", "docs", "document"})
     @SubCommand(names = {"doc", "docs", "document"}, description = "Lien du doc")
     public void seeDoc(Player sender) {
-        Module module = GameAPI.getModuleHandler().getCurrentModule();
+        Module module = gameEngine.getModuleHandler().getCurrentModule();
 
         sender.sendMessage(CC.prefix("§e" + module.getDocumentURL() + " §8(§e« §7Clique§8)"));
     }
 
     @SubCommand(names = {"effet"}, description = "Afficher les effets de votre rôle")
     public void seeEffects(Player sender) {
-        GameProfile profile = GameAPI.getProfileHandler().getProfile(sender);
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(sender);
         if (profile.getRole() == null) {
             sender.sendMessage(CC.error("Il semblerait que vous n'avez pas de rôle"));
             return;
@@ -178,7 +150,7 @@ public class ModuleCommand {
     @SubCommand(names = "forcerole", disableHelp = true, description = "Forcer un rôle à un joueur", weight = RankWeight.RESP)
     public void forceRole(Player player, @Param(name = "joueur") Player target, @Param(name = "rôle") String roleName) {
         QuickRoleInfo quickRoleInfo = null;
-        for (QuickRoleInfo quickRoleInfo1 : GameAPI.getModuleHandler().getCurrentModule().getRoles()) {
+        for (QuickRoleInfo quickRoleInfo1 : gameEngine.getModuleHandler().getCurrentModule().getRoles()) {
             if (quickRoleInfo1.getName().replace(" ", "").equalsIgnoreCase(roleName)) {
                 quickRoleInfo = quickRoleInfo1;
                 break;
@@ -190,10 +162,12 @@ public class ModuleCommand {
             return;
         }
 
-        Role role = quickRoleInfo.getRoleClass().getDeclaredConstructor().newInstance();
-        GameProfile profile = GameAPI.getProfileHandler().getProfile(target);
+        Module module = gameEngine.getModuleHandler().getCurrentModule();
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(target);
+        Role role = quickRoleInfo.getRoleClass().getDeclaredConstructor(module.getPlugin().getClass(), GameProfile.class)
+                .newInstance(module.getPlugin(), profile);
 
-        Bukkit.getServer().getPluginManager().registerEvents(role, GameAPI.getPlugin());
+        Bukkit.getServer().getPluginManager().registerEvents(role, gameEngine);
 
         profile.setRole(role);
         profile.setCamp(quickRoleInfo.getCamp());
@@ -205,7 +179,7 @@ public class ModuleCommand {
         role.onDay(target);
         target.setHealth(target.getMaxHealth());
 
-        GameAPI.getModuleHandler().sendRoleDescription(target, role);
+        gameEngine.getModuleHandler().sendRoleDescription(target, role);
         role.onDescription(target);
     }
 }

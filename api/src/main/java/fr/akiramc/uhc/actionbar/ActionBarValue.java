@@ -19,6 +19,10 @@ public class ActionBarValue {
         this(id, name, value, false);
     }
 
+    public ActionBarValue(String id, String value) {
+        this(id, "", value, false);
+    }
+
     public String getId() {
         return id;
     }

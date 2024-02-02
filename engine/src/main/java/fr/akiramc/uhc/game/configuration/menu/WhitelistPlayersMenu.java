@@ -6,7 +6,7 @@ import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -18,6 +18,7 @@ import java.util.Map;
 
 @RequiredArgsConstructor
 public class WhitelistPlayersMenu extends PaginatedMenu {
+    private final GameEngine gameEngine;
     private final Menu oldMenu;
 
     @Override
@@ -30,7 +31,7 @@ public class WhitelistPlayersMenu extends PaginatedMenu {
         Map<Integer, Button> buttons = new HashMap<>();
 
         buttons.put(0, new AddToWhitelistButton());
-        for (String whitelistedPlayer : GameAPI.getGameHandler().getWhitelistedPlayers()) {
+        for (String whitelistedPlayer : gameEngine.getGameHandler().getWhitelistedPlayers()) {
             buttons.put(buttons.size(), new RemoveFromWhitelistButton(whitelistedPlayer));
         }
 
@@ -42,7 +43,7 @@ public class WhitelistPlayersMenu extends PaginatedMenu {
         return oldMenu;
     }
 
-    private static class AddToWhitelistButton extends Button {
+    private class AddToWhitelistButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
             return new ItemBuilder(Heads.LIME_PLUS.toItemStack()).setName("§e§lAjouter un joueur").setLore(
@@ -61,7 +62,7 @@ public class WhitelistPlayersMenu extends PaginatedMenu {
     }
 
     @RequiredArgsConstructor
-    private static class RemoveFromWhitelistButton extends Button {
+    private class RemoveFromWhitelistButton extends Button {
         private final String whitelistedPlayer;
 
         @Override
@@ -76,7 +77,7 @@ public class WhitelistPlayersMenu extends PaginatedMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            GameAPI.getGameHandler().getWhitelistedPlayers().remove(whitelistedPlayer);
+            gameEngine.getGameHandler().getWhitelistedPlayers().remove(whitelistedPlayer);
         }
 
         @Override

@@ -6,10 +6,10 @@ import fr.akiramc.bukkit.command.annotations.Param;
 import fr.akiramc.bukkit.command.annotations.SubCommand;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.poll.menu.PollViewMenu;
-import fr.akiramc.uhc.poll.menu.PollVoteMenu;
 import fr.akiramc.uhc.poll.Poll;
 import fr.akiramc.uhc.poll.PollHandler;
+import fr.akiramc.uhc.poll.menu.PollViewMenu;
+import fr.akiramc.uhc.poll.menu.PollVoteMenu;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.entity.Player;
@@ -63,7 +63,7 @@ public class PollCommand {
 
     @SubCommand(names = {"list"}, description = "Liste de tous les sondage")
     public void list(Player player) {
-        BukkitAPI.getMenuHandler().openMenu(player, new PollViewMenu());
+        BukkitAPI.getMenuHandler().openMenu(player, new PollViewMenu(gameEngine));
     }
 
     @SubCommand(names = {"vote"}, description = "Permet de voter un sondage")
@@ -102,6 +102,6 @@ public class PollCommand {
             return;
         }
 
-        BukkitAPI.getMenuHandler().openMenu(player, new PollVoteMenu(poll));
+        BukkitAPI.getMenuHandler().openMenu(player, new PollVoteMenu(gameEngine, poll));
     }
 }

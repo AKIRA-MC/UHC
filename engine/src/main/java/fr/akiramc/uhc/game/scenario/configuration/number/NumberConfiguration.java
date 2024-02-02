@@ -2,6 +2,7 @@ package fr.akiramc.uhc.game.scenario.configuration.number;
 
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.menu.Menu;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.scenario.configuration.ScenarioConfiguration;
 import lombok.Getter;
 import lombok.Setter;
@@ -10,10 +11,13 @@ import org.bukkit.entity.Player;
 @Setter
 @Getter
 public abstract class NumberConfiguration extends ScenarioConfiguration {
+    protected final GameEngine gameEngine;
+
     private final String currency;
     private int value;
 
-    public NumberConfiguration(int defaultValue, String currency) {
+    public NumberConfiguration(GameEngine gameEngine, int defaultValue, String currency) {
+        this.gameEngine = gameEngine;
         this.value = defaultValue;
         this.currency = currency;
     }
@@ -31,6 +35,6 @@ public abstract class NumberConfiguration extends ScenarioConfiguration {
 
     @Override
     public void onClick(Menu oldMenu, Player player) {
-        BukkitAPI.getMenuHandler().openMenu(player, new NumberConfigurationMenu(oldMenu, this));
+        BukkitAPI.getMenuHandler().openMenu(player, new NumberConfigurationMenu(gameEngine, oldMenu, this));
     }
 }

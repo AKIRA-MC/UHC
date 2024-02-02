@@ -7,7 +7,7 @@ import fr.akiramc.bukkit.menu.button.DisplayButton;
 import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.shared.util.TimeUtil;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.configuration.GameConfiguration;
 import fr.akiramc.uhc.module.menu.ModuleMenu;
 import lombok.RequiredArgsConstructor;
@@ -25,6 +25,8 @@ import java.util.Map;
 
 @RequiredArgsConstructor
 public class RolesTimerMenu extends GlassMenu {
+    private final GameEngine gameEngine;
+
     private final Menu oldMenu;
 
     @Override
@@ -40,7 +42,7 @@ public class RolesTimerMenu extends GlassMenu {
         buttons.put(11, new RemoveValue(DyeColor.ORANGE, ChatColor.GOLD, 5 * 60));
         buttons.put(12, new RemoveValue(DyeColor.YELLOW, ChatColor.YELLOW, 60));
 
-        buttons.put(13, new DisplayButton(ModuleMenu.getRolesTimerItem().toItemStack()));
+        buttons.put(13, new DisplayButton(ModuleMenu.getRolesTimerItem(gameEngine).toItemStack()));
 
         buttons.put(14, new AddValue(DyeColor.LIGHT_BLUE, ChatColor.AQUA, 60));
         buttons.put(15, new AddValue(DyeColor.LIME, ChatColor.GREEN, 5 * 60));
@@ -59,7 +61,7 @@ public class RolesTimerMenu extends GlassMenu {
     }
 
     @RequiredArgsConstructor
-    private static class RemoveValue extends Button {
+    private class RemoveValue extends Button {
         private final DyeColor color;
         private final ChatColor chatColor;
         private final int value;
@@ -76,19 +78,19 @@ public class RolesTimerMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            if (GameAPI.getGameHandler().getGameConfiguration().getTimers().getRolesTimer() - value <= 60) {
+            if (gameEngine.getGameHandler().getGameConfiguration().getTimers().getRolesTimer() - value <= 60) {
                 playFail(player);
-                GameAPI.getGameHandler().getGameConfiguration().getTimers().setRolesTimer(60);
+                gameEngine.getGameHandler().getGameConfiguration().getTimers().setRolesTimer(60);
                 return;
             }
 
-            GameAPI.getGameHandler().getGameConfiguration().getTimers()
-                    .setRolesTimer(GameAPI.getGameHandler().getGameConfiguration().getTimers().getRolesTimer() - value);
+            gameEngine.getGameHandler().getGameConfiguration().getTimers()
+                    .setRolesTimer(gameEngine.getGameHandler().getGameConfiguration().getTimers().getRolesTimer() - value);
         }
     }
 
     @RequiredArgsConstructor
-    private static class AddValue extends Button {
+    private class AddValue extends Button {
         private final DyeColor color;
         private final ChatColor chatColor;
         private final int value;
@@ -109,7 +111,7 @@ public class RolesTimerMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            GameConfiguration gameConfiguration = GameAPI.getGameHandler().getGameConfiguration();
+            GameConfiguration gameConfiguration = gameEngine.getGameHandler().getGameConfiguration();
             if (gameConfiguration.getTimers().getRolesTimer() + value > 120 * 60) {
                 playFail(player);
                 gameConfiguration.getTimers().setRolesTimer(120 * 60);

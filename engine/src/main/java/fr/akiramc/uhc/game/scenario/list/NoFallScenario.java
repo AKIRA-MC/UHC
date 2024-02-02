@@ -1,7 +1,8 @@
 package fr.akiramc.uhc.game.scenario.list;
 
-import fr.akiramc.uhc.game.scenario.Scenario;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.scenario.ScenarioType;
+import fr.akiramc.uhc.game.scenario.WrappedScenario;
 import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageEvent;
@@ -10,7 +11,11 @@ import org.bukkit.inventory.ItemStack;
 import java.util.Arrays;
 import java.util.List;
 
-public class NoFallScenario extends Scenario {
+public class NoFallScenario extends WrappedScenario {
+    public NoFallScenario(GameEngine gameEngine) {
+        super(gameEngine);
+    }
+
     @Override
     public String getName() {
         return "NoFall";

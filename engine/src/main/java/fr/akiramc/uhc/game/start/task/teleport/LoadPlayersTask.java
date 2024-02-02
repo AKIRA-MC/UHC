@@ -2,6 +2,7 @@ package fr.akiramc.uhc.game.start.task.teleport;
 
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
+import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.profile.info.plate.EngineProfilePlate;
@@ -21,7 +22,7 @@ public class LoadPlayersTask extends BukkitRunnable {
     private int done = 0;
 
     public LoadPlayersTask(GameEngine gameEngine) {
-        this.runTaskTimer(gameEngine.getPlugin(), 0, 2);
+        this.runTaskTimer(gameEngine, 0, 2);
 
         this.gameEngine = gameEngine;
         this.initialSize = gameEngine.getGameHandler().getPlayers().size();
@@ -31,7 +32,7 @@ public class LoadPlayersTask extends BukkitRunnable {
     @Override
     public void run() {
         if (this.remaining.isEmpty()) {
-            Bukkit.getScheduler().runTaskLater(gameEngine.getPlugin(), () -> new TeleportPlayersTask(gameEngine), 40);
+            Bukkit.getScheduler().runTaskLater(gameEngine, () -> new TeleportPlayersTask(gameEngine), ClientAPI.DEV ? 10 : 40);
             this.cancel();
             return;
         }
@@ -40,7 +41,9 @@ public class LoadPlayersTask extends BukkitRunnable {
 
         UUID uuid = this.remaining.remove(0);
         GameProfile profile = gameEngine.getProfileHandler().getProfile(uuid);
-        if (profile == null) return;
+        if (profile == null) {
+            return;
+        }
 
         int radius = gameEngine.getGameHandler().getGameConfiguration().getBorder().getInitialBorder() - 75;
         double n = 6.283185307179586 - 6.283185307179586 / initialSize * this.done;

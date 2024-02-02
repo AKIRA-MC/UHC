@@ -7,14 +7,15 @@ import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.shared.util.TimeUtil;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.configuration.GameConfiguration;
 import fr.akiramc.uhc.game.configuration.list.ConfigurationRules;
+import fr.akiramc.uhc.game.configuration.menu.inventory.StartInventoryMenu;
 import fr.akiramc.uhc.game.scenario.Scenario;
 import fr.akiramc.uhc.game.scenario.menu.ViewScenariosMenu;
-import fr.akiramc.uhc.game.configuration.menu.inventory.StartInventoryMenu;
 import fr.akiramc.uhc.profile.info.GameProfile;
+import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
@@ -25,7 +26,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+@RequiredArgsConstructor
 public class PlayerGameRulesMenu extends GlassMenu {
+    private final GameEngine gameEngine;
+
     @Override
     public String getTitle(Player player) {
         return "Configuration de la partie";
@@ -40,7 +44,7 @@ public class PlayerGameRulesMenu extends GlassMenu {
     public Map<Integer, Button> getAllButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
-        GameHandler gameHandler = GameAPI.getGameHandler();
+        GameHandler gameHandler = gameEngine.getGameHandler();
         GameConfiguration configuration = gameHandler.getGameConfiguration();
         ConfigurationRules rules = configuration.getRules();
 
@@ -67,7 +71,7 @@ public class PlayerGameRulesMenu extends GlassMenu {
         if (gameHandler.getHost() == null) {
             host = "§cAucun";
         } else {
-            GameProfile hostProfile = GameAPI.getProfileHandler().getProfile(gameHandler.getHost());
+            GameProfile hostProfile = gameEngine.getProfileHandler().getProfile(gameHandler.getHost());
             if (hostProfile == null) {
                 host = "§cAucun";
             } else {
@@ -80,7 +84,7 @@ public class PlayerGameRulesMenu extends GlassMenu {
                 " §8» §fSpectateurs : §e" + format(configuration.isSpectator()),
                 " §8» §fNom du Serveur : §e" + (configuration.getName()),
                 " §8» §fHost : §e" + host,
-                " §8» §fMode de Jeu : §e" + GameAPI.getModuleHandler().getCurrentModule().getName()
+                " §8» §fMode de Jeu : §e" + gameEngine.getModuleHandler().getCurrentModule().getName()
         ).toItemStack()));
 
         buttons.put(15, new DisplayButton(new ItemBuilder(Material.DIAMOND_SWORD).setName("§e§lRègles").setLore(
@@ -102,7 +106,7 @@ public class PlayerGameRulesMenu extends GlassMenu {
         ).toItemStack()));
 
         List<String> scenarios = new ArrayList<>();
-        for (Scenario scenario : GameAPI.getGameHandler().getScenarioHandler().getEnabledScenarios()) {
+        for (Scenario scenario : gameEngine.getGameHandler().getScenarioHandler().getEnabledScenarios()) {
             scenarios.add(" §8» §f" + scenario.getName());
         }
         if (scenarios.isEmpty()) {
@@ -120,11 +124,11 @@ public class PlayerGameRulesMenu extends GlassMenu {
 
             @Override
             public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-                if (GameAPI.getGameHandler().getScenarioHandler().getEnabledScenarios().isEmpty()) {
+                if (gameEngine.getGameHandler().getScenarioHandler().getEnabledScenarios().isEmpty()) {
                     player.sendMessage(CC.error("Il semblerait qu'aucun scénario ne soit activé."));
                     return;
                 }
-                BukkitAPI.getMenuHandler().openMenu(player, new ViewScenariosMenu(new PlayerGameRulesMenu()));
+                BukkitAPI.getMenuHandler().openMenu(player, new ViewScenariosMenu(gameEngine, PlayerGameRulesMenu.this));
             }
         });
 
@@ -164,7 +168,7 @@ public class PlayerGameRulesMenu extends GlassMenu {
 
             @Override
             public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-                BukkitAPI.getMenuHandler().openMenu(player, new StartInventoryMenu(new PlayerGameRulesMenu()));
+                BukkitAPI.getMenuHandler().openMenu(player, new StartInventoryMenu(gameEngine, PlayerGameRulesMenu.this));
             }
         });
 

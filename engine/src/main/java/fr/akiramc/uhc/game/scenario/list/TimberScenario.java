@@ -1,10 +1,10 @@
 package fr.akiramc.uhc.game.scenario.list;
 
 import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.game.scenario.Scenario;
 import fr.akiramc.uhc.game.scenario.ScenarioType;
+import fr.akiramc.uhc.game.scenario.WrappedScenario;
 import fr.akiramc.uhc.game.timer.Timers;
-import fr.akiramc.uhc.util.Random;
+import fr.akiramc.uhc.utils.Random;
 import net.minecraft.server.v1_8_R3.BlockPosition;
 import net.minecraft.server.v1_8_R3.PacketPlayOutWorldEvent;
 import org.bukkit.GameMode;
@@ -24,10 +24,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class TimberScenario extends Scenario {
+public class TimberScenario extends WrappedScenario {
     private static final int MAX_TIMER = 90;
 
     private final Map<Location, Integer> limitTimber = new HashMap<>();
+
+    public TimberScenario(GameEngine gameEngine) {
+        super(gameEngine);
+    }
 
     @Override
     public String getName() {
@@ -73,7 +77,7 @@ public class TimberScenario extends Scenario {
     }
 
     public void breakBlock(Block b, Location model, Player player) {
-        JavaPlugin main = GameEngine.getInstance();
+        JavaPlugin main = gameEngine;
 
         if (limitTimber.containsKey(model)) {
             if (limitTimber.get(model) >= MAX_TIMER) {

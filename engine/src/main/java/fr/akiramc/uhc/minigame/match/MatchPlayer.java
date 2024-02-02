@@ -1,6 +1,6 @@
 package fr.akiramc.uhc.minigame.match;
 
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.minigame.match.impl.rockpaperscissors.RockPaperScissorsType;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.Getter;
@@ -13,6 +13,8 @@ import java.util.List;
 @Setter
 @Getter
 public class MatchPlayer {
+    private final GameEngine gameEngine;
+
     private final Player player;
     private final GameProfile profile;
 
@@ -24,8 +26,9 @@ public class MatchPlayer {
 
     private boolean canPlay = false;
 
-    public MatchPlayer(Player player) {
+    public MatchPlayer(GameEngine gameEngine, Player player) {
+        this.gameEngine = gameEngine;
         this.player = player;
-        this.profile = GameAPI.getProfileHandler().getProfile(player);
+        this.profile = gameEngine.getProfileHandler().getProfile(player);
     }
 }

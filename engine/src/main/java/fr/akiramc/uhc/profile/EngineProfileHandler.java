@@ -9,7 +9,6 @@ import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.Getter;
 import org.bukkit.entity.Player;
 
-import javax.annotation.Nullable;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
@@ -19,12 +18,13 @@ import java.util.UUID;
 public class EngineProfileHandler implements GameProfileHandler {
     private final GameEngine gameEngine;
 
-    private final EngineGameProfile defaultNPCProfile = new EngineGameProfile("NPC", UUID.randomUUID());
+    private final EngineGameProfile defaultNPCProfile;
 
     private final Map<UUID, EngineGameProfile> profiles = new HashMap<>();
 
     public EngineProfileHandler(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
+        this.defaultNPCProfile = new EngineGameProfile(gameEngine, "NPC", UUID.randomUUID());
 
         CommandHandler commandHandler = BukkitAPI.getCommandHandler();
         commandHandler.registerCommands(new ProfileCommand(gameEngine));
@@ -37,19 +37,22 @@ public class EngineProfileHandler implements GameProfileHandler {
 
     @Override
     public EngineGameProfile getProfile(Player player) {
-        if (player == null || player.hasMetadata("npc_hit_cooldown")) {
+        if (player == null) {
+            return null;
+        }
+
+        if (player.hasMetadata("npc_hit_cooldown")) {
             return this.defaultNPCProfile;
         }
 
         if (!profiles.containsKey(player.getUniqueId())) {
-            this.profiles.put(player.getUniqueId(), new EngineGameProfile(player));
+            this.profiles.put(player.getUniqueId(), new EngineGameProfile(gameEngine, player));
         }
 
         return this.profiles.get(player.getUniqueId());
     }
 
     @Override
-    @Nullable
     public EngineGameProfile getProfile(UUID uuid) {
         return this.profiles.get(uuid);
     }

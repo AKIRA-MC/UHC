@@ -2,8 +2,8 @@ package fr.akiramc.uhc.item.list.lobby;
 
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.item.Item;
 import fr.akiramc.uhc.game.configuration.menu.HostConfigurationMenu;
+import fr.akiramc.uhc.item.Item;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -26,6 +26,6 @@ public class ConfigurationItem extends Item {
 
     @Override
     public void clicked(Player player, Player target) {
-        BukkitAPI.getMenuHandler().openMenu(player, new HostConfigurationMenu());
+        BukkitAPI.getMenuHandler().openMenu(player, new HostConfigurationMenu(gameEngine));
     }
 }

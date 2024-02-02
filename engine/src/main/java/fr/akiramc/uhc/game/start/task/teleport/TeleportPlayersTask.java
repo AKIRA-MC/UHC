@@ -35,7 +35,7 @@ public class TeleportPlayersTask extends BukkitRunnable {
         if (this.remaining.isEmpty()) {
             gameEngine.getWorldHandler().removeLobby();
 
-            new FinalStartTask();
+            new FinalStartTask(gameEngine);
             this.cancel();
             return;
         }

@@ -1,7 +1,6 @@
 package fr.akiramc.uhc.configuration;
 
 import com.google.gson.annotations.SerializedName;
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.configuration.EngineGameConfiguration;
 import fr.akiramc.uhc.game.configuration.GameConfiguration;
@@ -19,7 +18,7 @@ public class EngineSavedConfiguration implements SavedConfiguration {
 
     private final UUID authorId;
 
-    private String name = GameAPI.getGameHandler().getGameConfiguration().getName();
+    private String name;
 
     private String module;
 
@@ -33,10 +32,16 @@ public class EngineSavedConfiguration implements SavedConfiguration {
 
     private EngineGameConfiguration gameConfiguration;
 
-    public EngineSavedConfiguration(UUID authorId, EngineGameConfiguration gameConfiguration) {
+    public EngineSavedConfiguration(GameEngine gameEngine, UUID authorId, EngineGameConfiguration gameConfiguration) {
         this.authorId = authorId;
         this.gameConfiguration = gameConfiguration;
-        this.module = GameEngine.getInstance().getModuleHandler().getCurrentModule().getName();
+        this.module = gameEngine.getModuleHandler().getCurrentModule().getName();
+        this.name = gameEngine.getGameHandler().getGameConfiguration().getName();
+    }
+
+    // default constructor for mongo
+    public EngineSavedConfiguration(UUID authorId) {
+        this.authorId = authorId;
     }
 
     @Override

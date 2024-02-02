@@ -6,6 +6,7 @@ import fr.akiramc.bukkit.menu.button.BackButton;
 import fr.akiramc.bukkit.menu.button.DisplayButton;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.shared.util.TimeUtil;
+import fr.akiramc.uhc.GameEngine;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.ChatColor;
 import org.bukkit.DyeColor;
@@ -21,6 +22,8 @@ import java.util.Map;
 
 @RequiredArgsConstructor
 public class TimerConfigurationMenu extends Menu {
+    private final GameEngine gameEngine;
+
     private final Menu oldMenu;
     private final TimerConfiguration timerConfiguration;
 

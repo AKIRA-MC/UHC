@@ -5,6 +5,7 @@ import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.menu.button.BackButton;
 import fr.akiramc.bukkit.menu.button.DisplayButton;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
+import fr.akiramc.uhc.GameEngine;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.ChatColor;
 import org.bukkit.DyeColor;
@@ -20,6 +21,8 @@ import java.util.Map;
 
 @RequiredArgsConstructor
 public class NumberConfigurationMenu extends Menu {
+    private final GameEngine gameEngine;
+
     private final Menu oldMenu;
     private final NumberConfiguration numberConfiguration;
 

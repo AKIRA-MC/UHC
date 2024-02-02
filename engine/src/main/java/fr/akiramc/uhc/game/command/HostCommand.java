@@ -11,11 +11,11 @@ import fr.akiramc.shared.API;
 import fr.akiramc.shared.server.ServerHandler;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.events.game.list.player.list.GameHostRevivePlayerEvent;
-import fr.akiramc.uhc.game.state.GameState;
-import fr.akiramc.uhc.game.timer.Timers;
 import fr.akiramc.uhc.game.configuration.menu.CoHostsPlayersMenu;
 import fr.akiramc.uhc.game.configuration.menu.HostConfigurationMenu;
 import fr.akiramc.uhc.game.configuration.menu.enchant.EnchantmentMenu;
+import fr.akiramc.uhc.game.state.GameState;
+import fr.akiramc.uhc.game.timer.Timers;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
 import net.md_5.bungee.api.chat.BaseComponent;
@@ -54,7 +54,7 @@ public class HostCommand {
             return;
         }
 
-       Bukkit.getOnlinePlayers().forEach(target -> target.kickPlayer("§cArrêt du serveur..."));
+        Bukkit.getOnlinePlayers().forEach(target -> target.kickPlayer("§cArrêt du serveur..."));
 
         API.getExecutorService().execute(StopCommand::uploadLogs);
 
@@ -73,7 +73,7 @@ public class HostCommand {
             return;
         }
 
-        BukkitAPI.getMenuHandler().openMenu(player, new HostConfigurationMenu());
+        BukkitAPI.getMenuHandler().openMenu(player, new HostConfigurationMenu(gameEngine));
     }
 
     @Command(names = "revive", description = "Ressusciter un joueur")
@@ -111,7 +111,7 @@ public class HostCommand {
         Bukkit.broadcastMessage(CC.prefix("§fLe joueur §a" + target.getName() + " §fa été revive par §a" + player.getName() + "§f."));
 
         Bukkit.getPluginManager().callEvent(new GameHostRevivePlayerEvent(target, targetProfile));
-        Bukkit.getScheduler().runTaskLater(gameEngine.getPlugin(), () -> {
+        Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
             targetProfile.deleteFakeSpectatorProfile(target);
             Bukkit.getOnlinePlayers().forEach(player1 -> {
                 if (gameEngine.getProfileHandler().getProfile(player1).isAlive()) {
@@ -223,7 +223,7 @@ public class HostCommand {
             return;
         }
 
-        BukkitAPI.getMenuHandler().openMenu(player, new CoHostsPlayersMenu(null));
+        BukkitAPI.getMenuHandler().openMenu(player, new CoHostsPlayersMenu(gameEngine, null));
     }
 
     @Command(names = "kick", description = "Expulser un joueur")
@@ -346,6 +346,6 @@ public class HostCommand {
             return;
         }
 
-        BukkitAPI.getMenuHandler().openMenu(sender, new EnchantmentMenu());
+        BukkitAPI.getMenuHandler().openMenu(sender, new EnchantmentMenu(gameEngine));
     }
 }

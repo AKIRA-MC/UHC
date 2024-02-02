@@ -1,11 +1,9 @@
 package fr.akiramc.uhc.game.episode;
 
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -34,9 +32,9 @@ public class EngineEpisodeHandler implements EpisodeHandler {
                     timeBeforeNextEpisode = 20 * 60;
 
                     episode++;
-                    GameAPI.getModuleHandler().getCurrentModule().onEpisode(episode);
+                    gameEngine.getModuleHandler().getCurrentModule().onEpisode(episode);
                     for (Player player : Bukkit.getOnlinePlayers()) {
-                        GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+                        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
                         if (profile.getRole() != null) {
                             profile.getRole().onEpisode(profile.getPlayer(), episode);
                         }
@@ -46,6 +44,6 @@ public class EngineEpisodeHandler implements EpisodeHandler {
 
                 timeBeforeNextEpisode--;
             }
-        }.runTaskTimer(GameAPI.getPlugin(), 0, 20L);
+        }.runTaskTimer(gameEngine, 0, 20L);
     }
 }

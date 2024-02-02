@@ -6,7 +6,7 @@ import fr.akiramc.bukkit.menu.button.GlassButton;
 import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.minigame.match.MatchPlayer;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
@@ -22,6 +22,8 @@ import java.util.Map;
 
 @RequiredArgsConstructor
 public class RockPaperScissorsMenu extends GlassMenu {
+    private final GameEngine gameEngine;
+
     private final RockPaperScissorsMatch rockPaperScissorsMatch;
     private boolean broadcasted = false;
 
@@ -74,10 +76,10 @@ public class RockPaperScissorsMenu extends GlassMenu {
             buttons.put(13, new WinnerButton(winner));
 
             if (!broadcasted) {
-                Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), rockPaperScissorsMatch::closeInventories, 100);
-                Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> rockPaperScissorsMatch.broadcast(Sound.FIREWORK_LAUNCH), 10);
-                Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> rockPaperScissorsMatch.broadcast(Sound.FIREWORK_LARGE_BLAST), 20);
-                Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> rockPaperScissorsMatch.broadcast(Sound.FIREWORK_TWINKLE), 25);
+                Bukkit.getScheduler().runTaskLater(gameEngine.getPlugin(), rockPaperScissorsMatch::closeInventories, 100);
+                Bukkit.getScheduler().runTaskLater(gameEngine.getPlugin(), () -> rockPaperScissorsMatch.broadcast(Sound.FIREWORK_LAUNCH), 10);
+                Bukkit.getScheduler().runTaskLater(gameEngine.getPlugin(), () -> rockPaperScissorsMatch.broadcast(Sound.FIREWORK_LARGE_BLAST), 20);
+                Bukkit.getScheduler().runTaskLater(gameEngine.getPlugin(), () -> rockPaperScissorsMatch.broadcast(Sound.FIREWORK_TWINKLE), 25);
 
                 broadcasted = true;
             }

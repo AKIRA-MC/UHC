@@ -1,7 +1,7 @@
 package fr.akiramc.uhc.minigame.match.impl.rockpaperscissors;
 
 import fr.akiramc.bukkit.menu.Menu;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.minigame.match.Match;
 import fr.akiramc.uhc.minigame.match.MatchPlayer;
 import fr.akiramc.uhc.minigame.match.MatchType;
@@ -14,12 +14,17 @@ import org.bukkit.scheduler.BukkitRunnable;
 @Getter
 @Setter
 public class RockPaperScissorsMatch extends Match {
-    private final RockPaperScissorsMenu menu = new RockPaperScissorsMenu(this);
+    private final GameEngine gameEngine;
+
+    private final RockPaperScissorsMenu menu;
     private RockPaperScissorsState state = RockPaperScissorsState.SELECTING;
     private int timeLeft = 10;
 
-    public RockPaperScissorsMatch(Player playerA, Player playerB) {
-        super(playerA, playerB);
+    public RockPaperScissorsMatch(GameEngine gameEngine, Player playerA, Player playerB) {
+        super(gameEngine, playerA, playerB);
+        this.gameEngine = gameEngine;
+
+        this.menu = new RockPaperScissorsMenu(gameEngine, this);
 
         new BukkitRunnable() {
             @Override
@@ -34,7 +39,7 @@ public class RockPaperScissorsMatch extends Match {
                 broadcast(Sound.ORB_PICKUP);
                 timeLeft--;
             }
-        }.runTaskTimer(GameAPI.getPlugin(), 20, 20);
+        }.runTaskTimer(gameEngine.getPlugin(), 20, 20);
     }
 
     @Override

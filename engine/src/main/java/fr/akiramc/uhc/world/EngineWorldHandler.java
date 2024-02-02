@@ -12,10 +12,11 @@ import fr.akiramc.bukkit.util.block.BlockLocation;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.schematics.Schematic;
 import fr.akiramc.shared.API;
+import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.world.command.WorldCommand;
 import fr.akiramc.uhc.game.task.PlayersCheckTask;
 import fr.akiramc.uhc.nametag.BundledWaitingAdapter;
+import fr.akiramc.uhc.world.command.WorldCommand;
 import fr.akiramc.uhc.world.listener.CancelListener;
 import fr.akiramc.uhc.world.listener.GlobalListener;
 import fr.akiramc.uhc.world.task.SecondTask;
@@ -71,8 +72,15 @@ public class EngineWorldHandler implements WorldHandler {
         pluginManager.registerEvents(new CancelListener(gameEngine, gameEngine.getGameHandler()), gameEngine);
         pluginManager.registerEvents(new GlobalListener(gameEngine, gameEngine.getGameHandler()), gameEngine);
 
-        Bukkit.getScheduler().runTaskLater(gameEngine, this::pasteLobby, 10);
-        Bukkit.getScheduler().runTaskLater(gameEngine, () -> API.getServerHandler().setServerUpdater(new GameServerUpdater(gameEngine)), 3 * 20);
+        boolean dev = ClientAPI.DEV;
+        if (dev) {
+            Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
+                pasteLobby();
+                Bukkit.getScheduler().runTaskLater(gameEngine, () -> API.getServerHandler().setServerUpdater(new GameServerUpdater(gameEngine)), 10);
+            }, 10);
+        } else {
+            Bukkit.getScheduler().runTaskLater(gameEngine, () -> API.getServerHandler().setServerUpdater(new GameServerUpdater(gameEngine)), 3 * 20);
+        }
 
         this.loadWorld();
     }
@@ -129,7 +137,7 @@ public class EngineWorldHandler implements WorldHandler {
         currentStatus = WorldConfigurationStatus.GENERATED;
 
         int borderSize = gameEngine.getGameHandler().getGameConfiguration().getBorder().getInitialBorder();
-        WorldGeneration generation = new WorldGeneration(gameWorld, borderSize + 100);
+        WorldGeneration generation = new WorldGeneration(gameEngine, gameWorld, borderSize + 100);
 
         generation.load();
     }
@@ -216,7 +224,7 @@ public class EngineWorldHandler implements WorldHandler {
 
     @Override
     public void pasteLobby() {
-        Schematic schematic = new Schematic(new File(gameEngine.getPlugin().getDataFolder() + "/lobby.schematic"));
+        Schematic schematic = new Schematic(new File(gameEngine.getDataFolder() + "/lobby.schematic"));
         schematic.paste(new Location(Bukkit.getWorld("world"), -60, 115, -60), true, new Schematic.SchematicEvent() {
             @Override
             public Schematic.BlockInfo onPaste(Location loc, Schematic.BlockInfo info) {

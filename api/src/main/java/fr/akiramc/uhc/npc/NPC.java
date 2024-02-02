@@ -7,7 +7,7 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.UUID;
 
-public interface AttackNPC {
+public interface NPC {
     UUID getId();
 
     void spawn(Location location);

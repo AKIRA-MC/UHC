@@ -11,13 +11,13 @@ import fr.akiramc.shared.API;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.util.TimeUtil;
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.game.GameHandler;
-import fr.akiramc.uhc.game.configuration.GameConfiguration;
-import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.configuration.EngineSavedConfiguration;
 import fr.akiramc.uhc.configuration.SavedConfiguration;
+import fr.akiramc.uhc.game.GameHandler;
+import fr.akiramc.uhc.game.configuration.EngineGameConfiguration;
+import fr.akiramc.uhc.game.configuration.GameConfiguration;
+import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
@@ -29,6 +29,7 @@ import java.util.*;
 
 @AllArgsConstructor
 public class SavedConfigurationMenu extends PaginatedMenu {
+    private final GameEngine gameEngine;
     private final Menu oldMenu;
     private SavedFilter savedFilter;
 
@@ -55,7 +56,7 @@ public class SavedConfigurationMenu extends PaginatedMenu {
     @Override
     public Map<Integer, Button> getAllPagesButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
-        GameHandler gameHandler = GameAPI.getGameHandler();
+        GameHandler gameHandler = gameEngine.getGameHandler();
         UUID host = gameHandler.getHost();
 
         if (host == null) {
@@ -63,12 +64,12 @@ public class SavedConfigurationMenu extends PaginatedMenu {
         }
 
         List<SavedConfiguration> savedConfigurations = new ArrayList<>();
-        for (SavedConfiguration savedConfiguration : GameAPI.getSavedConfigurationHandler().getSavedConfigurations()) {
+        for (SavedConfiguration savedConfiguration : gameEngine.getConfigurationHandler().getSavedConfigurations()) {
             if (!savedFilter.getPredicate().test(savedConfiguration, player)) {
                 continue;
             }
 
-            if (!savedConfiguration.getModule().equals(GameAPI.getModuleHandler().getCurrentModule().getName())) {
+            if (!savedConfiguration.getModule().equals(gameEngine.getModuleHandler().getCurrentModule().getName())) {
                 continue;
             }
 
@@ -93,7 +94,7 @@ public class SavedConfigurationMenu extends PaginatedMenu {
     }
 
     @RequiredArgsConstructor
-    private static class SavedConfigurationButton extends Button {
+    private class SavedConfigurationButton extends Button {
         private final SavedConfiguration savedConfiguration;
         private final Menu oldMenu;
 
@@ -120,7 +121,7 @@ public class SavedConfigurationMenu extends PaginatedMenu {
                     "§8┃ §7Mode de jeu :",
                     " §8» §7Annonce des rôles : §a" + TimeUtil.niceTimeOM(gameConfiguration.getTimers().getRolesTimer()),
                     " §8» §7Rôles activés : §a" + gameConfiguration.getEnabledRoles().size() + "§8/§a" +
-                            GameAPI.getModuleHandler().getCurrentModule().getRoles().size(),
+                            gameEngine.getModuleHandler().getCurrentModule().getRoles().size(),
                     " §8» §7Composition : §a" + (gameConfiguration.isHiddenComposition() ? "§cCachée" : "§aVisible"),
                     "",
                     "§6§l» §eClic-gauche : §fCharger"
@@ -144,10 +145,10 @@ public class SavedConfigurationMenu extends PaginatedMenu {
                     return;
                 }
 
-                GameAPI.getSavedConfigurationHandler().deleteConfiguration(savedConfiguration);
+                gameEngine.getConfigurationHandler().deleteConfiguration(savedConfiguration);
 
             } else if (clickType.isLeftClick()) {
-                GameAPI.getSavedConfigurationHandler().loadConfiguration(savedConfiguration);
+                gameEngine.getConfigurationHandler().loadConfiguration(savedConfiguration);
                 player.sendMessage(CC.prefix("§fConfiguration chargée avec §asuccès§f."));
             } else if (clickType.isRightClick()) {
                 if (!canEdit) {
@@ -155,7 +156,7 @@ public class SavedConfigurationMenu extends PaginatedMenu {
                     return;
                 }
 
-                BukkitAPI.getMenuHandler().openMenu(player, new SavedModifyConfigurationMenu(savedConfiguration, oldMenu));
+                BukkitAPI.getMenuHandler().openMenu(player, new SavedModifyConfigurationMenu(gameEngine, savedConfiguration, oldMenu));
             }
         }
 
@@ -165,7 +166,7 @@ public class SavedConfigurationMenu extends PaginatedMenu {
         }
     }
 
-    private static class SaveConfigurationButton extends Button {
+    private class SaveConfigurationButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
             return new ItemBuilder(Heads.LIME_PLUS.toItemStack()).setName("§e§lSauvegarder").setLore(Arrays.asList(
@@ -178,7 +179,7 @@ public class SavedConfigurationMenu extends PaginatedMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            int playerConfigs = (int) GameAPI.getSavedConfigurationHandler().getSavedConfigurations().stream()
+            int playerConfigs = (int) gameEngine.getConfigurationHandler().getSavedConfigurations().stream()
                     .filter(savedConfiguration -> savedConfiguration.getAuthorId().equals(player.getUniqueId()))
                     .filter(savedConfiguration -> !savedConfiguration.isPublicConfiguration())
                     .count();
@@ -187,21 +188,21 @@ public class SavedConfigurationMenu extends PaginatedMenu {
                 return;
             }
 
-            GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(player);
+            GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
             if (!gameProfile.isMainHost()) {
                 player.sendMessage(CC.error("Vous n'avez pas la permission de sauvegarder la configuration."));
                 return;
             }
 
-            UUID host = GameAPI.getGameHandler().getHost();
+            UUID host = gameEngine.getGameHandler().getHost();
             if (host == null) {
                 player.sendMessage(CC.error("Aucun hôte n'est défini pour la partie."));
                 return;
             }
 
-            EngineSavedConfiguration savedConfiguration = new EngineSavedConfiguration(host,
-                    GameEngine.getInstance().getGameHandler().getGameConfiguration().clone());
-            GameAPI.getSavedConfigurationHandler().saveConfiguration(savedConfiguration);
+            EngineGameConfiguration clonedConfiguration = gameEngine.getGameHandler().getGameConfiguration().clone();
+            EngineSavedConfiguration savedConfiguration = new EngineSavedConfiguration(gameEngine, host, clonedConfiguration);
+            gameEngine.getConfigurationHandler().saveConfiguration(savedConfiguration);
             player.sendMessage(CC.prefix("§fConfiguration sauvegardée avec §asuccès§f."));
         }
 

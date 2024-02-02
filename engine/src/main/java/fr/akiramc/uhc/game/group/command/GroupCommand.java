@@ -1,16 +1,15 @@
 package fr.akiramc.uhc.game.group.command;
 
+import fr.akiramc.bukkit.command.annotations.Command;
 import fr.akiramc.bukkit.command.annotations.MainCommand;
 import fr.akiramc.bukkit.command.annotations.Param;
 import fr.akiramc.bukkit.command.annotations.SubCommand;
 import fr.akiramc.bukkit.util.chat.CC;
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.group.Group;
 import fr.akiramc.uhc.game.group.GroupHandler;
-import fr.akiramc.uhc.profile.info.GameProfile;
-import fr.akiramc.uhc.util.Random;
+import fr.akiramc.uhc.utils.Random;
 import fr.akiramc.uhc.utils.GlobalUtils;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
@@ -29,9 +28,10 @@ import java.util.UUID;
 public class GroupCommand {
     private final GameEngine gameEngine;
 
+    @Command(names = "setgroup", description = "Permet de définir la limite")
     @SubCommand(names = "set", description = "Permet de définir la limite")
     public void setGroup(Player sender, @Param(name = "nombre") int nombre) {
-        if (!GameAPI.getProfileHandler().getProfile(sender).hasHostAccess()) {
+        if (!gameEngine.getProfileHandler().getProfile(sender).hasHostAccess()) {
             sender.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
             return;
         }
@@ -45,33 +45,34 @@ public class GroupCommand {
         }
 
         sender.sendMessage(CC.prefix("§fVous avez défini la limite des groupes à §d" + nombre + "§f."));
-        GameAPI.getGameHandler().getGroupHandler().setGroupSize(nombre);
-        GameAPI.getGameHandler().getGroupHandler().alertGroup();
+        gameEngine.getGameHandler().getGroupHandler().setGroupSize(nombre);
+        gameEngine.getGameHandler().getGroupHandler().alertGroup();
     }
 
     @SubCommand(names = "alert", description = "Permet d'alerter les joueurs")
     public void alertGroup(Player sender) {
-        if (!GameAPI.getProfileHandler().getProfile(sender).hasHostAccess()) {
+        if (!gameEngine.getProfileHandler().getProfile(sender).hasHostAccess()) {
             sender.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
             return;
         }
 
-        GameAPI.getGameHandler().getGroupHandler().alertGroup();
+        gameEngine.getGameHandler().getGroupHandler().alertGroup();
     }
 
     @SubCommand(names = "info", description = "Permet de voir la limite")
     public void infoGroup(Player sender) {
-        if (!GameAPI.getProfileHandler().getProfile(sender).hasHostAccess()) {
+        if (!gameEngine.getProfileHandler().getProfile(sender).hasHostAccess()) {
             sender.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
             return;
         }
 
-        sender.sendMessage(CC.prefix("§fLa limite des groupes est de §e" + GameAPI.getGameHandler().getGroupHandler().getGroupSize() + "§f."));
+        sender.sendMessage(CC.prefix("§fLa limite des groupes est de §e" + gameEngine.getGameHandler().getGroupHandler().getGroupSize() + "§f."));
     }
 
+    @Command(names = "disperse", description = "Permet de disperser le groupe")
     @SubCommand(names = "disperse", description = "Permet de disperser le groupe")
     public void disperseGroup(Player sender, @Param(name = "joueur") Player target) {
-        if (!GameAPI.getProfileHandler().getProfile(sender).hasHostAccess()) {
+        if (!gameEngine.getProfileHandler().getProfile(sender).hasHostAccess()) {
             sender.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
             return;
         }
@@ -82,7 +83,7 @@ public class GroupCommand {
 
         Group group = groupHandler.getGroup(target);
 
-        if(group == null){
+        if (group == null) {
             sender.sendMessage(CC.error("Ce joueur n'est pas dans un groupe."));
             return;
         }
@@ -111,7 +112,7 @@ public class GroupCommand {
 
     @SubCommand(names = "distance", description = "Permet de changer la distance de détection")
     public void distanceGroup(Player sender, @Param(name = "nombre") int number) {
-        if (!GameAPI.getProfileHandler().getProfile(sender).hasHostAccess()) {
+        if (!gameEngine.getProfileHandler().getProfile(sender).hasHostAccess()) {
             sender.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
             return;
         }
@@ -132,7 +133,7 @@ public class GroupCommand {
     }
 
     private void randomTeleportation(Player player) {
-        World uhcWorld = GameAPI.getWorldHandler().getGameWorld();
+        World uhcWorld = gameEngine.getWorldHandler().getGameWorld();
         int worldBorderSize = (int) (uhcWorld.getWorldBorder().getSize() / 4);
 
         int randX = (int) (Random.random() * worldBorderSize);
@@ -143,6 +144,6 @@ public class GroupCommand {
 
         Location randomLocation = new Location(uhcWorld, randX, y, randZ);
         player.teleport(randomLocation);
-        GameAPI.getProfileHandler().getProfile(player).addDamageInvulnerability(EntityDamageEvent.DamageCause.FALL, 5);
+        gameEngine.getProfileHandler().getProfile(player).addDamageInvulnerability(EntityDamageEvent.DamageCause.FALL, 5);
     }
 }

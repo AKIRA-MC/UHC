@@ -17,6 +17,7 @@ import java.util.Map;
 
 @RequiredArgsConstructor
 public class ViewScenariosMenu extends PaginatedMenu {
+    private final GameEngine gameEngine;
     private final Menu oldMenu;
 
     @Override
@@ -33,7 +34,7 @@ public class ViewScenariosMenu extends PaginatedMenu {
     public Map<Integer, Button> getAllPagesButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
-        for (Scenario enabledScenario : GameEngine.getInstance().getGameHandler().getScenarioHandler().getEnabledScenarios()) {
+        for (Scenario enabledScenario : gameEngine.getGameHandler().getScenarioHandler().getEnabledScenarios()) {
             buttons.put(buttons.size(), new ScenarioButton(enabledScenario));
         }
 
@@ -41,7 +42,7 @@ public class ViewScenariosMenu extends PaginatedMenu {
     }
 
     @RequiredArgsConstructor
-    private static class ScenarioButton extends Button {
+    private class ScenarioButton extends Button {
         private final Scenario enabledScenario;
 
         @Override
