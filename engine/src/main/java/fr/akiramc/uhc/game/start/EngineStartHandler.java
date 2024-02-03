@@ -47,7 +47,7 @@ public class EngineStartHandler implements StartHandler {
             }
 
             Profile profile = API.getProfileHandler().getProfile(gameProfile.getUniqueId());
-            gameProfile.setSpectator(profile.isStaff());
+            gameProfile.setSpectator(profile.getStaff().isStaff());
         }
         gameHandler.getWaitingSpectators().clear();
 

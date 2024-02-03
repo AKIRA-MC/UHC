@@ -3,6 +3,7 @@ package fr.akiramc.uhc.game.listener;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
+import fr.akiramc.shared.profile.modules.staff.ProfileStaff;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.events.game.list.player.list.GameJoinPlayerEvent;
@@ -226,7 +227,8 @@ public class GameListener implements Listener {
         if (!gameHandler.getPlayers().contains(player.getUniqueId())) {
 
             Profile profile = API.getProfileHandler().getProfile(player.getUniqueId());
-            gameProfile.setSpectator(profile.isStaff());
+            ProfileStaff staff = profile.getStaff();
+            gameProfile.setSpectator(staff.isStaff());
 
             GameSpectatorJoinPlayerEvent gameSpectatorJoinEvent = new GameSpectatorJoinPlayerEvent(player, gameProfile);
             Bukkit.getPluginManager().callEvent(gameSpectatorJoinEvent);
