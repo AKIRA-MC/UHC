@@ -2,7 +2,6 @@ package fr.akiramc.uhc.nametag;
 
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.event.ServerTickEvent;
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.utils.hologram.HologramUtils;
@@ -33,7 +32,7 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
     public EngineEffectNameTagHandler(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
 
-        this.setNameTagAdapter(new DefaultNameTagAdapter());
+        this.setNameTagAdapter(new DefaultNameTagAdapter(gameEngine));
 
         Bukkit.getPluginManager().registerEvents(this, gameEngine);
     }
@@ -65,7 +64,7 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
                 EffectNameTagData data = this.nameTagData.get(player.getUniqueId());
                 Collection<BufferedEffectNameTag> bufferedEffectNameTags = this.effectNameTagAdapter.getPlate(player);
 
-                GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+                GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
                 if (!profile.isAlive()) {
                     if (data != null) {
                         data.getPlayers().values().forEach(entityArmorStand -> HologramUtils.deleteHologram(entityArmorStand, player));
@@ -156,7 +155,7 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
     }
 
     private boolean isInvalid(Player target) {
-        GameProfile profile = GameAPI.getProfileHandler().getProfile(target);
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(target);
 
         return target == null || target.hasPotionEffect(PotionEffectType.INVISIBILITY) || !target.isOnline() || target.isDead()
                 || !profile.isAlive() || target.getGameMode() != GameMode.SURVIVAL;

@@ -24,12 +24,11 @@ import java.text.DecimalFormat;
 
 @RequiredArgsConstructor
 public class StaffCommand {
-
     private final GameEngine gameEngine;
 
     @Command(names = "topluck", weight = RankWeight.MOD_TEST)
     public void topLuck(Player sender) {
-        BukkitAPI.getMenuHandler().openMenu(sender, new TopLuckMenu());
+        BukkitAPI.getMenuHandler().openMenu(sender, new TopLuckMenu(gameEngine));
     }
 
     @Command(names = "diamonds", weight = RankWeight.MOD_TEST)
@@ -127,6 +126,6 @@ public class StaffCommand {
             return;
         }
 
-        BukkitAPI.getMenuHandler().openMenu(sender, new LogMenu(gameProfile));
+        BukkitAPI.getMenuHandler().openMenu(sender, new LogMenu(gameEngine, gameProfile));
     }
 }

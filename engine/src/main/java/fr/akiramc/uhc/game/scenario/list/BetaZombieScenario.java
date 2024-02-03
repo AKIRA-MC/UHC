@@ -1,7 +1,8 @@
 package fr.akiramc.uhc.game.scenario.list;
 
-import fr.akiramc.uhc.game.scenario.Scenario;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.scenario.ScenarioType;
+import fr.akiramc.uhc.game.scenario.WrappedScenario;
 import org.bukkit.Material;
 import org.bukkit.entity.Zombie;
 import org.bukkit.event.EventHandler;
@@ -12,9 +13,13 @@ import java.security.SecureRandom;
 import java.util.Arrays;
 import java.util.List;
 
-public class BetaZombieScenario extends Scenario {
+public class BetaZombieScenario extends WrappedScenario {
     public static SecureRandom RANDOM = new SecureRandom();
     private final ItemStack featherItem = new ItemStack(Material.FEATHER);
+
+    public BetaZombieScenario(GameEngine gameEngine) {
+        super(gameEngine);
+    }
 
     @Override
     public String getName() {

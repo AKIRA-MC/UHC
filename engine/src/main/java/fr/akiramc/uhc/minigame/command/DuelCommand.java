@@ -22,8 +22,8 @@ public class DuelCommand {
             return;
         }
 
-        EngineGameProfile senderProfile = GameEngine.getInstance().getProfileHandler().getProfile(sender);
-        EngineGameProfile targetProfile = GameEngine.getInstance().getProfileHandler().getProfile(target);
+        EngineGameProfile senderProfile = gameEngine.getProfileHandler().getProfile(sender);
+        EngineGameProfile targetProfile = gameEngine.getProfileHandler().getProfile(target);
         for (DuelRequest duelRequest : targetProfile.getDuelRequests()) {
             if (duelRequest.getSender().equals(senderProfile)) {
                 sender.sendMessage(CC.error("Vous avez déjà envoyé une demande de duel à ce joueur."));
@@ -31,7 +31,7 @@ public class DuelCommand {
             }
         }
 
-        BukkitAPI.getMenuHandler().openMenu(sender, new DuelRequestMenu(senderProfile, targetProfile));
+        BukkitAPI.getMenuHandler().openMenu(sender, new DuelRequestMenu(gameEngine, senderProfile, targetProfile));
     }
 
     @Command(names = "accept", description = "Accepte une demande de duel")
@@ -41,8 +41,8 @@ public class DuelCommand {
             return;
         }
 
-        EngineGameProfile senderProfile = GameEngine.getInstance().getProfileHandler().getProfile(sender);
-        EngineGameProfile targetProfile = GameEngine.getInstance().getProfileHandler().getProfile(target);
+        EngineGameProfile senderProfile = gameEngine.getProfileHandler().getProfile(sender);
+        EngineGameProfile targetProfile = gameEngine.getProfileHandler().getProfile(target);
         for (DuelRequest duelRequest : senderProfile.getDuelRequests()) {
             if (duelRequest.getSender().equals(targetProfile)) {
                 senderProfile.getDuelRequests().remove(duelRequest);

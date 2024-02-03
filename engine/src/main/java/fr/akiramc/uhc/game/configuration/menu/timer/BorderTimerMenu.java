@@ -7,7 +7,7 @@ import fr.akiramc.bukkit.menu.button.DisplayButton;
 import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.shared.util.TimeUtil;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.configuration.list.ConfigurationTimers;
 import fr.akiramc.uhc.game.configuration.menu.GameRulesMenu;
 import lombok.RequiredArgsConstructor;
@@ -25,6 +25,7 @@ import java.util.Map;
 
 @RequiredArgsConstructor
 public class BorderTimerMenu extends GlassMenu {
+    private final GameEngine gameEngine;
     private final Menu oldMenu;
 
     @Override
@@ -40,7 +41,7 @@ public class BorderTimerMenu extends GlassMenu {
         buttons.put(11, new RemoveValue(DyeColor.ORANGE, ChatColor.GOLD, 5 * 60));
         buttons.put(12, new RemoveValue(DyeColor.YELLOW, ChatColor.YELLOW, 60));
 
-        buttons.put(13, new DisplayButton(GameRulesMenu.getBorderTimerItem().toItemStack()));
+        buttons.put(13, new DisplayButton(GameRulesMenu.getBorderTimerItem(gameEngine).toItemStack()));
 
         buttons.put(14, new AddValue(DyeColor.LIGHT_BLUE, ChatColor.AQUA, 60));
         buttons.put(15, new AddValue(DyeColor.LIME, ChatColor.GREEN, 5 * 60));
@@ -59,7 +60,7 @@ public class BorderTimerMenu extends GlassMenu {
     }
 
     @RequiredArgsConstructor
-    private static class RemoveValue extends Button {
+    private class RemoveValue extends Button {
         private final DyeColor color;
         private final ChatColor chatColor;
         private final int value;
@@ -76,7 +77,7 @@ public class BorderTimerMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            ConfigurationTimers timers = GameAPI.getGameHandler().getGameConfiguration().getTimers();
+            ConfigurationTimers timers = gameEngine.getGameHandler().getGameConfiguration().getTimers();
             if (timers.getBorderTimer() - value <= 10 * 60) {
                 playFail(player);
                 timers.setBorderTimer(10 * 60);
@@ -88,7 +89,7 @@ public class BorderTimerMenu extends GlassMenu {
     }
 
     @RequiredArgsConstructor
-    private static class AddValue extends Button {
+    private class AddValue extends Button {
         private final DyeColor color;
         private final ChatColor chatColor;
         private final int value;
@@ -109,7 +110,7 @@ public class BorderTimerMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            ConfigurationTimers timers = GameAPI.getGameHandler().getGameConfiguration().getTimers();
+            ConfigurationTimers timers = gameEngine.getGameHandler().getGameConfiguration().getTimers();
             if (timers.getBorderTimer() + value > 120 * 60) {
                 playFail(player);
                 timers.setBorderTimer(120 * 60);

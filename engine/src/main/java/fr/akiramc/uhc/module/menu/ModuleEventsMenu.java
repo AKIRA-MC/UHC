@@ -4,7 +4,7 @@ import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.module.event.ModuleEvent;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.entity.Player;
@@ -16,6 +16,7 @@ import java.util.Map;
 
 @RequiredArgsConstructor
 public class ModuleEventsMenu extends PaginatedMenu {
+    private final GameEngine gameEngine;
     private final Menu oldMenu;
 
     @Override
@@ -32,7 +33,7 @@ public class ModuleEventsMenu extends PaginatedMenu {
     public Map<Integer, Button> getAllPagesButtons(Player p0) {
         Map<Integer, Button> buttons = new HashMap<>();
 
-        for (ModuleEvent event : GameAPI.getModuleHandler().getEvents()) {
+        for (ModuleEvent event : gameEngine.getModuleHandler().getEvents()) {
             buttons.put(buttons.size(), new ModuleEventButton(event));
         }
 
@@ -40,7 +41,7 @@ public class ModuleEventsMenu extends PaginatedMenu {
     }
 
     @RequiredArgsConstructor
-    private static class ModuleEventButton extends Button {
+    private class ModuleEventButton extends Button {
         private final ModuleEvent event;
 
         @Override

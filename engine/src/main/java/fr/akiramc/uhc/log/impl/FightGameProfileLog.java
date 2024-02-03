@@ -1,6 +1,6 @@
 package fr.akiramc.uhc.log.impl;
 
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.log.AbstractLog;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.Material;
@@ -9,15 +9,17 @@ import org.bukkit.inventory.ItemStack;
 
 public class FightGameProfileLog extends AbstractLog {
     public static final ItemStack DISPLAY = new ItemStack(Material.IRON_SWORD);
+    private final GameEngine gameEngine;
 
-    public FightGameProfileLog(long time, Player damager, Player player) {
+    public FightGameProfileLog(GameEngine gameEngine, long time, Player damager, Player player) {
         super(time, DISPLAY, "§c" + damager.getName() + " §7a attaqué §c" + player.getName() + "§7.");
+        this.gameEngine = gameEngine;
         registerPlaceholders(damager, player);
     }
 
     private void registerPlaceholders(Player damager, Player player) {
-        GameProfile playerProfile = GameAPI.getProfileHandler().getProfile(player);
-        GameProfile damagerProfile = GameAPI.getProfileHandler().getProfile(damager);
+        GameProfile playerProfile = gameEngine.getProfileHandler().getProfile(player);
+        GameProfile damagerProfile = gameEngine.getProfileHandler().getProfile(damager);
 
         addPlaceholder(new PlaceholderLogValue("damager", "Attaquant", damager.getName()));
         addPlaceholder(new PlaceholderLogValue("damager_health", "Vie (Attaquant)", (int) damager.getHealth() +

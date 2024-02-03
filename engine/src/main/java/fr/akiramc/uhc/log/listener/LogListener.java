@@ -53,7 +53,7 @@ public class LogListener implements Listener {
         LogProfile damagerLogProfile = logHandler.getLogProfile(damager);
         LogProfile playerLogProfile = logHandler.getLogProfile(player);
 
-        FightGameProfileLog log = new FightGameProfileLog(gameHandler.getDuration(), damager, player);
+        FightGameProfileLog log = new FightGameProfileLog(gameEngine, gameHandler.getDuration(), damager, player);
         damagerLogProfile.addLog(log);
         playerLogProfile.addLog(log);
         logHandler.announceLog(damager, log);

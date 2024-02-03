@@ -1,4 +1,4 @@
-package fr.akiramc.uhc.util;
+package fr.akiramc.uhc.utils;
 
 import java.security.SecureRandom;
 

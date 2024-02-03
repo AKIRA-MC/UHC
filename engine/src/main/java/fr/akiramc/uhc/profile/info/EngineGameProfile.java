@@ -6,7 +6,6 @@ import fr.akiramc.bukkit.util.SitUtil;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.statistics.StatisticData;
 import fr.akiramc.shared.statistics.defaults.RoleStatisticData;
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.item.Item;
 import fr.akiramc.uhc.minigame.DuelRequest;
@@ -41,24 +40,22 @@ import java.util.*;
 @Getter
 @Setter
 public class EngineGameProfile implements GameProfile {
-    private final UUID uniqueId;
-    private String name;
+    private final GameEngine gameEngine;
 
+    private final UUID uniqueId;
+    private final List<UUID> recentlyDamagedPlayers = new ArrayList<>();
+    private final List<GameProfile> killedPlayers = new ArrayList<>();
+    private final List<DuelRequest> duelRequests = new ArrayList<>();
+    private final Map<EntityDamageEvent.DamageCause, Integer> invulnerability = new HashMap<>();
+    private final ProfileFight fight = new EngineProfileFight();
+    private String name;
     private Role role;
     private Camp camp;
     private Camp originalCamp;
-
+    private boolean soloButInCamp = false;
     private Player tempPlayer = null;
     private Property skinProperty;
     private EntityPlayer fakePlayer;
-
-    private final List<UUID> recentlyDamagedPlayers = new ArrayList<>();
-    private final List<GameProfile> killedPlayers = new ArrayList<>();
-
-    private final List<DuelRequest> duelRequests = new ArrayList<>();
-
-    private final Map<EntityDamageEvent.DamageCause, Integer> invulnerability = new HashMap<>();
-    private final ProfileFight fight = new EngineProfileFight();
     private int stunTask = -1;
 
     private boolean cantHit = false;
@@ -85,14 +82,15 @@ public class EngineGameProfile implements GameProfile {
 
     private Object data;
 
-    public EngineGameProfile(String name, UUID uniqueId) {
+    public EngineGameProfile(GameEngine gameEngine, String name, UUID uniqueId) {
+        this.gameEngine = gameEngine;
         this.name = name;
         this.uniqueId = uniqueId;
         this.fakePlayer = null;
     }
 
-    public EngineGameProfile(Player player) {
-        this(player.getName(), player.getUniqueId());
+    public EngineGameProfile(GameEngine gameEngine, Player player) {
+        this(gameEngine, player.getName(), player.getUniqueId());
 
         WorldServer worldServer = MinecraftServer.getServer().getWorldServer(0);
         com.mojang.authlib.GameProfile gameProfile = new com.mojang.authlib.GameProfile(UUID.randomUUID(), player.getName());
@@ -106,7 +104,7 @@ public class EngineGameProfile implements GameProfile {
     }
 
     public void teleportToLobby() {
-        Location lobby = GameAPI.getGameHandler().getLobbyLocation();
+        Location lobby = gameEngine.getGameHandler().getLobbyLocation();
         Player player = getPlayer();
 
         if (player == null)
@@ -143,14 +141,14 @@ public class EngineGameProfile implements GameProfile {
 
         if (player == null)
             return;
-        UUID inventoryEditor = GameAPI.getGameHandler().getGameConfiguration().getInventories().getInventoryEditor();
+        UUID inventoryEditor = gameEngine.getGameHandler().getGameConfiguration().getInventories().getInventoryEditor();
         if (inventoryEditor != null && inventoryEditor.equals(this.uniqueId)) {
-            GameAPI.getGameHandler().getGameConfiguration().getInventories().setInventoryEditor(null);
+            gameEngine.getGameHandler().getGameConfiguration().getInventories().setInventoryEditor(null);
         }
 
         this.clearInventory();
         player.setGameMode(gameMode);
-        GameEngine.getInstance().getItemHandler().getItems().forEach(lobbyItem -> {
+        gameEngine.getItemHandler().getItems().forEach(lobbyItem -> {
             if (!((lobbyItem.isOnlyHost() && !this.hasHostAccess()) || (lobbyItem.isStaff() && !staff) || lobbyItem.isSpectator())) {
                 player.getInventory().setItem(lobbyItem.getSlot(), lobbyItem.getItemStack());
             }
@@ -171,7 +169,7 @@ public class EngineGameProfile implements GameProfile {
 
         this.clearInventory();
 
-        GameAPI.getGameHandler().getPlayers().remove(this.uniqueId);
+        gameEngine.getGameHandler().getPlayers().remove(this.uniqueId);
         player.setGameMode(GameMode.ADVENTURE);
         player.setAllowFlight(true);
         player.setFlying(true);
@@ -181,7 +179,7 @@ public class EngineGameProfile implements GameProfile {
         }
 
         Bukkit.getOnlinePlayers().forEach(player1 -> player1.hidePlayer(player));
-        for (Item item : GameAPI.getItemHandler().getItems()) {
+        for (Item item : gameEngine.getItemHandler().getItems()) {
             if (item.isDisabledInStaffMode() && staff) {
                 continue;
             }
@@ -195,7 +193,7 @@ public class EngineGameProfile implements GameProfile {
             LunarClientAPI.getInstance().giveAllStaffModules(player);
         }
 
-        player.teleport(new Location(GameAPI.getWorldHandler().getGameWorld(), 0, 100, 0));
+        player.teleport(new Location(gameEngine.getWorldHandler().getGameWorld(), 0, 100, 0));
     }
 
     @Override
@@ -208,14 +206,14 @@ public class EngineGameProfile implements GameProfile {
 
     @Override
     public boolean isMainHost() {
-        UUID host = GameAPI.getGameHandler().getHost();
+        UUID host = gameEngine.getGameHandler().getHost();
 
         return host != null && host.equals(this.uniqueId);
     }
 
     @Override
     public boolean hasHostAccess() {
-        return isMainHost() || GameAPI.getGameHandler().getCoHosts().contains(this.uniqueId);
+        return isMainHost() || gameEngine.getGameHandler().getCoHosts().contains(this.uniqueId);
     }
 
     @Override
@@ -251,12 +249,12 @@ public class EngineGameProfile implements GameProfile {
 
     @Override
     public void handleDeath(Player killer, boolean disconnect, int announceAfter) {
-        Module module = GameAPI.getModuleHandler().getCurrentModule();
+        Module module = gameEngine.getModuleHandler().getCurrentModule();
 
         Bukkit.getScheduler().cancelTask(this.stunTask);
         this.stunTask = -1;
 
-        GameAPI.getGameHandler().getPlayers().remove(this.uniqueId);
+        gameEngine.getGameHandler().getPlayers().remove(this.uniqueId);
 
         this.deathTime = System.currentTimeMillis();
 
@@ -281,7 +279,7 @@ public class EngineGameProfile implements GameProfile {
             }
         }
 
-        GameAPI.getGameHandler().getWinHandler().attemptWin();
+        gameEngine.getGameHandler().getWinHandler().attemptWin();
     }
 
     @Override
@@ -301,13 +299,13 @@ public class EngineGameProfile implements GameProfile {
 
         String campDisplay = this.camp == null ? "§e" : this.camp.getColor().toString();
         messages.add("§8§m+----------------------------------------+");
-        messages.add(" §8» §fLe joueur §e" + campDisplay + this.name + " §fest mort." + disconnectDeath);
+        messages.add(" §8» §b§l" + this.name + " §fest mort." + disconnectDeath);
         if (this.role != null) {
-            messages.add(" §8» §fIl était : " + campDisplay + this.role.getName() + "§f.");
+            messages.add(" §8» §fIl était: " + campDisplay + this.role.getName() + "§f.");
         }
         messages.add("§8§m+----------------------------------------+");
 
-        Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> {
+        Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
             if (!reader.isOnline() || !reader.isValid()) {
                 return;
             }
@@ -325,7 +323,7 @@ public class EngineGameProfile implements GameProfile {
 
     @Override
     public boolean isAlive() {
-        return GameAPI.getGameHandler().getPlayers().contains(this.uniqueId);
+        return gameEngine.getGameHandler().getPlayers().contains(this.uniqueId);
     }
 
     @Override
@@ -406,14 +404,14 @@ public class EngineGameProfile implements GameProfile {
         if (seconds == -1)
             return;
 
-        Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> this.invulnerability.remove(cause), seconds * 20L);
+        Bukkit.getScheduler().runTaskLater(gameEngine, () -> this.invulnerability.remove(cause), seconds * 20L);
     }
 
     @Override
     public void removeDamageAbility(int seconds) {
         this.cantHit = true;
 
-        Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> this.cantHit = false, seconds * 20L);
+        Bukkit.getScheduler().runTaskLater(gameEngine, () -> this.cantHit = false, seconds * 20L);
     }
 
     @Override
@@ -460,7 +458,7 @@ public class EngineGameProfile implements GameProfile {
                     Title.sendTitle(player, 0, 5, 0, "", "§7§lImmobilisé");
                     timer--;
                 }
-            }.runTaskTimer(GameAPI.getPlugin(), 0, 1).getTaskId();
+            }.runTaskTimer(gameEngine, 0, 1).getTaskId();
         }
     }
 
@@ -579,7 +577,7 @@ public class EngineGameProfile implements GameProfile {
             data.setHighestKills(this.kills);
         }
 
-        long startTime = GameAPI.getGameHandler().getStartTime();
+        long startTime = gameEngine.getGameHandler().getStartTime();
         long timeMatch = this.deathTime == -1L ? System.currentTimeMillis() - startTime : this.deathTime - startTime;
         if (data.getLongestMatch() == -1L || timeMatch > data.getLongestMatch()) {
             data.setLongestMatch(timeMatch);

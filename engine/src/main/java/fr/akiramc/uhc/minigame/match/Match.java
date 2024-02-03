@@ -2,6 +2,7 @@ package fr.akiramc.uhc.minigame.match;
 
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.menu.Menu;
+import fr.akiramc.uhc.GameEngine;
 import lombok.Getter;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -11,13 +12,16 @@ import java.util.List;
 
 @Getter
 public abstract class Match {
+    private final GameEngine gameEngine;
+
     private final MatchPlayer playerA;
     private final MatchPlayer playerB;
     private boolean finished = false;
 
-    public Match(Player playerA, Player playerB) {
-        this.playerA = new MatchPlayer(playerA);
-        this.playerB = new MatchPlayer(playerB);
+    public Match(GameEngine gameEngine, Player playerA, Player playerB) {
+        this.gameEngine = gameEngine;
+        this.playerA = new MatchPlayer(gameEngine, playerA);
+        this.playerB = new MatchPlayer(gameEngine, playerB);
     }
 
     public abstract MatchType getDuelType();

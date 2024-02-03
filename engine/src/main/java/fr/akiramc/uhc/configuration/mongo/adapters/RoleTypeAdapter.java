@@ -2,8 +2,8 @@ package fr.akiramc.uhc.configuration.mongo.adapters;
 
 import com.google.gson.*;
 import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.configuration.mongo.JsonBuilder;
+import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import lombok.RequiredArgsConstructor;
 
 import java.lang.reflect.Type;

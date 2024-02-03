@@ -3,7 +3,6 @@ package fr.akiramc.uhc.help.command;
 import fr.akiramc.bukkit.command.annotations.Command;
 import fr.akiramc.bukkit.command.annotations.Param;
 import fr.akiramc.bukkit.util.chat.CC;
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.help.EngineHelp;
@@ -22,9 +21,9 @@ public class AskHelpCommand {
 
     @Command(names = "helpop")
     public void helpOp(Player sender, @Param(name = "message", wildcard = true) String message) {
-        HelpHandler helpHandler = GameAPI.getHelpHandler();
+        HelpHandler helpHandler = gameEngine.getHelpHandler();
 
-        GameProfile profile = GameAPI.getProfileHandler().getProfile(sender);
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(sender);
         if (!helpHandler.canReport(sender)) {
             sender.sendMessage(CC.error("Veuillez attendre 30 secondes entre chaque demande d'aide."));
             return;
@@ -35,14 +34,14 @@ public class AskHelpCommand {
         sender.sendMessage(CC.prefix("Votre demande d'§aaide §fa été envoyé avec §asuccès§f."));
 
         for (Player player : Bukkit.getOnlinePlayers()) {
-            GameProfile playerProfile = GameAPI.getProfileHandler().getProfile(player);
+            GameProfile playerProfile = gameEngine.getProfileHandler().getProfile(player);
             if (playerProfile.hasHostAccess()) {
                 StringBuilder newMessageWithAllColors = new StringBuilder();
                 for (char c : message.toCharArray()) {
                     newMessageWithAllColors.append("§e").append(c);
                 }
 
-                if (playerProfile.isAlive() && GameAPI.getGameHandler().getGameState() == GameState.PLAYING) {
+                if (playerProfile.isAlive() && gameEngine.getGameHandler().getGameState() == GameState.PLAYING) {
                     continue;
                 }
 
@@ -60,9 +59,9 @@ public class AskHelpCommand {
 
     @Command(names = "answer")
     public void answer(Player sender, @Param(name = "helpId") String helpId, @Param(name = "message", wildcard = true) String message) {
-        HelpHandler helpHandler = GameAPI.getHelpHandler();
+        HelpHandler helpHandler = gameEngine.getHelpHandler();
 
-        GameProfile profile = GameAPI.getProfileHandler().getProfile(sender);
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(sender);
         if (!profile.hasHostAccess()) {
             sender.sendMessage(CC.error("Vous n'avez pas la permission de répondre à une demande d'aide."));
             return;

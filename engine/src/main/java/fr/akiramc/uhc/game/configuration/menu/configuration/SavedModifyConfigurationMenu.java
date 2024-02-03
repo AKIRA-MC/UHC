@@ -13,11 +13,10 @@ import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.profile.modules.rank.ProfileGrant;
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.configuration.SavedConfiguration;
 import fr.akiramc.uhc.game.configuration.EngineGameConfiguration;
 import fr.akiramc.uhc.game.configuration.menu.configuration.list.SavedChooseIconMenu;
-import fr.akiramc.uhc.configuration.SavedConfiguration;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
@@ -31,6 +30,7 @@ import java.util.Map;
 @Getter
 @RequiredArgsConstructor
 public class SavedModifyConfigurationMenu extends GlassMenu {
+    private final GameEngine gameEngine;
     private final SavedConfiguration savedConfiguration;
     private final Menu oldMenu;
 
@@ -74,33 +74,11 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
 
     @Override
     public void onClose(Player player) {
-        GameAPI.getSavedConfigurationHandler().updateConfiguration(savedConfiguration);
-    }
-
-    private class ChangeNameButton extends AnvilButton {
-
-        public ChangeNameButton(SavedConfiguration savedConfiguration, Menu oldMenu) {
-            super(new ItemBuilder(Material.PAPER).setName("§e§lChanger le nom").setLore(
-                            "§fPermet de changer le §anom§f de la",
-                            "§fconfiguration",
-                            " ",
-                            " §8» §7Nom : §e" + savedConfiguration.getName(),
-                            " ",
-                            "§6§l» §eCliquez-ici pour changer le nom"
-                    ).toItemStack(),
-                    "Changer le nom",
-                    savedConfiguration.getName(),
-                    (player, text) -> {
-                        savedConfiguration.setName(text);
-                        player.sendMessage(CC.prefix("Le nom de la configuration a été changé en §a" + text + "§f."));
-
-                        BukkitAPI.getMenuHandler().openMenu(player, SavedModifyConfigurationMenu.this);
-                    });
-        }
+        gameEngine.getConfigurationHandler().updateConfiguration(savedConfiguration);
     }
 
     @RequiredArgsConstructor
-    private static class SwitchPublicButton extends Button {
+    private class SwitchPublicButton extends Button {
 
         private final SavedConfiguration savedConfiguration;
 
@@ -133,7 +111,7 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
     }
 
     @RequiredArgsConstructor
-    private static class SaveGameConfigurationButton extends Button {
+    private class SaveGameConfigurationButton extends Button {
         private final SavedConfiguration savedConfiguration;
 
         @Override
@@ -153,13 +131,35 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
         public void clicked(Player player, int slot, ClickType clickType, int hotbarSlot) {
             player.sendMessage(CC.prefix("§fLa configuration de la partie a été chargée avec §asuccès§f à " +
                     "l'intérieur de cette §asauvegarde§f."));
-            EngineGameConfiguration gameConfiguration = GameEngine.getInstance().getGameHandler().getGameConfiguration();
+            EngineGameConfiguration gameConfiguration = gameEngine.getGameHandler().getGameConfiguration();
             savedConfiguration.setGameConfiguration(gameConfiguration.clone());
         }
 
         @Override
         public boolean shouldUpdate(Player player, ClickType clickType) {
             return true;
+        }
+    }
+
+    private class ChangeNameButton extends AnvilButton {
+
+        public ChangeNameButton(SavedConfiguration savedConfiguration, Menu oldMenu) {
+            super(new ItemBuilder(Material.PAPER).setName("§e§lChanger le nom").setLore(
+                            "§fPermet de changer le §anom§f de la",
+                            "§fconfiguration",
+                            " ",
+                            " §8» §7Nom : §e" + savedConfiguration.getName(),
+                            " ",
+                            "§6§l» §eCliquez-ici pour changer le nom"
+                    ).toItemStack(),
+                    "Changer le nom",
+                    savedConfiguration.getName(),
+                    (player, text) -> {
+                        savedConfiguration.setName(text);
+                        player.sendMessage(CC.prefix("Le nom de la configuration a été changé en §a" + text + "§f."));
+
+                        BukkitAPI.getMenuHandler().openMenu(player, SavedModifyConfigurationMenu.this);
+                    });
         }
     }
 
@@ -187,7 +187,7 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarSlot) {
-            BukkitAPI.getMenuHandler().openMenu(player, new SavedChooseIconMenu(savedConfiguration, SavedModifyConfigurationMenu.this));
+            BukkitAPI.getMenuHandler().openMenu(player, new SavedChooseIconMenu(gameEngine, savedConfiguration, SavedModifyConfigurationMenu.this));
         }
 
         @Override

@@ -5,6 +5,7 @@ import fr.akiramc.bukkit.menu.button.DisplayButton;
 import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.minigame.DuelRequest;
 import fr.akiramc.uhc.minigame.match.MatchType;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
@@ -22,6 +23,8 @@ import java.util.Map;
 
 @RequiredArgsConstructor
 public class DuelRequestMenu extends GlassMenu {
+    private final GameEngine gameEngine;
+
     private final EngineGameProfile senderProfile;
     private final EngineGameProfile targetProfile;
 

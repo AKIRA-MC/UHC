@@ -6,7 +6,7 @@ import fr.akiramc.bukkit.menu.button.BackButton;
 import fr.akiramc.bukkit.menu.button.DisplayButton;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.configuration.list.ConfigurationInventories;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.profile.info.GameProfile;
@@ -24,6 +24,8 @@ import java.util.Map;
 
 @RequiredArgsConstructor
 public class StartInventoryMenu extends Menu {
+    private final GameEngine gameEngine;
+
     private final Menu oldMenu;
 
     @Override
@@ -37,7 +39,7 @@ public class StartInventoryMenu extends Menu {
 
         int i = 0;
 
-        ConfigurationInventories inventories = GameAPI.getGameHandler().getGameConfiguration().getInventories();
+        ConfigurationInventories inventories = gameEngine.getGameHandler().getGameConfiguration().getInventories();
         for (ItemStack item : inventories.getStartInventory()) {
             if (item == null || item.getType() == Material.AIR) {
                 i++;
@@ -63,7 +65,7 @@ public class StartInventoryMenu extends Menu {
             buttons.put(40, new BackButton(oldMenu));
         }
 
-        GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         if (profile.hasHostAccess()) {
             buttons.put(44, new ChangeInventoryButton());
         }
@@ -71,7 +73,7 @@ public class StartInventoryMenu extends Menu {
         return buttons;
     }
 
-    public static class ChangeInventoryButton extends Button {
+    public class ChangeInventoryButton extends Button {
 
         @Override
         public ItemStack getItem(Player player) {
@@ -85,12 +87,12 @@ public class StartInventoryMenu extends Menu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            if (GameAPI.getGameHandler().getGameState() != GameState.WAITING) {
+            if (gameEngine.getGameHandler().getGameState() != GameState.WAITING) {
                 player.sendMessage(CC.error("Vous ne pouvez pas utiliser cet item pendant la partie"));
                 return;
             }
 
-            ConfigurationInventories inventories = GameAPI.getGameHandler().getGameConfiguration().getInventories();
+            ConfigurationInventories inventories = gameEngine.getGameHandler().getGameConfiguration().getInventories();
             if (inventories.getInventoryEditor() != null) {
                 player.sendMessage(CC.error("Un joueur est déjà en train de modifier l'inventaire de départ."));
                 return;

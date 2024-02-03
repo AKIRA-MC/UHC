@@ -4,6 +4,7 @@ import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.menu.button.BackButton;
 import fr.akiramc.bukkit.menu.defaults.GlassMenu;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.scenario.Scenario;
 import fr.akiramc.uhc.game.scenario.configuration.ScenarioConfiguration;
 import lombok.Getter;
@@ -18,6 +19,7 @@ import java.util.Map;
 @Getter
 @RequiredArgsConstructor
 public class ScenarioConfigurationMenu extends GlassMenu {
+    private final GameEngine gameEngine;
     private final Menu oldMenu;
     private final Scenario scenario;
 

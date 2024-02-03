@@ -7,7 +7,7 @@ import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.shared.util.TimeUtil;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.poll.Poll;
 import fr.akiramc.uhc.poll.PollHandler;
 import lombok.RequiredArgsConstructor;
@@ -18,7 +18,10 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.*;
 
+@RequiredArgsConstructor
 public class PollViewMenu extends SmallPaginatedMenu {
+    private final GameEngine gameEngine;
+
     @Override
     public String getPrePaginatedTitle(Player player) {
         return "Sondages de la partie";
@@ -28,7 +31,7 @@ public class PollViewMenu extends SmallPaginatedMenu {
     public Map<Integer, Button> getAllPagesButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
-        PollHandler pollHandler = GameAPI.getPollHandler();
+        PollHandler pollHandler = gameEngine.getPollHandler();
         Collection<Poll> polls = pollHandler.getPolls();
         Poll activePoll = pollHandler.getActivePoll();
 
@@ -51,7 +54,7 @@ public class PollViewMenu extends SmallPaginatedMenu {
     public Map<Integer, Button> getGlobalButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
-        PollHandler pollHandler = GameAPI.getPollHandler();
+        PollHandler pollHandler = gameEngine.getPollHandler();
         Poll activePoll = pollHandler.getActivePoll();
 
         if (activePoll != null) {
@@ -68,7 +71,7 @@ public class PollViewMenu extends SmallPaginatedMenu {
         return true;
     }
 
-    private static class PollEmptyButton extends Button {
+    private class PollEmptyButton extends Button {
         @Override
         public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.BARRIER).setName("§c§lAucun Sondage").setLore(
@@ -79,7 +82,7 @@ public class PollViewMenu extends SmallPaginatedMenu {
     }
 
     @RequiredArgsConstructor
-    private static class PollActiveButton extends Button {
+    private class PollActiveButton extends Button {
 
         private final Poll poll;
 
@@ -91,7 +94,7 @@ public class PollViewMenu extends SmallPaginatedMenu {
 
             lore.add(" ");
             lore.add("§8┃ §7Informations :");
-            lore.add(" §8» §7Auteur : §e" + GameAPI.getProfileHandler().getProfile(poll.getAuthor()).getName());
+            lore.add(" §8» §7Auteur : §e" + gameEngine.getProfileHandler().getProfile(poll.getAuthor()).getName());
             lore.add(" §8» §7Date : §a" + TimeUtil.formatDate(poll.getCreatedAt()));
             lore.add(" §8» §7Durée : §b" + TimeUtil.niceTime(poll.getTimeStamp()));
             lore.add(" §8» §7Status : " + (poll.isActive() ? "§a§l✔" : "§c§l✗"));
@@ -122,12 +125,12 @@ public class PollViewMenu extends SmallPaginatedMenu {
                 return;
             }
 
-            BukkitAPI.getMenuHandler().openMenu(player, new PollVoteMenu(poll));
+            BukkitAPI.getMenuHandler().openMenu(player, new PollVoteMenu(gameEngine, poll));
         }
     }
 
     @RequiredArgsConstructor
-    private static class PollInfoButton extends Button {
+    private class PollInfoButton extends Button {
 
         private final Poll poll;
 
@@ -138,7 +141,7 @@ public class PollViewMenu extends SmallPaginatedMenu {
 
             lore.add(" ");
             lore.add("§8┃ §7Informations :");
-            lore.add(" §8» §7Auteur : §e" + GameAPI.getProfileHandler().getProfile(poll.getAuthor()).getName());
+            lore.add(" §8» §7Auteur : §e" + gameEngine.getProfileHandler().getProfile(poll.getAuthor()).getName());
             lore.add(" §8» §7Date : §a" + TimeUtil.formatDate(poll.getCreatedAt()));
             lore.add(" §8» §7Durée : §b" + TimeUtil.niceTime(poll.getBaseTime()));
             lore.add(" §8» §7Status : " + (poll.isActive() ? "§a§l✔" : "§c§l✗"));

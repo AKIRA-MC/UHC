@@ -7,7 +7,7 @@ import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.shared.util.TimeUtil;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.module.timer.ModuleTimer;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.entity.Player;
@@ -19,12 +19,13 @@ import java.util.Map;
 
 @RequiredArgsConstructor
 public class ModuleTimersMenu extends PaginatedMenu {
+    private final GameEngine gameEngine;
     private final Menu oldMenu;
 
-    public static ItemBuilder getTimerItem(ModuleTimer timer) {
+    public static ItemBuilder getTimerItem(GameEngine gameEngine, ModuleTimer timer) {
         return new ItemBuilder(timer.getDisplay()).setName("§e§l" + timer.getName()).setLore(
                 "§fCe timer fait partie du §amodule§f",
-                "§f" + GameAPI.getModuleHandler().getCurrentModule().getName(),
+                "§f" + gameEngine.getModuleHandler().getCurrentModule().getName(),
                 "",
                 " §8» §fDurée : §a" + TimeUtil.niceTime(timer.getInitialDuration()),
                 "",
@@ -41,7 +42,7 @@ public class ModuleTimersMenu extends PaginatedMenu {
     public Map<Integer, Button> getAllPagesButtons(Player p0) {
         Map<Integer, Button> buttons = new HashMap<>();
 
-        for (ModuleTimer timer : GameAPI.getModuleHandler().getTimers()) {
+        for (ModuleTimer timer : gameEngine.getModuleHandler().getTimers()) {
             buttons.put(buttons.size(), new TimerButton(timer));
         }
 
@@ -59,12 +60,12 @@ public class ModuleTimersMenu extends PaginatedMenu {
 
         @Override
         public ItemStack getItem(Player p0) {
-            return getTimerItem(timer).toItemStack();
+            return getTimerItem(gameEngine, timer).toItemStack();
         }
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            BukkitAPI.getMenuHandler().openMenu(player, new ChangeTimerMenu(timer, ModuleTimersMenu.this));
+            BukkitAPI.getMenuHandler().openMenu(player, new ChangeTimerMenu(gameEngine, timer, ModuleTimersMenu.this));
         }
     }
 }

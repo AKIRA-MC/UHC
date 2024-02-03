@@ -1,7 +1,8 @@
 package fr.akiramc.uhc.game.scenario.list;
 
-import fr.akiramc.uhc.game.scenario.Scenario;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.scenario.ScenarioType;
+import fr.akiramc.uhc.game.scenario.WrappedScenario;
 import fr.akiramc.uhc.game.scenario.configuration.number.NumberConfiguration;
 import fr.akiramc.uhc.game.scenario.configuration.number.NumberConfigurationType;
 import lombok.Getter;
@@ -15,9 +16,9 @@ import java.util.Arrays;
 import java.util.List;
 
 @Getter
-public class SafeMinersScenario extends Scenario {
-    public SafeMinersScenario() {
-        super(new YLevelConfiguration());
+public class SafeMinersScenario extends WrappedScenario {
+    public SafeMinersScenario(GameEngine gameEngine) {
+        super(gameEngine, new YLevelConfiguration(gameEngine));
     }
 
     @Override
@@ -67,8 +68,8 @@ public class SafeMinersScenario extends Scenario {
     }
 
     private static class YLevelConfiguration extends NumberConfiguration {
-        public YLevelConfiguration() {
-            super(40, "y");
+        public YLevelConfiguration(GameEngine gameEngine) {
+            super(gameEngine, 40, "y");
         }
 
         @Override

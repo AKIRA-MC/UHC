@@ -20,6 +20,7 @@ import java.util.Map;
 
 @RequiredArgsConstructor
 public class RulesMenu extends GlassMenu {
+    private final GameEngine gameEngine;
     public final Menu oldMenu;
 
     @Override
@@ -61,7 +62,7 @@ public class RulesMenu extends GlassMenu {
     }
 
     @RequiredArgsConstructor
-    public static class CustomButton extends Button {
+    public class CustomButton extends Button {
         private final Material material;
         private final String name;
         private final String method;
@@ -71,7 +72,7 @@ public class RulesMenu extends GlassMenu {
         public ItemStack getItem(Player player) {
             Field field = EngineConfigurationRules.class.getDeclaredField(this.method);
             field.setAccessible(true);
-            boolean b = field.getBoolean(GameEngine.getInstance().getGameHandler().getGameConfiguration().getRules());
+            boolean b = field.getBoolean(gameEngine.getGameHandler().getGameConfiguration().getRules());
 
             return new ItemBuilder(material).setAmount(b ? 1 : 0)
                     .setName("§e§l" + name + " §8(" + (b ? "§aActivé" : "§cDésactivé") + "§8)").toItemStack();
@@ -87,7 +88,7 @@ public class RulesMenu extends GlassMenu {
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
             Field field = EngineConfigurationRules.class.getDeclaredField(this.method);
             field.setAccessible(true);
-            Object object = GameEngine.getInstance().getGameHandler().getGameConfiguration().getRules();
+            Object object = gameEngine.getGameHandler().getGameConfiguration().getRules();
             boolean b = field.getBoolean(object);
 
             field.setBoolean(object, !b);

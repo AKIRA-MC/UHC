@@ -43,4 +43,16 @@ public abstract class Camp {
     public boolean isDisplayAsSolo() {
         return displayAsSolo;
     }
+
+    @Override
+    public String toString() {
+        return "Camp{" +
+                "name='" + name + '\'' +
+                ", color=" + color +
+                ", darkColor=" + darkColor +
+                ", display=" + display +
+                ", solo=" + solo +
+                ", displayAsSolo=" + displayAsSolo +
+                '}';
+    }
 }

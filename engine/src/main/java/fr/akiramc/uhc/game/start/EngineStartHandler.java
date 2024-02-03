@@ -3,18 +3,17 @@ package fr.akiramc.uhc.game.start;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.events.game.list.GameStartEvent;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.configuration.list.ConfigurationInventories;
+import fr.akiramc.uhc.game.start.task.teleport.LoadPlayersTask;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.game.task.GameTask;
 import fr.akiramc.uhc.game.task.TickTask;
 import fr.akiramc.uhc.game.timer.Timers;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.profile.task.DisconnectTask;
-import fr.akiramc.uhc.game.start.task.teleport.LoadPlayersTask;
 import lombok.Getter;
 import lombok.Setter;
 import org.bukkit.Bukkit;
@@ -37,11 +36,11 @@ public class EngineStartHandler implements StartHandler {
 
     @Override
     public void startProcess() {
-        GameAPI.getWorldHandler().updateBorder();
+        gameEngine.getWorldHandler().updateBorder();
 
-        Bukkit.getOnlinePlayers().forEach(player -> GameAPI.getProfileHandler().getProfile(player).clearInventory());
+        Bukkit.getOnlinePlayers().forEach(player -> gameEngine.getProfileHandler().getProfile(player).clearInventory());
         for (UUID waitingSpectator : gameHandler.getWaitingSpectators()) {
-            GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(waitingSpectator);
+            GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(waitingSpectator);
             if (gameProfile.getPlayer() == null) {
                 continue;
             }
@@ -57,7 +56,7 @@ public class EngineStartHandler implements StartHandler {
 
     @Override
     public void startGame() {
-        for (GameProfile profile : GameAPI.getProfileHandler().getProfiles()) {
+        for (GameProfile profile : gameEngine.getProfileHandler().getProfiles()) {
             if (profile.getPlayer() != null && profile.getPlate() != null) {
                 profile.getPlate().remove(profile.getPlayer());
                 profile.setPlate(null);

@@ -7,7 +7,7 @@ import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.shared.util.TimeUtil;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.poll.Poll;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
@@ -20,6 +20,8 @@ import java.util.*;
 
 @RequiredArgsConstructor
 public class PollVoteMenu extends Menu {
+    private final GameEngine gameEngine;
+
     private final Poll poll;
 
     @Override
@@ -95,7 +97,7 @@ public class PollVoteMenu extends Menu {
 
             lore.add(" ");
             lore.add("§8┃ §7Informations :");
-            lore.add(" §8» §7Auteur : §e" + GameAPI.getProfileHandler().getProfile(poll.getAuthor()).getName());
+            lore.add(" §8» §7Auteur : §e" + gameEngine.getProfileHandler().getProfile(poll.getAuthor()).getName());
             lore.add(" §8» §7Date : §a" + TimeUtil.formatDate(poll.getCreatedAt()));
             lore.add(" §8» §7Status : " + (poll.isActive() ? "§a§l✔" : "§c§l✗"));
             lore.add(" ");

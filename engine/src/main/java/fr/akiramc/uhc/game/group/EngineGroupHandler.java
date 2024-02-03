@@ -6,7 +6,6 @@ import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.group.command.GroupCommand;
@@ -37,6 +36,7 @@ public class EngineGroupHandler implements GroupHandler {
         this.gameHandler = gameHandler;
 
         CommandHandler commandHandler = BukkitAPI.getCommandHandler();
+        commandHandler.registerCommandWithSubCommands(new GroupCommand(gameEngine));
         commandHandler.registerCommands(new GroupCommand(gameEngine));
     }
 
@@ -78,14 +78,13 @@ public class EngineGroupHandler implements GroupHandler {
                     alertSpectators();
                 }
             }
-        }.runTaskTimer(GameAPI.getPlugin(), 0, 1);
+        }.runTaskTimer(gameEngine, 0, 1);
     }
 
     @Override
     public void alertGroup() {
-        Bukkit.getOnlinePlayers().forEach(player ->
-                Title.sendTitle(player, 10, 50, 10, "§c" + CC.UNICODE_CAUTION + " Groupes de " +
-                        GameAPI.getGameHandler().getGroupHandler().getGroupSize() + " " + CC.UNICODE_CAUTION, "§cVeuillez respecter les groupes")
+        Bukkit.getOnlinePlayers().forEach(player -> Title.sendTitle(player, 10, 50, 10, "§c" + CC.UNICODE_CAUTION + " Groupes de " +
+                gameEngine.getGameHandler().getGroupHandler().getGroupSize() + " " + CC.UNICODE_CAUTION, "§cVeuillez respecter les groupes")
         );
     }
 
@@ -148,7 +147,7 @@ public class EngineGroupHandler implements GroupHandler {
 
                 List<String> players = new ArrayList<>();
                 for (UUID uuid2 : group.getPlayers()) {
-                    GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(uuid2);
+                    GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(uuid2);
                     players.add(gameProfile.getName());
                 }
 

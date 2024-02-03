@@ -3,7 +3,6 @@ package fr.akiramc.uhc.npc;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.npc.listener.NPCListener;
 import lombok.Getter;
-import org.bukkit.Bukkit;
 import org.bukkit.plugin.PluginManager;
 
 import java.util.HashMap;
@@ -11,26 +10,26 @@ import java.util.Map;
 import java.util.UUID;
 
 @Getter
-public class EngineAttackNPCHandler implements AttackNPCHandler {
+public class EngineNPCHandler implements AttackNPCHandler {
     private final GameEngine gameEngine;
-    private final Map<UUID, EngineAttackNPC> npcs = new HashMap<>();
+    private final Map<UUID, EngineNPC> npcs = new HashMap<>();
 
-    public EngineAttackNPCHandler(GameEngine gameEngine) {
+    public EngineNPCHandler(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
 
         PluginManager pluginManager = gameEngine.getServer().getPluginManager();
         pluginManager.registerEvents(new NPCListener(this), this.gameEngine);
     }
 
-    public EngineAttackNPC create(String name, String skinName) {
-        EngineAttackNPC engineAttackNPC = new EngineAttackNPC(this, name, skinName);
-        this.npcs.put(engineAttackNPC.getId(), engineAttackNPC);
+    public EngineNPC create(String name, String skinName) {
+        EngineNPC engineNPC = new EngineNPC(gameEngine, this, name, skinName);
+        this.npcs.put(engineNPC.getId(), engineNPC);
 
-        return engineAttackNPC;
+        return engineNPC;
     }
 
     public void delete(UUID uuid) {
-        EngineAttackNPC npc = this.npcs.get(uuid);
+        EngineNPC npc = this.npcs.get(uuid);
         if (npc != null) {
             npc.destroy();
             this.npcs.remove(npc.getId());
@@ -38,7 +37,7 @@ public class EngineAttackNPCHandler implements AttackNPCHandler {
     }
 
     public void clear() {
-        for (EngineAttackNPC npc : this.npcs.values()) {
+        for (EngineNPC npc : this.npcs.values()) {
             npc.destroy();
         }
 

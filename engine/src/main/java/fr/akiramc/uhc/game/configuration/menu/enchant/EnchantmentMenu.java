@@ -5,6 +5,7 @@ import fr.akiramc.bukkit.menu.button.DisplayButton;
 import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.utils.GlobalUtils;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
@@ -19,7 +20,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+@RequiredArgsConstructor
 public class EnchantmentMenu extends PaginatedMenu {
+    private final GameEngine gameEngine;
 
     @Override
     public String getPrePaginatedTitle(Player player) {
@@ -49,7 +52,7 @@ public class EnchantmentMenu extends PaginatedMenu {
     }
 
     @RequiredArgsConstructor
-    public static class EnchantmentButton extends Button {
+    public class EnchantmentButton extends Button {
         private final Enchantment enchantment;
 
         @Override
@@ -110,7 +113,7 @@ public class EnchantmentMenu extends PaginatedMenu {
         }
     }
 
-    private static class UnbreakableButton extends Button {
+    private class UnbreakableButton extends Button {
         @Override
         public ItemStack getItem(Player player) {
             boolean unbreakable;

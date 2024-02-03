@@ -1,7 +1,6 @@
 package fr.akiramc.uhc.game.timer.impl;
 
 import fr.akiramc.bukkit.util.chat.CC;
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.events.game.list.GamePvPEnableEvent;
 import fr.akiramc.uhc.game.GameHandler;
@@ -16,7 +15,7 @@ public class PvPTimer extends CustomTimer {
     @Override
     public void onEnable() {
         Bukkit.broadcastMessage(CC.prefix("§fLe §cPvP §fest désormais §aactivé§f."));
-        GameAPI.getWorldHandler().getGameWorld().setPVP(true);
+        gameEngine.getWorldHandler().getGameWorld().setPVP(true);
 
         Bukkit.getPluginManager().callEvent(new GamePvPEnableEvent());
     }

@@ -2,7 +2,7 @@ package fr.akiramc.uhc.configuration;
 
 import java.util.Collection;
 
-public interface SavedConfigurationHandler {
+public interface ConfigurationHandler {
     Collection<SavedConfiguration> getSavedConfigurations();
 
     void addSavedConfiguration(SavedConfiguration configuration);

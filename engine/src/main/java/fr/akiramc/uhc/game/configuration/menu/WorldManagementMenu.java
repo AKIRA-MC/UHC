@@ -8,7 +8,7 @@ import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.configuration.menu.rates.list.ExperienceRateMenu;
 import fr.akiramc.uhc.world.WorldConfigurationStatus;
 import lombok.RequiredArgsConstructor;
@@ -22,14 +22,15 @@ import java.util.Map;
 
 @RequiredArgsConstructor
 public class WorldManagementMenu extends GlassMenu {
+    private final GameEngine gameEngine;
     private final Menu oldMenu;
 
-    public static ItemBuilder getRateItem() {
+    public static ItemBuilder getRateItem(GameEngine gameEngine) {
         return new ItemBuilder(Material.APPLE).setName("§c§LBoost d'XP").setLore(
                 "§fPermet de §aconfigurer §fle taux",
                 "§fd'XP.",
                 "",
-                " §8» §fTaux actuel : §a" + (GameAPI.getGameHandler().getGameConfiguration().getRates().getExperienceRate() - 100) + "%",
+                " §8» §fTaux actuel : §a" + (gameEngine.getGameHandler().getGameConfiguration().getRates().getExperienceRate() - 100) + "%",
                 "",
                 CC.CLICK_ME
         );
@@ -61,7 +62,7 @@ public class WorldManagementMenu extends GlassMenu {
         return "Configuration du monde";
     }
 
-    private static class TeleportToWorldButton extends Button {
+    private class TeleportToWorldButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
             return new ItemBuilder(Material.COMPASS).setName("§e§lSe téléporter").setLore(
@@ -73,54 +74,54 @@ public class WorldManagementMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            GameAPI.getWorldHandler().teleportToWorld(player);
+            gameEngine.getWorldHandler().teleportToWorld(player);
         }
     }
 
-    private static class StartGenerationButton extends Button {
+    private class StartGenerationButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
             return new ItemBuilder(Heads.VALIDATE.toItemStack()).setName("§e§lGénérer le monde").setLore(
                     "§fPermet de §agénérer §fle monde.",
                     "",
-                    "§8» " + (GameAPI.getWorldHandler().getCurrentStatus() == WorldConfigurationStatus.NOT_GENERATED ? "§e" : "§c§m") +
+                    "§8» " + (gameEngine.getWorldHandler().getCurrentStatus() == WorldConfigurationStatus.NOT_GENERATED ? "§e" : "§c§m") +
                             "Cliquez-ici pour y accéder"
             ).toItemStack();
         }
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            GameAPI.getWorldHandler().generateWorld(player);
+            gameEngine.getWorldHandler().generateWorld(player);
         }
     }
 
-    private static class CleanCenterButton extends Button {
+    private class CleanCenterButton extends Button {
         @Override
         public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.NETHER_STAR).setName("§e§lNettoyer le Centre").setLore(
                     "§fPermet de §anettoyer §fle centre du monde en",
                     "§fsupprimant les §erivieres§f et les §elacs§f.",
                     "",
-                    "§6§l» " + (GameAPI.getWorldHandler().getCurrentStatus() == WorldConfigurationStatus.GENERATED ? "§e" : "§c§m") +
+                    "§6§l» " + (gameEngine.getWorldHandler().getCurrentStatus() == WorldConfigurationStatus.GENERATED ? "§e" : "§c§m") +
                             "Cliquez-ici pour y accéder"
             ).toItemStack();
         }
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            GameAPI.getWorldHandler().cleanCenter(player);
+            gameEngine.getWorldHandler().cleanCenter(player);
         }
     }
 
     private class RateChangeButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
-            return getRateItem().toItemStack();
+            return getRateItem(gameEngine).toItemStack();
         }
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            BukkitAPI.getMenuHandler().openMenu(player, new ExperienceRateMenu(WorldManagementMenu.this));
+            BukkitAPI.getMenuHandler().openMenu(player, new ExperienceRateMenu(gameEngine, WorldManagementMenu.this));
         }
     }
 }

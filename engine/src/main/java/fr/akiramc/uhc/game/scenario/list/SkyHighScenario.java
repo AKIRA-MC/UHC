@@ -1,9 +1,9 @@
 package fr.akiramc.uhc.game.scenario.list;
 
 import fr.akiramc.bukkit.util.chat.CC;
-import fr.akiramc.uhc.GameAPI;
-import fr.akiramc.uhc.game.scenario.Scenario;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.scenario.ScenarioType;
+import fr.akiramc.uhc.game.scenario.WrappedScenario;
 import fr.akiramc.uhc.game.scenario.configuration.number.NumberConfiguration;
 import fr.akiramc.uhc.game.scenario.configuration.number.NumberConfigurationType;
 import fr.akiramc.uhc.game.scenario.configuration.timer.TimerConfiguration;
@@ -22,9 +22,9 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 
-public class SkyHighScenario extends Scenario {
-    public SkyHighScenario() {
-        super(new YHighConfiguration(), new ActivationTimerConfiguration(), new DamageConfiguration());
+public class SkyHighScenario extends WrappedScenario {
+    public SkyHighScenario(GameEngine gameEngine) {
+        super(gameEngine, new YHighConfiguration(gameEngine), new ActivationTimerConfiguration(gameEngine), new DamageConfiguration(gameEngine));
     }
 
     @Override
@@ -75,7 +75,7 @@ public class SkyHighScenario extends Scenario {
         int y = this.getConfiguration(YHighConfiguration.class).getValue();
         int damage = this.getConfiguration(DamageConfiguration.class).getValue();
 
-        for (UUID uuid : GameAPI.getGameHandler().getPlayers()) {
+        for (UUID uuid : gameEngine.getGameHandler().getPlayers()) {
             Player player = Bukkit.getPlayer(uuid);
 
             if (player != null) {
@@ -96,7 +96,7 @@ public class SkyHighScenario extends Scenario {
 
                 startDamageTask();
             }
-        }.runTaskLater(GameAPI.getPlugin(), timer * 20L);
+        }.runTaskLater(gameEngine, timer * 20L);
     }
 
     private void startDamageTask() {
@@ -106,24 +106,24 @@ public class SkyHighScenario extends Scenario {
         new BukkitRunnable() {
             @Override
             public void run() {
-                for (UUID uuid : GameAPI.getGameHandler().getPlayers()) {
+                for (UUID uuid : gameEngine.getGameHandler().getPlayers()) {
                     Player player = Bukkit.getPlayer(uuid);
 
                     if (player == null || player.getLocation().getY() > y) {
                         continue;
                     }
 
-                    GameAPI.getProfileHandler().getProfile(player).removeHealth(damage * 2);
+                    gameEngine.getProfileHandler().getProfile(player).removeHealth(damage * 2);
                     player.sendMessage(CC.prefix("Vous avez pris §c" + damage + "§4❤ §fde dégâts car vous êtes en dessous " +
                             "de la couche §c" + y + "§f."));
                 }
             }
-        }.runTaskTimer(GameAPI.getPlugin(), 0, 20 * 60);
+        }.runTaskTimer(gameEngine, 0, 20 * 60);
     }
 
     private static class YHighConfiguration extends NumberConfiguration {
-        public YHighConfiguration() {
-            super(200, "y");
+        public YHighConfiguration(GameEngine gameEngine) {
+            super(gameEngine, 200, "y");
         }
 
         @Override
@@ -161,8 +161,8 @@ public class SkyHighScenario extends Scenario {
     }
 
     private static class ActivationTimerConfiguration extends TimerConfiguration {
-        public ActivationTimerConfiguration() {
-            super(10 * 60);
+        public ActivationTimerConfiguration(GameEngine gameEngine) {
+            super(gameEngine, 10 * 60);
         }
 
         @Override
@@ -200,8 +200,8 @@ public class SkyHighScenario extends Scenario {
     }
 
     private static class DamageConfiguration extends NumberConfiguration {
-        public DamageConfiguration() {
-            super(3, "§c❤");
+        public DamageConfiguration(GameEngine gameEngine) {
+            super(gameEngine, 3, "§c❤");
         }
 
         @Override

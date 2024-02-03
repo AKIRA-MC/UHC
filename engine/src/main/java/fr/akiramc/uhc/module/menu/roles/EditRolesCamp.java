@@ -4,7 +4,7 @@ import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import lombok.RequiredArgsConstructor;
@@ -18,10 +18,13 @@ import java.util.*;
 
 @RequiredArgsConstructor
 public class EditRolesCamp extends PaginatedMenu {
+    private final GameEngine gameEngine;
+
     private final List<Camp> camp;
     private final Menu oldMenu;
 
-    public EditRolesCamp(Camp camp, Menu oldMenu) {
+    public EditRolesCamp(GameEngine gameEngine, Camp camp, Menu oldMenu) {
+        this.gameEngine = gameEngine;
         this.camp = Collections.singletonList(camp);
         this.oldMenu = oldMenu;
     }
@@ -48,22 +51,22 @@ public class EditRolesCamp extends PaginatedMenu {
                 List<String> lore = new ArrayList<>();
                 lore.add(" ");
                 lore.add("§8┃ §7Camps :");
-                for (Camp camp : GameAPI.getModuleHandler().getCurrentModule().getCamps()) {
-                    int enabledRoles = (int) GameAPI.getGameHandler().getGameConfiguration().getEnabledRoles(camp).stream()
+                for (Camp camp : gameEngine.getModuleHandler().getCurrentModule().getCamps()) {
+                    int enabledRoles = (int) gameEngine.getGameHandler().getGameConfiguration().getEnabledRoles(camp).stream()
                             .filter(quickRoleInfo -> quickRoleInfo.getCamp().equals(camp))
                             .count();
-                    int totalRoles = (int) GameAPI.getModuleHandler().getCurrentModule().getRoles().stream()
+                    int totalRoles = (int) gameEngine.getModuleHandler().getCurrentModule().getRoles().stream()
                             .filter(quickRoleInfo -> quickRoleInfo.getCamp().equals(camp))
                             .count();
                     lore.add(" §8» " + camp.getColor() + camp.getName() + " §8: §7" + enabledRoles + "§8/§7" + totalRoles);
                 }
                 lore.add(" ");
                 lore.add("§8┃ §7Informations :");
-                int enabledRoles = GameAPI.getGameHandler().getGameConfiguration().getEnabledRoles().size();
-                int allRoles = GameAPI.getModuleHandler().getCurrentModule().getRoles().size();
+                int enabledRoles = gameEngine.getGameHandler().getGameConfiguration().getEnabledRoles().size();
+                int allRoles = gameEngine.getModuleHandler().getCurrentModule().getRoles().size();
                 lore.add(" §8» §7Rôles activés : §f" + enabledRoles + "§8/§f" + allRoles);
-                lore.add(" §8» §7Joueurs : §f" + GameAPI.getGameHandler().getPlayers().size() + "§8/§f" +
-                        GameAPI.getGameHandler().getGameConfiguration().getSlots());
+                lore.add(" §8» §7Joueurs : §f" + gameEngine.getGameHandler().getPlayers().size() + "§8/§f" +
+                        gameEngine.getGameHandler().getGameConfiguration().getSlots());
 
                 return new ItemBuilder(Material.REDSTONE_TORCH_ON).setName("§c§lInformations").setLore(lore).hideItemFlags()
                         .addEnchant(Enchantment.DURABILITY, 1).toItemStack();
@@ -75,7 +78,7 @@ public class EditRolesCamp extends PaginatedMenu {
     public Map<Integer, Button> getAllPagesButtons(Player p0) {
         Map<Integer, Button> buttons = new HashMap<>();
 
-        for (QuickRoleInfo role : GameAPI.getModuleHandler().getCurrentModule().getRoles()) {
+        for (QuickRoleInfo role : gameEngine.getModuleHandler().getCurrentModule().getRoles()) {
             if (camp.contains(role.getCamp())) {
                 buttons.put(buttons.size(), new EditRoleButton(role));
             }
@@ -85,12 +88,12 @@ public class EditRolesCamp extends PaginatedMenu {
     }
 
     @RequiredArgsConstructor
-    private static class EditRoleButton extends Button {
+    private class EditRoleButton extends Button {
         private final QuickRoleInfo role;
 
         @Override
         public ItemStack getItem(Player p0) {
-            int count = GameAPI.getGameHandler().getGameConfiguration().getEnabledRolesCount(role);
+            int count = gameEngine.getGameHandler().getGameConfiguration().getEnabledRolesCount(role);
             return new ItemBuilder(Material.INK_SACK).setDurability(count > 0 ? 10 : 8).setAmount(count)
                     .hideItemFlags().setName(role.getCamp().getColor() + role.getName()).setLore(
                             "§fPermet d'§aajouter §fou de §cretirer§fun",
@@ -106,9 +109,9 @@ public class EditRolesCamp extends PaginatedMenu {
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
             if (clickType == ClickType.LEFT) {
-                GameAPI.getGameHandler().getGameConfiguration().addEnabledRole(role);
+                gameEngine.getGameHandler().getGameConfiguration().addEnabledRole(role);
             } else if (clickType == ClickType.RIGHT) {
-                GameAPI.getGameHandler().getGameConfiguration().removeEnabledRole(role);
+                gameEngine.getGameHandler().getGameConfiguration().removeEnabledRole(role);
             }
         }
 

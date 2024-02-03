@@ -1,6 +1,5 @@
 package fr.akiramc.uhc.game.timer;
 
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.GameHandler;
 import lombok.Getter;
@@ -36,7 +35,7 @@ public abstract class CustomTimer {
                     onEnable();
                 }
             }
-        }.runTaskTimer(GameAPI.getPlugin(), 0, 20);
+        }.runTaskTimer(gameEngine, 0, 20);
     }
 
     public abstract void onEnable();

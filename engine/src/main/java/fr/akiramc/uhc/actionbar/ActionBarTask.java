@@ -2,7 +2,6 @@ package fr.akiramc.uhc.actionbar;
 
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.util.TimeUtil;
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.module.power.RestrictionType;
@@ -11,6 +10,7 @@ import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
+import org.bukkit.Effect;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -28,7 +28,7 @@ public class ActionBarTask extends BukkitRunnable {
         this.gameEngine = gameEngine;
         this.actionBarHandler = actionBarHandler;
 
-        this.runTaskTimerAsynchronously(GameAPI.getPlugin(), 0, 2);
+        this.runTaskTimer(gameEngine, 0, 2);
     }
 
     @Override

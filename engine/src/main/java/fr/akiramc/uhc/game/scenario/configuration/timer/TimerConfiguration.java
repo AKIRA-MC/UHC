@@ -3,6 +3,7 @@ package fr.akiramc.uhc.game.scenario.configuration.timer;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.shared.util.TimeUtil;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.scenario.configuration.ScenarioConfiguration;
 import lombok.Getter;
 import lombok.Setter;
@@ -11,9 +12,13 @@ import org.bukkit.entity.Player;
 @Setter
 @Getter
 public abstract class TimerConfiguration extends ScenarioConfiguration {
+    private final GameEngine gameEngine;
+
     private int value;
 
-    public TimerConfiguration(int defaultValue) {
+    public TimerConfiguration(GameEngine gameEngine, int defaultValue) {
+        this.gameEngine = gameEngine;
+
         this.value = defaultValue;
     }
 
@@ -28,12 +33,8 @@ public abstract class TimerConfiguration extends ScenarioConfiguration {
 
     public abstract TimerConfigurationType getType();
 
-    public void onEnable() {
-
-    }
-
     @Override
     public void onClick(Menu oldMenu, Player player) {
-        BukkitAPI.getMenuHandler().openMenu(player, new TimerConfigurationMenu(oldMenu, this));
+        BukkitAPI.getMenuHandler().openMenu(player, new TimerConfigurationMenu(gameEngine, oldMenu, this));
     }
 }

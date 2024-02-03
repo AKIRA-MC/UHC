@@ -6,7 +6,7 @@ import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -21,6 +21,7 @@ import java.util.UUID;
 
 @RequiredArgsConstructor
 public class CoHostsPlayersMenu extends PaginatedMenu {
+    private final GameEngine gameEngine;
     private final Menu oldMenu;
 
     @Override
@@ -33,7 +34,7 @@ public class CoHostsPlayersMenu extends PaginatedMenu {
         Map<Integer, Button> buttons = new HashMap<>();
 
         buttons.put(0, new AddButton());
-        for (UUID coHost : GameAPI.getGameHandler().getCoHosts()) {
+        for (UUID coHost : gameEngine.getGameHandler().getCoHosts()) {
             OfflinePlayer offlinePlayer = Bukkit.getOfflinePlayer(coHost);
             if (offlinePlayer == null)
                 continue;
@@ -48,7 +49,7 @@ public class CoHostsPlayersMenu extends PaginatedMenu {
         return oldMenu;
     }
 
-    private static class AddButton extends Button {
+    private class AddButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
             return new ItemBuilder(Heads.LIME_PLUS.toItemStack()).setName("§e§lAjouter un joueur").setLore(
@@ -67,7 +68,7 @@ public class CoHostsPlayersMenu extends PaginatedMenu {
     }
 
     @RequiredArgsConstructor
-    private static class RemoveButton extends Button {
+    private class RemoveButton extends Button {
         private final OfflinePlayer coHost;
 
         @Override
@@ -82,7 +83,7 @@ public class CoHostsPlayersMenu extends PaginatedMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            GameAPI.getGameHandler().getCoHosts().remove(coHost.getUniqueId());
+            gameEngine.getGameHandler().getCoHosts().remove(coHost.getUniqueId());
         }
 
         @Override

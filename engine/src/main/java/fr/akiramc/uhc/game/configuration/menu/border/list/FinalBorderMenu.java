@@ -6,7 +6,7 @@ import fr.akiramc.bukkit.menu.button.BackButton;
 import fr.akiramc.bukkit.menu.button.DisplayButton;
 import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.configuration.list.ConfigurationBorder;
 import fr.akiramc.uhc.game.configuration.menu.border.BorderConfigurationMenu;
 import lombok.RequiredArgsConstructor;
@@ -24,6 +24,7 @@ import java.util.Map;
 
 @RequiredArgsConstructor
 public class FinalBorderMenu extends GlassMenu {
+    private final GameEngine gameEngine;
     private final Menu oldMenu;
 
     @Override
@@ -39,7 +40,7 @@ public class FinalBorderMenu extends GlassMenu {
         buttons.put(11, new RemoveValue(DyeColor.ORANGE, ChatColor.GOLD, -100));
         buttons.put(12, new RemoveValue(DyeColor.YELLOW, ChatColor.YELLOW, -50));
 
-        buttons.put(13, new DisplayButton(BorderConfigurationMenu.getFinalBorderItem().toItemStack()));
+        buttons.put(13, new DisplayButton(BorderConfigurationMenu.getFinalBorderItem(gameEngine).toItemStack()));
 
         buttons.put(14, new AddValue(DyeColor.LIGHT_BLUE, ChatColor.AQUA, 50));
         buttons.put(15, new AddValue(DyeColor.LIME, ChatColor.GREEN, 100));
@@ -58,7 +59,7 @@ public class FinalBorderMenu extends GlassMenu {
     }
 
     @RequiredArgsConstructor
-    private static class RemoveValue extends Button {
+    private class RemoveValue extends Button {
         private final DyeColor color;
         private final ChatColor chatColor;
         private final int value;
@@ -75,7 +76,7 @@ public class FinalBorderMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            ConfigurationBorder border = GameAPI.getGameHandler().getGameConfiguration().getBorder();
+            ConfigurationBorder border = gameEngine.getGameHandler().getGameConfiguration().getBorder();
 
             if (border.getFinalBorder() + value <= 100) {
                 playFail(player);
@@ -88,7 +89,7 @@ public class FinalBorderMenu extends GlassMenu {
     }
 
     @RequiredArgsConstructor
-    private static class AddValue extends Button {
+    private class AddValue extends Button {
         private final DyeColor color;
         private final ChatColor chatColor;
         private final int value;
@@ -109,7 +110,7 @@ public class FinalBorderMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            ConfigurationBorder border = GameAPI.getGameHandler().getGameConfiguration().getBorder();
+            ConfigurationBorder border = gameEngine.getGameHandler().getGameConfiguration().getBorder();
 
             if (border.getFinalBorder() + value > 1000) {
                 playFail(player);

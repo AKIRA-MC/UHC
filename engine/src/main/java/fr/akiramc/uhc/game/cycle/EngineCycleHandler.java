@@ -1,9 +1,9 @@
 package fr.akiramc.uhc.game.cycle;
 
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.module.Module;
+import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.Getter;
 import lombok.Setter;
@@ -36,7 +36,7 @@ public class EngineCycleHandler implements CycleHandler {
                     onDay();
                 }
             }
-        }.runTaskTimer(GameAPI.getPlugin(), cycleTimer * 40L, cycleTimer * 40L);
+        }.runTaskTimer(gameEngine, cycleTimer * 40L, cycleTimer * 40L);
 
         new BukkitRunnable() {
             @Override
@@ -47,7 +47,7 @@ public class EngineCycleHandler implements CycleHandler {
                     onNight();
                 }
             }
-        }.runTaskTimer(GameAPI.getPlugin(), cycleTimer * 20L, cycleTimer * 40L);
+        }.runTaskTimer(gameEngine, cycleTimer * 20L, cycleTimer * 40L);
     }
 
     @Override
@@ -55,17 +55,18 @@ public class EngineCycleHandler implements CycleHandler {
         setCycleState(CycleState.NIGHT);
         Bukkit.broadcastMessage("§9§l┃ §9§lNuit §8» §fLa nuit tombe.");
 
-        Module module = GameAPI.getModuleHandler().getCurrentModule();
+        Module module = gameEngine.getModuleHandler().getCurrentModule();
         module.onNight();
 
         for (Player player : Bukkit.getOnlinePlayers()) {
-            GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+            GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
+            Role role = profile.getRole();
 
-            if (profile.getRole() != null) {
-                profile.getRole().onNight(profile.getPlayer());
+            if (role != null) {
+                role.onNight(profile.getPlayer());
             }
         }
-        GameAPI.getWorldHandler().getGameWorld().setTime(14000);
+        gameEngine.getWorldHandler().getGameWorld().setTime(14000);
     }
 
     @Override
@@ -73,16 +74,16 @@ public class EngineCycleHandler implements CycleHandler {
         setCycleState(CycleState.DAY);
         Bukkit.broadcastMessage("§e§l┃ §e§lJour §8» §fLe jour se lève.");
 
-        Module module = GameAPI.getModuleHandler().getCurrentModule();
+        Module module = gameEngine.getModuleHandler().getCurrentModule();
         module.onDay();
 
         for (Player player : Bukkit.getOnlinePlayers()) {
-            GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+            GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
 
             if (profile.getRole() != null) {
                 profile.getRole().onDay(profile.getPlayer());
             }
         }
-        GameAPI.getWorldHandler().getGameWorld().setTime(0);
+        gameEngine.getWorldHandler().getGameWorld().setTime(0);
     }
 }

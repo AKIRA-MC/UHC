@@ -7,7 +7,6 @@ import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.shared.util.TimeUtil;
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.configuration.menu.configuration.SavedConfigurationMenu;
@@ -27,7 +26,10 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.*;
 
+@RequiredArgsConstructor
 public class HostConfigurationMenu extends GlassMenu {
+    private final GameEngine gameEngine;
+
     @Override
     public int getGlassColor() {
         return 4;
@@ -37,7 +39,7 @@ public class HostConfigurationMenu extends GlassMenu {
     public Map<Integer, Button> getAllButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
-        buttons.put(13, new ChangeSlotsButton(this));
+        buttons.put(13, new ChangeSlotsButton(gameEngine, this));
         buttons.put(22, new GameRulesButton());
 
         buttons.put(10, new SpectatorButton());
@@ -57,7 +59,7 @@ public class HostConfigurationMenu extends GlassMenu {
         // TODO : Switch the slot of the button
         buttons.put(37, new AutomaticGroupButton());
 
-        if (GameAPI.getGameHandler().getGameState() == GameState.WAITING) {
+        if (gameEngine.getGameHandler().getGameState() == GameState.WAITING) {
             buttons.put(49, new StartButton());
         }
 
@@ -76,6 +78,8 @@ public class HostConfigurationMenu extends GlassMenu {
 
     @RequiredArgsConstructor
     public static class ChangeSlotsButton extends Button {
+        private final GameEngine gameEngine;
+
         private final HostConfigurationMenu menu;
 
         @Override
@@ -83,21 +87,21 @@ public class HostConfigurationMenu extends GlassMenu {
             return new ItemBuilder(Material.SKULL_ITEM).setDurability(3).setName("§e§lSlots").setLore(
                     "§fPermet de changer le §anombre§f de slots",
                     "§fde la §epartie§f.", "",
-                    " §8» §fNombre de slots : §a" + GameAPI.getGameHandler().getGameConfiguration().getSlots(),
+                    " §8» §fNombre de slots : §a" + gameEngine.getGameHandler().getGameConfiguration().getSlots(),
                     "",
                     CC.CLICK_ME
-            ).setAmount(GameAPI.getGameHandler().getGameConfiguration().getSlots()).toItemStack();
+            ).setAmount(gameEngine.getGameHandler().getGameConfiguration().getSlots()).toItemStack();
         }
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
             if (menu != null) {
-                BukkitAPI.getMenuHandler().openMenu(player, new ChangeSlotsMenu(menu));
+                BukkitAPI.getMenuHandler().openMenu(player, new ChangeSlotsMenu(gameEngine, menu));
             }
         }
     }
 
-    private static class TeamsButton extends Button {
+    private class TeamsButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
             return new ItemBuilder(Material.BANNER).setBannerColor(DyeColor.RED).setName("§e§lTeams").setLore(
@@ -115,14 +119,14 @@ public class HostConfigurationMenu extends GlassMenu {
         }
     }
 
-    private static class SpectatorButton extends Button {
+    private class SpectatorButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
             return new ItemBuilder(Material.FIREWORK_CHARGE).setName("§e§lSpectateurs").setLore(
                     "§fPermet d'§aactiver §fou §cdésactiver §fles",
                     "§fspectateurs.",
                     "",
-                    " §8» §fSpectateurs: " + (GameAPI.getGameHandler().getGameConfiguration().isSpectator() ? "§aActivés" : "§cDésactivés"),
+                    " §8» §fSpectateurs: " + (gameEngine.getGameHandler().getGameConfiguration().isSpectator() ? "§aActivés" : "§cDésactivés"),
                     "",
                     CC.CLICK_ME
             ).hideItemFlags().toItemStack();
@@ -130,14 +134,14 @@ public class HostConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            GameAPI.getGameHandler().getGameConfiguration().setSpectator(!GameAPI.getGameHandler().getGameConfiguration().isSpectator());
+            gameEngine.getGameHandler().getGameConfiguration().setSpectator(!gameEngine.getGameHandler().getGameConfiguration().isSpectator());
         }
     }
 
-    private static class StartButton extends Button {
+    private class StartButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
-            if (GameEngine.getInstance().getGameHandler().getStartTask() == null)
+            if (gameEngine.getGameHandler().getStartTask() == null)
                 return new ItemBuilder(Material.EMERALD_BLOCK).setName("§a§lLancer").setLore(
                         "§fPermet de §alancer §fla partie. Vous pouvez",
                         "§cannuler §fle lancement.",
@@ -155,10 +159,10 @@ public class HostConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            EngineGameHandler gameHandler = GameEngine.getInstance().getGameHandler();
+            EngineGameHandler gameHandler = gameEngine.getGameHandler();
 
             if (gameHandler.getStartTask() == null) {
-                gameHandler.setStartTask(new StartTask());
+                gameHandler.setStartTask(new StartTask(gameEngine));
             } else {
                 gameHandler.getStartTask().cancel();
                 gameHandler.setStartTask(null);
@@ -171,64 +175,13 @@ public class HostConfigurationMenu extends GlassMenu {
         }
     }
 
-    private class WorldManagementButton extends Button {
-        @Override
-        public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.NETHER_STAR).setName("§e§lGestion du monde").setLore(
-                    "§fPermet de §aconfigurer §ftoutes les",
-                    "§finformations concernant le §emonde§f.",
-                    "",
-                    CC.CLICK_ME
-            ).toItemStack();
-        }
-
-        @Override
-        public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            BukkitAPI.getMenuHandler().openMenu(player, new WorldManagementMenu(HostConfigurationMenu.this));
-        }
-    }
-
-    private class ChangeServerNameButton extends AnvilButton {
-        public ChangeServerNameButton() {
-            super(new ItemBuilder(Material.NAME_TAG).setName("§e§lNom du serveur").setLore(
-                    "§fPermet de changer le §anom §fdu serveur.",
-                    "",
-                    " §8» §fNom actuel : §a" + GameAPI.getGameHandler().getGameConfiguration().getName(),
-                    "",
-                    CC.CLICK_ME
-            ).toItemStack(), "Renommer la partie", GameAPI.getGameHandler().getGameConfiguration().getName(), (player, s) -> {
-                GameAPI.getGameHandler().getGameConfiguration().setName(s);
-                player.sendMessage(CC.prefix("§fVous avez changé le nom de la partie en §e" + s + "§f."));
-                Button.playSuccess(player);
-                BukkitAPI.getMenuHandler().openMenu(player, HostConfigurationMenu.this);
-            });
-        }
-    }
-
-    private class ModuleButton extends Button {
-        @Override
-        public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.PRISMARINE_SHARD).setName("§e§lMode de jeu").setLore(
-                    "§fPermet de §aconfigurer §fle mode de jeu",
-                    "§fde la §epartie§f.",
-                    "",
-                    CC.CLICK_ME
-            ).toItemStack();
-        }
-
-        @Override
-        public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            BukkitAPI.getMenuHandler().openMenu(player, new ModuleMenu(HostConfigurationMenu.this));
-        }
-    }
-
-    private static class PartyAccessibilityButton extends Button {
+    private class PartyAccessibilityButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
             return new ItemBuilder(Material.MINECART).setName("§e§lAccès à la partie").setLore(
                     "§fPermet de §aconfigurer §fl'accès à la partie.",
                     "",
-                    " §8» §fAccès: " + (GameAPI.getGameHandler().getGameConfiguration().isWhitelist() ? "§cPrivé" : "§aPublic"),
+                    " §8» §fAccès: " + (gameEngine.getGameHandler().getGameConfiguration().isWhitelist() ? "§cPrivé" : "§aPublic"),
                     "",
                     CC.CLICK_ME
             ).toItemStack();
@@ -236,83 +189,14 @@ public class HostConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            GameAPI.getGameHandler().getGameConfiguration().setWhitelist(!GameAPI.getGameHandler().getGameConfiguration().isWhitelist());
+            gameEngine.getGameHandler().getGameConfiguration().setWhitelist(!gameEngine.getGameHandler().getGameConfiguration().isWhitelist());
         }
     }
 
-    private class GameRulesButton extends Button {
-        @Override
-        public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.ITEM_FRAME).setName("§e§lRègles de la partie").setLore(
-                    "§fPermet de §aconfigurer §fles règles",
-                    "§fde la §epartie§f.",
-                    "",
-                    CC.CLICK_ME
-            ).toItemStack();
-        }
-
-        @Override
-        public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            BukkitAPI.getMenuHandler().openMenu(player, new GameRulesMenu(HostConfigurationMenu.this));
-        }
-    }
-
-    // removed from the menu
-    private class CoHostsPlayersButton extends Button {
-        @Override
-        public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.COMPASS).setName("§e§lCo-Hosts").setLore(
-                    "§fPermet de §aconfigurer §fles joueurs co-hosts",
-                    "§fde la §epartie§f.",
-                    "",
-                    CC.CLICK_ME
-            ).toItemStack();
-        }
-
-        @Override
-        public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            BukkitAPI.getMenuHandler().openMenu(player, new CoHostsPlayersMenu(HostConfigurationMenu.this));
-        }
-    }
-
-    private class InventoriesButton extends Button {
-        @Override
-        public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.CHEST).setName("§e§lInventaire").setLore(
-                    "§fPermet de §aconfigurer §fles inventaires",
-                    "§fde la §epartie§f.",
-                    "",
-                    CC.CLICK_ME
-            ).toItemStack();
-        }
-
-        @Override
-        public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            BukkitAPI.getMenuHandler().openMenu(player, new StartInventoryMenu(HostConfigurationMenu.this));
-        }
-    }
-
-    private class SavedConfigurationButton extends Button {
-        @Override
-        public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.COMPASS).setName("§e§lConfiguration sauvegardée").setLore(
-                    "§fPermet de §avoir §ftoutes les",
-                    "§fconfigurations §asauvegardées§f.",
-                    "",
-                    CC.CLICK_ME
-            ).toItemStack();
-        }
-
-        @Override
-        public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            BukkitAPI.getMenuHandler().openMenu(player, new SavedConfigurationMenu(HostConfigurationMenu.this, SavedFilter.MINE));
-        }
-    }
-
-    private static class AnnounceHostButton extends Button {
+    private class AnnounceHostButton extends Button {
         @Override
         public ItemStack getItem(Player player) {
-            EngineGameHandler engineGameHandler = GameEngine.getInstance().getGameHandler();
+            EngineGameHandler engineGameHandler = gameEngine.getGameHandler();
 
             List<String> lore = new ArrayList<>(Arrays.asList(
                     "§fPermet d'annoncer votre partie sur",
@@ -329,24 +213,24 @@ public class HostConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, ClickType clickType) {
-            if (GameEngine.getInstance().getGameHandler().getAnnounceCooldown() > 0) {
+            if (gameEngine.getGameHandler().getAnnounceCooldown() > 0) {
                 player.sendMessage(CC.error("§cVous devez attendre encore §4" +
-                        TimeUtil.niceTime(GameEngine.getInstance().getGameHandler().getAnnounceCooldown()) +
+                        TimeUtil.niceTime(gameEngine.getGameHandler().getAnnounceCooldown()) +
                         " §cpour pouvoir annoncer votre partie."));
                 Button.playFail(player);
                 return;
             }
 
             player.sendMessage(CC.prefix("§fVotre partie a été annoncée sur tous les §alobbies§f."));
-            GameEngine.getInstance().getGameHandler().announceHost();
+            gameEngine.getGameHandler().announceHost();
         }
     }
 
-    private static class AutomaticGroupButton extends Button {
+    private class AutomaticGroupButton extends Button {
 
         @Override
         public ItemStack getItem(Player player) {
-            EngineGameHandler engineGameHandler = GameEngine.getInstance().getGameHandler();
+            EngineGameHandler engineGameHandler = gameEngine.getGameHandler();
             EngineGroupHandler engineGroupHandler = engineGameHandler.getGroupHandler();
 
             List<String> lore = new ArrayList<>(Arrays.asList(
@@ -368,7 +252,7 @@ public class HostConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, ClickType clickType) {
-            EngineGameHandler engineGameHandler = GameEngine.getInstance().getGameHandler();
+            EngineGameHandler engineGameHandler = gameEngine.getGameHandler();
             EngineGroupHandler engineGroupHandler = engineGameHandler.getGroupHandler();
 
             if (engineGroupHandler.getGroupParameters().isEmpty()) {
@@ -376,6 +260,108 @@ public class HostConfigurationMenu extends GlassMenu {
             }
 
             engineGroupHandler.setAutomaticGroup(!engineGroupHandler.isAutomaticGroup());
+        }
+    }
+
+    private class WorldManagementButton extends Button {
+        @Override
+        public ItemStack getItem(Player p0) {
+            return new ItemBuilder(Material.NETHER_STAR).setName("§e§lGestion du monde").setLore(
+                    "§fPermet de §aconfigurer §ftoutes les",
+                    "§finformations concernant le §emonde§f.",
+                    "",
+                    CC.CLICK_ME
+            ).toItemStack();
+        }
+
+        @Override
+        public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
+            BukkitAPI.getMenuHandler().openMenu(player, new WorldManagementMenu(gameEngine, HostConfigurationMenu.this));
+        }
+    }
+
+    private class ChangeServerNameButton extends AnvilButton {
+        public ChangeServerNameButton() {
+            super(new ItemBuilder(Material.NAME_TAG).setName("§e§lNom du serveur").setLore(
+                    "§fPermet de changer le §anom §fdu serveur.",
+                    "",
+                    " §8» §fNom actuel : §a" + gameEngine.getGameHandler().getGameConfiguration().getName(),
+                    "",
+                    CC.CLICK_ME
+            ).toItemStack(), "Renommer la partie", gameEngine.getGameHandler().getGameConfiguration().getName(), (player, s) -> {
+                gameEngine.getGameHandler().getGameConfiguration().setName(s);
+                player.sendMessage(CC.prefix("§fVous avez changé le nom de la partie en §e" + s + "§f."));
+                Button.playSuccess(player);
+                BukkitAPI.getMenuHandler().openMenu(player, HostConfigurationMenu.this);
+            });
+        }
+    }
+
+    private class ModuleButton extends Button {
+        @Override
+        public ItemStack getItem(Player p0) {
+            return new ItemBuilder(Material.PRISMARINE_SHARD).setName("§e§lMode de jeu").setLore(
+                    "§fPermet de §aconfigurer §fle mode de jeu",
+                    "§fde la §epartie§f.",
+                    "",
+                    CC.CLICK_ME
+            ).toItemStack();
+        }
+
+        @Override
+        public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
+            BukkitAPI.getMenuHandler().openMenu(player, new ModuleMenu(gameEngine, HostConfigurationMenu.this));
+        }
+    }
+
+    private class GameRulesButton extends Button {
+        @Override
+        public ItemStack getItem(Player p0) {
+            return new ItemBuilder(Material.ITEM_FRAME).setName("§e§lRègles de la partie").setLore(
+                    "§fPermet de §aconfigurer §fles règles",
+                    "§fde la §epartie§f.",
+                    "",
+                    CC.CLICK_ME
+            ).toItemStack();
+        }
+
+        @Override
+        public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
+            BukkitAPI.getMenuHandler().openMenu(player, new GameRulesMenu(gameEngine, HostConfigurationMenu.this));
+        }
+    }
+
+    private class InventoriesButton extends Button {
+        @Override
+        public ItemStack getItem(Player p0) {
+            return new ItemBuilder(Material.CHEST).setName("§e§lInventaire").setLore(
+                    "§fPermet de §aconfigurer §fles inventaires",
+                    "§fde la §epartie§f.",
+                    "",
+                    CC.CLICK_ME
+            ).toItemStack();
+        }
+
+        @Override
+        public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
+            BukkitAPI.getMenuHandler().openMenu(player, new StartInventoryMenu(gameEngine, HostConfigurationMenu.this));
+        }
+    }
+
+    private class SavedConfigurationButton extends Button {
+        @Override
+        public ItemStack getItem(Player p0) {
+            return new ItemBuilder(Material.COMPASS).setName("§e§lConfiguration sauvegardée").setLore(
+                    "§fPermet de §avoir §ftoutes les",
+                    "§fconfigurations §asauvegardées§f.",
+                    "",
+                    CC.CLICK_ME
+            ).toItemStack();
+        }
+
+        @Override
+        public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
+            BukkitAPI.getMenuHandler().openMenu(player, new SavedConfigurationMenu(gameEngine, HostConfigurationMenu.this, SavedFilter.MINE));
         }
     }
 
@@ -392,7 +378,7 @@ public class HostConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            BukkitAPI.getMenuHandler().openMenu(player, new EditScenariosMenu(HostConfigurationMenu.this));
+            BukkitAPI.getMenuHandler().openMenu(player, new EditScenariosMenu(gameEngine, HostConfigurationMenu.this));
         }
     }
 }

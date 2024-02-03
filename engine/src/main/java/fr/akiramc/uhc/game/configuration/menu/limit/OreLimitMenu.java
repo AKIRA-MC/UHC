@@ -7,7 +7,7 @@ import fr.akiramc.bukkit.menu.button.BackButton;
 import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.configuration.menu.limit.list.DiamondOreLimitMenu;
 import fr.akiramc.uhc.game.configuration.menu.limit.list.GoldOreLimitMenu;
 import fr.akiramc.uhc.game.configuration.menu.limit.list.IronOreLimitMenu;
@@ -22,42 +22,8 @@ import java.util.Map;
 
 @RequiredArgsConstructor
 public class OreLimitMenu extends GlassMenu {
+    private final GameEngine gameEngine;
     private final Menu oldMenu;
-
-    public static ItemBuilder getDiamondItem() {
-        return new ItemBuilder(Material.DIAMOND_ORE).setAmount(GameAPI.getGameHandler().getGameConfiguration().getLimits().getDiamondLimit())
-                .setName("§e§lDiamant").setLore(
-                        "§fPermet de définir la §alimite§f des",
-                        "§fdiamants.",
-                        "",
-                        " §8» §fLimite : §a" + GameAPI.getGameHandler().getGameConfiguration().getLimits().getDiamondLimit(),
-                        "",
-                        CC.CLICK_ME
-                );
-    }
-
-    public static ItemBuilder getGoldItem() {
-        return new ItemBuilder(Material.GOLD_ORE).setAmount(GameAPI.getGameHandler().getGameConfiguration().getLimits().getGoldLimit())
-                .setName("§e§lOr").setLore(
-                        "§fPermet de définir la §alimite§f d'Or.",
-                        "",
-                        " §8» §fLimite : §a" + GameAPI.getGameHandler().getGameConfiguration().getLimits().getGoldLimit(),
-                        "",
-                        CC.CLICK_ME
-                );
-    }
-
-    public static ItemBuilder getIronItem() {
-        return new ItemBuilder(Material.IRON_ORE).setAmount(GameAPI.getGameHandler().getGameConfiguration().getLimits().getIronLimit())
-                .setName("§8§lFer").setLore(
-                        "§fPermet de définir la §alimite§f de",
-                        "§ffer.",
-                        "",
-                        " §8» §fLimite : §a" + GameAPI.getGameHandler().getGameConfiguration().getLimits().getIronLimit(),
-                        "",
-                        CC.CLICK_ME
-                );
-    }
 
     @Override
     public int getGlassColor() {
@@ -71,34 +37,34 @@ public class OreLimitMenu extends GlassMenu {
         buttons.put(12, new Button() {
             @Override
             public ItemStack getItem(Player p0) {
-                return getDiamondItem().toItemStack();
+                return getDiamondItem(gameEngine).toItemStack();
             }
 
             @Override
             public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-                BukkitAPI.getMenuHandler().openMenu(player, new DiamondOreLimitMenu(OreLimitMenu.this));
+                BukkitAPI.getMenuHandler().openMenu(player, new DiamondOreLimitMenu(gameEngine, OreLimitMenu.this));
             }
         });
         buttons.put(13, new Button() {
             @Override
             public ItemStack getItem(Player p0) {
-                return getGoldItem().toItemStack();
+                return getGoldItem(gameEngine).toItemStack();
             }
 
             @Override
             public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-                BukkitAPI.getMenuHandler().openMenu(player, new GoldOreLimitMenu(OreLimitMenu.this));
+                BukkitAPI.getMenuHandler().openMenu(player, new GoldOreLimitMenu(gameEngine, OreLimitMenu.this));
             }
         });
         buttons.put(14, new Button() {
             @Override
             public ItemStack getItem(Player p0) {
-                return getIronItem().toItemStack();
+                return getIronItem(gameEngine).toItemStack();
             }
 
             @Override
             public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-                BukkitAPI.getMenuHandler().openMenu(player, new IronOreLimitMenu(OreLimitMenu.this));
+                BukkitAPI.getMenuHandler().openMenu(player, new IronOreLimitMenu(gameEngine, OreLimitMenu.this));
             }
         });
 
@@ -112,5 +78,40 @@ public class OreLimitMenu extends GlassMenu {
     @Override
     public String getTitle(Player paramPlayer) {
         return "Limite des minerais";
+    }
+
+    public static ItemBuilder getDiamondItem(GameEngine gameEngine) {
+        return new ItemBuilder(Material.DIAMOND_ORE).setAmount(gameEngine.getGameHandler().getGameConfiguration().getLimits().getDiamondLimit())
+                .setName("§e§lDiamant").setLore(
+                        "§fPermet de définir la §alimite§f des",
+                        "§fdiamants.",
+                        "",
+                        " §8» §fLimite : §a" + gameEngine.getGameHandler().getGameConfiguration().getLimits().getDiamondLimit(),
+                        "",
+                        CC.CLICK_ME
+                );
+    }
+
+    public static ItemBuilder getGoldItem(GameEngine gameEngine) {
+        return new ItemBuilder(Material.GOLD_ORE).setAmount(gameEngine.getGameHandler().getGameConfiguration().getLimits().getGoldLimit())
+                .setName("§e§lOr").setLore(
+                        "§fPermet de définir la §alimite§f d'Or.",
+                        "",
+                        " §8» §fLimite : §a" + gameEngine.getGameHandler().getGameConfiguration().getLimits().getGoldLimit(),
+                        "",
+                        CC.CLICK_ME
+                );
+    }
+
+    public static ItemBuilder getIronItem(GameEngine gameEngine) {
+        return new ItemBuilder(Material.IRON_ORE).setAmount(gameEngine.getGameHandler().getGameConfiguration().getLimits().getIronLimit())
+                .setName("§8§lFer").setLore(
+                        "§fPermet de définir la §alimite§f de",
+                        "§ffer.",
+                        "",
+                        " §8» §fLimite : §a" + gameEngine.getGameHandler().getGameConfiguration().getLimits().getIronLimit(),
+                        "",
+                        CC.CLICK_ME
+                );
     }
 }

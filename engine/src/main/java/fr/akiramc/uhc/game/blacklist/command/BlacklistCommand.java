@@ -13,7 +13,6 @@ import fr.akiramc.shared.profile.ProfileHandler;
 import fr.akiramc.shared.profile.modules.blacklist.ClientProfileBlacklist;
 import fr.akiramc.shared.profile.modules.blacklist.ProfileBlacklist;
 import fr.akiramc.shared.server.bukkit.impl.uhc.ClientUHCBlacklist;
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.profile.info.GameProfile;
@@ -30,7 +29,7 @@ public class BlacklistCommand {
     public void add(Player sender,
                     @Param(name = "joueur", completePlayers = true) String target,
                     @Param(name = "raison", wildcard = true) String reason) {
-        if (!GameAPI.getProfileHandler().getProfile(sender).isMainHost()) {
+        if (!gameEngine.getProfileHandler().getProfile(sender).isMainHost()) {
             sender.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
             return;
         }
@@ -64,7 +63,7 @@ public class BlacklistCommand {
 
     @SubCommand(names = "remove", description = "Un-blacklist un joueur")
     public void remove(Player sender, @Param(name = "joueur") String target) {
-        if (!GameAPI.getProfileHandler().getProfile(sender).isMainHost()) {
+        if (!gameEngine.getProfileHandler().getProfile(sender).isMainHost()) {
             sender.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
             return;
         }
@@ -94,7 +93,7 @@ public class BlacklistCommand {
 
     @SubCommand(names = "list", description = "Liste des blacklistés")
     public void list(Player sender) {
-        if (!GameAPI.getProfileHandler().getProfile(sender).isMainHost()) {
+        if (!gameEngine.getProfileHandler().getProfile(sender).isMainHost()) {
             sender.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
             return;
         }

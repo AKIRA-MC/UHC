@@ -7,6 +7,7 @@ import fr.akiramc.bukkit.menu.button.DisplayButton;
 import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.shared.util.TimeUtil;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.module.timer.ModuleTimer;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.ChatColor;
@@ -23,6 +24,8 @@ import java.util.Map;
 
 @RequiredArgsConstructor
 public class ChangeTimerMenu extends GlassMenu {
+    private final GameEngine gameEngine;
+
     private final ModuleTimer timer;
     private final Menu oldMenu;
 
@@ -39,7 +42,7 @@ public class ChangeTimerMenu extends GlassMenu {
         buttons.put(11, new RemoveValue(DyeColor.ORANGE, ChatColor.GOLD, timer.getSecondChangement()));
         buttons.put(12, new RemoveValue(DyeColor.YELLOW, ChatColor.YELLOW, timer.getThirdChangement()));
 
-        buttons.put(13, new DisplayButton(ModuleTimersMenu.getTimerItem(timer).toItemStack()));
+        buttons.put(13, new DisplayButton(ModuleTimersMenu.getTimerItem(gameEngine, timer).toItemStack()));
 
         buttons.put(14, new AddValue(DyeColor.LIGHT_BLUE, ChatColor.AQUA, timer.getThirdChangement()));
         buttons.put(15, new AddValue(DyeColor.LIME, ChatColor.GREEN, timer.getSecondChangement()));

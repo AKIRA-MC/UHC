@@ -4,7 +4,7 @@ import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.minigame.match.MatchPlayer;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -24,6 +24,8 @@ import java.util.Map;
 @Getter
 @RequiredArgsConstructor
 public class Connect4Menu extends Menu {
+    private final GameEngine gameEngine;
+
     private final Connect4Match connect4Match;
     private boolean broadcast = false;
 
@@ -105,7 +107,7 @@ public class Connect4Menu extends Menu {
 
             connect4Match.broadcast(Sound.EXPLODE);
             connect4Match.broadcast(CC.prefix("§fLa partie est terminée. Il n'y a §caucun §fgagnant."));
-            Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), connect4Match::closeInventories, 20);
+            Bukkit.getScheduler().runTaskLater(gameEngine, connect4Match::closeInventories, 20);
         }
 
         return buttons;
@@ -124,7 +126,7 @@ public class Connect4Menu extends Menu {
     }
 
     @RequiredArgsConstructor
-    public static class WinButton extends Button {
+    public class WinButton extends Button {
         private final Connect4Win connect4Win;
 
         @Override

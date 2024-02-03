@@ -19,7 +19,7 @@ public class GameSidebarHandler {
     public GameSidebarHandler(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
 
-        Bukkit.getScheduler().runTaskLater(gameEngine.getPlugin(), this::registerLobbySidebar, 20L);
+        Bukkit.getScheduler().runTaskLater(gameEngine, this::registerLobbySidebar, 20L);
     }
 
     private void registerLobbySidebar() {

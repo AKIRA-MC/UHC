@@ -4,7 +4,7 @@ import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.shared.util.TimeUtil;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.log.AbstractLog;
 import fr.akiramc.uhc.log.LogProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
@@ -17,6 +17,7 @@ import java.util.*;
 
 @RequiredArgsConstructor
 public class LogMenu extends PaginatedMenu {
+    private final GameEngine gameEngine;
 
     private final GameProfile gameProfile;
 
@@ -28,7 +29,7 @@ public class LogMenu extends PaginatedMenu {
     @Override
     public Map<Integer, Button> getAllPagesButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
-        LogProfile targetProfile = GameAPI.getLogHandler().getLogProfile(gameProfile.getUniqueId());
+        LogProfile targetProfile = gameEngine.getLogHandler().getLogProfile(gameProfile.getUniqueId());
 
         if (targetProfile == null) {
             return buttons;
@@ -48,7 +49,7 @@ public class LogMenu extends PaginatedMenu {
     @Override
     public Map<Integer, Button> getGlobalButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
-        LogProfile targetProfile = GameAPI.getLogHandler().getLogProfile(gameProfile.getUniqueId());
+        LogProfile targetProfile = gameEngine.getLogHandler().getLogProfile(gameProfile.getUniqueId());
 
         if (targetProfile == null) {
             return buttons;
@@ -61,7 +62,7 @@ public class LogMenu extends PaginatedMenu {
         return buttons;
     }
 
-    private static class EmptyButton extends Button {
+    private class EmptyButton extends Button {
         @Override
         public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.BARRIER).setName("§c§lAucune Log").setLore(
@@ -72,7 +73,7 @@ public class LogMenu extends PaginatedMenu {
     }
 
     @RequiredArgsConstructor
-    private static class LogButton extends Button {
+    private class LogButton extends Button {
 
         private final AbstractLog log;
 

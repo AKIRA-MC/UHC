@@ -2,7 +2,7 @@ package fr.akiramc.uhc.minigame.match.impl.connect4;
 
 import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.util.chat.CC;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.minigame.match.Match;
 import fr.akiramc.uhc.minigame.match.MatchPlayer;
 import fr.akiramc.uhc.minigame.match.MatchType;
@@ -18,15 +18,18 @@ import java.util.List;
 @Setter
 @Getter
 public class Connect4Match extends Match {
+    private final GameEngine gameEngine;
+
     private final Connect4Menu menu;
     private Connect4Win connect4Win = null;
     private List<Integer> currentWinSpots = new ArrayList<>();
     private int winningPlayer;
 
-    public Connect4Match(Player playerA, Player playerB) {
-        super(playerA, playerB);
+    public Connect4Match(GameEngine gameEngine, Player playerA, Player playerB) {
+        super(gameEngine, playerA, playerB);
+        this.gameEngine = gameEngine;
 
-        this.menu = new Connect4Menu(this);
+        this.menu = new Connect4Menu(gameEngine, this);
     }
 
     @Override
@@ -67,11 +70,11 @@ public class Connect4Match extends Match {
             this.connect4Win = matchPlayerWinner;
 
             broadcast(CC.prefix("§a" + matchPlayerWinner.getWinner().getPlayer().getName() + " §fa gagné la partie."));
-            Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), this::closeInventories, 100);
+            Bukkit.getScheduler().runTaskLater(gameEngine, this::closeInventories, 100);
 
-            Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> broadcast(Sound.FIREWORK_LAUNCH), 10);
-            Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> broadcast(Sound.FIREWORK_LARGE_BLAST), 20);
-            Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> broadcast(Sound.FIREWORK_TWINKLE), 25);
+            Bukkit.getScheduler().runTaskLater(gameEngine, () -> broadcast(Sound.FIREWORK_LAUNCH), 10);
+            Bukkit.getScheduler().runTaskLater(gameEngine, () -> broadcast(Sound.FIREWORK_LARGE_BLAST), 20);
+            Bukkit.getScheduler().runTaskLater(gameEngine, () -> broadcast(Sound.FIREWORK_TWINKLE), 25);
             return;
         }
 

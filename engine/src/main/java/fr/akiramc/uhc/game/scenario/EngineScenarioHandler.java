@@ -2,11 +2,10 @@ package fr.akiramc.uhc.game.scenario;
 
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.protocol.ProtocolHandler;
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.configuration.mongo.adapters.ScenarioTypeAdapter;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.scenario.list.*;
-import fr.akiramc.uhc.configuration.mongo.adapters.ScenarioTypeAdapter;
 import lombok.Getter;
 import org.bukkit.Bukkit;
 
@@ -33,18 +32,18 @@ public class EngineScenarioHandler implements ScenarioHandler {
     }
 
     private void registerScenarios() {
-        this.registerScenario(new BetaZombieScenario());
-        this.registerScenario(new CatEyesScenario());
-        this.registerScenario(new CutCleanScenario());
-        this.registerScenario(new HasteyBoysScenario());
-        this.registerScenario(new SafeMinersScenario());
-        this.registerScenario(new TimberScenario());
-        this.registerScenario(new GoneFishingScenario());
-        this.registerScenario(new SkyHighScenario());
-        this.registerScenario(new NoFallScenario());
-        this.registerScenario(new MasterLevelScenario());
-        this.registerScenario(new NoSwordScenario());
-        this.registerScenario(new BloodDiamondScenario());
+        this.registerScenario(new BetaZombieScenario(gameEngine));
+        this.registerScenario(new CatEyesScenario(gameEngine));
+        this.registerScenario(new CutCleanScenario(gameEngine));
+        this.registerScenario(new HasteyBoysScenario(gameEngine));
+        this.registerScenario(new SafeMinersScenario(gameEngine));
+        this.registerScenario(new TimberScenario(gameEngine));
+        this.registerScenario(new GoneFishingScenario(gameEngine));
+        this.registerScenario(new SkyHighScenario(gameEngine));
+        this.registerScenario(new NoFallScenario(gameEngine));
+        this.registerScenario(new MasterLevelScenario(gameEngine));
+        this.registerScenario(new NoSwordScenario(gameEngine));
+        this.registerScenario(new BloodDiamondScenario(gameEngine));
     }
 
     @Override
@@ -62,7 +61,7 @@ public class EngineScenarioHandler implements ScenarioHandler {
         for (Scenario scenario : scenarios) {
             if (this.getEnabledScenarios().contains(scenario)) {
                 scenario.onGameStart();
-                Bukkit.getPluginManager().registerEvents(scenario, GameAPI.getPlugin());
+                Bukkit.getPluginManager().registerEvents(scenario, gameEngine);
             }
         }
     }

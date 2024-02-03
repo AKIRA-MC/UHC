@@ -12,7 +12,7 @@ public abstract class CommandPower extends Power {
     }
 
     @Override
-    public boolean onEnable(Player player) {
+    public final boolean onEnable(Player player) {
         return this.onEnable(player, args);
     }
 
