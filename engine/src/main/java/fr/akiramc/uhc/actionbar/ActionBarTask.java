@@ -71,7 +71,7 @@ public class ActionBarTask extends BukkitRunnable {
 
         List<ActionBarValue> actionBarValues = new ArrayList<>();
         for (Power power : role.getPowers()) {
-            if (!(power instanceof ItemPower itemPower)) {
+            if (!(power instanceof ItemPower itemPower) || !itemPower.isShowCooldown()) {
                 continue;
             }
 

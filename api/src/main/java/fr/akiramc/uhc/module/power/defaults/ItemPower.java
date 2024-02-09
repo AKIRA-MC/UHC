@@ -60,6 +60,10 @@ public abstract class ItemPower extends Power {
         return true;
     }
 
+    public boolean isShowCooldown() {
+        return true;
+    }
+
     public ItemStack getItemStack() {
         return this.format(this.getMaterial(), this.getPowerName()).toItemStack();
     }

@@ -34,7 +34,7 @@ public class BundledGameAdapter implements NametagAdapter {
 
             Player nullablePlayer = targetProfile.getPlayer();
             boolean same = uuid.equals(player.getUniqueId());
-            boolean visibility = nullablePlayer != null && nullablePlayer.hasPotionEffect(PotionEffectType.INVISIBILITY);
+            boolean visibility = !(nullablePlayer != null && nullablePlayer.hasPotionEffect(PotionEffectType.INVISIBILITY));
 
             Camp camp = profile.getColor().getColor(targetProfile);
             if (camp == null) {
@@ -52,8 +52,11 @@ public class BundledGameAdapter implements NametagAdapter {
     public HealthView showHealthBelowName(Player player) {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         Role role = profile.getRole();
+        if (role == null) {
+            return null;
+        }
+
         HealthType healthType = role.getShowHealthType();
-s
         if (healthType == HealthType.NONE) {
             return null;
         } else if (healthType == HealthType.HEARTS) {

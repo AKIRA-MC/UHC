@@ -1,6 +1,7 @@
 package fr.akiramc.uhc.nametag.impl;
 
 import fr.akiramc.bukkit.nametag.BufferedNametag;
+import fr.akiramc.bukkit.nametag.HealthView;
 import fr.akiramc.bukkit.nametag.NametagAdapter;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
@@ -50,7 +51,7 @@ public class BundledWaitingAdapter implements NametagAdapter {
     }
 
     @Override
-    public boolean showHealthBelowName(Player player) {
-        return false;
+    public HealthView showHealthBelowName(Player player) {
+        return null;
     }
 }

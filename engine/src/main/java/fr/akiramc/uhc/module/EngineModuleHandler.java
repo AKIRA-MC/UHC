@@ -69,6 +69,7 @@ public class EngineModuleHandler implements ModuleHandler {
             try {
                 String commandPrefix = module.getCommandPrefix();
                 commandHandler.getNonFixedCommands().put("module", commandPrefix);
+                commandHandler.registerType(new CampTypeAdapter(gameEngine, module), Camp.class);
 
                 if (otherCommands != null) {
                     commandHandler.getNonFixedObjects().put("module", otherCommands);
@@ -79,7 +80,6 @@ public class EngineModuleHandler implements ModuleHandler {
                 commandHandler.registerCommandWithSubCommands(moduleCommand);
                 commandHandler.registerCommands(moduleCommand);
 
-                commandHandler.registerType(new CampTypeAdapter(gameEngine, module), Camp.class);
             } catch (NullPointerException ignored) {
                 API.getLogger().severe("Il semblerait qu'aucun module n'est chargé. Veuillez vérifier que le module " +
                         "se charge après le plugin UHC.");

@@ -39,6 +39,30 @@ public class ColorMenu extends PaginatedMenu {
         return buttons;
     }
 
+    @Override
+    public Map<Integer, Button> getGlobalButtons(Player player) {
+        Map<Integer, Button> buttons = new HashMap<>();
+
+        int validPlayers = (int) gameEngine.getGameHandler().getPlayers().stream()
+                .filter(uuid -> !uuid.equals(player.getUniqueId()))
+                .count();
+        if (validPlayers == 0) {
+            buttons.put(22, new EmptyButton());
+        }
+
+        return buttons;
+    }
+
+    private static class EmptyButton extends Button {
+        @Override
+        public ItemStack getItem(Player player) {
+            return new ItemBuilder(Material.BARRIER).setName("§c§lAucun Joueur").setLore(
+                    "§cIl semblerait qu'il n'y ait aucun",
+                    "§cjoueur à afficher"
+            ).toItemStack();
+        }
+    }
+
     @RequiredArgsConstructor
     private class ColorButton extends Button {
         private final GameProfile profile;

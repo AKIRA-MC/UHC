@@ -136,7 +136,7 @@ public class EngineGroupHandler implements GroupHandler {
     public void alertSpectators() {
         for (Player player : Bukkit.getOnlinePlayers()) {
             Profile profile = API.getProfileHandler().getProfile(player.getUniqueId());
-            if (!profile.isStaff()) {
+            if (!profile.getStaff().isStaff()) {
                 continue;
             }
 

@@ -8,6 +8,7 @@ import fr.akiramc.uhc.module.camp.Camp;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class CampTypeAdapter implements PType<Camp> {
@@ -50,6 +51,14 @@ public class CampTypeAdapter implements PType<Camp> {
 
     @Override
     public List<String> complete(Player sender, String string) {
-        return null;
+        List<String> completions = new ArrayList<>();
+
+        for (Camp camp : module.getCamps()) {
+            if (formatName(camp.getName()).startsWith(formatName(string))) {
+                completions.add(camp.getName());
+            }
+        }
+
+        return completions;
     }
 }
