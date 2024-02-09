@@ -5,6 +5,7 @@ import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.profile.Profile;
+import fr.akiramc.shared.profile.modules.staff.ProfileStaff;
 import fr.akiramc.shared.server.protocol.queue.QueueCreatePacket;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
@@ -73,8 +74,9 @@ public class WaitingListener implements Listener {
         gameProfile.setName(player.getName());
 
         Profile profile = API.getProfileHandler().getProfile(player.getUniqueId());
+        ProfileStaff staff = profile.getStaff();
 
-        if (profile.isStaff()) {
+        if (staff.isStaff()) {
             gameHandler.getWaitingSpectators().add(player.getUniqueId());
             Bukkit.getOnlinePlayers().forEach(online -> online.hidePlayer(player));
         } else {

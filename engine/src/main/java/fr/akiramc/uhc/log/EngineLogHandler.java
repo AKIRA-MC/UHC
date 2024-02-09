@@ -4,6 +4,7 @@ import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.profile.ProfileHandler;
+import fr.akiramc.shared.profile.modules.staff.ProfileStaff;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.log.listener.LogListener;
 import net.md_5.bungee.api.chat.ClickEvent;
@@ -59,7 +60,9 @@ public class EngineLogHandler implements LogHandler {
                 continue;
             }
 
-            if (!profile.isStaff()) {
+            ProfileStaff staff = profile.getStaff();
+
+            if (!staff.isStaff()) {
                 continue;
             }
 
