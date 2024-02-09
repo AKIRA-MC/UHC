@@ -2,6 +2,8 @@ package fr.akiramc.uhc.profile.info;
 
 import com.lunarclient.bukkitapi.LunarClientAPI;
 import com.mojang.authlib.properties.Property;
+import fr.akiramc.bukkit.scheduler.ActionRunnable;
+import fr.akiramc.bukkit.scheduler.Scheduler;
 import fr.akiramc.bukkit.util.SitUtil;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.statistics.StatisticData;
@@ -12,6 +14,8 @@ import fr.akiramc.uhc.minigame.DuelRequest;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.Role;
+import fr.akiramc.uhc.profile.info.color.EngineProfileColor;
+import fr.akiramc.uhc.profile.info.color.ProfileColor;
 import fr.akiramc.uhc.profile.info.death.EngineProfileDeath;
 import fr.akiramc.uhc.profile.info.death.ProfileDeath;
 import fr.akiramc.uhc.profile.info.fight.EngineProfileFight;
@@ -22,17 +26,17 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.SneakyThrows;
 import net.minecraft.server.v1_8_R3.*;
-import org.bukkit.Bukkit;
-import org.bukkit.GameMode;
-import org.bukkit.Location;
-import org.bukkit.Sound;
+import org.bukkit.Material;
+import org.bukkit.*;
 import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
 import org.bukkit.craftbukkit.v1_8_R3.util.CraftChatMessage;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.scheduler.BukkitTask;
 
 import java.lang.reflect.Field;
 import java.util.*;
@@ -43,17 +47,21 @@ public class EngineGameProfile implements GameProfile {
     private final GameEngine gameEngine;
 
     private final UUID uniqueId;
+    private String name;
+
     private final List<UUID> recentlyDamagedPlayers = new ArrayList<>();
     private final List<GameProfile> killedPlayers = new ArrayList<>();
     private final List<DuelRequest> duelRequests = new ArrayList<>();
     private final Map<EntityDamageEvent.DamageCause, Integer> invulnerability = new HashMap<>();
-    private final ProfileFight fight = new EngineProfileFight();
-    private String name;
+
+    private final ProfileFight fight;
+    private final ProfileColor color;
+
     private Role role;
     private Camp camp;
     private Camp originalCamp;
+
     private boolean soloButInCamp = false;
-    private Player tempPlayer = null;
     private Property skinProperty;
     private EntityPlayer fakePlayer;
     private int stunTask = -1;
@@ -87,6 +95,9 @@ public class EngineGameProfile implements GameProfile {
         this.name = name;
         this.uniqueId = uniqueId;
         this.fakePlayer = null;
+
+        this.fight = new EngineProfileFight(gameEngine, this);
+        this.color = new EngineProfileColor(gameEngine, this);
     }
 
     public EngineGameProfile(GameEngine gameEngine, Player player) {
@@ -198,10 +209,7 @@ public class EngineGameProfile implements GameProfile {
 
     @Override
     public Player getPlayer() {
-        if (tempPlayer == null || !tempPlayer.isOnline()) {
-            tempPlayer = Bukkit.getPlayer(this.uniqueId);
-        }
-        return tempPlayer;
+        return Bukkit.getPlayer(this.uniqueId);
     }
 
     @Override
@@ -396,15 +404,12 @@ public class EngineGameProfile implements GameProfile {
 
     @Override
     public void addDamageInvulnerability(EntityDamageEvent.DamageCause cause, int seconds) {
-        if (this.invulnerability.containsKey(cause))
-            return;
+        if (this.invulnerability.containsKey(cause)) {
+            Bukkit.getScheduler().cancelTask(this.invulnerability.get(cause));
+        }
 
-        this.invulnerability.put(cause, seconds * 20);
-
-        if (seconds == -1)
-            return;
-
-        Bukkit.getScheduler().runTaskLater(gameEngine, () -> this.invulnerability.remove(cause), seconds * 20L);
+        BukkitTask task = Bukkit.getScheduler().runTaskLater(gameEngine, () -> this.invulnerability.remove(cause), seconds * 20L);
+        this.invulnerability.put(cause, task.getTaskId());
     }
 
     @Override
@@ -455,7 +460,7 @@ public class EngineGameProfile implements GameProfile {
                         return;
                     }
 
-                    Title.sendTitle(player, 0, 5, 0, "", "§7§lImmobilisé");
+                    Title.sendTitle(player, 0, 5, 0, "", "§7§oVous êtes immobilisé");
                     timer--;
                 }
             }.runTaskTimer(gameEngine, 0, 1).getTaskId();
@@ -488,6 +493,65 @@ public class EngineGameProfile implements GameProfile {
         } else {
             player.setMaxHealth(player.getMaxHealth() + health);
         }
+    }
+
+    @Override
+    public void setFireTicks(int ticks, boolean overrideWater) {
+        new Scheduler.Builder().asTimerTask(20).asTask(new ActionRunnable() {
+            private int timer = ticks;
+
+            @Override
+            public void run() {
+                Player player = getPlayer();
+                if (player == null || !player.isOnline()) {
+                    cancel();
+                    return;
+                }
+
+                if (player.hasPotionEffect(PotionEffectType.FIRE_RESISTANCE)) {
+                    player.setFireTicks(0);
+                    cancel();
+                    return;
+                }
+
+                if (timer <= 0) {
+                    player.setFireTicks(0);
+                    cancel();
+                    return;
+                }
+
+                Material type = player.getLocation().getBlock().getType();
+                boolean isInWater = type == Material.WATER || type == Material.STATIONARY_WATER;
+                if (isInWater && overrideWater) {
+                    player.damage(1);
+                } else {
+                    player.setFireTicks(20);
+                }
+                timer -= 20;
+            }
+        }).run();
+    }
+
+    @Override
+    public void shuffleHotbar() {
+        Player player = this.getPlayer();
+        if (player == null) {
+            return;
+        }
+
+        ItemStack[] items = player.getInventory().getContents();
+        ItemStack[] hotbar = new ItemStack[9];
+        System.arraycopy(items, 0, hotbar, 0, 9);
+
+        List<ItemStack> list = Arrays.asList(hotbar);
+        Collections.shuffle(list);
+
+        for (int i = 0; i < 9; i++) {
+            items[i] = list.get(i);
+        }
+
+        player.getInventory().setContents(items);
+        player.updateInventory();
     }
 
     @Override

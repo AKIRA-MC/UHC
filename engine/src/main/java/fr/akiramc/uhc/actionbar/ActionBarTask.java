@@ -15,10 +15,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 public class ActionBarTask extends BukkitRunnable {
     private final GameEngine gameEngine;
@@ -51,9 +48,11 @@ public class ActionBarTask extends BukkitRunnable {
     }
 
     private void handlePlayerActionBarPowers(Player player) {
-        actionBarHandler.getActionBarValues(player).stream()
-                .filter(value -> value.getId().startsWith("power_cooldown_"))
-                .forEach(actionBarValue -> actionBarHandler.removeActionBarValue(player, actionBarValue.getId()));
+        for (ActionBarValue actionBarValue : actionBarHandler.getActionBarValues(player)) {
+            if (actionBarValue.getId().startsWith("power_cooldown_")) {
+                actionBarHandler.removeActionBarValue(player, actionBarValue.getId());
+            }
+        }
 
         List<ActionBarValue> actionBarValues = this.getPowerActionBarValues(player);
         for (ActionBarValue actionBarValue : actionBarValues) {
@@ -104,7 +103,7 @@ public class ActionBarTask extends BukkitRunnable {
         }
 
         if (power.hasRestriction(RestrictionType.USES) && power.getUses() < power.getMaxUses()) {
-            value += " §f(" + color + power.getUses() + "§f/" + color + power.getMaxUses() + "§f)";
+            value += " §f(" + power.getColor() + power.getUses() + "§f/" + power.getColor() + power.getMaxUses() + "§f)";
         }
 
         return new ActionBarValue("power_cooldown_" + UUID.randomUUID(), doubloon ? getClickTypeFromPower(power, role) : power.getPowerName(), value);

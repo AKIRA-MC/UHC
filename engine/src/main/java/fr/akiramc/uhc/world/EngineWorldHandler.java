@@ -9,13 +9,14 @@ import fr.akiramc.bukkit.hologram.line.TextLine;
 import fr.akiramc.bukkit.nametag.NametagHandler;
 import fr.akiramc.bukkit.util.Cuboid;
 import fr.akiramc.bukkit.util.block.BlockLocation;
+import fr.akiramc.bukkit.util.block.BlockUtils;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.schematics.Schematic;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.task.PlayersCheckTask;
-import fr.akiramc.uhc.nametag.BundledWaitingAdapter;
+import fr.akiramc.uhc.nametag.impl.BundledWaitingAdapter;
 import fr.akiramc.uhc.world.command.WorldCommand;
 import fr.akiramc.uhc.world.listener.CancelListener;
 import fr.akiramc.uhc.world.listener.GlobalListener;
@@ -25,12 +26,9 @@ import lombok.Getter;
 import lombok.Setter;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
-import net.minecraft.server.v1_8_R3.ChunkSection;
-import net.minecraft.server.v1_8_R3.IBlockData;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
-import org.bukkit.craftbukkit.v1_8_R3.CraftWorld;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
@@ -248,7 +246,7 @@ public class EngineWorldHandler implements WorldHandler {
                 if (location.getBlock().getType().name().contains("SIGN")) {
                     Bukkit.getScheduler().runTask(gameEngine, () -> location.getBlock().setType(Material.AIR));
                 } else {
-                    this.setBlockInNativeDataPalette(world, location.getBlockX(), location.getBlockY(), location.getBlockZ(), 0, (byte) 0);
+                    BlockUtils.setBlockInNativeDataPalette(world, location.getBlockX(), location.getBlockY(), location.getBlockZ(), 0, (byte) 0);
                 }
             }
         });
@@ -261,25 +259,6 @@ public class EngineWorldHandler implements WorldHandler {
                 blockLocation.getBlock().setType(Material.BARRIER);
             }
         }, 15 * 20L);
-    }
-
-    public void setBlockInNativeDataPalette(org.bukkit.World world, int x, int y, int z, int blockId, byte data) {
-        net.minecraft.server.v1_8_R3.World nmsWorld = ((CraftWorld) world).getHandle();
-        net.minecraft.server.v1_8_R3.Chunk nmsChunk = nmsWorld.getChunkAt(x >> 4, z >> 4);
-        IBlockData ibd = net.minecraft.server.v1_8_R3.Block.getByCombinedId(blockId + (data << 12));
-
-        ChunkSection cs = nmsChunk.getSections()[y >> 4];
-        if (cs == null) {
-            cs = new ChunkSection(y >> 4 << 4, !nmsWorld.worldProvider.o());
-            nmsChunk.getSections()[y >> 4] = cs;
-        }
-
-        cs.setType(x & 15, y & 15, z & 15, ibd);
-        world.getNearbyEntities(new Location(world, x, y, z), 128, 128, 128).forEach(entity -> {
-            if (entity instanceof Player player) {
-                player.sendBlockChange(new Location(world, x, y, z), Material.getMaterial(blockId), data);
-            }
-        });
     }
 
     @Override

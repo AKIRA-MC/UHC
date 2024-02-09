@@ -1,5 +1,7 @@
 package fr.akiramc.uhc.profile.info.fight;
 
+import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.Getter;
 import lombok.Setter;
 import org.bukkit.entity.Player;
@@ -9,8 +11,16 @@ import java.util.*;
 @Getter
 @Setter
 public class EngineProfileFight implements ProfileFight {
+    private final GameEngine gameEngine;
+    private final GameProfile gameProfile;
+
     private final List<UUID> fighters = new ArrayList<>();
     private long time = -1;
+
+    public EngineProfileFight(GameEngine gameEngine, GameProfile gameProfile) {
+        this.gameEngine = gameEngine;
+        this.gameProfile = gameProfile;
+    }
 
     @Override
     public Collection<UUID> getFighters() {

@@ -5,6 +5,8 @@ import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.module.power.defaults.ItemPower;
+import fr.akiramc.uhc.module.role.effect.PermanentEffect;
+import fr.akiramc.uhc.module.role.health.HealthType;
 import fr.akiramc.uhc.nametag.BufferedEffectNameTag;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.Bukkit;
@@ -212,10 +214,6 @@ public abstract class Role implements Listener {
         return freeSlots > 0;
     }
 
-    public List<QuickRoleInfo> getKnownRoles() {
-        return knownRoles;
-    }
-
     public void knowsRole(QuickRoleInfo info) {
         Player player = this.getPlayer();
         if (player == null) {
@@ -250,8 +248,8 @@ public abstract class Role implements Listener {
         return null;
     }
 
-    public List<Power> getPowers() {
-        return powers;
+    public Collection<Power> getPowers() {
+        return Collections.synchronizedCollection(powers);
     }
 
     public double getStrengthAmplifier() {
@@ -278,8 +276,12 @@ public abstract class Role implements Listener {
         this.speedAmplifier = speedAmplifier;
     }
 
-    public boolean isSeeHealth() {
-        return false;
+    public HealthType getShowHealthType() {
+        return HealthType.NONE;
+    }
+
+    public List<QuickRoleInfo> getKnownRoles() {
+        return knownRoles;
     }
 
     // Description

@@ -5,6 +5,7 @@ import fr.akiramc.shared.statistics.StatisticData;
 import fr.akiramc.shared.statistics.defaults.RoleStatisticData;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.Role;
+import fr.akiramc.uhc.profile.info.color.ProfileColor;
 import fr.akiramc.uhc.profile.info.death.ProfileDeath;
 import fr.akiramc.uhc.profile.info.fight.ProfileFight;
 import fr.akiramc.uhc.profile.info.plate.ProfilePlate;
@@ -142,6 +143,10 @@ public interface GameProfile {
 
     void addMaxHealth(float health);
 
+    void setFireTicks(int ticks, boolean overrideWater);
+
+    void shuffleHotbar();
+
     void incrementRoleStatistics(RoleStatisticData data);
 
     void incrementDefaultStatistics(StatisticData data);
@@ -161,6 +166,8 @@ public interface GameProfile {
     void removeRecentlyDamagedPlayer(UUID uuid);
 
     ProfileFight getFight();
+
+    ProfileColor getColor();
 
     EntityPlayer getFakePlayer();
 

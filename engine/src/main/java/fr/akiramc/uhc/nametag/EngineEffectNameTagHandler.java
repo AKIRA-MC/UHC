@@ -3,6 +3,7 @@ package fr.akiramc.uhc.nametag;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.event.ServerTickEvent;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.nametag.impl.DefaultNameTagAdapter;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.utils.hologram.HologramUtils;
 import lombok.Getter;

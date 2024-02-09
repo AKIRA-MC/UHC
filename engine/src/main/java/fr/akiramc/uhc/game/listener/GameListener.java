@@ -678,6 +678,7 @@ public class GameListener implements Listener {
             }
         }
 
+        // todo redo lol
         damagerInfo.addRecentlyDamagedPlayer(player.getUniqueId());
         Bukkit.getScheduler().runTaskLater(gameEngine, () -> damagerInfo.removeRecentlyDamagedPlayer(player.getUniqueId()), 15 * 20);
     }

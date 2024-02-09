@@ -1,4 +1,4 @@
-package fr.akiramc.uhc.nametag;
+package fr.akiramc.uhc.nametag.impl;
 
 import fr.akiramc.bukkit.nametag.BufferedNametag;
 import fr.akiramc.bukkit.nametag.NametagAdapter;
@@ -43,7 +43,7 @@ public class BundledWaitingAdapter implements NametagAdapter {
 
             String prefixFormatted = rank.getPrefix() + (rank.isSpaceAfterPrefix() ? " " : "");
             nametags.add(new BufferedNametag(alphabetRank.get(rank) + onlinePlayer.getUniqueId().toString().substring(0, 6), "§" +
-                    alphabetRank.get(rank) + prefixFormatted, " §8[§71§8]", false, true, onlinePlayer.getName()));
+                    alphabetRank.get(rank) + prefixFormatted, "", false, true, onlinePlayer.getName()));
         }
 
         return nametags;

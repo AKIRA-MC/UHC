@@ -1,0 +1,69 @@
+package fr.akiramc.uhc.profile.info.color.menu;
+
+import fr.akiramc.bukkit.BukkitAPI;
+import fr.akiramc.bukkit.menu.Button;
+import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
+import fr.akiramc.bukkit.util.item.ItemBuilder;
+import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.module.camp.Camp;
+import fr.akiramc.uhc.profile.info.GameProfile;
+import lombok.RequiredArgsConstructor;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.ClickType;
+import org.bukkit.inventory.ItemStack;
+
+import java.util.*;
+
+@RequiredArgsConstructor
+public class ColorMenu extends PaginatedMenu {
+    private final GameEngine gameEngine;
+
+    @Override
+    public String getPrePaginatedTitle(Player p0) {
+        return "Couleurs";
+    }
+
+    @Override
+    public Map<Integer, Button> getAllPagesButtons(Player player) {
+        Map<Integer, Button> buttons = new HashMap<>();
+
+        for (UUID uuid : gameEngine.getGameHandler().getPlayers()) {
+            GameProfile profile = gameEngine.getProfileHandler().getProfile(uuid);
+
+            if (!uuid.equals(player.getUniqueId())) {
+                buttons.put(buttons.size(), new ColorButton(profile));
+            }
+        }
+
+        return buttons;
+    }
+
+    @RequiredArgsConstructor
+    private class ColorButton extends Button {
+        private final GameProfile profile;
+
+        @Override
+        public ItemStack getItem(Player player) {
+            Camp camp = profile.getColor().getColor(profile);
+            List<String> lore = new ArrayList<>();
+            if (camp == null) {
+                lore.add("§cVous n'avez attribué aucune couleur");
+                lore.add("§cà ce joueur.");
+            } else {
+                lore.add(" ");
+                lore.add(" §8» §7Couleur : " + camp.getColor() + camp.getName());
+            }
+            lore.add(" ");
+            lore.add("§6§l» §eCliquez-ici pour changer");
+
+            return new ItemBuilder(Material.SKULL_ITEM).setSkullOwner(profile.getName()).setLore(lore)
+                    .setName((camp == null ? "§6" : camp.getColor().toString()) + profile.getName()).toItemStack();
+        }
+
+        @Override
+        public void clicked(Player player, ClickType clickType) {
+            BukkitAPI.getMenuHandler().openMenu(player, new ColorChangeMenu(gameEngine, profile, null));
+        }
+    }
+}

@@ -30,8 +30,8 @@ public class GameInfoAddon extends SidebarAddon {
                         Module module = gameEngine.getModuleHandler().getCurrentModule();
                         int normalAmount = gameEngine.getGameHandler().getPlayers().size();
 
-                        return ChatColor.GOLD.toString() + (module.getOverridePlayerCount(player) == -1 ? normalAmount :
-                                module.getOverridePlayerCount(player));
+                        int overridePlayerCount = module.getOverridePlayerCount(player);
+                        return ChatColor.GOLD.toString() + (overridePlayerCount == -1 ? normalAmount : overridePlayerCount);
                     }
                 },
                 new KeyValueSidebarEntry(sidebar, "Groupes") {

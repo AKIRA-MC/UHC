@@ -1,4 +1,4 @@
-package fr.akiramc.uhc.module.role;
+package fr.akiramc.uhc.module.role.effect;
 
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;

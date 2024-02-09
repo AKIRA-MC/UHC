@@ -1,6 +1,7 @@
 package fr.akiramc.uhc.module.command;
 
 import com.google.common.collect.Lists;
+import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.command.annotations.Command;
 import fr.akiramc.bukkit.command.annotations.MainCommand;
 import fr.akiramc.bukkit.command.annotations.Param;
@@ -15,6 +16,8 @@ import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
+import fr.akiramc.uhc.profile.info.color.menu.ColorChangeMenu;
+import fr.akiramc.uhc.profile.info.color.menu.ColorMenu;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import org.bukkit.Bukkit;
@@ -181,5 +184,25 @@ public class ModuleCommand {
 
         gameEngine.getModuleHandler().sendRoleDescription(target, role);
         role.onDescription(target);
+    }
+
+    @SubCommand(names = "add", description = "Ajouter un rôle à un joueur")
+    public void addRole(Player player, @Param(name = "joueur") Player target, @Param(name = "camp") Camp camp) {
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
+        GameProfile targetProfile = gameEngine.getProfileHandler().getProfile(target);
+
+        profile.getColor().setColor(targetProfile, camp);
+        player.sendMessage(CC.prefix("Vous avez ajouté le joueur " + camp.getColor() + target.getName() + " §fà votre liste personnelle."));
+    }
+
+    @SubCommand(names = {"color"}, description = "Ajouter une couleur à un joueur")
+    public void addColor(Player player, @Param(name = "joueur", baseValue = "self") Player target) {
+        if (target.equals(player)) {
+            BukkitAPI.getMenuHandler().openMenu(player, new ColorMenu(gameEngine));
+            return;
+        }
+
+        GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(target);
+        BukkitAPI.getMenuHandler().openMenu(player, new ColorChangeMenu(gameEngine, gameProfile, null));
     }
 }

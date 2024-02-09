@@ -6,7 +6,9 @@ import fr.akiramc.shared.API;
 import fr.akiramc.shared.protocol.ProtocolHandler;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.configuration.mongo.adapters.RoleTypeAdapter;
+import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.command.ModuleCommand;
+import fr.akiramc.uhc.module.command.type.CampTypeAdapter;
 import fr.akiramc.uhc.module.event.ModuleEvent;
 import fr.akiramc.uhc.module.listener.PowerListener;
 import fr.akiramc.uhc.module.overrider.GameCommandOverrider;
@@ -70,13 +72,14 @@ public class EngineModuleHandler implements ModuleHandler {
 
                 if (otherCommands != null) {
                     commandHandler.getNonFixedObjects().put("module", otherCommands);
-
                     commandHandler.registerCommands(otherCommands);
                 }
 
                 ModuleCommand moduleCommand = new ModuleCommand(gameEngine);
                 commandHandler.registerCommandWithSubCommands(moduleCommand);
                 commandHandler.registerCommands(moduleCommand);
+
+                commandHandler.registerType(new CampTypeAdapter(gameEngine, module), Camp.class);
             } catch (NullPointerException ignored) {
                 API.getLogger().severe("Il semblerait qu'aucun module n'est chargé. Veuillez vérifier que le module " +
                         "se charge après le plugin UHC.");

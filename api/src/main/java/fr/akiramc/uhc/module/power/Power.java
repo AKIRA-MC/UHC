@@ -17,16 +17,16 @@ import java.util.List;
 public abstract class Power implements Listener {
     protected final GameProfile profile;
 
-    private final List<RestrictionType> restrictions = new ArrayList<>();
-    private final Cooldown cooldown;
+    protected final List<RestrictionType> restrictions = new ArrayList<>();
+    protected final Cooldown cooldown;
 
-    private final List<Power> linkedPowers = new ArrayList<>();
+    protected final List<Power> linkedPowers = new ArrayList<>();
 
-    private int cooldownAmount;
-    private int maxUses;
-    private int uses = 0;
+    protected int cooldownAmount;
+    protected int maxUses;
+    protected int uses = 0;
 
-    private boolean cloned = false;
+    protected boolean cloned = false;
     private boolean roleDescriptionDisplay = false;
 
     public Power(GameProfile profile, int cooldown, int maxUses) {
@@ -165,7 +165,7 @@ public abstract class Power implements Listener {
         }
 
         if (hasRestriction(RestrictionType.USES) && uses >= maxUses) {
-            player.sendMessage(CC.error("Vous avez déjà utilisé ce pouvoir §8(§7" + maxUses + "x utilisations§8)"));
+            player.sendMessage(CC.error("Vous avez déjà utilisé ce pouvoir §8(§4" + maxUses + "§8/§4" + maxUses + "§8)"));
             return false;
         }
 

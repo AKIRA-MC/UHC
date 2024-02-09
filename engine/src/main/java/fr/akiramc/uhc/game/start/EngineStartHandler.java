@@ -1,5 +1,6 @@
 package fr.akiramc.uhc.game.start;
 
+import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
@@ -12,6 +13,7 @@ import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.game.task.GameTask;
 import fr.akiramc.uhc.game.task.TickTask;
 import fr.akiramc.uhc.game.timer.Timers;
+import fr.akiramc.uhc.nametag.impl.BundledGameAdapter;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.profile.task.DisconnectTask;
 import lombok.Getter;
@@ -75,6 +77,7 @@ public class EngineStartHandler implements StartHandler {
 
         // Call the event
         Bukkit.getPluginManager().callEvent(new GameStartEvent());
+        BukkitAPI.getNametagHandler().registerAdapter(new BundledGameAdapter(gameEngine));
 
         // other stuff
         new GameTask(gameEngine, gameHandler);
