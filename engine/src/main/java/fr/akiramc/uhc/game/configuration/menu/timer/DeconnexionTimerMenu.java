@@ -80,7 +80,7 @@ public class DeconnexionTimerMenu extends GlassMenu {
             ConfigurationTimers timers = gameEngine.getGameHandler().getGameConfiguration().getTimers();
             if (timers.getDeconnexionTimer() - value <= 2 * 60) {
                 playFail(player);
-                timers.setDeconnexionTimer(2 * 60);
+                timers.setDeconnexionTimer(5 * 60);
                 return;
             }
 
