@@ -31,14 +31,6 @@ public abstract class Module {
 
     public abstract String getCommandPrefix();
 
-    public abstract Camp getHeroesCamp();
-
-    public abstract Camp getVillainsCamp();
-
-    public abstract Camp getSoloCamp();
-
-    public abstract Camp getOtherCamp();
-
     public abstract List<Camp> getCamps();
 
     public abstract List<QuickRoleInfo> getRoles();

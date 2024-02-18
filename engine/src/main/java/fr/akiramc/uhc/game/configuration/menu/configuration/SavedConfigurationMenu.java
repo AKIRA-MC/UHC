@@ -105,30 +105,30 @@ public class SavedConfigurationMenu extends PaginatedMenu {
 
             List<String> lore = new ArrayList<>(Arrays.asList(
                     "",
-                    "§8┃ §7Informations :",
-                    " §8» §7Auteur : §e" + ClientAPI.getInstance().getProfileHandler().getUsername(savedConfiguration.getAuthorId()),
-                    " §8» §7Création : §e" + TimeUtil.formatDate(savedConfiguration.getCreatedAt()),
-                    " §8» §7Dernière modification : §e" + TimeUtil.formatDate(savedConfiguration.getLastUpdate()),
-                    " §8» §7Publique : §e" + (savedConfiguration.isPublicConfiguration() ? "Oui" : "Non"),
+                    "§8┃ §7Informations:",
+                    " §8» §7Auteur: §e" + ClientAPI.getInstance().getProfileHandler().getUsername(savedConfiguration.getAuthorId()),
+                    " §8» §7Création: §e" + TimeUtil.formatDate(savedConfiguration.getCreatedAt()),
+                    " §8» §7Dernière modification: §e" + TimeUtil.formatDate(savedConfiguration.getLastUpdate()),
+                    " §8» §7Publique: §e" + (savedConfiguration.isPublicConfiguration() ? "Oui" : "Non"),
                     "",
-                    "§8┃ §7Configuration :",
-                    " §8» §7Slots : §e" + gameConfiguration.getSlots(),
-                    " §8» §7Bordure : §e" + TimeUtil.niceTimeOM(gameConfiguration.getTimers().getBorderTimer()) +
+                    "§8┃ §7Configuration:",
+                    " §8» §7Slots: §e" + gameConfiguration.getSlots(),
+                    " §8» §7Bordure: §e" + TimeUtil.niceTimeOM(gameConfiguration.getTimers().getBorderTimer()) +
                             " §8(§f±" + gameConfiguration.getBorder().getInitialBorder() + " §8)",
-                    " §8» §7PvP : §e" + TimeUtil.niceTimeOM(gameConfiguration.getTimers().getPvPTimer()),
-                    " §8» §7Cycle : §e" + TimeUtil.niceTimeOM(gameConfiguration.getTimers().getCycleTimer()),
+                    " §8» §7PvP: §e" + TimeUtil.niceTimeOM(gameConfiguration.getTimers().getPvPTimer()),
+                    " §8» §7Cycle: §e" + TimeUtil.niceTimeOM(gameConfiguration.getTimers().getCycleTimer()),
                     " ",
-                    "§8┃ §7Mode de jeu :",
-                    " §8» §7Annonce des rôles : §a" + TimeUtil.niceTimeOM(gameConfiguration.getTimers().getRolesTimer()),
-                    " §8» §7Rôles activés : §a" + gameConfiguration.getEnabledRoles().size() + "§8/§a" +
+                    "§8┃ §7Mode de jeu:",
+                    " §8» §7Annonce des rôles: §a" + TimeUtil.niceTimeOM(gameConfiguration.getTimers().getRolesTimer()),
+                    " §8» §7Rôles activés: §a" + gameConfiguration.getEnabledRoles().size() + "§8/§a" +
                             gameEngine.getModuleHandler().getCurrentModule().getRoles().size(),
-                    " §8» §7Composition : §a" + (gameConfiguration.isHiddenComposition() ? "§cCachée" : "§aVisible"),
+                    " §8» §7Composition: §a" + (gameConfiguration.isHiddenComposition() ? "§cCachée" : "§aVisible"),
                     "",
-                    "§6§l» §eClic-gauche : §fCharger"
+                    "§f§l» §eClic-gauche: §fCharger"
             ));
             if (canEdit) {
-                lore.add("§6§l» §eClic-droit : §fMettre à jour");
-                lore.add("§6§l» §eTouche-drop : §cSupprimer");
+                lore.add("§6§l» §eClic-droit: §fMettre à jour");
+                lore.add("§6§l» §eTouche-drop: §cSupprimer");
             }
 
             return new ItemBuilder(savedConfiguration.getIcon() == Material.AIR ? Heads.CHEST_MINECART.toItemStack() :

@@ -87,7 +87,7 @@ public class HostConfigurationMenu extends GlassMenu {
             return new ItemBuilder(Material.SKULL_ITEM).setDurability(3).setName("§e§lSlots").setLore(
                     "§fPermet de changer le §anombre§f de slots",
                     "§fde la §epartie§f.", "",
-                    " §8» §fNombre de slots : §a" + gameEngine.getGameHandler().getGameConfiguration().getSlots(),
+                    " §8» §fNombre de slots: §a" + gameEngine.getGameHandler().getGameConfiguration().getSlots(),
                     "",
                     CC.CLICK_ME
             ).setAmount(gameEngine.getGameHandler().getGameConfiguration().getSlots()).toItemStack();
@@ -204,10 +204,10 @@ public class HostConfigurationMenu extends GlassMenu {
                     " "
             ));
             if (engineGameHandler.getAnnounceCooldown() > 0) {
-                lore.add(" §8» §fDélai : §c" + TimeUtil.niceTime(engineGameHandler.getAnnounceCooldown()));
+                lore.add(" §8» §fDélai: §c" + TimeUtil.niceTime(engineGameHandler.getAnnounceCooldown()));
                 lore.add(" ");
             }
-            lore.add("§6§l» §eCliquez-ici pour annoncer");
+            lore.add("§f§l» §eCliquez-ici pour annoncer");
             return new ItemBuilder(Material.SLIME_BALL).setName("§6§lAnnoncer ma partie").setLore(lore).toItemStack();
         }
 
@@ -285,7 +285,7 @@ public class HostConfigurationMenu extends GlassMenu {
             super(new ItemBuilder(Material.NAME_TAG).setName("§e§lNom du serveur").setLore(
                     "§fPermet de changer le §anom §fdu serveur.",
                     "",
-                    " §8» §fNom actuel : §a" + gameEngine.getGameHandler().getGameConfiguration().getName(),
+                    " §8» §fNom actuel: §a" + gameEngine.getGameHandler().getGameConfiguration().getName(),
                     "",
                     CC.CLICK_ME
             ).toItemStack(), "Renommer la partie", gameEngine.getGameHandler().getGameConfiguration().getName(), (player, s) -> {

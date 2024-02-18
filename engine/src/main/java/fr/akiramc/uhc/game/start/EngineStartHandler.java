@@ -105,13 +105,13 @@ public class EngineStartHandler implements StartHandler {
         new DisconnectTask(gameHandler.getGameEngine());
 
         Bukkit.broadcastMessage("§8§m+------------------------------------------------+");
-        Bukkit.broadcastMessage(CC.prefix("§e§lCommandes §futiles de la §e§lpartie§f :"));
+        Bukkit.broadcastMessage(CC.prefix("§e§lCommandes §futiles de la §e§lpartie§f:"));
         Bukkit.broadcastMessage(" ");
-        Bukkit.broadcastMessage(" §8» §fAjouter une couleur : §6/§ejjk add §7<joueur> <camp/role>");
-        Bukkit.broadcastMessage(" §8» §fMenu des couleurs : §6/§ejjk color §7[joueur]");
-        Bukkit.broadcastMessage(" §8» §fEnlever une couleur : §6/§ejjk reset §7<joueur>");
-        Bukkit.broadcastMessage(" §8» §fPoser une question : §6/§ehelpop §7<message>");
-        Bukkit.broadcastMessage(" §8» §fVoir les règles : §6/§erules");
+        Bukkit.broadcastMessage(" §8» §fAjouter une couleur: §6/§ejjk add §7<joueur> <camp/role>");
+        Bukkit.broadcastMessage(" §8» §fMenu des couleurs: §6/§ejjk color §7[joueur]");
+        Bukkit.broadcastMessage(" §8» §fEnlever une couleur: §6/§ejjk reset §7<joueur>");
+        Bukkit.broadcastMessage(" §8» §fPoser une question: §6/§ehelpop §7<message>");
+        Bukkit.broadcastMessage(" §8» §fVoir les règles: §6/§erules");
         Bukkit.broadcastMessage("§8§m+------------------------------------------------+");
 
         Bukkit.broadcastMessage(CC.prefix("§fLa partie §acommence§f. Bonne chance à tous !"));

@@ -93,15 +93,15 @@ public class PollViewMenu extends SmallPaginatedMenu {
             boolean hasVoted = voters.containsKey(player.getUniqueId());
 
             lore.add(" ");
-            lore.add("§8┃ §7Informations :");
-            lore.add(" §8» §7Auteur : §e" + gameEngine.getProfileHandler().getProfile(poll.getAuthor()).getName());
-            lore.add(" §8» §7Date : §a" + TimeUtil.formatDate(poll.getCreatedAt()));
-            lore.add(" §8» §7Durée : §b" + TimeUtil.niceTime(poll.getTimeStamp()));
+            lore.add("§8┃ §7Informations:");
+            lore.add(" §8» §7Auteur: §e" + gameEngine.getProfileHandler().getProfile(poll.getAuthor()).getName());
+            lore.add(" §8» §7Date: §a" + TimeUtil.formatDate(poll.getCreatedAt()));
+            lore.add(" §8» §7Durée: §b" + TimeUtil.niceTime(poll.getTimeStamp()));
             lore.add(" §8» §7Status : " + (poll.isActive() ? "§a§l✔" : "§c§l✗"));
             lore.add(" ");
-            lore.add("§8┃ §7Sondage :");
-            lore.add(" §8» §7Question : §e" + poll.getQuestion());
-            lore.add(" §8» §7Vote : §b" + (!hasVoted ? "§6§l?" : (voters.get(player.getUniqueId()) ? "§a§l✔" : "§c§l✗")));
+            lore.add("§8┃ §7Sondage:");
+            lore.add(" §8» §7Question: §e" + poll.getQuestion());
+            lore.add(" §8» §7Vote: §b" + (!hasVoted ? "§6§l?" : (voters.get(player.getUniqueId()) ? "§a§l✔" : "§c§l✗")));
             lore.add(" ");
 
             if (!hasVoted) {
@@ -140,16 +140,16 @@ public class PollViewMenu extends SmallPaginatedMenu {
             Map<UUID, Boolean> voters = poll.getVoters();
 
             lore.add(" ");
-            lore.add("§8┃ §7Informations :");
-            lore.add(" §8» §7Auteur : §e" + gameEngine.getProfileHandler().getProfile(poll.getAuthor()).getName());
-            lore.add(" §8» §7Date : §a" + TimeUtil.formatDate(poll.getCreatedAt()));
-            lore.add(" §8» §7Durée : §b" + TimeUtil.niceTime(poll.getBaseTime()));
+            lore.add("§8┃ §7Informations:");
+            lore.add(" §8» §7Auteur: §e" + gameEngine.getProfileHandler().getProfile(poll.getAuthor()).getName());
+            lore.add(" §8» §7Date: §a" + TimeUtil.formatDate(poll.getCreatedAt()));
+            lore.add(" §8» §7Durée: §b" + TimeUtil.niceTime(poll.getBaseTime()));
             lore.add(" §8» §7Status : " + (poll.isActive() ? "§a§l✔" : "§c§l✗"));
             lore.add(" §8» §7Stop : " + (poll.isForcedStop() ? "§a§l✔" : "§c§l✗"));
             lore.add(" ");
-            lore.add("§8┃ §7Sondage :");
-            lore.add(" §8» §7Question : §e" + poll.getQuestion());
-            lore.add(" §8» §7Vote : §b" + (!voters.containsKey(player.getUniqueId()) ? "§6§l?" : (voters.get(player.getUniqueId()) ? "§a§l✔" : "§c§l✗")) + " §8(§a§l" + poll.getYes() + "§8) (§c§l" + poll.getNo() + "§8)");
+            lore.add("§8┃ §7Sondage:");
+            lore.add(" §8» §7Question: §e" + poll.getQuestion());
+            lore.add(" §8» §7Vote: §b" + (!voters.containsKey(player.getUniqueId()) ? "§6§l?" : (voters.get(player.getUniqueId()) ? "§a§l✔" : "§c§l✗")) + " §8(§a§l" + poll.getYes() + "§8) (§c§l" + poll.getNo() + "§8)");
             lore.add(" ");
             lore.add("§4§l» §c§mCliquez-ici pour y accéder");
 

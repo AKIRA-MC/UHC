@@ -27,7 +27,7 @@ public class ModuleTimersMenu extends PaginatedMenu {
                 "§fCe timer fait partie du §amodule§f",
                 "§f" + gameEngine.getModuleHandler().getCurrentModule().getName(),
                 "",
-                " §8» §fDurée : §a" + TimeUtil.niceTime(timer.getInitialDuration()),
+                " §8» §fDurée: §a" + TimeUtil.niceTime(timer.getInitialDuration()),
                 "",
                 CC.CLICK_ME
         );

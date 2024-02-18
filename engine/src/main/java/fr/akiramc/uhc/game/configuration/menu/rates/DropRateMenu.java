@@ -30,7 +30,7 @@ public class DropRateMenu extends GlassMenu {
                 "§fPermet de §aconfigurer §fle taux de",
                 "§fpommes.",
                 "",
-                " §8» §fTaux actuel : §a" + gameEngine.getGameHandler().getGameConfiguration().getRates().getAppleRate() + "%",
+                " §8» §fTaux actuel: §a" + gameEngine.getGameHandler().getGameConfiguration().getRates().getAppleRate() + "%",
                 "",
                 CC.CLICK_ME
         );
@@ -41,7 +41,7 @@ public class DropRateMenu extends GlassMenu {
                 "§fPermet de §aconfigurer §fle taux de",
                 "§fflint.",
                 "",
-                " §8» §fTaux actuel : §a" + gameEngine.getGameHandler().getGameConfiguration().getRates().getFlintRate() + "%",
+                " §8» §fTaux actuel: §a" + gameEngine.getGameHandler().getGameConfiguration().getRates().getFlintRate() + "%",
                 "",
                 CC.CLICK_ME
         );
@@ -52,7 +52,7 @@ public class DropRateMenu extends GlassMenu {
                 "§fPermet de §aconfigurer §fle taux d'ender",
                 "§fpearl.",
                 "",
-                " §8» §fTaux actuel : §a" + gameEngine.getGameHandler().getGameConfiguration().getRates().getEnderPearlRate() + "%",
+                " §8» §fTaux actuel: §a" + gameEngine.getGameHandler().getGameConfiguration().getRates().getEnderPearlRate() + "%",
                 "",
                 CC.CLICK_ME
         );

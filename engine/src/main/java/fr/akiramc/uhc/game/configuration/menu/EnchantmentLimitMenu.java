@@ -58,7 +58,7 @@ public class EnchantmentLimitMenu extends GlassMenu {
                             "§fPermet de définir la §alimite §fde",
                             "§fl'enchantement §apower§f.",
                             "",
-                            " §8» §fLimite : §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getPowerLimit(),
+                            " §8» §fLimite: §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getPowerLimit(),
                             "",
                             CC.CLICK_ME
                     ).toItemStack();
@@ -85,7 +85,7 @@ public class EnchantmentLimitMenu extends GlassMenu {
                             "§fl'enchantement §aprotection §fsur le",
                             "§ffer.",
                             "",
-                            " §8» §fLimite : §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getIronProtectionLimit(),
+                            " §8» §fLimite: §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getIronProtectionLimit(),
                             "",
                             CC.CLICK_ME
                     ).toItemStack();
@@ -112,7 +112,7 @@ public class EnchantmentLimitMenu extends GlassMenu {
                             "§fl'enchantement §aprotection §fsur le",
                             "§fdiamant.",
                             "",
-                            " §8» §fLimite : §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getDiamondProtectionLimit(),
+                            " §8» §fLimite: §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getDiamondProtectionLimit(),
                             "",
                             CC.CLICK_ME
                     ).toItemStack();
@@ -140,7 +140,7 @@ public class EnchantmentLimitMenu extends GlassMenu {
                             "§fl'enchantement §asharpness §fsur le",
                             "§ffer.",
                             "",
-                            " §8» §fLimite : §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getIronSharpnessLimit(),
+                            " §8» §fLimite: §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getIronSharpnessLimit(),
                             "",
                             CC.CLICK_ME
                     ).toItemStack();
@@ -167,7 +167,7 @@ public class EnchantmentLimitMenu extends GlassMenu {
                             "§fl'enchantement §asharpness §fsur le",
                             "§fdiamant.",
                             "",
-                            " §8» §fLimite : §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getDiamondSharpnessLimit(),
+                            " §8» §fLimite: §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getDiamondSharpnessLimit(),
                             "",
                             CC.CLICK_ME
                     ).toItemStack();

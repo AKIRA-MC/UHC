@@ -51,7 +51,7 @@ public class ViewScenariosMenu extends PaginatedMenu {
             lore.add("§fCe scénario est §aactivé §fet fait partie");
             lore.add("§fde la catégorie §e" + enabledScenario.getCategory().getName() + "§f.");
             lore.add(" ");
-            lore.add("§8Description :");
+            lore.add("§8Description:");
             for (String s : enabledScenario.getDescription()) {
                 lore.add(" §8» §f" + s);
             }

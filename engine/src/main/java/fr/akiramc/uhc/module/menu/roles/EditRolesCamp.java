@@ -50,7 +50,7 @@ public class EditRolesCamp extends PaginatedMenu {
             public ItemStack getItem(Player player) {
                 List<String> lore = new ArrayList<>();
                 lore.add(" ");
-                lore.add("§8┃ §7Camps :");
+                lore.add("§8┃ §7Camps:");
                 for (Camp camp : gameEngine.getModuleHandler().getCurrentModule().getCamps()) {
                     int enabledRoles = (int) gameEngine.getGameHandler().getGameConfiguration().getEnabledRoles(camp).stream()
                             .filter(quickRoleInfo -> quickRoleInfo.getCamp().equals(camp))
@@ -61,11 +61,11 @@ public class EditRolesCamp extends PaginatedMenu {
                     lore.add(" §8» " + camp.getColor() + camp.getName() + " §8: §7" + enabledRoles + "§8/§7" + totalRoles);
                 }
                 lore.add(" ");
-                lore.add("§8┃ §7Informations :");
+                lore.add("§8┃ §7Informations:");
                 int enabledRoles = gameEngine.getGameHandler().getGameConfiguration().getEnabledRoles().size();
                 int allRoles = gameEngine.getModuleHandler().getCurrentModule().getRoles().size();
-                lore.add(" §8» §7Rôles activés : §f" + enabledRoles + "§8/§f" + allRoles);
-                lore.add(" §8» §7Joueurs : §f" + gameEngine.getGameHandler().getPlayers().size() + "§8/§f" +
+                lore.add(" §8» §7Rôles activés: §f" + enabledRoles + "§8/§f" + allRoles);
+                lore.add(" §8» §7Joueurs: §f" + gameEngine.getGameHandler().getPlayers().size() + "§8/§f" +
                         gameEngine.getGameHandler().getGameConfiguration().getSlots());
 
                 return new ItemBuilder(Material.REDSTONE_TORCH_ON).setName("§c§lInformations").setLore(lore).hideItemFlags()
@@ -99,7 +99,7 @@ public class EditRolesCamp extends PaginatedMenu {
                             "§fPermet d'§aajouter §fou de §cretirer§fun",
                             "§frôle pour la partie.",
                             "",
-                            " §8» §fNombre : §a" + count,
+                            " §8» §fNombre: §a" + count,
                             "",
                             "§6§l» §eClic gauche pour ajouter",
                             "§6§l» §eClic droit pour retirer"

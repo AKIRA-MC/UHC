@@ -77,7 +77,7 @@ public class CoHostsPlayersMenu extends PaginatedMenu {
                     "§fLe joueur §a" + coHost.getName() + "§f fait",
                     "§fpartie des §aco-hosts§f.",
                     "",
-                    "§6§l» §eCliquez-ici pour le retirer"
+                    "§f§l» §eCliquez-ici pour le retirer"
             ).setName("§e§l" + coHost.getName()).toItemStack();
         }
 

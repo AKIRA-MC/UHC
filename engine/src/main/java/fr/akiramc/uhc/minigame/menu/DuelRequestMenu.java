@@ -62,7 +62,7 @@ public class DuelRequestMenu extends GlassMenu {
                     "§fPermet de demander un duel à §e" + targetProfile.getName(),
                     "§favec le jeu §e" + matchType.getName() + "§f.",
                     " ",
-                    "§6§l» §eCliquez-ici pour demander un duel."
+                    "§f§l» §eCliquez-ici pour demander un duel."
             ).toItemStack();
         }
 

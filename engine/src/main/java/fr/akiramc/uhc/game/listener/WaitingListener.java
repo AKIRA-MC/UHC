@@ -46,9 +46,9 @@ public class WaitingListener implements Listener {
             player.sendMessage("§8§m+----------------------------------------+");
             player.sendMessage(CC.prefix("§fBienvenue sur votre §aserveur§f."));
             player.sendMessage(" ");
-            player.sendMessage(" §8» §fCommandes d'hosts : §e/host");
-            player.sendMessage(" §8» §fGérer la whitelist : §e/whitelist");
-            player.sendMessage(" §8» §fGérer les groupes : §e/group");
+            player.sendMessage(" §8» §fCommandes d'hosts: §e/host");
+            player.sendMessage(" §8» §fGérer la whitelist: §e/whitelist");
+            player.sendMessage(" §8» §fGérer les groupes: §e/group");
             player.sendMessage("§8§m+----------------------------------------+");
             player.sendMessage("§4⚠ §fLe §eMumble Link§f prend environ §c3 minutes §fà se créer. Il est conseillé de le créer le plus " +
                     "§atôt§f possible");
@@ -63,10 +63,10 @@ public class WaitingListener implements Listener {
             player.sendMessage("§8§m+----------------------------------------+");
             player.sendMessage(CC.prefix("§fBienvenue sur le serveur de §c" + hostProfile.getName() + "§F."));
             player.sendMessage(" ");
-            player.sendMessage(" §8» §fMode de jeu : §c" + gameEngine.getModuleHandler().getCurrentModule().getDisplayName());
-            player.sendMessage(" §8» §fRègles de la partie : §e/rules");
-            player.sendMessage(" §8» §fScénarios : §e/scenarios");
-            player.sendMessage(" §8» §fAide & infos : §e/helpop §7& §e/aide");
+            player.sendMessage(" §8» §fMode de jeu: §c" + gameEngine.getModuleHandler().getCurrentModule().getDisplayName());
+            player.sendMessage(" §8» §fRègles de la partie: §e/rules");
+            player.sendMessage(" §8» §fScénarios: §e/scenarios");
+            player.sendMessage(" §8» §fAide & infos: §e/helpop §7& §e/aide");
             player.sendMessage("§8§m+----------------------------------------+");
         }
 

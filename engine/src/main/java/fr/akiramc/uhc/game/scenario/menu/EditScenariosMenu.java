@@ -60,13 +60,13 @@ public class EditScenariosMenu extends PaginatedMenu {
                     "§aactivé" : "§cdésactivé") + " §fet fait partie");
             lore.add("§fde la catégorie §e" + scenario.getCategory().getName() + "§f.");
             lore.add(" ");
-            lore.add("§8Description :");
+            lore.add("§8Description:");
             for (String s : scenario.getDescription()) {
                 lore.add(" §8» §f" + s);
             }
             if (!scenario.getConfigurations().isEmpty()) {
                 lore.add(" ");
-                lore.add("§8Configuration :");
+                lore.add("§8Configuration:");
                 for (ScenarioConfiguration configuration : scenario.getConfigurations()) {
                     lore.add(" §8» §f" + configuration.getName() + " : " + configuration.getColor() + configuration);
                 }

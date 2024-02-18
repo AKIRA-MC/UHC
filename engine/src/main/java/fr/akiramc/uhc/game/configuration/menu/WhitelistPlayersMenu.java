@@ -71,7 +71,7 @@ public class WhitelistPlayersMenu extends PaginatedMenu {
                     "§fLe joueur §a" + whitelistedPlayer + "§f fait",
                     "§fpartie de la §awhitelist§f.",
                     "",
-                    "§6§l» §eCliquez-ici pour le retirer"
+                    "§f§l» §eCliquez-ici pour le retirer"
             ).setName("§e§l" + whitelistedPlayer).toItemStack();
         }
 

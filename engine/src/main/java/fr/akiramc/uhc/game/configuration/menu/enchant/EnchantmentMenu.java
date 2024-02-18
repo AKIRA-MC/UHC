@@ -60,10 +60,10 @@ public class EnchantmentMenu extends PaginatedMenu {
             List<String> lore = new ArrayList<>();
             if (player.getItemInHand().containsEnchantment(enchantment)) {
                 lore.add(" ");
-                lore.add(" §8» §fLevel : §a" + player.getItemInHand().getEnchantmentLevel(enchantment));
+                lore.add(" §8» §fLevel: §a" + player.getItemInHand().getEnchantmentLevel(enchantment));
             }
             lore.add(" ");
-            lore.add("§6§l» §eClic-gauche pour augmenter");
+            lore.add("§f§l» §eClic-gauche pour augmenter");
             lore.add("§6§l» §eClic-droit pour diminuer");
             lore.add("§6§l» §eTouche Drop pour reset");
             return new ItemBuilder(Material.ENCHANTED_BOOK).setName("§e§l" + GlobalUtils.fromEnchant(enchantment)).setLore(lore).toItemStack();

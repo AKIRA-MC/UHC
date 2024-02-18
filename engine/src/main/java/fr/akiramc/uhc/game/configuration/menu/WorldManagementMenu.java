@@ -30,7 +30,7 @@ public class WorldManagementMenu extends GlassMenu {
                 "§fPermet de §aconfigurer §fle taux",
                 "§fd'XP.",
                 "",
-                " §8» §fTaux actuel : §a" + (gameEngine.getGameHandler().getGameConfiguration().getRates().getExperienceRate() - 100) + "%",
+                " §8» §fTaux actuel: §a" + (gameEngine.getGameHandler().getGameConfiguration().getRates().getExperienceRate() - 100) + "%",
                 "",
                 CC.CLICK_ME
         );
@@ -68,7 +68,7 @@ public class WorldManagementMenu extends GlassMenu {
             return new ItemBuilder(Material.COMPASS).setName("§e§lSe téléporter").setLore(
                     "§fPermet de se §ateleporter §fau monde.",
                     "",
-                    "§6§l» §eCliquez-ici pour y accéder"
+                    "§f§l» §eCliquez-ici pour y accéder"
             ).toItemStack();
         }
 

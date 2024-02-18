@@ -151,9 +151,9 @@ public class EngineModuleHandler implements ModuleHandler {
         player.sendMessage("     §8§l┃ §7Objectif : " + formatLine(objective, 40, 30, 8));
         player.sendMessage(" ");
         player.sendMessage(" §8» §f§lVotre rôle");
-        role.getAdditionalParticularities().forEach((title, content) -> player.sendMessage("     §8§l┃ §7" + title + " : §f" + content));
+        role.getAdditionalParticularities().forEach((title, content) -> player.sendMessage("     §8§l┃ §7" + title + ": §f" + content));
         if (role.getPassives() != null) {
-            player.sendMessage("     §8§l┃ §7Passifs : §f" + formatLine(role.getPassives(), 40, 30, 8));
+            player.sendMessage("     §8§l┃ §7Passifs: §f" + formatLine(role.getPassives(), 40, 30, 8));
         }
 
         if (!role.getPowers().isEmpty()) {

@@ -50,8 +50,8 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
             @Override
             public ItemStack getItem(Player player) {
                 List<String> lore = new ArrayList<>(Arrays.asList(
-                        "§fPermet de §achanger §fle filtrage du",
-                        "§fmenu §espectateur§f.",
+                        "§7Permet de changer le filtrage du",
+                        "§7menu spectateur.",
                         " "
                 ));
                 for (Camp camp : gameEngine.getModuleHandler().getCurrentModule().getCamps()) {
@@ -184,17 +184,17 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
                     (profile.getCamp() == null ? "§a" : profile.getCamp().getColor()) + profile.getRole().getName());
 
             lore.add(" ");
-            lore.add("§8┃ §7Statistiques :");
-            lore.add(" §8» §7Kills : §4" + profile.getKills());
-            lore.add(" §8» §7Assists : §c" + profile.getAssists());
-            lore.add(" §8» §7Or miné : §e" + profile.getMinedGold());
-            lore.add(" §8» §7Diamants miné : §b" + profile.getMinedDiamonds());
+            lore.add("§8┃ §7Statistiques:");
+            lore.add(" §8» §7Kills: §4" + profile.getKills());
+            lore.add(" §8» §7Assists: §c" + profile.getAssists());
+            lore.add(" §8» §7Or miné: §e" + profile.getMinedGold());
+            lore.add(" §8» §7Diamants miné: §b" + profile.getMinedDiamonds());
             lore.add(" ");
-            lore.add("§8┃ §7Rôle :");
+            lore.add("§8┃ §7Rôle:");
             lore.add(" §8» §7Rôle : " + roleFormat);
             lore.add(" §8» §7Camp : " + (profile.getCamp() == null ? "§cAucun" : profile.getCamp().getColor() + profile.getCamp().getName()));
             gameEngine.getModuleHandler().getCurrentModule().getAdditionalInformation(profile).forEach((key, value) -> {
-                lore.add(" §8» §7" + key + " : §e" + value);
+                lore.add(" §8» §7" + key + ": §e" + value);
             });
             lore.add(" ");
             if (profile.isAlive()) {

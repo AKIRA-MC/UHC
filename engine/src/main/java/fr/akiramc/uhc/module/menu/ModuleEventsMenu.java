@@ -50,7 +50,7 @@ public class ModuleEventsMenu extends PaginatedMenu {
                     "§fPermet d'§aactiver §fou de §cdésactiver",
                     "§fl'évènement.",
                     "",
-                    " §8» §fStatus : §a" + (event.isActive() ? "§aActivé" : "§cDésactivé"),
+                    " §8» §fStatus: §a" + (event.isActive() ? "§aActivé" : "§cDésactivé"),
                     "",
                     "§6§l» §eCliquez-ici pour changer"
             ).toItemStack();

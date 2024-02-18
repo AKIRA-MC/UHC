@@ -60,7 +60,7 @@ public class PollVoteMenu extends Menu {
             return new ItemBuilder(Heads.VALIDATE.toItemStack()).setName("§a§l✔").setLore(
                     "§fPermet de valider votre §achoix§f.",
                     " ",
-                    "§6§l» §eCliquez-ici pour accépter"
+                    "§f§l» §eCliquez-ici pour accépter"
             ).toItemStack();
         }
 
@@ -96,14 +96,14 @@ public class PollVoteMenu extends Menu {
             boolean hasVoted = voters.containsKey(player.getUniqueId());
 
             lore.add(" ");
-            lore.add("§8┃ §7Informations :");
-            lore.add(" §8» §7Auteur : §e" + gameEngine.getProfileHandler().getProfile(poll.getAuthor()).getName());
-            lore.add(" §8» §7Date : §a" + TimeUtil.formatDate(poll.getCreatedAt()));
+            lore.add("§8┃ §7Informations:");
+            lore.add(" §8» §7Auteur: §e" + gameEngine.getProfileHandler().getProfile(poll.getAuthor()).getName());
+            lore.add(" §8» §7Date: §a" + TimeUtil.formatDate(poll.getCreatedAt()));
             lore.add(" §8» §7Status : " + (poll.isActive() ? "§a§l✔" : "§c§l✗"));
             lore.add(" ");
-            lore.add("§8┃ §7Sondage :");
-            lore.add(" §8» §7Question : §e" + poll.getQuestion());
-            lore.add(" §8» §7Vote : §b" + (!hasVoted ? "§6§l?" : (voters.get(player.getUniqueId()) ? "§a§l✔" : "§c§l✗")));
+            lore.add("§8┃ §7Sondage:");
+            lore.add(" §8» §7Question: §e" + poll.getQuestion());
+            lore.add(" §8» §7Vote: §b" + (!hasVoted ? "§6§l?" : (voters.get(player.getUniqueId()) ? "§a§l✔" : "§c§l✗")));
             lore.add(" ");
 
             if (!hasVoted) {

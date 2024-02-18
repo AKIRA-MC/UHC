@@ -205,7 +205,7 @@ public class GameRulesMenu extends GlassMenu {
                 "§fPermet de définir le §atimer§f de la",
                 "§fbordure.",
                 "",
-                " §8» §fBordure : §a" + TimeUtil.niceTime(gameEngine.getGameHandler().getGameConfiguration().getTimers().getBorderTimer()),
+                " §8» §fBordure: §a" + TimeUtil.niceTime(gameEngine.getGameHandler().getGameConfiguration().getTimers().getBorderTimer()),
                 "",
                 CC.CLICK_ME
         );
@@ -216,7 +216,7 @@ public class GameRulesMenu extends GlassMenu {
                 "§fPermet de définir le §atimer§f du",
                 "§fPvP.",
                 "",
-                " §8» §fPvP : §a" + TimeUtil.niceTime(gameEngine.getGameHandler().getGameConfiguration().getTimers().getPvPTimer()),
+                " §8» §fPvP: §a" + TimeUtil.niceTime(gameEngine.getGameHandler().getGameConfiguration().getTimers().getPvPTimer()),
                 "",
                 CC.CLICK_ME
         );
@@ -227,7 +227,7 @@ public class GameRulesMenu extends GlassMenu {
                 "§fPermet de définir le §acycle§f de la",
                 "§fpartie.",
                 "",
-                " §8» §fCycle : §a" + TimeUtil.niceTime(gameEngine.getGameHandler().getGameConfiguration().getTimers().getCycleTimer()),
+                " §8» §fCycle: §a" + TimeUtil.niceTime(gameEngine.getGameHandler().getGameConfiguration().getTimers().getCycleTimer()),
                 "",
                 CC.CLICK_ME
         );
@@ -238,7 +238,7 @@ public class GameRulesMenu extends GlassMenu {
                 "§fPermet de définir la §alimite §fde temps",
                 "§fde déconnexion.",
                 "",
-                " §8» §fLimite : §a" + TimeUtil.niceTime(gameEngine.getGameHandler().getGameConfiguration().getTimers().getDeconnexionTimer()),
+                " §8» §fLimite: §a" + TimeUtil.niceTime(gameEngine.getGameHandler().getGameConfiguration().getTimers().getDeconnexionTimer()),
                 "",
                 CC.CLICK_ME
         );

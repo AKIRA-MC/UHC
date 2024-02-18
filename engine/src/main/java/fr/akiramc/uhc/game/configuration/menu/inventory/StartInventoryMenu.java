@@ -81,7 +81,7 @@ public class StartInventoryMenu extends Menu {
                     "§fPermet de modifier l'inventaire de départ",
                     "§fdonné en début de game",
                     "",
-                    "§6§l» §eCliquez-ici pour modifier"
+                    "§f§l» §eCliquez-ici pour modifier"
             ).toItemStack();
         }
 

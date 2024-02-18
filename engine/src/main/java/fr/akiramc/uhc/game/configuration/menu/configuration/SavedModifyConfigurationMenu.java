@@ -93,7 +93,7 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
                     " ",
                     " §8» §7Status : " + (savedConfiguration.isPublicConfiguration() ? "§aPublique" : "§cPrivée"),
                     " ",
-                    "§6§l» §eCliquez-ici pour changer le status"
+                    "§f§l» §eCliquez-ici pour changer le status"
             );
 
             return builder.toItemStack();
@@ -148,7 +148,7 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
                             "§fPermet de changer le §anom§f de la",
                             "§fconfiguration",
                             " ",
-                            " §8» §7Nom : §e" + savedConfiguration.getName(),
+                            " §8» §7Nom: §e" + savedConfiguration.getName(),
                             " ",
                             "§6§l» §eCliquez-ici pour changer le nom"
                     ).toItemStack(),
@@ -178,7 +178,7 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
             builder.setLore(
                     "§fPermet de changer l'§aicône§f de la configuration",
                     " ",
-                    " §8» §fStatus : §e" + (isDefault ? "Icône par défaut" : MaterialType.getItemInternalName(savedConfiguration.getIcon())),
+                    " §8» §fStatus: §e" + (isDefault ? "Icône par défaut" : MaterialType.getItemInternalName(savedConfiguration.getIcon())),
                     " ",
                     "§6§l» §eCliquez pour changer l'icône");
 

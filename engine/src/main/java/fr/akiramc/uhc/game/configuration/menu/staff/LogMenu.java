@@ -84,13 +84,13 @@ public class LogMenu extends PaginatedMenu {
 
             List<String> lore = new ArrayList<>(List.of(
                     " ",
-                    "§8┃ §7Informations :",
+                    "§8┃ §7Informations:",
                     " §8» §7Durée : " + TimeUtil.niceTimeOM(log.getTime())
             ));
 
             if (!log.getPlaceholders().isEmpty()) {
                 lore.add(" ");
-                lore.add("§8┃ §7Placeholders :");
+                lore.add("§8┃ §7Placeholders:");
                 for (AbstractLog.PlaceholderLogValue placeholder : log.getPlaceholders()) {
                     lore.add(" §8» §7" + placeholder.getName() + " : " + placeholder.getValue());
                 }
