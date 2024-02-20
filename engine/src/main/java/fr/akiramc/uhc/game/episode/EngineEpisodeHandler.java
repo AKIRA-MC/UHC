@@ -1,11 +1,13 @@
 package fr.akiramc.uhc.game.episode;
 
+import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.Getter;
 import lombok.Setter;
 import org.bukkit.Bukkit;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
@@ -34,6 +36,8 @@ public class EngineEpisodeHandler implements EpisodeHandler {
                     episode++;
                     gameEngine.getModuleHandler().getCurrentModule().onEpisode(episode);
                     for (Player player : Bukkit.getOnlinePlayers()) {
+                        Title.sendTitle(player, 10, 20, 10, "", "§B§LÉpisode" + episode);
+                        player.playSound(player.getLocation(), Sound.NOTE_PLING, 1, 1);
                         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
                         if (profile.getRole() != null) {
                             profile.getRole().onEpisode(profile.getPlayer(), episode);

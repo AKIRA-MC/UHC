@@ -27,6 +27,10 @@
             <name>Mincats Repositories</name>
             <url>https://repo.mincats.eu/mirrors</url>
         </repository>
+        <repository>
+            <id>lunarclient</id>
+            <url>https://repo.lunarclient.dev</url>
+        </repository>
     </repositories>
 
     <distributionManagement>
@@ -39,10 +43,9 @@
     <dependencies>
         <dependency>
             <groupId>com.lunarclient</groupId>
-            <artifactId>bukkit-api</artifactId>
-            <version>0.1.0-SNAPSHOT</version>
-            <systemPath>${project.basedir}/libs/BukkitAPI.jar</systemPath>
-            <scope>system</scope>
+            <artifactId>apollo-api</artifactId>
+            <version>1.0.9</version>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>net.citizensnpcs</groupId>

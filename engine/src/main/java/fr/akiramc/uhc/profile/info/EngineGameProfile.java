@@ -1,5 +1,8 @@
 package fr.akiramc.uhc.profile.info;
 
+import com.lunarclient.apollo.Apollo;
+import com.lunarclient.apollo.module.staffmod.StaffMod;
+import com.lunarclient.apollo.module.staffmod.StaffModModule;
 import com.lunarclient.bukkitapi.LunarClientAPI;
 import com.mojang.authlib.properties.Property;
 import fr.akiramc.bukkit.scheduler.ActionRunnable;
@@ -201,7 +204,10 @@ public class EngineGameProfile implements GameProfile {
         }
 
         if (staff) {
-            LunarClientAPI.getInstance().giveAllStaffModules(player);
+            Apollo.getPlayerManager().getPlayer(player.getUniqueId()).ifPresent(apolloPlayer -> {
+                StaffModModule staffModule = Apollo.getModuleManager().getModule(StaffModModule.class);
+                staffModule.enableAllStaffMods(apolloPlayer);
+            });
         }
 
         player.teleport(new Location(gameEngine.getWorldHandler().getGameWorld(), 0, 100, 0));
