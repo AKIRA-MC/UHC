@@ -39,9 +39,10 @@ public class BetaZombieScenario extends WrappedScenario {
     @Override
     public List<String> getDescription() {
         return Arrays.asList(
-                "§fLes zombies relâchent des plumes à leur",
-                "§fmort avec un taux de drop d'une chance",
-                "§csur trois§f."
+                "§7Les zombies relâchent des",
+                "§7plumes à leur mort avec un",
+                "§7taux de drop d'une chance",
+                "§7sur §ctrois§7."
         );
     }
 

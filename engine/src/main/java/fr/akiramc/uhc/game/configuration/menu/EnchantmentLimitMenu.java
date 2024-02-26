@@ -25,12 +25,12 @@ public class EnchantmentLimitMenu extends GlassMenu {
 
     @Override
     public String getTitle(Player p0) {
-        return "Enchantement Limit";
+        return "Limites d'Enchantements";
     }
 
     @Override
     public int getGlassColor() {
-        return 2;
+        return 14;
     }
 
     @Override
@@ -53,14 +53,14 @@ public class EnchantmentLimitMenu extends GlassMenu {
     private class PowerLimitButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.BOW).setName("§e§lPower")
+            return new ItemBuilder(Material.BOW).setName("§6§lPower")
                     .setAmount(gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getPowerLimit()).setLore(
-                            "§fPermet de définir la §alimite §fde",
-                            "§fl'enchantement §apower§f.",
+                            "§7Permet de définir la §alimite",
+                            "§7de l'enchantement §bpower§7.",
                             "",
-                            " §8» §fLimite: §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getPowerLimit(),
+                            " §8» §7Limite: §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getPowerLimit(),
                             "",
-                            CC.CLICK_ME
+                            "§f§l» §eCliquez-ici pour modifier"
                     ).toItemStack();
         }
 
@@ -82,12 +82,13 @@ public class EnchantmentLimitMenu extends GlassMenu {
             return new ItemBuilder(Material.IRON_CHESTPLATE).setName("§e§lIron Protection")
                     .setAmount(gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getIronProtectionLimit()).setLore(
                             "§fPermet de définir la §alimite §fde",
-                            "§fl'enchantement §aprotection §fsur le",
+                            "§fl'enchantement §aprotection §fsur",
+                            "§fle §afer.",
                             "§ffer.",
                             "",
-                            " §8» §fLimite: §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getIronProtectionLimit(),
+                            " §8» §7Limite: §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getIronProtectionLimit(),
                             "",
-                            CC.CLICK_ME
+                            "§f§l» §eCliquez-ici pour modifier"
                     ).toItemStack();
         }
 
@@ -108,13 +109,14 @@ public class EnchantmentLimitMenu extends GlassMenu {
         public ItemStack getItem(Player p0) {
             return new ItemBuilder(Material.DIAMOND_CHESTPLATE).setName("§e§lDiamond Protection")
                     .setAmount(gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getDiamondProtectionLimit()).setLore(
-                            "§fPermet de définir la §alimite §fde",
-                            "§fl'enchantement §aprotection §fsur le",
+                            "§fPermet de définir la §alimite",
+                            "§fl'enchantement §aprotection §fsur",
+                            "§fle §bdiamant.",
                             "§fdiamant.",
                             "",
-                            " §8» §fLimite: §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getDiamondProtectionLimit(),
+                            " §8» §7Limite: §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getDiamondProtectionLimit(),
                             "",
-                            CC.CLICK_ME
+                            "§f§l» §eCliquez-ici pour modifier"
                     ).toItemStack();
         }
 
@@ -137,12 +139,13 @@ public class EnchantmentLimitMenu extends GlassMenu {
             return new ItemBuilder(Material.IRON_SWORD).setName("§e§lIron Sharpness")
                     .setAmount(gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getIronSharpnessLimit()).setLore(
                             "§fPermet de définir la §alimite §fde",
-                            "§fl'enchantement §asharpness §fsur le",
+                            "§fl'enchantement §asharpness §fsur",
+                            "§fle §afer.",
                             "§ffer.",
                             "",
-                            " §8» §fLimite: §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getIronSharpnessLimit(),
+                            " §8» §7Limite: §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getIronSharpnessLimit(),
                             "",
-                            CC.CLICK_ME
+                            "§f§l» §eCliquez-ici pour modifier"
                     ).toItemStack();
         }
 
@@ -163,13 +166,14 @@ public class EnchantmentLimitMenu extends GlassMenu {
         public ItemStack getItem(Player p0) {
             return new ItemBuilder(Material.DIAMOND_SWORD).setName("§e§lDiamond Sharpness")
                     .setAmount(gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getDiamondSharpnessLimit()).setLore(
-                            "§fPermet de définir la §alimite §fde",
-                            "§fl'enchantement §asharpness §fsur le",
+                            "§fPermet de définir la §alimite",
+                            "§fl'enchantement §asharpness §fsur",
+                            "§fle §bdiamant.",
                             "§fdiamant.",
                             "",
-                            " §8» §fLimite: §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getDiamondSharpnessLimit(),
+                            " §8» §7Limite: §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getDiamondSharpnessLimit(),
                             "",
-                            CC.CLICK_ME
+                            "§f§l» §eCliquez-ici pour modifier"
                     ).toItemStack();
         }
 

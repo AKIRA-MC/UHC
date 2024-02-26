@@ -83,7 +83,7 @@ public class DuelRequestMenu extends GlassMenu {
                     "duel avec le kit §e" + matchType.getName() + "§f."));
             componentBuilder.append("\n");
             componentBuilder.append(CC.prefix("§fCliquez §aici §fpour accepter la demande."));
-            componentBuilder.event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new ComponentBuilder("§6§l» §eCliquez-ici pour " +
+            componentBuilder.event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new ComponentBuilder("§f§l» §eCliquez-ici pour " +
                     "accepter la demande.").create()));
             componentBuilder.event(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/accept " + player.getName()));
 

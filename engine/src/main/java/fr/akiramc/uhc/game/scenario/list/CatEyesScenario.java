@@ -37,8 +37,9 @@ public class CatEyesScenario extends WrappedScenario {
     @Override
     public List<String> getDescription() {
         return Arrays.asList(
-                "§fAu démarrage de la partie, §ctous les joueurs",
-                "§fauront l'effet §9NightVision§f."
+                "§7Au démarrage de la partie,",
+                "§ctous les joueurs §7auront",
+                "§7l'effet §9NightVision§7."
         );
     }
 

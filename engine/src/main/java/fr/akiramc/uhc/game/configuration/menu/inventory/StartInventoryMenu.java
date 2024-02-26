@@ -11,8 +11,6 @@ import fr.akiramc.uhc.game.configuration.list.ConfigurationInventories;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -49,7 +47,7 @@ public class StartInventoryMenu extends Menu {
         }
 
         for (int j = 36; j < 45; j++) {
-            buttons.put(j, new DisplayButton(new ItemStack(Material.STAINED_GLASS_PANE, 1, (byte) 10)));
+            buttons.put(j, new DisplayButton(new ItemStack(Material.STAINED_GLASS_PANE, 1, (byte) 15)));
         }
 
         int k = 36;
@@ -77,9 +75,9 @@ public class StartInventoryMenu extends Menu {
 
         @Override
         public ItemStack getItem(Player player) {
-            return new ItemBuilder(Material.BANNER).setDurability(10).setName("§e§lModifier l'inventaire").setLore(
-                    "§fPermet de modifier l'inventaire de départ",
-                    "§fdonné en début de game",
+            return new ItemBuilder(Material.BANNER).setDurability(10).setName("§6§lModifier l'inventaire").setLore(
+                    "§7Permet de modifier l'inventaire",
+                    "§7de départ des joueurs.",
                     "",
                     "§f§l» §eCliquez-ici pour modifier"
             ).toItemStack();
@@ -105,14 +103,18 @@ public class StartInventoryMenu extends Menu {
             player.getInventory().setContents(inventories.getStartInventory());
             player.getInventory().setArmorContents(inventories.getStartArmor());
 
+            player.sendMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
             player.sendMessage(" ");
-            player.sendMessage(CC.prefix("§fVous êtes en mode §aédition§f de l'§einventaire§f de départ."));
-            player.sendMessage(CC.prefix("§fAjoutez des §fitems§f dans votre inventaire pour les ajouter à l'inventaire de §adépart§f."));
-            TextComponent textComponent = new TextComponent(CC.prefix("§fPour §equitter§f le mode édition, §acliquez-ici §fou utilisez " +
-                    "la commande §a/finish§f."));
-            textComponent.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/finish"));
-            player.spigot().sendMessage(textComponent);
+            player.sendMessage(" §8» §e§lAide - Configuration d'inventaire:");
             player.sendMessage(" ");
+            player.sendMessage("  §e§lExplication:");
+            player.sendMessage("  §7■ §fÉquipez les objets que vous souhaitez sur");
+            player.sendMessage("     §fles zones libres de votre inventaire.");
+            player.sendMessage("  §e§lCommandes:");
+            player.sendMessage("  §7■ §6/§efinish §f§l» §7Sauvegarde l'inventaire");
+            player.sendMessage("  §7■ §6/§eenchant §f§l» §7Enchanter un item");
+            player.sendMessage(" ");
+            player.sendMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
 
             inventories.setInventoryEditor(player.getUniqueId());
         }

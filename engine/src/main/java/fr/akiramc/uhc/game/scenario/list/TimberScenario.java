@@ -46,9 +46,9 @@ public class TimberScenario extends WrappedScenario {
     @Override
     public List<String> getDescription() {
         return Arrays.asList(
-                "§fLorsque vous minerez un bloc appartenant",
-                "§fà un §ctronc d'arbre§f, l'arbre entier",
-                "§ftombera."
+                "§7Lorsque vous minerez un bloc",
+                "§7appartenant à un §ctronc d'arbre§7,",
+                "§7l'arbre entier tombera."
         );
     }
 

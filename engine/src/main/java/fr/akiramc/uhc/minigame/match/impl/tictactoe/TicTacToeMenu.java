@@ -164,7 +164,7 @@ public class TicTacToeMenu extends Menu {
                     "§fPermet de §cquitter§f la partie",
                     "§fsi vous ne voulez plus jouer.",
                     " ",
-                    "§6§l» §eCliquez pour quitter la partie."
+                    "§f§l» §eCliquez pour quitter la partie."
             ).toItemStack();
         }
 
@@ -191,7 +191,7 @@ public class TicTacToeMenu extends Menu {
                     "§fC'est au tour de §e" + skullOwner + " §fde",
                     "§fjouer.",
                     " ",
-                    "§6§l» §eCliquez sur une colonne pour jouer."
+                    "§f§l» §eCliquez sur une colonne pour jouer."
             );
 
             return builder.toItemStack();
@@ -226,7 +226,7 @@ public class TicTacToeMenu extends Menu {
             return new ItemBuilder(itemStack).setName("§e§lCase").setLore(
                     "§fCliquez sur une case pour §ajouer§f.",
                     " ",
-                    "§6§l» §eCliquez sur cette case pour jouer"
+                    "§f§l» §eCliquez sur cette case pour jouer"
             ).toItemStack();
         }
 

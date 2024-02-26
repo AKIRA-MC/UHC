@@ -39,7 +39,11 @@ public class CutCleanScenario extends WrappedScenario {
 
     @Override
     public List<String> getDescription() {
-        return Arrays.asList("§fTous les minerais ainsi que la nourriture", "§fseront directement cuits.");
+        return Arrays.asList(
+                "§7Tous les minerais ainsi",
+                "§7que la nourriture seront",
+                "§7directement cuits"
+        );
     }
 
     @Override

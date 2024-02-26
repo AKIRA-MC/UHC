@@ -24,7 +24,7 @@ public class NoFallScenario extends WrappedScenario {
     @Override
     public List<String> getDescription() {
         return Arrays.asList(
-                "§cDésactive §fles dégâts de chute."
+                "§cDésactive §7les dégâts de chute."
         );
     }
 

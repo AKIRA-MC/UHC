@@ -1,9 +1,7 @@
 package fr.akiramc.uhc.profile.info;
 
 import com.lunarclient.apollo.Apollo;
-import com.lunarclient.apollo.module.staffmod.StaffMod;
 import com.lunarclient.apollo.module.staffmod.StaffModModule;
-import com.lunarclient.bukkitapi.LunarClientAPI;
 import com.mojang.authlib.properties.Property;
 import fr.akiramc.bukkit.scheduler.ActionRunnable;
 import fr.akiramc.bukkit.scheduler.Scheduler;
@@ -315,7 +313,7 @@ public class EngineGameProfile implements GameProfile {
         messages.add("§8§m+----------------------------------------+");
         messages.add(" §8» §b§l" + this.name + " §fest mort." + disconnectDeath);
         if (this.role != null) {
-            messages.add(" §8» §fIl était: " + campDisplay + this.role.getName() + "§f.");
+            messages.add(" §8» §7Il était: " + campDisplay + this.role.getName() + "§f.");
         }
         messages.add("§8§m+----------------------------------------+");
 

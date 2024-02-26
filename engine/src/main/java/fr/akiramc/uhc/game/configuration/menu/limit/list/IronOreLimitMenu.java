@@ -66,9 +66,11 @@ public class IronOreLimitMenu extends GlassMenu {
 
         @Override
         public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.BANNER).setBannerColor(color)
-                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_MIDDLE))
-                    .addBannerPattern(new Pattern(color, PatternType.BORDER))
+            return new ItemBuilder(Material.BANNER).setBannerColor(DyeColor.WHITE)
+                    .addBannerPattern(new Pattern(color, PatternType.STRIPE_MIDDLE))
+                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_TOP))
+                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_BOTTOM))
+                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.BORDER))
                     .setName(chatColor.toString() + value)
                     .hideItemFlags()
                     .toItemStack();
@@ -95,13 +97,12 @@ public class IronOreLimitMenu extends GlassMenu {
 
         @Override
         public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.BANNER).setBannerColor(color)
-                    // basic cross
-                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_MIDDLE))
-                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_CENTER))
-                    .addBannerPattern(new Pattern(color, PatternType.BORDER))
-                    .addBannerPattern(new Pattern(color, PatternType.STRIPE_TOP))
-                    .addBannerPattern(new Pattern(color, PatternType.STRIPE_BOTTOM))
+            return new ItemBuilder(Material.BANNER).setBannerColor(DyeColor.WHITE)
+                    .addBannerPattern(new Pattern(color, PatternType.STRIPE_CENTER))
+                    .addBannerPattern(new Pattern(color, PatternType.STRIPE_MIDDLE))
+                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_TOP))
+                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_BOTTOM))
+                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.BORDER))
                     .setName(chatColor + "+" + value)
                     .hideItemFlags()
                     .toItemStack();
@@ -110,9 +111,9 @@ public class IronOreLimitMenu extends GlassMenu {
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
             ConfigurationLimits limits = gameEngine.getGameHandler().getGameConfiguration().getLimits();
-            if (limits.getIronLimit() + value > 50) {
+            if (limits.getIronLimit() + value > 192) {
                 playFail(player);
-                limits.setIronLimit(50);
+                limits.setIronLimit(192);
                 return;
             }
 

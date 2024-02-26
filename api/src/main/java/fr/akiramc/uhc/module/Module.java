@@ -1,11 +1,13 @@
 package fr.akiramc.uhc.module;
 
+import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.scoreboard.sidebar.SidebarAddon;
 import fr.akiramc.shared.server.bukkit.impl.uhc.UHCGameMode;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.HashMap;
@@ -92,4 +94,12 @@ public abstract class Module {
     }
 
     public abstract String getColoredName();
+
+    public abstract Camp getSoloCamp();
+
+    public abstract ItemStack getItemStack();
+
+    public Map<Integer, Button> getCustomButtons() {
+        return new HashMap<>();
+    }
 }

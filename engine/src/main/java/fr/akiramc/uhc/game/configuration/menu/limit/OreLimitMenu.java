@@ -27,7 +27,7 @@ public class OreLimitMenu extends GlassMenu {
 
     @Override
     public int getGlassColor() {
-        return 3;
+        return 14;
     }
 
     @Override
@@ -82,11 +82,11 @@ public class OreLimitMenu extends GlassMenu {
 
     public static ItemBuilder getDiamondItem(GameEngine gameEngine) {
         return new ItemBuilder(Material.DIAMOND_ORE).setAmount(gameEngine.getGameHandler().getGameConfiguration().getLimits().getDiamondLimit())
-                .setName("§e§lDiamant").setLore(
-                        "§fPermet de définir la §alimite§f des",
-                        "§fdiamants.",
+                .setName("§b§lDiamant").setLore(
+                        "§7Permet de définir la §alimite",
+                        "§7des §bdiamants§7.",
                         "",
-                        " §8» §fLimite: §a" + gameEngine.getGameHandler().getGameConfiguration().getLimits().getDiamondLimit(),
+                        " §8» §7Limite: §a" + gameEngine.getGameHandler().getGameConfiguration().getLimits().getDiamondLimit(),
                         "",
                         CC.CLICK_ME
                 );
@@ -95,9 +95,10 @@ public class OreLimitMenu extends GlassMenu {
     public static ItemBuilder getGoldItem(GameEngine gameEngine) {
         return new ItemBuilder(Material.GOLD_ORE).setAmount(gameEngine.getGameHandler().getGameConfiguration().getLimits().getGoldLimit())
                 .setName("§e§lOr").setLore(
-                        "§fPermet de définir la §alimite§f d'Or.",
+                        "§7Permet de définir la §alimite",
+                        "§7de l'§eor§7.",
                         "",
-                        " §8» §fLimite: §a" + gameEngine.getGameHandler().getGameConfiguration().getLimits().getGoldLimit(),
+                        " §8» §7Limite: §a" + gameEngine.getGameHandler().getGameConfiguration().getLimits().getGoldLimit(),
                         "",
                         CC.CLICK_ME
                 );
@@ -105,11 +106,11 @@ public class OreLimitMenu extends GlassMenu {
 
     public static ItemBuilder getIronItem(GameEngine gameEngine) {
         return new ItemBuilder(Material.IRON_ORE).setAmount(gameEngine.getGameHandler().getGameConfiguration().getLimits().getIronLimit())
-                .setName("§8§lFer").setLore(
-                        "§fPermet de définir la §alimite§f de",
-                        "§ffer.",
+                .setName("§7§lFer").setLore(
+                        "§7Permet de définir la §alimite",
+                        "§7de fer.",
                         "",
-                        " §8» §fLimite: §a" + gameEngine.getGameHandler().getGameConfiguration().getLimits().getIronLimit(),
+                        " §8» §7Limite: §a" + gameEngine.getGameHandler().getGameConfiguration().getLimits().getIronLimit(),
                         "",
                         CC.CLICK_ME
                 );

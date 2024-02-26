@@ -25,7 +25,8 @@ public class NoSwordScenario extends WrappedScenario {
     @Override
     public List<String> getDescription() {
         return Arrays.asList(
-                "§fLes §aépées§f ne peuvent pas être craftées."
+                "§7Les §aépées§7 ne peuvent pas être",
+                "§7craftées."
         );
     }
 

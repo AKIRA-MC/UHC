@@ -26,41 +26,44 @@ public class DropRateMenu extends GlassMenu {
     private final Menu oldMenu;
 
     public static ItemBuilder getAppleRateItem(GameEngine gameEngine) {
+        int rate = gameEngine.getGameHandler().getGameConfiguration().getRates().getAppleRate();
         return new ItemBuilder(Material.APPLE).setName("§c§lApple Rate").setLore(
-                "§fPermet de §aconfigurer §fle taux de",
-                "§fpommes.",
+                "§7Permet de changer le taux",
+                "§7de drop des pommes.",
                 "",
-                " §8» §fTaux actuel: §a" + gameEngine.getGameHandler().getGameConfiguration().getRates().getAppleRate() + "%",
+                " §8» §7Taux actuel: §a" + rate + "%",
                 "",
                 CC.CLICK_ME
-        );
+        ).setAmount(rate);
     }
 
     public static ItemBuilder getFlintRateItem(GameEngine gameEngine) {
+        int rate = gameEngine.getGameHandler().getGameConfiguration().getRates().getFlintRate();
         return new ItemBuilder(Material.FLINT).setName("§8§lFlint Rate").setLore(
-                "§fPermet de §aconfigurer §fle taux de",
-                "§fflint.",
+                "§7Permet de changer le taux",
+                "§7de drop de flint.",
                 "",
-                " §8» §fTaux actuel: §a" + gameEngine.getGameHandler().getGameConfiguration().getRates().getFlintRate() + "%",
+                " §8» §7Taux actuel: §a" + rate + "%",
                 "",
                 CC.CLICK_ME
-        );
+        ).setAmount(rate);
     }
 
     public static ItemBuilder getEnderPearlRateItem(GameEngine gameEngine) {
+        int rate = gameEngine.getGameHandler().getGameConfiguration().getRates().getEnderPearlRate();
         return new ItemBuilder(Material.ENDER_PEARL).setName("§5§lPearl Rate").setLore(
-                "§fPermet de §aconfigurer §fle taux d'ender",
-                "§fpearl.",
+                "§7Permet de changer le taux",
+                "§7de drop d'ender pearl.",
                 "",
-                " §8» §fTaux actuel: §a" + gameEngine.getGameHandler().getGameConfiguration().getRates().getEnderPearlRate() + "%",
+                " §8» §7Taux actuel: §a" + rate + "%",
                 "",
                 CC.CLICK_ME
-        );
+        ).setAmount(rate);
     }
 
     @Override
     public int getGlassColor() {
-        return 12;
+        return 14;
     }
 
     @Override
@@ -80,7 +83,7 @@ public class DropRateMenu extends GlassMenu {
 
     @Override
     public String getTitle(Player paramPlayer) {
-        return "Drop Rate";
+        return "Taux de drop";
     }
 
     private class AppleRateButton extends Button {

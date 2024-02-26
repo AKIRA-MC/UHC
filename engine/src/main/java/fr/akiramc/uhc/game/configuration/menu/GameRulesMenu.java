@@ -11,6 +11,7 @@ import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.configuration.menu.border.BorderConfigurationMenu;
+import fr.akiramc.uhc.game.configuration.menu.inventory.StartInventoryMenu;
 import fr.akiramc.uhc.game.configuration.menu.limit.OreLimitMenu;
 import fr.akiramc.uhc.game.configuration.menu.rates.DropRateMenu;
 import fr.akiramc.uhc.game.configuration.menu.rules.RulesMenu;
@@ -34,7 +35,7 @@ public class GameRulesMenu extends GlassMenu {
 
     @Override
     public int getGlassColor() {
-        return 6;
+        return 14;
     }
 
     @Override
@@ -55,6 +56,9 @@ public class GameRulesMenu extends GlassMenu {
         buttons.put(34, new DeconnexionTimerButton());
         buttons.put(33, new BorderConfigurationButton());
 
+        buttons.put(18, new InventoriesButton());
+        buttons.put(26, new SpectatorButton());
+
         if (oldMenu != null) {
             buttons.put(40, new BackButton(oldMenu));
         }
@@ -64,15 +68,52 @@ public class GameRulesMenu extends GlassMenu {
 
     @Override
     public String getTitle(Player paramPlayer) {
-        return "Régles de la partie";
+        return "Règles de la partie";
+    }
+
+    private class InventoriesButton extends Button {
+        @Override
+        public ItemStack getItem(Player p0) {
+            return new ItemBuilder(Material.CHEST).setName("§6§lInventaire").setLore(
+                    "§7Permet de §bconfigurer§7 les",
+                    "§7inventaires de la partie.",
+                    "",
+                    CC.CLICK_ME
+            ).toItemStack();
+        }
+
+        @Override
+        public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
+            BukkitAPI.getMenuHandler().openMenu(player, new StartInventoryMenu(gameEngine, GameRulesMenu.this));
+        }
+    }
+
+    private class SpectatorButton extends Button {
+        @Override
+        public ItemStack getItem(Player p0) {
+            boolean spectators = gameEngine.getGameHandler().getGameConfiguration().isSpectator();
+            return new ItemBuilder(Material.FIREWORK_CHARGE).setName("§6§lSpectateurs").setLore(
+                    "§7Permet d'activer l'§baccès§7 aux",
+                    "§7spectateurs.",
+                    "",
+                    " §8» §7Spectateurs: " + (spectators ? "§aActivés" : "§cDésactivés"),
+                    "",
+                    CC.CLICK_ME
+            ).setAmount(spectators ? 1 : 0).hideItemFlags().toItemStack();
+        }
+
+        @Override
+        public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
+            gameEngine.getGameHandler().getGameConfiguration().setSpectator(!gameEngine.getGameHandler().getGameConfiguration().isSpectator());
+        }
     }
 
     private class OreLimitButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Heads.DIAMOND_ORE.toItemStack()).setName("§e§lLimites des minerais").setLore(
-                    "§fPermet de définir les §alimites§f des",
-                    "§fminerais.",
+            return new ItemBuilder(Heads.DIAMOND_ORE.toItemStack()).setName("§6§lLimites des minerais").setLore(
+                    "§7Permet de définir la §blimite",
+                    "§7des §aminerais§7.",
                     "",
                     CC.CLICK_ME
             ).toItemStack();
@@ -87,9 +128,9 @@ public class GameRulesMenu extends GlassMenu {
     private class EnchantementLimitButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.ENCHANTED_BOOK).setName("§e§lLimites des enchantements").setLore(
-                    "§fPermet de définir les §alimites§f des",
-                    "§fenchantements.",
+            return new ItemBuilder(Material.ENCHANTED_BOOK).setName("§6§lLimites des enchantements").setLore(
+                    "§7Permet de définir la §blimite",
+                    "§7des §aenchantements§7.",
                     "",
                     CC.CLICK_ME
             ).toItemStack();
@@ -128,9 +169,9 @@ public class GameRulesMenu extends GlassMenu {
     private class DropRateButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.APPLE).setName("§e§lDrop Rates").setLore(
-                    "§fPermet de §amodifier §fles taux de",
-                    "§fdrops.",
+            return new ItemBuilder(Material.APPLE).setName("§6§lDrop Rates").setLore(
+                    "§7Permet de modifier les taux",
+                    "§7de drops.",
                     "",
                     CC.CLICK_ME
             ).toItemStack();
@@ -169,9 +210,9 @@ public class GameRulesMenu extends GlassMenu {
     private class BorderConfigurationButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.STAINED_GLASS).setDurability(9).setName("§e§lConfiguration Bordure").setLore(
-                    "§fPermet de §aconfigurer §ftoutes les",
-                    "§finformations de la §cbordure§f.",
+            return new ItemBuilder(Material.STAINED_GLASS).setDurability(9).setName("§6§lConfiguration Bordure").setLore(
+                    "§7Permet de §bconfigurer §7toutes",
+                    "§7les options de la §cbordure§7.",
                     "",
                     CC.CLICK_ME
             ).toItemStack();
@@ -186,9 +227,9 @@ public class GameRulesMenu extends GlassMenu {
     private class RulesButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.ITEM_FRAME).setName("§e§lRègles").setLore(
-                    "§fPermet de §aconfigurer §fles items",
-                    "§fet les règles de partie.",
+            return new ItemBuilder(Material.ITEM_FRAME).setName("§6§lRègles").setLore(
+                    "§7Permet de §bconfigurer §7les",
+                    "§7règles de la partie.",
                     "",
                     CC.CLICK_ME
             ).toItemStack();
@@ -201,46 +242,49 @@ public class GameRulesMenu extends GlassMenu {
     }
 
     public static ItemBuilder getBorderTimerItem(GameEngine gameEngine) {
-        return new ItemBuilder(Material.IRON_FENCE).setName("§e§lRéduction de la Bordure").setLore(
-                "§fPermet de définir le §atimer§f de la",
-                "§fbordure.",
+        return new ItemBuilder(Material.IRON_FENCE).setName("§6§lRéduction de la Bordure").setLore(
+                "§7Permet de définir le §atimer§7 de",
+                "§7réduction de la §cbordure§7.",
                 "",
-                " §8» §fBordure: §a" + TimeUtil.niceTime(gameEngine.getGameHandler().getGameConfiguration().getTimers().getBorderTimer()),
+                " §8» §7Bordure: §b" + TimeUtil.niceTime(gameEngine.getGameHandler().getGameConfiguration().getTimers().getBorderTimer()),
                 "",
                 CC.CLICK_ME
         );
     }
 
     public static ItemBuilder getPvPTimerItem(GameEngine gameEngine) {
-        return new ItemBuilder(Material.DIAMOND_SWORD).setName("§e§lActivation PvP").setLore(
-                "§fPermet de définir le §atimer§f du",
-                "§fPvP.",
+        int pvpTimer = gameEngine.getGameHandler().getGameConfiguration().getTimers().getPvPTimer();
+        return new ItemBuilder(Material.DIAMOND_SWORD).setName("§6§lActivation PvP").setLore(
+                "§7Permet de définir le §atimer§7",
+                "§7d'activation du §cPvP§7.",
                 "",
-                " §8» §fPvP: §a" + TimeUtil.niceTime(gameEngine.getGameHandler().getGameConfiguration().getTimers().getPvPTimer()),
+                " §8» §7PvP: §b" + TimeUtil.niceTime(pvpTimer),
                 "",
                 CC.CLICK_ME
-        );
+        ).setAmount(pvpTimer / 60).hideItemFlags();
     }
 
     public static ItemBuilder getCycleTimerItem(GameEngine gameEngine) {
-        return new ItemBuilder(Material.WATCH).setName("§e§lCycle").setLore(
-                "§fPermet de définir le §acycle§f de la",
-                "§fpartie.",
+        int cycleTime = gameEngine.getGameHandler().getGameConfiguration().getTimers().getCycleTimer();
+        return new ItemBuilder(Material.WATCH).setName("§6§lCycle").setLore(
+                "§7Permet de définir le §atimer§7",
+                "§7du §ccycle§7.",
                 "",
-                " §8» §fCycle: §a" + TimeUtil.niceTime(gameEngine.getGameHandler().getGameConfiguration().getTimers().getCycleTimer()),
+                " §8» §7Cycle: §b" + TimeUtil.niceTime(cycleTime),
                 "",
                 CC.CLICK_ME
-        );
+        ).setAmount(cycleTime / 60).hideItemFlags();
     }
 
     public static ItemBuilder getDisconnectTimerItem(GameEngine gameEngine) {
-        return new ItemBuilder(Material.COMPASS).setName("§e§lLimite de Déconnexion").setLore(
-                "§fPermet de définir la §alimite §fde temps",
-                "§fde déconnexion.",
+        int disconnectTime = gameEngine.getGameHandler().getGameConfiguration().getTimers().getDeconnexionTimer();
+        return new ItemBuilder(Material.COMPASS).setName("§6§lLimite de Déconnexion").setLore(
+                "§7Permet de définir la §blimite§7",
+                "§7de §cdéconnexion§7.",
                 "",
-                " §8» §fLimite: §a" + TimeUtil.niceTime(gameEngine.getGameHandler().getGameConfiguration().getTimers().getDeconnexionTimer()),
+                " §8» §7Limite: §b" + TimeUtil.niceTime(disconnectTime),
                 "",
                 CC.CLICK_ME
-        );
+        ).setAmount(disconnectTime / 60).hideItemFlags();
     }
 }

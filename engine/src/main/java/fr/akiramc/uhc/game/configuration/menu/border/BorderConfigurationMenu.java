@@ -28,7 +28,7 @@ public class BorderConfigurationMenu extends GlassMenu {
 
     @Override
     public int getGlassColor() {
-        return 2;
+        return 14;
     }
 
     @Override
@@ -92,22 +92,22 @@ public class BorderConfigurationMenu extends GlassMenu {
     }
 
     public static ItemBuilder getInitialBorderItem(GameEngine gameEngine) {
-        return new ItemBuilder(Material.STAINED_GLASS).setDurability(9).setName("§e§lBordure initial").setLore(
-                "§fPermet de §aconfigurer §fla bordure",
-                "§finitiale.",
+        return new ItemBuilder(Material.STAINED_GLASS).setDurability(9).setName("§6§lBordure initial").setLore(
+                "§7Permet de §aconfigurer §fla taille",
+                "§7initiale de la bordure.",
                 "",
-                " §8» §fBordure: §a" + "±" + gameEngine.getGameHandler().getGameConfiguration().getBorder().getInitialBorder(),
+                " §8» §7Bordure: §a" + "±" + gameEngine.getGameHandler().getGameConfiguration().getBorder().getInitialBorder(),
                 "",
                 CC.CLICK_ME
         );
     }
 
     public static ItemBuilder getFinalBorderItem(GameEngine gameEngine) {
-        return new ItemBuilder(Material.STAINED_GLASS).setDurability(14).setName("§e§lBordure finale").setLore(
-                "§fPermet de §aconfigurer §fla bordure",
-                "§ffinale.",
+        return new ItemBuilder(Material.STAINED_GLASS).setDurability(14).setName("§6§lBordure finale").setLore(
+                "§7Permet de §aconfigurer §fla taille",
+                "§7finale de la bordure.",
                 "",
-                " §8» §fBordure: §a" + "±" + gameEngine.getGameHandler().getGameConfiguration().getBorder().getFinalBorder(),
+                " §8» §7Bordure: §a" + "±" + gameEngine.getGameHandler().getGameConfiguration().getBorder().getFinalBorder(),
                 "",
                 CC.CLICK_ME
         );
@@ -115,10 +115,10 @@ public class BorderConfigurationMenu extends GlassMenu {
 
     public static ItemBuilder getBorderBlocksPerSecondItem(GameEngine gameEngine) {
         return new ItemBuilder(Material.WATCH).setName("§e§lVitesse").setLore(
-                "§fPermet de §aconfigurer §fla vitesse",
-                "§fà laquelle la bordure se rétrécie.",
+                "§7Permet de §aconfigurer §fla vitesse",
+                "§7de réduction de la bordure.",
                 "",
-                " §8» §fBordure: §a" + gameEngine.getGameHandler().getGameConfiguration().getBorder().getBorderBlockPerSecond() + " b/s",
+                " §8» §7Vitesse: §a" + gameEngine.getGameHandler().getGameConfiguration().getBorder().getBorderBlockPerSecond() + " b/s",
                 "",
                 CC.CLICK_ME
         );

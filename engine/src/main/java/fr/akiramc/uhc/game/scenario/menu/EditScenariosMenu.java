@@ -56,31 +56,33 @@ public class EditScenariosMenu extends PaginatedMenu {
         @Override
         public ItemStack getItem(Player p0) {
             List<String> lore = new ArrayList<>();
-            lore.add("§fCe scénario est " + (gameEngine.getGameHandler().getScenarioHandler().getEnabledScenarios().contains(scenario) ?
-                    "§aactivé" : "§cdésactivé") + " §fet fait partie");
-            lore.add("§fde la catégorie §e" + scenario.getCategory().getName() + "§f.");
+            lore.add("§7Ce scénario est " + (gameEngine.getGameHandler().getScenarioHandler().getEnabledScenarios().contains(scenario) ?
+                    "§aactivé" : "§cdésactivé") + " §7et");
+
+            lore.add("§7fait partie de la configuration");
+            lore.add("§e" + scenario.getCategory().getName() + "§7.");
             lore.add(" ");
-            lore.add("§8Description:");
+            lore.add("§8┃ Description:");
             for (String s : scenario.getDescription()) {
-                lore.add(" §8» §f" + s);
+                lore.add(" §8» §7" + s);
             }
             if (!scenario.getConfigurations().isEmpty()) {
                 lore.add(" ");
-                lore.add("§8Configuration:");
+                lore.add("§8┃ Configuration:");
                 for (ScenarioConfiguration configuration : scenario.getConfigurations()) {
-                    lore.add(" §8» §f" + configuration.getName() + " : " + configuration.getColor() + configuration);
+                    lore.add(" §8» §7" + configuration.getName() + ": " + configuration.getColor() + configuration);
                 }
             }
             lore.add(" ");
-            lore.add("§6§l» §eCliquez-ici pour " + (gameEngine.getGameHandler().getScenarioHandler().getEnabledScenarios().contains(scenario) ?
+            lore.add("§f§l» §eCliquez-ici pour " + (gameEngine.getGameHandler().getScenarioHandler().getEnabledScenarios().contains(scenario) ?
                     "le désactiver" : "l'activer"));
             if (!scenario.getConfigurations().isEmpty()) {
-                lore.add("§6§l» §eClique-droit pour le configurer");
+                lore.add("§f§l» §eClique-droit pour le configurer");
             }
 
             ItemBuilder builder = new ItemBuilder(scenario.getIcon())
                     .setAmount(gameEngine.getGameHandler().getScenarioHandler().getEnabledScenarios().contains(scenario) ? 1 : 0)
-                    .setName("§e§l" + scenario.getName())
+                    .setName("§6§l" + scenario.getName())
                     .hideItemFlags()
                     .setLore(lore);
             if (gameEngine.getGameHandler().getScenarioHandler().getEnabledScenarios().contains(scenario)) {

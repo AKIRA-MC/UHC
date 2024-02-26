@@ -30,7 +30,7 @@ public class WorldManagementMenu extends GlassMenu {
                 "§fPermet de §aconfigurer §fle taux",
                 "§fd'XP.",
                 "",
-                " §8» §fTaux actuel: §a" + (gameEngine.getGameHandler().getGameConfiguration().getRates().getExperienceRate() - 100) + "%",
+                " §8» §7Taux actuel: §a" + (gameEngine.getGameHandler().getGameConfiguration().getRates().getExperienceRate() - 100) + "%",
                 "",
                 CC.CLICK_ME
         );
@@ -38,20 +38,20 @@ public class WorldManagementMenu extends GlassMenu {
 
     @Override
     public int getGlassColor() {
-        return 8;
+        return 15;
     }
 
     @Override
     public Map<Integer, Button> getAllButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
-        buttons.put(13, new RateChangeButton());
-        buttons.put(21, new CleanCenterButton());
-        buttons.put(22, new TeleportToWorldButton());
-        buttons.put(23, new StartGenerationButton());
+//        buttons.put(13, new RateChangeButton());
+        buttons.put(12, new CleanCenterButton());
+        buttons.put(13, new TeleportToWorldButton());
+        buttons.put(14, new StartGenerationButton());
 
         if (oldMenu != null) {
-            buttons.put(40, new BackButton(oldMenu));
+            buttons.put(22, new BackButton(oldMenu));
         }
 
         return buttons;
@@ -65,8 +65,9 @@ public class WorldManagementMenu extends GlassMenu {
     private class TeleportToWorldButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.COMPASS).setName("§e§lSe téléporter").setLore(
-                    "§fPermet de se §ateleporter §fau monde.",
+            return new ItemBuilder(Material.COMPASS).setName("§6§lSe téléporter").setLore(
+                    "§7Permet de se téléporter au",
+                    "§7centre du monde.",
                     "",
                     "§f§l» §eCliquez-ici pour y accéder"
             ).toItemStack();
@@ -81,10 +82,11 @@ public class WorldManagementMenu extends GlassMenu {
     private class StartGenerationButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Heads.VALIDATE.toItemStack()).setName("§e§lGénérer le monde").setLore(
-                    "§fPermet de §agénérer §fle monde.",
+            return new ItemBuilder(Heads.WORLD_2.toItemStack()).setName("§a§lGénérer le monde").setLore(
+                    "§7Permet de lancer la génération",
+                    "§7du monde.",
                     "",
-                    "§8» " + (gameEngine.getWorldHandler().getCurrentStatus() == WorldConfigurationStatus.NOT_GENERATED ? "§e" : "§c§m") +
+                    (gameEngine.getWorldHandler().getCurrentStatus() == WorldConfigurationStatus.NOT_GENERATED ? "§f§l» §e" : "§4§l» §c§m") +
                             "Cliquez-ici pour y accéder"
             ).toItemStack();
         }
@@ -98,11 +100,12 @@ public class WorldManagementMenu extends GlassMenu {
     private class CleanCenterButton extends Button {
         @Override
         public ItemStack getItem(Player player) {
-            return new ItemBuilder(Material.NETHER_STAR).setName("§e§lNettoyer le Centre").setLore(
-                    "§fPermet de §anettoyer §fle centre du monde en",
-                    "§fsupprimant les §erivieres§f et les §elacs§f.",
+            return new ItemBuilder(Material.NETHER_STAR).setName("§6§lNettoyer le Centre").setLore(
+                    "§7Permet de §bnettoyer §7le centre",
+                    "§7du monde en supprimant les",
+                    "§7rivières, lacs, etc.",
                     "",
-                    "§6§l» " + (gameEngine.getWorldHandler().getCurrentStatus() == WorldConfigurationStatus.GENERATED ? "§e" : "§c§m") +
+                    (gameEngine.getWorldHandler().getCurrentStatus() == WorldConfigurationStatus.GENERATED ? "§f§l» §e" : "§4§l» §c§m") +
                             "Cliquez-ici pour y accéder"
             ).toItemStack();
         }

@@ -60,7 +60,7 @@ public class ColorChangeMenu extends GlassMenu {
             boolean alreadySelected = playerProfile.getColor().getColor(profile) == camp;
 
             return new ItemBuilder(camp.getDisplay()).setName(camp.getColor() + camp.getName()).setLore(
-                    alreadySelected ? "§4§l» §c§mDéjà sélectionné" : "§6§l» §eCliquez-ici pour attribuer"
+                    alreadySelected ? "§4§l» §c§mDéjà sélectionné" : "§f§l» §eCliquez-ici pour attribuer"
             ).toItemStack();
         }
 

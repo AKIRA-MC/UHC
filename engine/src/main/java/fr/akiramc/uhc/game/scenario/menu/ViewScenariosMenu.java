@@ -48,12 +48,13 @@ public class ViewScenariosMenu extends PaginatedMenu {
         @Override
         public ItemStack getItem(Player p0) {
             List<String> lore = new ArrayList<>();
-            lore.add("§fCe scénario est §aactivé §fet fait partie");
-            lore.add("§fde la catégorie §e" + enabledScenario.getCategory().getName() + "§f.");
+            lore.add("§7Ce scénario est §aactivé");
+            lore.add("§7et fait partie de la");
+            lore.add("§7catégorie §e" + enabledScenario.getCategory().getName() + "§7.");
             lore.add(" ");
             lore.add("§8Description:");
             for (String s : enabledScenario.getDescription()) {
-                lore.add(" §8» §f" + s);
+                lore.add(" §8» §7" + s);
             }
             lore.add(" ");
             lore.add("§6§l» §fScénario " + (enabledScenario.isEnabledAfterPvP() ? "§aactivé" : "§cdésactivé") + " §faprès le PvP");

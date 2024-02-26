@@ -103,7 +103,7 @@ public class TopLuckMenu extends PaginatedMenu {
                     " §8» §7Diamants minés: §b" + gameProfile.getMinedDiamonds(),
                     " §8» §7Ors minés: §e" + gameProfile.getMinedGold(),
                     " ",
-                    "§6§l» §eCliquez-ici pour vous téléporter à ce joueur"
+                    "§f§l» §eCliquez-ici pour vous téléporter à ce joueur"
             ).setName("§6§l" + gameProfile.getName()).toItemStack();
         }
 

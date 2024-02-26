@@ -10,6 +10,7 @@ import fr.akiramc.uhc.game.configuration.list.EngineConfigurationRules;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import org.bukkit.Material;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
@@ -30,32 +31,32 @@ public class RulesMenu extends GlassMenu {
 
     @Override
     public int getGlassColor() {
-        return 4;
+        return 14;
     }
 
     @Override
     public Map<Integer, Button> getAllButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
-        buttons.put(11, new CustomButton(Material.DIAMOND_HELMET, "Casque en Diamant", "diamondHelmet"));
-        buttons.put(12, new CustomButton(Material.DIAMOND_CHESTPLATE, "Plastron en Diamant", "diamondChestplate"));
-        buttons.put(13, new CustomButton(Material.DIAMOND_LEGGINGS, "Pantalon en Diamant", "diamondLeggings"));
-        buttons.put(14, new CustomButton(Material.DIAMOND_BOOTS, "Bottes en Diamant", "diamondBoots"));
+        buttons.put(11, new CustomButton(Material.DIAMOND_HELMET, "Casque", "diamondHelmet"));
+        buttons.put(12, new CustomButton(Material.DIAMOND_CHESTPLATE, "Plastron", "diamondChestplate"));
+        buttons.put(13, new CustomButton(Material.DIAMOND_LEGGINGS, "Pantalon", "diamondLeggings"));
+        buttons.put(14, new CustomButton(Material.DIAMOND_BOOTS, "Bottes", "diamondBoots"));
 
         buttons.put(15, new CustomButton(Material.STICK, "Knockback", "knockback"));
         buttons.put(20, new CustomButton(Material.BOW, "Punch", "punch"));
-        buttons.put(21, new CustomButton(Material.FISHING_ROD, "Canne à pêche", "fishingRod"));
-        buttons.put(22, new CustomButton(Material.LAVA_BUCKET, "Seau de Lave", "lavaBucket"));
+        buttons.put(21, new CustomButton(Material.FISHING_ROD, "Rod", "fishingRod"));
+        buttons.put(22, new CustomButton(Material.LAVA_BUCKET, "Lave", "lavaBucket"));
 
         buttons.put(23, new CustomButton(Material.GRASS, "Dig Down", "digDown"));
         buttons.put(24, new CustomButton(Material.LADDER, "Tower", "towers"));
-        buttons.put(29, new CustomButton(Material.ENDER_PEARL, "Ender Pearl", "enderPearl"));
+        buttons.put(29, new CustomButton(Material.ENDER_PEARL, "Pearl", "enderPearl"));
 
         buttons.put(30, new CustomButton(Material.SADDLE, "Cheveaux", "horses"));
         buttons.put(31, new CustomButton(Material.FLINT_AND_STEEL, "Briquets", "flintAndSteel"));
 
         if (oldMenu != null) {
-            buttons.put(49, new BackButton(oldMenu));
+            buttons.put(40, new BackButton(oldMenu));
         }
 
         return buttons;
@@ -74,8 +75,13 @@ public class RulesMenu extends GlassMenu {
             field.setAccessible(true);
             boolean b = field.getBoolean(gameEngine.getGameHandler().getGameConfiguration().getRules());
 
-            return new ItemBuilder(material).setAmount(b ? 1 : 0)
-                    .setName("§e§l" + name + " §8(" + (b ? "§aActivé" : "§cDésactivé") + "§8)").toItemStack();
+            ItemBuilder itemBuilder = new ItemBuilder(material).setAmount(b ? 1 : 0)
+                    .setName("§6§l" + name + " §8[" + (b ? "§a✔" : "§c✗") + "§8]");
+            if (b) {
+                itemBuilder.addEnchant(Enchantment.DURABILITY, 1);
+            }
+
+            return itemBuilder.hideItemFlags().toItemStack();
         }
 
         @Override

@@ -62,7 +62,7 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
                     }
                 }
                 lore.add(" ");
-                lore.add("§6§l» §eCliquez-ici pour changer");
+                lore.add("§f§l» §eCliquez-ici pour changer");
 
                 return new ItemBuilder(Heads.INFO.toItemStack()).setName("§a§lCamp").setLore(lore).toItemStack();
             }
@@ -101,10 +101,10 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
                         "§fPermet de §achanger §fle filtrage du",
                         "§fmenu §espectateur§f.",
                         " ",
-                        " §8» §fUniquement les joueurs en vie",
-                        " §8» §fTous les joueurs depuis le début",
+                        " §8» §7Uniquement les joueurs en vie",
+                        " §8» §7Tous les joueurs depuis le début",
                         " ",
-                        "§6§l» §eCliquez-ici pour changer"
+                        "§f§l» §eCliquez-ici pour changer"
                 ));
                 if (onlyAlivePlayers) {
                     lore.set(3, " §8» §aUniquement les joueurs en vie");
@@ -184,13 +184,13 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
                     (profile.getCamp() == null ? "§a" : profile.getCamp().getColor()) + profile.getRole().getName());
 
             lore.add(" ");
-            lore.add("§8┃ §7Statistiques:");
+            lore.add("§8┃ Statistiques:");
             lore.add(" §8» §7Kills: §4" + profile.getKills());
             lore.add(" §8» §7Assists: §c" + profile.getAssists());
             lore.add(" §8» §7Or miné: §e" + profile.getMinedGold());
             lore.add(" §8» §7Diamants miné: §b" + profile.getMinedDiamonds());
             lore.add(" ");
-            lore.add("§8┃ §7Rôle:");
+            lore.add("§8┃ Rôle:");
             lore.add(" §8» §7Rôle : " + roleFormat);
             lore.add(" §8» §7Camp : " + (profile.getCamp() == null ? "§cAucun" : profile.getCamp().getColor() + profile.getCamp().getName()));
             gameEngine.getModuleHandler().getCurrentModule().getAdditionalInformation(profile).forEach((key, value) -> {
@@ -201,8 +201,8 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
                 if (profile.getPlayer() == null) {
                     lore.add("§4§l» §cCe joueur est hors-ligne");
                 } else {
-                    lore.add("§6§l» §eClic-droit :§f Se téléporter");
-                    lore.add("§6§l» §eClic-gauche :§f Ouvrir l'inventaire");
+                    lore.add("§f§l» §eClic-droit :§f Se téléporter");
+                    lore.add("§f§l» §eClic-gauche :§f Ouvrir l'inventaire");
                 }
             } else {
                 lore.add("§4§l» §cCe joueur est mort");

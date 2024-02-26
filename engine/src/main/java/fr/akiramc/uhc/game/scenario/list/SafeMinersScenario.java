@@ -39,8 +39,9 @@ public class SafeMinersScenario extends WrappedScenario {
     @Override
     public List<String> getDescription() {
         return Arrays.asList(
-                "§fEn dessous d'une certaine couche, les joueurs",
-                "§fne prendront §caucun dégât de lave§f."
+                "§7En dessous d'une certaine couche,",
+                "§7les joueurs ne prendront §caucun",
+                "§cdégât de lave§7."
         );
     }
 
@@ -85,8 +86,9 @@ public class SafeMinersScenario extends WrappedScenario {
         @Override
         public List<String> getDescription() {
             return Arrays.asList(
-                    "§fLa couche à partir de laquelle les joueurs",
-                    "§fne prendront §caucun dégât de lave§f."
+                    "§7La couche à partir de laquelle",
+                    "§7les joueurs ne prendront",
+                    "§caucun dégât de lave§7."
             );
         }
 

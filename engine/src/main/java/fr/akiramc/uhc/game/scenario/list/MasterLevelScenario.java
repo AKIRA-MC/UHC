@@ -24,8 +24,8 @@ public class MasterLevelScenario extends WrappedScenario {
     @Override
     public List<String> getDescription() {
         return Arrays.asList(
-                "§fTous les §ajoueurs§f commencent avec",
-                "§fun grand nombre de §eniveaux§f."
+                "§7Tous les §ajoueurs§7 commencent",
+                "§7avec un grand nombre de §bniveaux§f."
         );
     }
 
@@ -46,7 +46,7 @@ public class MasterLevelScenario extends WrappedScenario {
 
     private static class LevelConfiguration extends NumberConfiguration {
         public LevelConfiguration(GameEngine gameEngine) {
-            super(gameEngine, 1000, "Niveaux");
+            super(gameEngine, 1000, "xp");
         }
 
         @Override
@@ -62,8 +62,8 @@ public class MasterLevelScenario extends WrappedScenario {
         @Override
         public List<String> getDescription() {
             return Arrays.asList(
-                    "§fLe nombre de §aniveaux§f avec lequel",
-                    "§fles §ajoueurs§f commencent."
+                    "§7Le nombre de §aniveaux§7 avec",
+                    "§7lequel les §ajoueurs§7 commencent."
             );
         }
 

@@ -172,7 +172,7 @@ public class Connect4Menu extends Menu {
                 builder.setLore(
                         "§fCliquez sur une colonne pour §ajouer§f.",
                         " ",
-                        "§6§l» §eCliquez sur cette colonne pour jouer"
+                        "§f§l» §eCliquez sur cette colonne pour jouer"
                 );
             }
 

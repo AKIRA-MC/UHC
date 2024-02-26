@@ -111,7 +111,7 @@ public class SavedChooseIconMenu extends PaginatedMenu {
             ItemBuilder builder = new ItemBuilder(material);
 
             builder.setName("§6§l" + MaterialType.getItemInternalName(material));
-            builder.setLore("§6§l» §eCliquez pour choisir cette icône.");
+            builder.setLore("§f§l» §eCliquez pour choisir cette icône.");
 
             return builder.toItemStack();
         }

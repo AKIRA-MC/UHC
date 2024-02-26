@@ -7,17 +7,12 @@ import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
-import fr.akiramc.shared.API;
 import fr.akiramc.shared.ClientAPI;
-import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.configuration.EngineSavedConfiguration;
 import fr.akiramc.uhc.configuration.SavedConfiguration;
 import fr.akiramc.uhc.game.GameHandler;
-import fr.akiramc.uhc.game.configuration.EngineGameConfiguration;
 import fr.akiramc.uhc.game.configuration.GameConfiguration;
-import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
@@ -39,16 +34,11 @@ public class SavedConfigurationMenu extends PaginatedMenu {
     }
 
     @Override
-    public int getGlassColor() {
-        return 5;
-    }
-
-    @Override
     public Map<Integer, Button> getGlobalButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
-        buttons.put(4, new FilterButton());
-        buttons.put(18, new SaveConfigurationButton());
+        buttons.put(38, new MyConfigurationsButton());
+        buttons.put(39, new PublicConfigurationsButton());
 
         return buttons;
     }
@@ -65,11 +55,8 @@ public class SavedConfigurationMenu extends PaginatedMenu {
 
         List<SavedConfiguration> savedConfigurations = new ArrayList<>();
         for (SavedConfiguration savedConfiguration : gameEngine.getConfigurationHandler().getSavedConfigurations()) {
-            if (!savedFilter.getPredicate().test(savedConfiguration, player)) {
-                continue;
-            }
-
-            if (!savedConfiguration.getModule().equals(gameEngine.getModuleHandler().getCurrentModule().getName())) {
+            if (!savedFilter.getPredicate().test(savedConfiguration, player) ||
+                    !savedConfiguration.getModule().equals(gameEngine.getModuleHandler().getCurrentModule().getName())) {
                 continue;
             }
 
@@ -79,7 +66,6 @@ public class SavedConfigurationMenu extends PaginatedMenu {
 
         savedConfigurations.stream().sorted(Comparator.comparingLong(SavedConfiguration::getCreatedAt).reversed()).forEach(savedConfiguration ->
                 buttons.put(buttons.size(), new SavedConfigurationButton(savedConfiguration, this)));
-
         return buttons;
     }
 
@@ -105,20 +91,20 @@ public class SavedConfigurationMenu extends PaginatedMenu {
 
             List<String> lore = new ArrayList<>(Arrays.asList(
                     "",
-                    "§8┃ §7Informations:",
+                    "§8┃ Informations:",
                     " §8» §7Auteur: §e" + ClientAPI.getInstance().getProfileHandler().getUsername(savedConfiguration.getAuthorId()),
                     " §8» §7Création: §e" + TimeUtil.formatDate(savedConfiguration.getCreatedAt()),
-                    " §8» §7Dernière modification: §e" + TimeUtil.formatDate(savedConfiguration.getLastUpdate()),
+                    " §8» §7Modification: §e" + TimeUtil.formatDate(savedConfiguration.getLastUpdate()),
                     " §8» §7Publique: §e" + (savedConfiguration.isPublicConfiguration() ? "Oui" : "Non"),
                     "",
-                    "§8┃ §7Configuration:",
+                    "§8┃ Configuration:",
                     " §8» §7Slots: §e" + gameConfiguration.getSlots(),
                     " §8» §7Bordure: §e" + TimeUtil.niceTimeOM(gameConfiguration.getTimers().getBorderTimer()) +
                             " §8(§f±" + gameConfiguration.getBorder().getInitialBorder() + " §8)",
                     " §8» §7PvP: §e" + TimeUtil.niceTimeOM(gameConfiguration.getTimers().getPvPTimer()),
                     " §8» §7Cycle: §e" + TimeUtil.niceTimeOM(gameConfiguration.getTimers().getCycleTimer()),
                     " ",
-                    "§8┃ §7Mode de jeu:",
+                    "§8┃ Mode de jeu:",
                     " §8» §7Annonce des rôles: §a" + TimeUtil.niceTimeOM(gameConfiguration.getTimers().getRolesTimer()),
                     " §8» §7Rôles activés: §a" + gameConfiguration.getEnabledRoles().size() + "§8/§a" +
                             gameEngine.getModuleHandler().getCurrentModule().getRoles().size(),
@@ -127,8 +113,8 @@ public class SavedConfigurationMenu extends PaginatedMenu {
                     "§f§l» §eClic-gauche: §fCharger"
             ));
             if (canEdit) {
-                lore.add("§6§l» §eClic-droit: §fMettre à jour");
-                lore.add("§6§l» §eTouche-drop: §cSupprimer");
+                lore.add("§f§l» §eClic-droit: §fMettre à jour");
+                lore.add("§f§l» §eTouche-drop: §cSupprimer");
             }
 
             return new ItemBuilder(savedConfiguration.getIcon() == Material.AIR ? Heads.CHEST_MINECART.toItemStack() :
@@ -166,44 +152,21 @@ public class SavedConfigurationMenu extends PaginatedMenu {
         }
     }
 
-    private class SaveConfigurationButton extends Button {
+    private class MyConfigurationsButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Heads.LIME_PLUS.toItemStack()).setName("§e§lSauvegarder").setLore(Arrays.asList(
-                    "§fPermet de §asauvegarder §fla configuration",
-                    "§fde la partie.",
-                    "",
-                    "§6§l» §eCliquez-ici pour sauvegarder"
-            )).toItemStack();
+        public ItemStack getItem(Player player) {
+            return new ItemBuilder(Material.STORAGE_MINECART).setName("§6§lMes Configurations").setLore(
+                    "§7Permet d'afficher la liste de vos",
+                    "§7configurations sauvegardées",
+                    "§7et de les charger ou les modifier.",
+                    " ",
+                    CC.CLICK_ME
+            ).toItemStack();
         }
 
         @Override
-        public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            int playerConfigs = (int) gameEngine.getConfigurationHandler().getSavedConfigurations().stream()
-                    .filter(savedConfiguration -> savedConfiguration.getAuthorId().equals(player.getUniqueId()))
-                    .filter(savedConfiguration -> !savedConfiguration.isPublicConfiguration())
-                    .count();
-            if (playerConfigs >= 5) {
-                player.sendMessage(CC.error("Vous avez atteint la limite de cinq configurations."));
-                return;
-            }
-
-            GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
-            if (!gameProfile.isMainHost()) {
-                player.sendMessage(CC.error("Vous n'avez pas la permission de sauvegarder la configuration."));
-                return;
-            }
-
-            UUID host = gameEngine.getGameHandler().getHost();
-            if (host == null) {
-                player.sendMessage(CC.error("Aucun hôte n'est défini pour la partie."));
-                return;
-            }
-
-            EngineGameConfiguration clonedConfiguration = gameEngine.getGameHandler().getGameConfiguration().clone();
-            EngineSavedConfiguration savedConfiguration = new EngineSavedConfiguration(gameEngine, host, clonedConfiguration);
-            gameEngine.getConfigurationHandler().saveConfiguration(savedConfiguration);
-            player.sendMessage(CC.prefix("§fConfiguration sauvegardée avec §asuccès§f."));
+        public void clicked(Player player, ClickType clickType) {
+            savedFilter = SavedFilter.MINE;
         }
 
         @Override
@@ -212,37 +175,21 @@ public class SavedConfigurationMenu extends PaginatedMenu {
         }
     }
 
-    private class FilterButton extends Button {
+    private class PublicConfigurationsButton extends Button {
         @Override
         public ItemStack getItem(Player player) {
-            List<String> lore = new ArrayList<>(Arrays.asList(
-                    "§fPermet de §achanger §fle filtrage du",
-                    "§fmenu §edes configurations§f.",
-                    " "
-            ));
-
-            Profile profile = API.getProfileHandler().getProfile(player.getUniqueId());
-            for (SavedFilter value : SavedFilter.values()) {
-                boolean hasPower = profile.getRanks().hasPermission(value.getWeight());
-
-                lore.add(" §8» " + (!hasPower ? "§c§m" : ((savedFilter == value ? "§a" : "§7"))) + value.getName());
-            }
-            lore.add(" ");
-            lore.add("§6§l» §eCliquez-ici pour changer");
-
-            return new ItemBuilder(Heads.VALIDATE.toItemStack()).setName("§a§lFiltrage").setLore(lore).toItemStack();
+            return new ItemBuilder(Material.EXPLOSIVE_MINECART).setName("§c§lConfigurations Publiques").setLore(
+                    "§7Permet d'afficher la liste des",
+                    "§7configurations publiques",
+                    "§7et de les charger.",
+                    " ",
+                    CC.CLICK_ME
+            ).toItemStack();
         }
 
         @Override
-        public void clicked(Player player, int slot, ClickType clickType, int hotbarSlot) {
-            SavedFilter nextFilter = savedFilter.next();
-
-            Profile profile = API.getProfileHandler().getProfile(player.getUniqueId());
-            if (!profile.getRanks().hasPermission(nextFilter.getWeight())) {
-                nextFilter = nextFilter.next();
-            }
-
-            savedFilter = nextFilter;
+        public void clicked(Player player, ClickType clickType) {
+            savedFilter = SavedFilter.PUBLIC;
         }
 
         @Override

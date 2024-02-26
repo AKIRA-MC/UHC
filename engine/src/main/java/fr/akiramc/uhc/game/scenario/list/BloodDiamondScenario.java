@@ -27,8 +27,8 @@ public class BloodDiamondScenario extends WrappedScenario {
     @Override
     public List<String> getDescription() {
         return Arrays.asList(
-                "§fEn minant un §ediamant§f, vous perdrez",
-                "§fde la §cvie§f."
+                "§7En minant un §bdiamant§7,",
+                "§7vous perdrez de la §cvie§7."
         );
     }
 
@@ -78,7 +78,7 @@ public class BloodDiamondScenario extends WrappedScenario {
         @Override
         public List<String> getDescription() {
             return List.of(
-                    "§fDégâts infligés par le §ediamant§f."
+                    "§7Dégâts infligés par le §ediamant§7."
             );
         }
 

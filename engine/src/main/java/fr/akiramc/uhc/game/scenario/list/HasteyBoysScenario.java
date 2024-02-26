@@ -26,8 +26,9 @@ public class HasteyBoysScenario extends WrappedScenario {
     @Override
     public List<String> getDescription() {
         return Arrays.asList(
-                "§fTous les outils que vous craftez seront",
-                "§fEfficiency 3 et Unbreaking 3."
+                "§7Tous les outils que vous",
+                "§7craftez seront §bEfficiency 3",
+                "§7et §bUnbreaking 3§7."
         );
     }
 

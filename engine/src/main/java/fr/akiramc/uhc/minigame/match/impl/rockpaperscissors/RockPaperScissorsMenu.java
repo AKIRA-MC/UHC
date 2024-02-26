@@ -95,7 +95,7 @@ public class RockPaperScissorsMenu extends GlassMenu {
                     "§fPermet de §cquitter§f la partie",
                     "§fsi vous ne voulez plus jouer.",
                     " ",
-                    "§6§l» §eCliquez pour quitter la partie."
+                    "§f§l» §eCliquez pour quitter la partie."
             ).toItemStack();
         }
 
@@ -121,10 +121,10 @@ public class RockPaperScissorsMenu extends GlassMenu {
                 builder.setAmount(1);
                 builder.addEnchant(Enchantment.DURABILITY, 1);
                 builder.hideItemFlags();
-                builder.addLoreLine("§6§l» §eCliquez-ici pour sélectionner.");
+                builder.addLoreLine("§f§l» §eCliquez-ici pour sélectionner.");
             } else {
                 builder.setAmount(0);
-                builder.addLoreLine("§6§l» §eCliquez-ici pour sélectionner.");
+                builder.addLoreLine("§f§l» §eCliquez-ici pour sélectionner.");
             }
 
             return builder.toItemStack();

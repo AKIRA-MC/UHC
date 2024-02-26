@@ -29,9 +29,9 @@ public class GoneFishingScenario extends WrappedScenario {
     @Override
     public List<String> getDescription() {
         return Arrays.asList(
-                "§fAu démarrage de la partie, §ctous les joueurs",
-                "§freçoivent une §ecanne à pêche §favec §eLuck of",
-                "§ethe Sea §6255§f."
+                "§7Au démarrage de la partie, §ctous",
+                "§cles joueurs §7reçoivent une §ecanne",
+                "§eà pêche §7avec §eLuck of the Sea §6255§7."
         );
     }
 
@@ -87,8 +87,9 @@ public class GoneFishingScenario extends WrappedScenario {
         @Override
         public List<String> getDescription() {
             return Arrays.asList(
-                    "§fPermet d'ajouter l'enchantement §eLure §faux",
-                    "§ecannes à pêches §fque les joueurs reçoivent."
+                    "§7Permet d'ajouter l'enchantement",
+                    "§eLure §7aux §ecannes à pêches",
+                    "§7que les joueurs reçoivent."
             );
         }
 

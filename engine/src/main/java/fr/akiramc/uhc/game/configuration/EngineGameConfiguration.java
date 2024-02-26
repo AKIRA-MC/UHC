@@ -71,6 +71,11 @@ public class EngineGameConfiguration implements GameConfiguration, Cloneable {
     }
 
     @Override
+    public int getSlots() {
+        return enabledRoles.size();
+    }
+
+    @Override
     public void addEnabledRole(QuickRoleInfo quickRoleInfo) {
         this.enabledRoles.add(quickRoleInfo);
     }

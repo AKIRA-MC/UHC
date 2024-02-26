@@ -35,9 +35,9 @@ public class SkyHighScenario extends WrappedScenario {
     @Override
     public List<String> getDescription() {
         return Arrays.asList(
-                "§fLes joueurs ne peuvent pas rester en",
-                "§fdessous d'une §ccouche §fà partir d'un",
-                "§ccertain temps."
+                "§7Les joueurs ne peuvent pas rester",
+                "§7en dessous d'une §ccouche §7à",
+                "§7partir d'un §ccertain temps§7."
         );
     }
 
@@ -139,8 +139,9 @@ public class SkyHighScenario extends WrappedScenario {
         @Override
         public List<String> getDescription() {
             return Arrays.asList(
-                    "§fLa couche à partir de laquelle les joueurs",
-                    "§fprendront des §cdégâts§f."
+                    "§7La couche à partir de laquelle",
+                    "§7les joueurs prendront des",
+                    "§cdégâts§7."
             );
         }
 
@@ -178,8 +179,9 @@ public class SkyHighScenario extends WrappedScenario {
         @Override
         public List<String> getDescription() {
             return Arrays.asList(
-                    "§fLe temps avant que les joueurs",
-                    "§fcommencent à prendre des §cdégâts§f."
+                    "§7Le temps avant que les",
+                    "§7joueurs commencent à prendre",
+                    "§7des §cdégâts§7."
             );
         }
 
@@ -201,7 +203,7 @@ public class SkyHighScenario extends WrappedScenario {
 
     private static class DamageConfiguration extends NumberConfiguration {
         public DamageConfiguration(GameEngine gameEngine) {
-            super(gameEngine, 3, "§c❤");
+            super(gameEngine, 3, "§4❤");
         }
 
         @Override
@@ -222,8 +224,8 @@ public class SkyHighScenario extends WrappedScenario {
         @Override
         public List<String> getDescription() {
             return Arrays.asList(
-                    "§fLes dégâts que les joueurs",
-                    "§fprendront toutes les §cminutes§f."
+                    "§7Les dégâts que les joueurs",
+                    "§7prendront toutes les §cminutes§7."
             );
         }
 

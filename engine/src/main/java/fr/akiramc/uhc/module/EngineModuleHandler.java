@@ -23,7 +23,6 @@ import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.chat.ComponentBuilder;
 import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TextComponent;
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
 
@@ -61,33 +60,23 @@ public class EngineModuleHandler implements ModuleHandler {
         protocolHandler.registerTypeAdapter(QuickRoleInfo.class, new RoleTypeAdapter(gameEngine));
 
         EngineCommandHandler commandHandler = BukkitEngine.getInstance().getCommandHandler();
-
         commandHandler.registerSubCommandOverrider(new GameCommandOverrider(gameEngine));
 
-        // disable plugin if no module is loaded
-        Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
-            try {
-                String commandPrefix = module.getCommandPrefix();
-                commandHandler.getNonFixedCommands().put("module", commandPrefix);
-                commandHandler.registerType(new CampTypeAdapter(gameEngine, module), Camp.class);
+        String commandPrefix = module.getCommandPrefix();
+        commandHandler.getNonFixedCommands().put("module", commandPrefix);
+        commandHandler.registerType(new CampTypeAdapter(gameEngine, module), Camp.class);
 
-                if (otherCommands != null) {
-                    commandHandler.getNonFixedObjects().put("module", otherCommands);
-                    commandHandler.registerCommands(otherCommands);
-                }
+        if (otherCommands != null) {
+            commandHandler.getNonFixedObjects().put("module", otherCommands);
+            commandHandler.registerCommands(otherCommands);
+        }
 
-                ModuleCommand moduleCommand = new ModuleCommand(gameEngine);
-                commandHandler.registerCommandWithSubCommands(moduleCommand);
-                commandHandler.registerCommands(moduleCommand);
-
-            } catch (NullPointerException ignored) {
-                API.getLogger().severe("Il semblerait qu'aucun module n'est chargé. Veuillez vérifier que le module " +
-                        "se charge après le plugin UHC.");
-                gameEngine.getServer().shutdown();
-            }
-        }, 5L);
+        ModuleCommand moduleCommand = new ModuleCommand(gameEngine);
+        commandHandler.registerCommandWithSubCommands(moduleCommand);
+        commandHandler.registerCommands(moduleCommand);
 
         // update saved configurations
+        gameEngine.getGameHandler().getGameConfiguration().getEnabledRoles().addAll(module.getRoles());
         gameEngine.getConfigurationHandler().loadSavedConfiguration();
     }
 

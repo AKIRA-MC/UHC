@@ -54,7 +54,7 @@ public class ViewClaimMenu extends PaginatedMenu {
                     "§fvotre inventaire lors de l'annonce des",
                     "§erôles§f.",
                     " ",
-                    "§6§l» §eCliquez-ici pour récupérer l'item"
+                    "§f§l» §eCliquez-ici pour récupérer l'item"
             ).toItemStack();
         }
 

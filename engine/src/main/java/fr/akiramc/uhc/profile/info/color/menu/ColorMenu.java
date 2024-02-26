@@ -79,7 +79,7 @@ public class ColorMenu extends PaginatedMenu {
                 lore.add(" §8» §7Couleur : " + camp.getColor() + camp.getName());
             }
             lore.add(" ");
-            lore.add("§6§l» §eCliquez-ici pour changer");
+            lore.add("§f§l» §eCliquez-ici pour changer");
 
             return new ItemBuilder(Material.SKULL_ITEM).setSkullOwner(profile.getName()).setLore(lore)
                     .setName((camp == null ? "§6" : camp.getColor().toString()) + profile.getName()).toItemStack();

@@ -30,7 +30,7 @@ public class PvPTimerMenu extends GlassMenu {
 
     @Override
     public int getGlassColor() {
-        return 13;
+        return 14;
     }
 
     @Override
@@ -56,7 +56,7 @@ public class PvPTimerMenu extends GlassMenu {
 
     @Override
     public String getTitle(Player paramPlayer) {
-        return "Timer PvP";
+        return "Activation du PvP";
     }
 
     @RequiredArgsConstructor
@@ -67,9 +67,11 @@ public class PvPTimerMenu extends GlassMenu {
 
         @Override
         public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.BANNER).setBannerColor(color)
-                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_MIDDLE))
-                    .addBannerPattern(new Pattern(color, PatternType.BORDER))
+            return new ItemBuilder(Material.BANNER).setBannerColor(DyeColor.WHITE)
+                    .addBannerPattern(new Pattern(color, PatternType.STRIPE_MIDDLE))
+                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_TOP))
+                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_BOTTOM))
+                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.BORDER))
                     .setName(chatColor + "-" + TimeUtil.niceTime(value))
                     .hideItemFlags()
                     .toItemStack();
@@ -96,13 +98,12 @@ public class PvPTimerMenu extends GlassMenu {
 
         @Override
         public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.BANNER).setBannerColor(color)
-                    // basic cross
-                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_MIDDLE))
-                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_CENTER))
-                    .addBannerPattern(new Pattern(color, PatternType.BORDER))
-                    .addBannerPattern(new Pattern(color, PatternType.STRIPE_TOP))
-                    .addBannerPattern(new Pattern(color, PatternType.STRIPE_BOTTOM))
+            return new ItemBuilder(Material.BANNER).setBannerColor(DyeColor.WHITE)
+                    .addBannerPattern(new Pattern(color, PatternType.STRIPE_CENTER))
+                    .addBannerPattern(new Pattern(color, PatternType.STRIPE_MIDDLE))
+                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_TOP))
+                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_BOTTOM))
+                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.BORDER))
                     .setName(chatColor + "+" + TimeUtil.niceTime(value))
                     .hideItemFlags()
                     .toItemStack();
