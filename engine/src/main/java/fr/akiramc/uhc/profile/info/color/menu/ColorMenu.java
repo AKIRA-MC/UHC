@@ -9,6 +9,7 @@ import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
+import org.bukkit.SkullType;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
@@ -57,8 +58,8 @@ public class ColorMenu extends PaginatedMenu {
         @Override
         public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.BARRIER).setName("§c§lAucun Joueur").setLore(
-                    "§cIl semblerait qu'il n'y ait aucun",
-                    "§cjoueur à afficher"
+                    "§7Il n'y a aucun joueur",
+                    "§7pour le moment."
             ).toItemStack();
         }
     }
@@ -72,17 +73,17 @@ public class ColorMenu extends PaginatedMenu {
             Camp camp = profile.getColor().getColor(profile);
             List<String> lore = new ArrayList<>();
             if (camp == null) {
-                lore.add("§cVous n'avez attribué aucune couleur");
-                lore.add("§cà ce joueur.");
+                lore.add("§cVous n'avez attribué aucune");
+                lore.add("§ccouleur à ce joueur.");
             } else {
                 lore.add(" ");
-                lore.add(" §8» §7Couleur : " + camp.getColor() + camp.getName());
+                lore.add(" §8» §7Couleur: " + camp.getColor() + camp.getName());
             }
             lore.add(" ");
             lore.add("§f§l» §eCliquez-ici pour changer");
 
-            return new ItemBuilder(Material.SKULL_ITEM).setSkullOwner(profile.getName()).setLore(lore)
-                    .setName((camp == null ? "§6" : camp.getColor().toString()) + profile.getName()).toItemStack();
+            return new ItemBuilder(Material.SKULL_ITEM).setDurability(SkullType.PLAYER.ordinal()).setSkullOwner(profile.getName()).setLore(lore)
+                    .setName((camp == null ? "§6§l" : camp.getColor().toString()) + profile.getName()).toItemStack();
         }
 
         @Override

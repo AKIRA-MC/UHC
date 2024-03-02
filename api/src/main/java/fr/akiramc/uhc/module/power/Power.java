@@ -29,6 +29,8 @@ public abstract class Power implements Listener {
     protected boolean cloned = false;
     private boolean roleDescriptionDisplay = false;
 
+    private long lastUse = -1;
+
     public Power(GameProfile profile, int cooldown, int maxUses) {
         this.profile = profile;
         this.cooldownAmount = cooldown;
@@ -144,6 +146,11 @@ public abstract class Power implements Listener {
             player.sendMessage(CC.error("Vous ne pouvez pas utiliser de pouvoir."));
             return false;
         }
+
+        if (lastUse != -1L && System.currentTimeMillis() - lastUse > 200L) {
+            return false;
+        }
+        lastUse = System.currentTimeMillis();
 
         if (this instanceof ItemPower itemPower) {
             if (itemPower.isSneakDisabled() && player.isSneaking()) {

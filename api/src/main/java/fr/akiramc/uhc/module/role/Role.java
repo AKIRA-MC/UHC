@@ -2,6 +2,7 @@ package fr.akiramc.uhc.module.role;
 
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.game.cycle.CycleState;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.module.power.defaults.ItemPower;
@@ -73,6 +74,22 @@ public abstract class Role implements Listener {
         this.addPermanentEffect(new PermanentEffect(type, 0));
     }
 
+    public void addNightPermanentEffect(PotionEffectType type, int amplifier) {
+        this.addPermanentEffect(new PermanentEffect(type, amplifier, false, true));
+    }
+
+    public void addNightPermanentEffect(PotionEffectType type) {
+        this.addPermanentEffect(new PermanentEffect(type, 0, false, true));
+    }
+
+    public void addDayPermanentEffect(PotionEffectType type, int amplifier) {
+        this.addPermanentEffect(new PermanentEffect(type, amplifier, true, false));
+    }
+
+    public void addDayPermanentEffect(PotionEffectType type) {
+        this.addPermanentEffect(new PermanentEffect(type, 0, true, false));
+    }
+
     public RoleMeta getMeta() {
         return this.getClass().getAnnotation(RoleMeta.class);
     }
@@ -113,6 +130,12 @@ public abstract class Role implements Listener {
     public void updatePermanentEffects(Player player) {
         for (PermanentEffect effect : this.permanentEffects) {
             PotionEffect currentEffect = null;
+
+            boolean day = GameAPI.getGameHandler().getCycleHandler().getCycleState() == CycleState.DAY;
+            boolean night = GameAPI.getGameHandler().getCycleHandler().getCycleState() == CycleState.NIGHT;
+            if ((effect.isOnlyDay() && !day) || (effect.isOnlyNight() && !night)) {
+                continue;
+            }
 
             for (PotionEffect activePotionEffect : player.getActivePotionEffects()) {
                 if (activePotionEffect.getType().equals(effect.getType())) {

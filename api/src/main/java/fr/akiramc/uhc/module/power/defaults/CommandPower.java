@@ -1,7 +1,9 @@
 package fr.akiramc.uhc.module.power.defaults;
 
+import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.profile.info.GameProfile;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 public abstract class CommandPower extends Power {
@@ -26,5 +28,21 @@ public abstract class CommandPower extends Power {
 
     public void setArgs(String[] args) {
         this.args = args;
+    }
+
+    protected Player validatePlayer(Player player, int index, boolean canBeSelf) {
+        if (args.length <= index) {
+            return null;
+        }
+        Player target = Bukkit.getPlayer(args[index]);
+        if (target == null) {
+            player.sendMessage(CC.error("Le joueur §4" + args[index] + "§c n'est pas connecté."));
+            return null;
+        }
+        if (!canBeSelf && player.equals(target)) {
+            player.sendMessage(CC.error("Vous ne pouvez pas vous cibler."));
+            return null;
+        }
+        return target;
     }
 }

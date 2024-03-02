@@ -29,15 +29,10 @@ public class ColorChangeMenu extends GlassMenu {
     }
 
     @Override
-    public int getGlassColor() {
-        return 5;
-    }
-
-    @Override
     public Map<Integer, Button> getAllButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
-        int i = 10;
+        int i = 11;
         for (Camp camp : gameEngine.getModuleHandler().getCurrentModule().getCamps()) {
             buttons.put(i, new ColorButton(camp));
             i++;
@@ -48,6 +43,11 @@ public class ColorChangeMenu extends GlassMenu {
         }
 
         return buttons;
+    }
+
+    @Override
+    public int getSize() {
+        return 9 * 3;
     }
 
     @RequiredArgsConstructor
