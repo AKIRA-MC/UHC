@@ -147,7 +147,7 @@ public abstract class Power implements Listener {
             return false;
         }
 
-        if (lastUse != -1L && System.currentTimeMillis() - lastUse > 200L) {
+        if (lastUse != -1L && System.currentTimeMillis() - lastUse < 200L) {
             return false;
         }
         lastUse = System.currentTimeMillis();

@@ -116,7 +116,7 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
                             }
 
                             HologramUtils.renameHologram(player, hologram, text);
-                            HologramUtils.teleportEntity(player, target.getLocation().add(0, 1.3, 0), hologram);
+                            HologramUtils.teleportEntity(player, target.getLocation().add(0, 2.1, 0), hologram);
                         }
                     }
                 }
@@ -142,7 +142,7 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
                         continue;
                     }
 
-                    EntityArmorStand entityArmorStand = HologramUtils.sendHologram(player, target.getLocation().add(0, 1.3, 0),
+                    EntityArmorStand entityArmorStand = HologramUtils.sendHologram(player, target.getLocation().add(0, 2.1, 0),
                             bufferedEffectNameTag.getText());
                     if (data == null) {
                         data = new EffectNameTagData(new HashMap<>());

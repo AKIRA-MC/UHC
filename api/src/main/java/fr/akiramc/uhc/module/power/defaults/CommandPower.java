@@ -1,6 +1,7 @@
 package fr.akiramc.uhc.module.power.defaults;
 
 import fr.akiramc.bukkit.util.chat.CC;
+import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.Bukkit;
@@ -34,10 +35,17 @@ public abstract class CommandPower extends Power {
         if (args.length <= index) {
             return null;
         }
+
         Player target = Bukkit.getPlayer(args[index]);
-        if (target == null) {
+        GameProfile gameProfile = target == null ? null : GameAPI.getProfileHandler().getProfile(target);
+        if (gameProfile == null) {
             player.sendMessage(CC.error("Le joueur §4" + args[index] + "§c n'est pas connecté."));
             return null;
+        }
+        if (!gameProfile.isAlive()) {
+            player.sendMessage(CC.error("Le joueur §4" + args[index] + "§c est mort."));
+            return null;
+
         }
         if (!canBeSelf && player.equals(target)) {
             player.sendMessage(CC.error("Vous ne pouvez pas vous cibler."));
