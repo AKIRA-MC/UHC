@@ -306,14 +306,14 @@ public class EngineGameProfile implements GameProfile {
 
     @Override
     public void sendDeathMessage(Player reader, boolean disconnect, int announceAfter) {
-        String disconnectDeath = disconnect ? " §8(§cDéconnexion§8)" : "";
+        String disconnectDeath = disconnect ? " §7(§cDéconnexion§7)" : "";
         List<String> messages = new ArrayList<>();
 
-        String campDisplay = this.camp == null ? "§e" : this.camp.getColor().toString();
+        String campDisplay = this.camp == null ? "§6" : this.camp.getColor().toString();
         messages.add("§8§m+----------------------------------------+");
-        messages.add(" §8» §b§l" + this.name + " §fest mort." + disconnectDeath);
+        messages.add(" §8» §b§l" + this.name + " §7est mort." + disconnectDeath);
         if (this.role != null) {
-            messages.add(" §8» §7Il était: " + campDisplay + this.role.getName() + "§f.");
+            messages.add(" §8» §7Il était: " + campDisplay + this.role.getName() + "§7.");
         }
         messages.add("§8§m+----------------------------------------+");
 
@@ -407,13 +407,18 @@ public class EngineGameProfile implements GameProfile {
     }
 
     @Override
-    public void addDamageInvulnerability(EntityDamageEvent.DamageCause cause, int seconds) {
+    public void addDamageInvulnerability(EntityDamageEvent.DamageCause cause, long ticks) {
         if (this.invulnerability.containsKey(cause)) {
             Bukkit.getScheduler().cancelTask(this.invulnerability.get(cause));
         }
 
-        BukkitTask task = Bukkit.getScheduler().runTaskLater(gameEngine, () -> this.invulnerability.remove(cause), seconds * 20L);
+        BukkitTask task = Bukkit.getScheduler().runTaskLater(gameEngine, () -> this.invulnerability.remove(cause), ticks);
         this.invulnerability.put(cause, task.getTaskId());
+    }
+
+    @Override
+    public void addDamageInvulnerability(EntityDamageEvent.DamageCause cause, int seconds) {
+        addDamageInvulnerability(cause, seconds * 20L);
     }
 
     @Override
@@ -435,9 +440,8 @@ public class EngineGameProfile implements GameProfile {
             return;
         }
 
-        if (stun) {
+        if (!stun) {
             SitUtil.sit(player, false);
-            player.teleport(player.getLocation().clone().add(0, 0.5, 0));
 
             if (stunTask != -1) {
                 Bukkit.getScheduler().cancelTask(stunTask);
@@ -456,8 +460,8 @@ public class EngineGameProfile implements GameProfile {
                 @Override
                 public void run() {
                     if (timer == 0) {
+                        player.teleport(player.getLocation().clone().add(0, 0.15, 0));
                         SitUtil.sit(player, false);
-                        player.teleport(player.getLocation().clone().add(0, 0.5, 0));
 
                         stunTask = -1;
                         cancel();

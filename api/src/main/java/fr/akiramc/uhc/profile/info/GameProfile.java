@@ -127,6 +127,8 @@ public interface GameProfile {
 
     void addAbsorptionHearts(float health);
 
+    void addDamageInvulnerability(EntityDamageEvent.DamageCause cause, long ticks);
+
     void addDamageInvulnerability(EntityDamageEvent.DamageCause cause, int seconds);
 
     void removeDamageAbility(int seconds);

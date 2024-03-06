@@ -16,6 +16,7 @@ import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.util.Vector;
 
 import java.text.DecimalFormat;
@@ -388,6 +389,15 @@ public class GlobalUtils {
         } else {
             return "Unknown";
         }
+    }
+
+    public static void createSafeExplosion(Location loc, int power, boolean fire) {
+        for (Player nearbyPlayer : getNearbyPlayers(loc, power * 10)) {
+            GameProfile profile = GameAPI.getProfileHandler().getProfile(nearbyPlayer.getUniqueId());
+            profile.addDamageInvulnerability(EntityDamageEvent.DamageCause.ENTITY_EXPLOSION, 5);
+            profile.addDamageInvulnerability(EntityDamageEvent.DamageCause.BLOCK_EXPLOSION, 5);
+        }
+        loc.getWorld().createExplosion(loc, power, fire);
     }
 
     public static Player getNearestPlayer(Player player, int i) {
