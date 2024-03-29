@@ -10,8 +10,6 @@ import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
-import fr.akiramc.uhc.game.configuration.menu.configuration.SavedConfigurationMenu;
-import fr.akiramc.uhc.game.configuration.menu.configuration.SavedFilter;
 import fr.akiramc.uhc.game.scenario.menu.EditScenariosMenu;
 import fr.akiramc.uhc.game.start.task.StartTask;
 import fr.akiramc.uhc.game.state.GameState;
@@ -35,9 +33,9 @@ public class HostConfigurationMenu extends GlassMenu {
 
         buttons.put(13, new ChangeSlotsButton(gameEngine, this));
 
-        buttons.put(21, new ModuleButton());
+        buttons.put(20, new ModuleButton());
         buttons.put(22, new GameRulesButton());
-        buttons.put(23, new WorldManagementButton());
+        buttons.put(24, new WorldManagementButton());
 
         buttons.put(37, new SavedConfigurationButton());
         buttons.put(38, new ScenarioButton());
@@ -54,7 +52,12 @@ public class HostConfigurationMenu extends GlassMenu {
     }
 
     @Override
-    public String getTitle(Player paramPlayer) {
+    public int getGlassColor() {
+        return 5;
+    }
+
+    @Override
+    public String getTitle(Player player) {
         return "Configurer la partie";
     }
 
@@ -70,7 +73,7 @@ public class HostConfigurationMenu extends GlassMenu {
         private final HostConfigurationMenu menu;
 
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.SKULL_ITEM).setDurability(3).setName("§6§lSlots").setLore(
                     "§7Permet de changer le nombre",
                     "§7de slots de la partie.",
@@ -94,7 +97,7 @@ public class HostConfigurationMenu extends GlassMenu {
 
     private class StartButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             if (gameEngine.getGameHandler().getStartTask() == null)
                 return new ItemBuilder(Material.EMERALD_BLOCK).setName("§a§lLancer").setLore(
                         "§7Permet de §alancer§7 la partie.",
@@ -132,7 +135,7 @@ public class HostConfigurationMenu extends GlassMenu {
 
     private class PartyAccessibilityButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.MINECART).setName("§6§lAccès à la Partie").setLore(
                     "§7Permet de §bconfigurer§7 l'accès",
                     "§7à la partie.",
@@ -182,8 +185,8 @@ public class HostConfigurationMenu extends GlassMenu {
 
     private class WorldManagementButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Heads.WORLD_2.toItemStack()).setName("§6§lGestion du monde").setLore(
+        public ItemStack getItem(Player player) {
+            return new ItemBuilder(Heads.WORLD_2.createItemStack(player)).setName("§6§lGestion du monde").setLore(
                     "§7Permet de §bconfigurer§7 le monde",
                     "§7de la partie.",
                     "",
@@ -217,7 +220,7 @@ public class HostConfigurationMenu extends GlassMenu {
 
     private class ModuleButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return new ItemBuilder(gameEngine.getModuleHandler().getCurrentModule().getItemStack()).setName("§6§lMode de jeu").setLore(
                     "§7Permet de §bconfigurer§7 les",
                     "§7paramètres du §amodule§7 de",
@@ -235,7 +238,7 @@ public class HostConfigurationMenu extends GlassMenu {
 
     private class GameRulesButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.REDSTONE_COMPARATOR).setName("§6§lConfiguration").setLore(
                     "§7Permet de §bconfigurer§7 les",
                     "§7paramètres de la §cpartie§f.",
@@ -252,7 +255,7 @@ public class HostConfigurationMenu extends GlassMenu {
 
     private class SavedConfigurationButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.STORAGE_MINECART).setName("§6§lPre-Configurations").setLore(
                     "§7Permet de §bcharger§7 ou de",
                     "§7§asauvegarder§7 les configurations",
@@ -270,7 +273,7 @@ public class HostConfigurationMenu extends GlassMenu {
 
     private class ScenarioButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.BOOK_AND_QUILL).setName("§6§lScénarios").setLore(
                     "§7Permet de gérer les §ascénarios",
                     "§7de la partie.",

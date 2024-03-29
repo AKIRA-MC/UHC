@@ -29,7 +29,7 @@ public class SavedConfigurationMenu extends PaginatedMenu {
     private SavedFilter savedFilter;
 
     @Override
-    public String getPrePaginatedTitle(Player p0) {
+    public String getPrePaginatedTitle(Player player) {
         return "Configurations";
     }
 
@@ -95,7 +95,7 @@ public class SavedConfigurationMenu extends PaginatedMenu {
                     " §8» §7Auteur: §e" + ClientAPI.getInstance().getProfileHandler().getUsername(savedConfiguration.getAuthorId()),
                     " §8» §7Création: §e" + TimeUtil.formatDate(savedConfiguration.getCreatedAt()),
                     " §8» §7Modification: §e" + TimeUtil.formatDate(savedConfiguration.getLastUpdate()),
-                    " §8» §7Publique: §e" + (savedConfiguration.isPublicConfiguration() ? "Oui" : "Non"),
+                    " §8» §7Public: §e" + (savedConfiguration.isPublicConfiguration() ? "Oui" : "Non"),
                     "",
                     "§8┃ Configuration:",
                     " §8» §7Slots: §e" + gameConfiguration.getSlots(),
@@ -117,7 +117,7 @@ public class SavedConfigurationMenu extends PaginatedMenu {
                 lore.add("§f§l» §eTouche-drop: §cSupprimer");
             }
 
-            return new ItemBuilder(savedConfiguration.getIcon() == Material.AIR ? Heads.CHEST_MINECART.toItemStack() :
+            return new ItemBuilder(savedConfiguration.getIcon() == Material.AIR ? Heads.CHEST_MINECART.createItemStack(player) :
                     new ItemStack(savedConfiguration.getIcon())).setName("§e§l" + savedConfiguration.getName()).setLore(lore).toItemStack();
         }
 
@@ -178,9 +178,9 @@ public class SavedConfigurationMenu extends PaginatedMenu {
     private class PublicConfigurationsButton extends Button {
         @Override
         public ItemStack getItem(Player player) {
-            return new ItemBuilder(Material.EXPLOSIVE_MINECART).setName("§c§lConfigurations Publiques").setLore(
+            return new ItemBuilder(Material.EXPLOSIVE_MINECART).setName("§c§lConfigurations Publics").setLore(
                     "§7Permet d'afficher la liste des",
-                    "§7configurations publiques",
+                    "§7configurations publics",
                     "§7et de les charger.",
                     " ",
                     CC.CLICK_ME

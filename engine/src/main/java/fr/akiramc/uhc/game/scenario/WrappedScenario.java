@@ -15,6 +15,7 @@ public abstract class WrappedScenario extends Scenario {
         this.gameEngine = gameEngine;
     }
 
+    // deserialization
     public WrappedScenario() {
         this.gameEngine = GameEngine.getInstance();
     }

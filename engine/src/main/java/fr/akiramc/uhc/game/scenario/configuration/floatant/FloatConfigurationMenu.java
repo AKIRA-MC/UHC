@@ -52,7 +52,7 @@ public class FloatConfigurationMenu extends Menu {
     }
 
     @Override
-    public String getTitle(Player paramPlayer) {
+    public String getTitle(Player player) {
         return floatConfiguration.getName();
     }
 
@@ -63,7 +63,7 @@ public class FloatConfigurationMenu extends Menu {
         private final float value;
 
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.BANNER).setBannerColor(DyeColor.WHITE)
                     .addBannerPattern(new Pattern(color, PatternType.STRIPE_MIDDLE))
                     .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_TOP))
@@ -93,7 +93,7 @@ public class FloatConfigurationMenu extends Menu {
         private final float value;
 
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.BANNER).setBannerColor(DyeColor.WHITE)
                     .addBannerPattern(new Pattern(color, PatternType.STRIPE_CENTER))
                     .addBannerPattern(new Pattern(color, PatternType.STRIPE_MIDDLE))

@@ -1,0 +1,49 @@
+package fr.akiramc.uhc.world.tablist;
+
+import fr.akiramc.bukkit.tablist.TabListAddon;
+import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.module.role.Role;
+import fr.akiramc.uhc.profile.EngineProfileHandler;
+import fr.akiramc.uhc.profile.info.GameProfile;
+import lombok.RequiredArgsConstructor;
+import org.bukkit.entity.Player;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
+
+import java.util.Collection;
+import java.util.List;
+
+@RequiredArgsConstructor
+public class GameEngineTabOverrider implements TabListAddon {
+    private final GameEngine gameEngine;
+    private final EngineProfileHandler profileHandler;
+
+    @Override
+    public String getFooter(Player player) {
+        GameProfile gameProfile = profileHandler.getProfile(player);
+        if (gameProfile == null || gameProfile.getRole() == null) {
+            return null;
+        }
+
+        Role role = gameProfile.getRole();
+
+        Collection<PotionEffect> activePotionEffects = player.getActivePotionEffects();
+        PotionEffect speedEffect = activePotionEffects.stream().filter(potionEffect -> potionEffect.getType().equals(PotionEffectType.SPEED))
+                .findFirst().orElse(null);
+        int speedPercent = ((int) role.getSpeedAmplifier() * 100) - 100 + (speedEffect == null ? 0 : (speedEffect.getAmplifier() + 1) * 20);
+
+        PotionEffect strengthEffect = activePotionEffects.stream().filter(potionEffect -> potionEffect.getType().equals(PotionEffectType.INCREASE_DAMAGE))
+                .findFirst().orElse(null);
+        int strengthPercent = ((int) role.getStrengthAmplifier() * 100) - 100 + (strengthEffect == null ? 0 : (strengthEffect.getAmplifier() + 1) * 15);
+
+        PotionEffect resistanceEffect = activePotionEffects.stream().filter(potionEffect -> potionEffect.getType().equals(PotionEffectType.DAMAGE_RESISTANCE))
+                .findFirst().orElse(null);
+        int resistancePercent = ((int) role.getStrengthAmplifier() * 100) - 100 + (resistanceEffect == null ? 0 : (resistanceEffect.getAmplifier() + 1) * 20);
+
+        return String.join("\n", List.of(
+                " ",
+                "§c§l⚔ §c" + strengthPercent + "% §8| §b✪ §b" + speedPercent + "% §8| §a☘ §a" + resistancePercent + "%",
+                " "
+        ).toArray(String[]::new));
+    }
+}

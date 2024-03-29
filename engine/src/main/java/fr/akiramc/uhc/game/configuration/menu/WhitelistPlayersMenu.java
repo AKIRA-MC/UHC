@@ -22,12 +22,12 @@ public class WhitelistPlayersMenu extends PaginatedMenu {
     private final Menu oldMenu;
 
     @Override
-    public String getPrePaginatedTitle(Player p0) {
+    public String getPrePaginatedTitle(Player player) {
         return "Joueurs whitelistés";
     }
 
     @Override
-    public Map<Integer, Button> getAllPagesButtons(Player p0) {
+    public Map<Integer, Button> getAllPagesButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
         buttons.put(0, new AddToWhitelistButton());
@@ -45,10 +45,10 @@ public class WhitelistPlayersMenu extends PaginatedMenu {
 
     private class AddToWhitelistButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Heads.LIME_PLUS.toItemStack()).setName("§e§lAjouter un joueur").setLore(
-                    "§fPermet d'ajouter un joueur à ",
-                    "§fla §awhitelist§f.",
+        public ItemStack getItem(Player player) {
+            return new ItemBuilder(Heads.LIME_PLUS.createItemStack(player)).setName("§6§lAjouter un joueur").setLore(
+                    "§7Permet d'ajouter un joueur à",
+                    "§7la §awhitelist§7.",
                     "",
                     CC.CLICK_ME
             ).toItemStack();
@@ -66,7 +66,7 @@ public class WhitelistPlayersMenu extends PaginatedMenu {
         private final String whitelistedPlayer;
 
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.SKULL_ITEM).setDurability(3).setSkullOwner(whitelistedPlayer).setLore(
                     "§fLe joueur §a" + whitelistedPlayer + "§f fait",
                     "§fpartie de la §awhitelist§f.",

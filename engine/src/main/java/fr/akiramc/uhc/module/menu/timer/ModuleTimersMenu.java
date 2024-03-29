@@ -34,12 +34,12 @@ public class ModuleTimersMenu extends PaginatedMenu {
     }
 
     @Override
-    public String getPrePaginatedTitle(Player p0) {
+    public String getPrePaginatedTitle(Player player) {
         return "Module Timers";
     }
 
     @Override
-    public Map<Integer, Button> getAllPagesButtons(Player p0) {
+    public Map<Integer, Button> getAllPagesButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
         for (ModuleTimer timer : gameEngine.getModuleHandler().getTimers()) {
@@ -59,7 +59,7 @@ public class ModuleTimersMenu extends PaginatedMenu {
         private final ModuleTimer timer;
 
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return getTimerItem(gameEngine, timer).toItemStack();
         }
 

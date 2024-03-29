@@ -92,7 +92,7 @@ public class GroupCommand {
         int groupSizeOfPlayers = players.size();
 
         if (groupSize >= groupSizeOfPlayers) {
-            sender.sendMessage(CC.error("Il semblerait que vous ne pouvez pas disperser ce group."));
+            sender.sendMessage(CC.error("Vous ne pouvez pas disperser ce group."));
             return;
         }
 

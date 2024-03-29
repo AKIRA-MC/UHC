@@ -1,5 +1,6 @@
 package fr.akiramc.uhc;
 
+import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.server.ServerHandler;
 import fr.akiramc.uhc.actionbar.EngineActionBarHandler;
@@ -16,6 +17,7 @@ import fr.akiramc.uhc.poll.EnginePollHandler;
 import fr.akiramc.uhc.profile.EngineProfileHandler;
 import fr.akiramc.uhc.sidebar.GameSidebarHandler;
 import fr.akiramc.uhc.world.EngineWorldHandler;
+import fr.akiramc.uhc.world.tablist.GameEngineTabOverrider;
 import lombok.Getter;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -60,6 +62,8 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
 
         this.matchHandler = new MatchHandler(this);
         this.gameSidebarHandler = new GameSidebarHandler(this);
+
+        BukkitAPI.setTabListOverrider(new GameEngineTabOverrider(this, profileHandler));
     }
 
     @Override

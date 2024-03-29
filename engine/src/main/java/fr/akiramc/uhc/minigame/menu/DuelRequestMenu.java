@@ -48,7 +48,7 @@ public class DuelRequestMenu extends GlassMenu {
     }
 
     @Override
-    public String getTitle(Player paramPlayer) {
+    public String getTitle(Player player) {
         return "Duel " + targetProfile.getName();
     }
 
@@ -57,10 +57,11 @@ public class DuelRequestMenu extends GlassMenu {
         private final MatchType matchType;
 
         @Override
-        public ItemStack getItem(Player p0) {
-            return new ItemBuilder(matchType.getItemStack()).setName("§e§l" + matchType.getName()).setLore(
-                    "§fPermet de demander un duel à §e" + targetProfile.getName(),
-                    "§favec le jeu §e" + matchType.getName() + "§f.",
+        public ItemStack getItem(Player player) {
+            return new ItemBuilder(matchType.getItemStack(player)).setName("§e§l" + matchType.getName()).setLore(
+                    "§7Permet de demander un duel à",
+                    "§b" + targetProfile.getName() + "§7avec le",
+                    "§7jeu §6" + matchType.getName() + "§7.",
                     " ",
                     "§f§l» §eCliquez-ici pour demander un duel."
             ).toItemStack();

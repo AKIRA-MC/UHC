@@ -21,7 +21,7 @@ public class ColorMenu extends PaginatedMenu {
     private final GameEngine gameEngine;
 
     @Override
-    public String getPrePaginatedTitle(Player p0) {
+    public String getPrePaginatedTitle(Player player) {
         return "Couleurs";
     }
 
@@ -70,7 +70,8 @@ public class ColorMenu extends PaginatedMenu {
 
         @Override
         public ItemStack getItem(Player player) {
-            Camp camp = profile.getColor().getColor(profile);
+            GameProfile playerProfile = gameEngine.getProfileHandler().getProfile(player);
+            Camp camp = playerProfile.getColor().getColor(profile);
             List<String> lore = new ArrayList<>();
             if (camp == null) {
                 lore.add("§cVous n'avez attribué aucune");

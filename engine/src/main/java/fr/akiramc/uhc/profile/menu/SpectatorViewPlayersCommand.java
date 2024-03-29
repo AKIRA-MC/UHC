@@ -64,7 +64,7 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
                 lore.add(" ");
                 lore.add("§f§l» §eCliquez-ici pour changer");
 
-                return new ItemBuilder(Heads.INFO.toItemStack()).setName("§a§lCamp").setLore(lore).toItemStack();
+                return new ItemBuilder(Heads.INFO.createItemStack(player)).setName("§a§lCamp").setLore(lore).toItemStack();
             }
 
             @Override
@@ -98,8 +98,8 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
             @Override
             public ItemStack getItem(Player player) {
                 List<String> lore = new ArrayList<>(Arrays.asList(
-                        "§fPermet de §achanger §fle filtrage du",
-                        "§fmenu §espectateur§f.",
+                        "§7Permet de §achanger §7le filtrage",
+                        "§7du menu §espectateur§7.",
                         " ",
                         " §8» §7Uniquement les joueurs en vie",
                         " §8» §7Tous les joueurs depuis le début",
@@ -112,7 +112,7 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
                     lore.set(4, " §8» §aTous les joueurs depuis le début");
                 }
 
-                return new ItemBuilder(Heads.VALIDATE.toItemStack()).setName("§a§lFiltrage").setLore(lore).toItemStack();
+                return new ItemBuilder(Heads.VALIDATE.createItemStack(player)).setName("§a§lFiltrage").setLore(lore).toItemStack();
             }
 
             @Override
@@ -155,9 +155,9 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
             buttons.put(7, new Button() {
                 @Override
                 public ItemStack getItem(Player player) {
-                    return new ItemBuilder(Material.BARRIER).setName("§c§lAucun Joueur").setLore(
-                            "§cIl semblerait qu'il n'y ait aucun",
-                            "§cjoueur à afficher"
+                    return new ItemBuilder(Material.INK_SACK).setDurability(1).setName("§c§lAucun Joueur").setLore(
+                            "§7Il n'y a aucun joueur",
+                            "§7à afficher"
                     ).toItemStack();
                 }
             });

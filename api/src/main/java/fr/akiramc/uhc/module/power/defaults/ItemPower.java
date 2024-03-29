@@ -4,7 +4,7 @@ import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.utils.GlobalUtils;
-import org.bukkit.Bukkit;
+import org.apache.logging.log4j.util.Strings;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
@@ -14,9 +14,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public abstract class ItemPower extends Power {
-    public static final String RIGHT_CLICK = "§8[§7Clic-droit§8] §f";
-    public static final String LEFT_CLICK = "§8[§7Clic-gauche§8] §f";
-    public static final String IN_HAND = "§8[§7Item en main§8] §f";
+    public static final String RIGHT_CLICK = "§8┃ §7Clic-droit";
+    public static final String LEFT_CLICK = "§8┃ §7Clic-gauche";
+    public static final String IN_HAND = "§8┃ §7Item en main";
 
     private boolean given = true;
 
@@ -58,7 +58,7 @@ public abstract class ItemPower extends Power {
     }
 
     public boolean isHideItemFlags() {
-        return true;
+        return !this.getMaterial().name().contains("SWORD") && this.getMaterial() != Material.BOW;
     }
 
     public boolean isShowCooldown() {
@@ -83,13 +83,17 @@ public abstract class ItemPower extends Power {
         }
 
         String targetName = itemStack.getItemMeta().getDisplayName();
-        String powerName = getColor() + getPowerName();
+        String powerName = getFormattedName();
 
         return this.getMaterial() == itemStack.getType() && targetName.equals(powerName);
     }
 
-    protected ItemBuilder format(ItemStack it, String name) {
-        ItemBuilder itemBuilder = new ItemBuilder(it).setDurability(this.getData()).setName(getColor() + name);
+    protected String getFormattedName() {
+        return "§8» " + getColor() + "§l" + getPowerName() + " §8«";
+    }
+
+    protected ItemBuilder format(ItemStack it) {
+        ItemBuilder itemBuilder = new ItemBuilder(it).setDurability(this.getData()).setName(getFormattedName());
         if (this.isGlow()) {
             itemBuilder.addEnchant(Enchantment.DURABILITY, 1);
         }
@@ -98,19 +102,21 @@ public abstract class ItemPower extends Power {
             itemBuilder.hideItemFlags();
         }
 
-        itemBuilder.addLoreLine(" ");
+        itemBuilder.addLoreLine(Strings.EMPTY);
         List<String> description = new ArrayList<>();
+        description.add(Strings.EMPTY);
         for (String s : getDescription()) {
-            for (String s1 : GlobalUtils.formatLineList(s, 52, 52, 0)) {
+            for (String s1 : GlobalUtils.formatLineList(s, 40, 40, 4)) {
                 description.add("§f" + s1);
             }
         }
+        description.add(Strings.EMPTY);
         itemBuilder.setLore(description);
 
         return itemBuilder;
     }
 
     protected ItemBuilder format(Material material, String name) {
-        return format(new ItemStack(material), name);
+        return format(new ItemStack(material));
     }
 }

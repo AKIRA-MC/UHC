@@ -74,9 +74,9 @@ public class PollViewMenu extends SmallPaginatedMenu {
     private class PollEmptyButton extends Button {
         @Override
         public ItemStack getItem(Player player) {
-            return new ItemBuilder(Material.BARRIER).setName("§c§lAucun Sondage").setLore(
-                    "§cIl semblerait qu'il n'y ait aucun",
-                    "§csondage à afficher"
+            return new ItemBuilder(Material.INK_SACK).setDurability(1).setName("§c§lAucun Sondage").setLore(
+                    "§7Il n'y a aucun sondage",
+                    "§7à afficher"
             ).toItemStack();
         }
     }
@@ -153,7 +153,7 @@ public class PollViewMenu extends SmallPaginatedMenu {
             lore.add(" ");
             lore.add("§4§l» §c§mCliquez-ici pour y accéder");
 
-            return new ItemBuilder(Heads.RED_DYE.toItemStack())
+            return new ItemBuilder(Heads.RED_DYE.createItemStack(player))
                     .setName("§6" + poll.getId())
                     .setLore(lore)
                     .hideItemFlags()

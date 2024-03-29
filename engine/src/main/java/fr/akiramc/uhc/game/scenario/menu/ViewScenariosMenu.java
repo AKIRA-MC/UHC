@@ -26,7 +26,7 @@ public class ViewScenariosMenu extends PaginatedMenu {
     }
 
     @Override
-    public String getPrePaginatedTitle(Player p0) {
+    public String getPrePaginatedTitle(Player player) {
         return "Scénarios";
     }
 
@@ -46,7 +46,7 @@ public class ViewScenariosMenu extends PaginatedMenu {
         private final Scenario enabledScenario;
 
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             List<String> lore = new ArrayList<>();
             lore.add("§7Ce scénario est §aactivé");
             lore.add("§7et fait partie de la");

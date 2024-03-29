@@ -1,6 +1,6 @@
 package fr.akiramc.uhc.game.win;
 
-import fr.akiramc.bukkit.command.impl.StopCommand;
+import fr.akiramc.bukkit.server.command.StopCommand;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.API;

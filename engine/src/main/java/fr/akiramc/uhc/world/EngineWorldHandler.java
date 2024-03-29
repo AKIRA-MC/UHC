@@ -16,6 +16,7 @@ import fr.akiramc.shared.API;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.task.PlayersCheckTask;
+import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.nametag.impl.BundledWaitingAdapter;
 import fr.akiramc.uhc.world.command.WorldCommand;
 import fr.akiramc.uhc.world.listener.CancelListener;
@@ -25,6 +26,7 @@ import fr.akiramc.uhc.world.updater.GameServerUpdater;
 import lombok.Getter;
 import lombok.Setter;
 import net.md_5.bungee.api.chat.ClickEvent;
+import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.*;
 import org.bukkit.block.Block;
@@ -85,15 +87,15 @@ public class EngineWorldHandler implements WorldHandler {
 
     public void loadHologram(String hostName) {
         this.waitingHologram = new HologramBuilder(gameEngine.getGameHandler().getLobbyLocation().clone().add(-15, 0, 0))
-                .line(new TextLine("§8§m+---------------------------+"))
-                .line(new TextLine(CC.prefix("§fServeur de §c§l" + hostName)))
+                .line(new TextLine("§f§m+----§e§m----§6§m-----------§e§m----§f§m----+"))
+                .line(new TextLine(" §8» §6§lServeur Public §7▪ §e§l" + hostName + "    "))
                 .line(SpacerLine.createSmall())
-                .line(new TextLine("§8» §fMode de jeu: §a" + gameEngine.getModuleHandler().getCurrentModule().getName()))
-                .line(new TextLine("§8» §fRègles & infos: §6/§erules"))
-                .line(new TextLine("§8» §fInventaire de départ: §6/§einv"))
+                .line(new TextLine(" §7■ §eHost: §3§l" + hostName + "   "))
+                .line(new TextLine(" §7■ §eJeu: §c§l" + gameEngine.getModuleHandler().getCurrentModule().getDisplayName() + "   "))
                 .line(SpacerLine.createSmall())
-                .line(new TextLine("§7§oUtilisez /helpop pour demander de l'aide"))
-                .line(new TextLine("§8§m+---------------------------+"))
+                .line(new TextLine(" §7§l[§6§l!§7§l] §f§lVous avez besoin d'aide ?" + "      "))
+                .line(new TextLine(" §8[§b§l▪ /rules - /helpop - /aide§8]" + "      "))
+                .line(new TextLine("§f§m+----§e§m----§6§m-----------§e§m----§f§m----+"))
                 .build();
     }
 

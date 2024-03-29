@@ -1,6 +1,8 @@
 package fr.akiramc.uhc.poll;
 
+import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.BukkitEngine;
+import fr.akiramc.bukkit.command.CommandHandler;
 import fr.akiramc.bukkit.command.EngineCommandHandler;
 import fr.akiramc.bukkit.scheduler.Scheduler;
 import fr.akiramc.bukkit.util.chat.CC;
@@ -20,7 +22,7 @@ public class EnginePollHandler implements PollHandler {
     public EnginePollHandler(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
 
-        EngineCommandHandler commandHandler = BukkitEngine.getInstance().getCommandHandler();
+        CommandHandler commandHandler = BukkitAPI.getCommandHandler();
         commandHandler.registerCommandWithSubCommands(new PollCommand(gameEngine));
     }
 

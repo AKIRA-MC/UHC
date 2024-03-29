@@ -123,10 +123,6 @@ public abstract class Role implements Listener {
         return permanentEffects;
     }
 
-    public final void onSecond(Player player) {
-        this.onSecond(player, this.seconds++);
-    }
-
     public void updatePermanentEffects(Player player) {
         for (PermanentEffect effect : this.permanentEffects) {
             PotionEffect currentEffect = null;

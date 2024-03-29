@@ -13,13 +13,22 @@ import org.bukkit.inventory.ItemStack;
 @Getter
 @RequiredArgsConstructor
 public enum MatchType {
-    CONNECT_4(Heads.DICE.toItemStack(), "Puissance 4", Connect4Match.class),
-    TIC_TAC_TOE(Heads.QUARTZ_X.toItemStack(), "Morpion", TicTacToeMatch.class),
+    CONNECT_4(Heads.DICE, "Puissance 4", Connect4Match.class),
+    TIC_TAC_TOE(Heads.QUARTZ_X, "Morpion", TicTacToeMatch.class),
     ROCK_PAPER_SCISSORS(new ItemStack(Material.SHEARS), "Pierre Feuille Ciseaux", RockPaperScissorsMatch.class);
 
-    private final ItemStack itemStack;
+    private final Object object;
     private final String name;
     private final Class<? extends Match> clazz;
+
+    public ItemStack getItemStack(Player player) {
+        if (object instanceof Heads head) {
+            return head.createItemStack(player);
+        } else if (object instanceof ItemStack itemStack) {
+            return itemStack;
+        }
+        return null;
+    }
 
     public Match createMatch(Player player, Player target) {
         try {

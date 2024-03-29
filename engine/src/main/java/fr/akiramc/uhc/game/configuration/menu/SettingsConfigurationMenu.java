@@ -51,7 +51,7 @@ public class SettingsConfigurationMenu extends GlassMenu {
 
     private class SaveConfigurationButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.BOOK_AND_QUILL).setName("§a§lSauvegarder").setLore(Arrays.asList(
                     "§7Permet de §asauvegarder§7 la",
                     "§7configuration actuelle pour",

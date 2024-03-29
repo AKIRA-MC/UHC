@@ -389,7 +389,7 @@ public class GameListener implements Listener {
                 }
                 if (event.getEnchantsToAdd().get(Enchantment.ARROW_DAMAGE) > enchantments.getPowerLimit()) {
                     event.setCancelled(true);
-                    player.sendMessage(CC.error("Il semblerait que vous avez atteint la limite d'enchantement pour cet item."));
+                    player.sendMessage(CC.error("Vous avez atteint la limite d'enchantement pour cet item."));
                 }
             }
             case IRON_HELMET, IRON_CHESTPLATE, IRON_LEGGINGS, IRON_BOOTS -> {
@@ -398,7 +398,7 @@ public class GameListener implements Listener {
                 }
                 if (event.getEnchantsToAdd().get(Enchantment.PROTECTION_ENVIRONMENTAL) > enchantments.getIronProtectionLimit()) {
                     event.setCancelled(true);
-                    player.sendMessage(CC.error("Il semblerait que vous avez atteint la limite d'enchantement pour cet item."));
+                    player.sendMessage(CC.error("Vous avez atteint la limite d'enchantement pour cet item."));
                 }
             }
             case DIAMOND_HELMET, DIAMOND_CHESTPLATE, DIAMOND_LEGGINGS, DIAMOND_BOOTS -> {
@@ -407,7 +407,7 @@ public class GameListener implements Listener {
                 }
                 if (event.getEnchantsToAdd().get(Enchantment.PROTECTION_ENVIRONMENTAL) > enchantments.getDiamondProtectionLimit()) {
                     event.setCancelled(true);
-                    player.sendMessage(CC.error("Il semblerait que vous avez atteint la limite d'enchantement pour cet item."));
+                    player.sendMessage(CC.error("Vous avez atteint la limite d'enchantement pour cet item."));
                 }
             }
             case IRON_SWORD -> {
@@ -416,7 +416,7 @@ public class GameListener implements Listener {
                 }
                 if (event.getEnchantsToAdd().get(Enchantment.DAMAGE_ALL) > enchantments.getIronSharpnessLimit()) {
                     event.setCancelled(true);
-                    player.sendMessage(CC.error("Il semblerait que vous avez atteint la limite d'enchantement pour cet item."));
+                    player.sendMessage(CC.error("Vous avez atteint la limite d'enchantement pour cet item."));
                 }
             }
             case DIAMOND_SWORD -> {
@@ -425,7 +425,7 @@ public class GameListener implements Listener {
                 }
                 if (event.getEnchantsToAdd().get(Enchantment.DAMAGE_ALL) > enchantments.getDiamondSharpnessLimit()) {
                     event.setCancelled(true);
-                    player.sendMessage(CC.error("Il semblerait que vous avez atteint la limite d'enchantement pour cet item."));
+                    player.sendMessage(CC.error("Vous avez atteint la limite d'enchantement pour cet item."));
                 }
             }
         }

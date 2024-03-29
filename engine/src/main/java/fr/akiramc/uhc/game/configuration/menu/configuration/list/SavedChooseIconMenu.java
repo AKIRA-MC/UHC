@@ -80,7 +80,7 @@ public class SavedChooseIconMenu extends PaginatedMenu {
         @Override
         public ItemStack getItem(Player player) {
 
-            ItemBuilder builder = new ItemBuilder(Heads.CHEST_MINECART.toItemStack());
+            ItemBuilder builder = new ItemBuilder(Heads.CHEST_MINECART.createItemStack(player));
             builder.setName("§eIcône par défaut");
             builder.setLore("§f§l» §eCliquez pour choisir cette icône.");
 

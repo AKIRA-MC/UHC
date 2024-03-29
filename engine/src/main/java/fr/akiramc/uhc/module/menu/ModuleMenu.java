@@ -133,7 +133,7 @@ public class ModuleMenu extends GlassMenu {
 
     private class HiddenCompositionButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.NETHER_STAR).setName("§6§lComposition Cachée").setLore(
                     "§7Permet de cacher la composition",
                     "§7des rôles.",
@@ -159,7 +159,7 @@ public class ModuleMenu extends GlassMenu {
         private final Camp camp;
 
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             List<String> lore = new ArrayList<>();
             lore.add(" ");
             lore.add("§8┃ Camps:");
@@ -196,7 +196,7 @@ public class ModuleMenu extends GlassMenu {
 
     private class RolesTimerButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return getRolesTimerItem(gameEngine).toItemStack();
         }
 
@@ -211,7 +211,7 @@ public class ModuleMenu extends GlassMenu {
         private final List<Camp> otherCamps;
 
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             List<String> lore = new ArrayList<>();
             lore.add("§7Permet de voir la liste de tous");
             lore.add("§7les autres rôles non listés.");

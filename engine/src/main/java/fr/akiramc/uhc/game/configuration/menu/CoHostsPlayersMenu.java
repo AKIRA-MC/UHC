@@ -25,12 +25,12 @@ public class CoHostsPlayersMenu extends PaginatedMenu {
     private final Menu oldMenu;
 
     @Override
-    public String getPrePaginatedTitle(Player p0) {
+    public String getPrePaginatedTitle(Player player) {
         return "Co-Hosts";
     }
 
     @Override
-    public Map<Integer, Button> getAllPagesButtons(Player p0) {
+    public Map<Integer, Button> getAllPagesButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
         buttons.put(0, new AddButton());
@@ -51,10 +51,10 @@ public class CoHostsPlayersMenu extends PaginatedMenu {
 
     private class AddButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Heads.LIME_PLUS.toItemStack()).setName("§e§lAjouter un joueur").setLore(
-                    "§fPermet d'ajouter un joueur à la",
-                    "§fliste des §aco-hosts§f.",
+        public ItemStack getItem(Player player) {
+            return new ItemBuilder(Heads.LIME_PLUS.createItemStack(player)).setName("§6§lAjouter un joueur").setLore(
+                    "§7Permet d'ajouter un joueur",
+                    "§7à la liste des §aco-hosts§7.",
                     "",
                     CC.CLICK_ME
             ).toItemStack();
@@ -72,7 +72,7 @@ public class CoHostsPlayersMenu extends PaginatedMenu {
         private final OfflinePlayer coHost;
 
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.SKULL_ITEM).setDurability(3).setSkullOwner(coHost.getName()).setLore(
                     "§fLe joueur §a" + coHost.getName() + "§f fait",
                     "§fpartie des §aco-hosts§f.",

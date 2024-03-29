@@ -41,7 +41,7 @@ public class ProfileCommand {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         Role role = profile.getRole();
         if (role == null) {
-            player.sendMessage(CC.error("Il semblerait que vous n'avez pas de rôle"));
+            player.sendMessage(CC.error("Vous n'avez pas de rôle"));
             return;
         }
 
@@ -70,7 +70,7 @@ public class ProfileCommand {
     @Command(names = {"scenarios", "scenario"}, description = "Permet de voir les scénarios de la partie")
     public void seeScenarios(Player sender) {
         if (gameEngine.getGameHandler().getScenarioHandler().getEnabledScenarios().isEmpty()) {
-            sender.sendMessage(CC.error("Il semblerait qu'aucun scénario ne soit activé."));
+            sender.sendMessage(CC.error("Aucun scénario n'est activé."));
             return;
         }
         BukkitAPI.getMenuHandler().openMenu(sender, new ViewScenariosMenu(gameEngine, null));

@@ -27,8 +27,8 @@ public class WorldManagementMenu extends GlassMenu {
 
     public static ItemBuilder getRateItem(GameEngine gameEngine) {
         return new ItemBuilder(Material.APPLE).setName("§c§LBoost d'XP").setLore(
-                "§fPermet de §aconfigurer §fle taux",
-                "§fd'XP.",
+                "§7Permet de §aconfigurer §7le taux",
+                "§7d'XP.",
                 "",
                 " §8» §7Taux actuel: §a" + (gameEngine.getGameHandler().getGameConfiguration().getRates().getExperienceRate() - 100) + "%",
                 "",
@@ -58,13 +58,13 @@ public class WorldManagementMenu extends GlassMenu {
     }
 
     @Override
-    public String getTitle(Player paramPlayer) {
+    public String getTitle(Player player) {
         return "Configuration du monde";
     }
 
     private class TeleportToWorldButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.COMPASS).setName("§6§lSe téléporter").setLore(
                     "§7Permet de se téléporter au",
                     "§7centre du monde.",
@@ -81,8 +81,8 @@ public class WorldManagementMenu extends GlassMenu {
 
     private class StartGenerationButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Heads.WORLD_2.toItemStack()).setName("§a§lGénérer le monde").setLore(
+        public ItemStack getItem(Player player) {
+            return new ItemBuilder(Heads.WORLD_2.createItemStack(player)).setName("§a§lGénérer le monde").setLore(
                     "§7Permet de lancer la génération",
                     "§7du monde.",
                     "",
@@ -118,7 +118,7 @@ public class WorldManagementMenu extends GlassMenu {
 
     private class RateChangeButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return getRateItem(gameEngine).toItemStack();
         }
 

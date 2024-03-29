@@ -51,6 +51,7 @@ public class TeleportPlayersTask extends BukkitRunnable {
         }
         Player player = profile.getPlayer();
         player.teleport(profile.getPlate().getCenter());
+        player.sendMessage(CC.prefix("§fVous avez été téléporté avec §asuccès§f."));
 
         Title.sendActionBar(CC.prefix("§fTéléportation de §a" + player.getName() + " §8(§a" + done + "§8/§a" + initialSize + "§8)"));
     }

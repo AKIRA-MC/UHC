@@ -335,54 +335,54 @@ public class GlobalUtils {
         return formattedLine;
     }
 
-    public static String fromEnchant(org.bukkit.enchantments.Enchantment enchantment) {
-        if (enchantment.equals(org.bukkit.enchantments.Enchantment.PROTECTION_ENVIRONMENTAL)) {
+    public static String fromEnchant(Enchantment enchantment) {
+        if (enchantment.equals(Enchantment.PROTECTION_ENVIRONMENTAL)) {
             return "Protection";
-        } else if (enchantment.equals(org.bukkit.enchantments.Enchantment.PROTECTION_FIRE)) {
+        } else if (enchantment.equals(Enchantment.PROTECTION_FIRE)) {
             return "Fire Protection";
-        } else if (enchantment.equals(org.bukkit.enchantments.Enchantment.PROTECTION_FALL)) {
+        } else if (enchantment.equals(Enchantment.PROTECTION_FALL)) {
             return "Feather Falling";
-        } else if (enchantment.equals(org.bukkit.enchantments.Enchantment.PROTECTION_EXPLOSIONS)) {
+        } else if (enchantment.equals(Enchantment.PROTECTION_EXPLOSIONS)) {
             return "Blast Protection";
-        } else if (enchantment.equals(org.bukkit.enchantments.Enchantment.PROTECTION_PROJECTILE)) {
+        } else if (enchantment.equals(Enchantment.PROTECTION_PROJECTILE)) {
             return "Projectile Protection";
-        } else if (enchantment.equals(org.bukkit.enchantments.Enchantment.OXYGEN)) {
+        } else if (enchantment.equals(Enchantment.OXYGEN)) {
             return "Respiration";
-        } else if (enchantment.equals(org.bukkit.enchantments.Enchantment.WATER_WORKER)) {
+        } else if (enchantment.equals(Enchantment.WATER_WORKER)) {
             return "Aqua Infinity";
-        } else if (enchantment.equals(org.bukkit.enchantments.Enchantment.THORNS)) {
+        } else if (enchantment.equals(Enchantment.THORNS)) {
             return "Thorns";
-        } else if (enchantment.equals(org.bukkit.enchantments.Enchantment.DEPTH_STRIDER)) {
+        } else if (enchantment.equals(Enchantment.DEPTH_STRIDER)) {
             return "Depth Strider";
-        } else if (enchantment.equals(org.bukkit.enchantments.Enchantment.DAMAGE_ALL)) {
+        } else if (enchantment.equals(Enchantment.DAMAGE_ALL)) {
             return "Sharpness";
-        } else if (enchantment.equals(org.bukkit.enchantments.Enchantment.DAMAGE_UNDEAD)) {
+        } else if (enchantment.equals(Enchantment.DAMAGE_UNDEAD)) {
             return "Smite";
-        } else if (enchantment.equals(org.bukkit.enchantments.Enchantment.DAMAGE_ARTHROPODS)) {
+        } else if (enchantment.equals(Enchantment.DAMAGE_ARTHROPODS)) {
             return "Bane of Arthropods";
-        } else if (enchantment.equals(org.bukkit.enchantments.Enchantment.KNOCKBACK)) {
+        } else if (enchantment.equals(Enchantment.KNOCKBACK)) {
             return "Knockback";
-        } else if (enchantment.equals(org.bukkit.enchantments.Enchantment.FIRE_ASPECT)) {
+        } else if (enchantment.equals(Enchantment.FIRE_ASPECT)) {
             return "Fire Aspect";
-        } else if (enchantment.equals(org.bukkit.enchantments.Enchantment.LOOT_BONUS_MOBS)) {
+        } else if (enchantment.equals(Enchantment.LOOT_BONUS_MOBS)) {
             return "Looting";
-        } else if (enchantment.equals(org.bukkit.enchantments.Enchantment.DIG_SPEED)) {
+        } else if (enchantment.equals(Enchantment.DIG_SPEED)) {
             return "Efficiency";
-        } else if (enchantment.equals(org.bukkit.enchantments.Enchantment.SILK_TOUCH)) {
+        } else if (enchantment.equals(Enchantment.SILK_TOUCH)) {
             return "Silk Touch";
-        } else if (enchantment.equals(org.bukkit.enchantments.Enchantment.DURABILITY)) {
+        } else if (enchantment.equals(Enchantment.DURABILITY)) {
             return "Unbreaking";
-        } else if (enchantment.equals(org.bukkit.enchantments.Enchantment.LOOT_BONUS_BLOCKS)) {
+        } else if (enchantment.equals(Enchantment.LOOT_BONUS_BLOCKS)) {
             return "Fortune";
-        } else if (enchantment.equals(org.bukkit.enchantments.Enchantment.ARROW_DAMAGE)) {
+        } else if (enchantment.equals(Enchantment.ARROW_DAMAGE)) {
             return "Power";
-        } else if (enchantment.equals(org.bukkit.enchantments.Enchantment.ARROW_KNOCKBACK)) {
+        } else if (enchantment.equals(Enchantment.ARROW_KNOCKBACK)) {
             return "Punch";
-        } else if (enchantment.equals(org.bukkit.enchantments.Enchantment.ARROW_FIRE)) {
+        } else if (enchantment.equals(Enchantment.ARROW_FIRE)) {
             return "Flame";
-        } else if (enchantment.equals(org.bukkit.enchantments.Enchantment.ARROW_INFINITE)) {
+        } else if (enchantment.equals(Enchantment.ARROW_INFINITE)) {
             return "Infinity";
-        } else if (enchantment.equals(org.bukkit.enchantments.Enchantment.LUCK)) {
+        } else if (enchantment.equals(Enchantment.LUCK)) {
             return "Luck of the Sea";
         } else if (enchantment.equals(Enchantment.LURE)) {
             return "Lure";

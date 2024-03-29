@@ -56,7 +56,7 @@ public class RolesTimerMenu extends GlassMenu {
     }
 
     @Override
-    public String getTitle(Player paramPlayer) {
+    public String getTitle(Player player) {
         return "Annonce des Rôles";
     }
 
@@ -67,7 +67,7 @@ public class RolesTimerMenu extends GlassMenu {
         private final int value;
 
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.BANNER).setBannerColor(DyeColor.WHITE)
                     .addBannerPattern(new Pattern(color, PatternType.STRIPE_MIDDLE))
                     .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_TOP))
@@ -98,7 +98,7 @@ public class RolesTimerMenu extends GlassMenu {
         private final int value;
 
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.BANNER).setBannerColor(DyeColor.WHITE)
                     .addBannerPattern(new Pattern(color, PatternType.STRIPE_CENTER))
                     .addBannerPattern(new Pattern(color, PatternType.STRIPE_MIDDLE))

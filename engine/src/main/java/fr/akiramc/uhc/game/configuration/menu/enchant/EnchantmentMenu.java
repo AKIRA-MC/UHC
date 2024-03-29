@@ -63,9 +63,9 @@ public class EnchantmentMenu extends PaginatedMenu {
                 lore.add(" §8» §7Level: §a" + player.getItemInHand().getEnchantmentLevel(enchantment));
             }
             lore.add(" ");
-            lore.add("§f§l» §eClic-gauche pour augmenter");
-            lore.add("§f§l» §eClic-droit pour diminuer");
-            lore.add("§f§l» §eTouche Drop pour reset");
+            lore.add("§f§l» §eClic-gauche: §fAugmenter");
+            lore.add("§f§l» §eClic-droit: §fDiminuer");
+            lore.add("§f§l» §eTouche-drop: §cReset");
             return new ItemBuilder(Material.ENCHANTED_BOOK).setName("§e§l" + GlobalUtils.fromEnchant(enchantment)).setLore(lore).toItemStack();
         }
 
@@ -123,8 +123,8 @@ public class EnchantmentMenu extends PaginatedMenu {
                 unbreakable = false;
             }
             return new ItemBuilder(Material.DIAMOND_AXE).setName("§e§lUnbreakable").setLore(
-                    "§fPermet de mettre l'item unbreakable",
-                    "§f(incassable)",
+                    "§7Permet de mettre l'item",
+                    "§7unbreakable (incassable)",
                     "",
                     " §8» §7Unbreakable: " + (unbreakable ? "§aActivé" : "§cDésactivé"),
                     "",

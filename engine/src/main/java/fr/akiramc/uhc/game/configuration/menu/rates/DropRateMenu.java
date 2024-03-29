@@ -82,13 +82,13 @@ public class DropRateMenu extends GlassMenu {
     }
 
     @Override
-    public String getTitle(Player paramPlayer) {
+    public String getTitle(Player player) {
         return "Taux de drop";
     }
 
     private class AppleRateButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return getAppleRateItem(gameEngine).toItemStack();
         }
 
@@ -100,7 +100,7 @@ public class DropRateMenu extends GlassMenu {
 
     private class FlintRateButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return getFlintRateItem(gameEngine).toItemStack();
         }
 
@@ -112,7 +112,7 @@ public class DropRateMenu extends GlassMenu {
 
     private class PearlRateButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return getEnderPearlRateItem(gameEngine).toItemStack();
         }
 

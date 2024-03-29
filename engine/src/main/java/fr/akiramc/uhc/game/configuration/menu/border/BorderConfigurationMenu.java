@@ -47,13 +47,13 @@ public class BorderConfigurationMenu extends GlassMenu {
     }
 
     @Override
-    public String getTitle(Player paramPlayer) {
+    public String getTitle(Player player) {
         return "Configuration de la bordure";
     }
 
     private class ChangeInitialBorderButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return getInitialBorderItem(gameEngine).toItemStack();
         }
 
@@ -69,7 +69,7 @@ public class BorderConfigurationMenu extends GlassMenu {
 
     private class ChangeFinalBorderButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return getFinalBorderItem(gameEngine).toItemStack();
         }
 
@@ -81,7 +81,7 @@ public class BorderConfigurationMenu extends GlassMenu {
 
     private class ChangeBorderSpeedButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return getBorderBlocksPerSecondItem(gameEngine).toItemStack();
         }
 
@@ -93,7 +93,7 @@ public class BorderConfigurationMenu extends GlassMenu {
 
     public static ItemBuilder getInitialBorderItem(GameEngine gameEngine) {
         return new ItemBuilder(Material.STAINED_GLASS).setDurability(9).setName("§6§lBordure initial").setLore(
-                "§7Permet de §aconfigurer §fla taille",
+                "§7Permet de §aconfigurer §7la taille",
                 "§7initiale de la bordure.",
                 "",
                 " §8» §7Bordure: §a" + "±" + gameEngine.getGameHandler().getGameConfiguration().getBorder().getInitialBorder(),
@@ -104,7 +104,7 @@ public class BorderConfigurationMenu extends GlassMenu {
 
     public static ItemBuilder getFinalBorderItem(GameEngine gameEngine) {
         return new ItemBuilder(Material.STAINED_GLASS).setDurability(14).setName("§6§lBordure finale").setLore(
-                "§7Permet de §aconfigurer §fla taille",
+                "§7Permet de §aconfigurer §7la taille",
                 "§7finale de la bordure.",
                 "",
                 " §8» §7Bordure: §a" + "±" + gameEngine.getGameHandler().getGameConfiguration().getBorder().getFinalBorder(),
@@ -115,7 +115,7 @@ public class BorderConfigurationMenu extends GlassMenu {
 
     public static ItemBuilder getBorderBlocksPerSecondItem(GameEngine gameEngine) {
         return new ItemBuilder(Material.WATCH).setName("§e§lVitesse").setLore(
-                "§7Permet de §aconfigurer §fla vitesse",
+                "§7Permet de §aconfigurer §7la vitesse",
                 "§7de réduction de la bordure.",
                 "",
                 " §8» §7Vitesse: §a" + gameEngine.getGameHandler().getGameConfiguration().getBorder().getBorderBlockPerSecond() + " b/s",

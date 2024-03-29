@@ -24,7 +24,7 @@ public class TopLuckMenu extends PaginatedMenu {
     private boolean diamond = false;
 
     @Override
-    public String getPrePaginatedTitle(Player p0) {
+    public String getPrePaginatedTitle(Player player) {
         return "Top Luck";
     }
 
@@ -44,15 +44,15 @@ public class TopLuckMenu extends PaginatedMenu {
             @Override
             public ItemStack getItem(Player player) {
                 List<String> lore = new ArrayList<>();
-                lore.add("§fPermet de changer le filtre du §etop");
-                lore.add("§eluck§f");
+                lore.add("§7Permet de changer le filtre du");
+                lore.add("§btop luck§7");
                 lore.add(" ");
                 lore.add(" §8» " + (diamond ? "§b" : "§7") + "Diamants");
                 lore.add(" §8» " + (diamond ? "§7" : "§e") + "Ors");
                 lore.add(" ");
                 lore.add("§f§l» §eCliquez-ici pour changer le filtre");
 
-                return new ItemBuilder(Heads.VALIDATE.toItemStack()).setName("§a§lFiltre").setLore(lore).toItemStack();
+                return new ItemBuilder(Heads.VALIDATE.createItemStack(player)).setName("§a§lFiltre").setLore(lore).toItemStack();
             }
 
             @Override
@@ -68,7 +68,7 @@ public class TopLuckMenu extends PaginatedMenu {
     }
 
     @Override
-    public Map<Integer, Button> getAllPagesButtons(Player p0) {
+    public Map<Integer, Button> getAllPagesButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
         gameEngine.getProfileHandler().getProfiles().stream()
@@ -97,8 +97,9 @@ public class TopLuckMenu extends PaginatedMenu {
         @Override
         public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.SKULL_ITEM).setDurability(SkullType.PLAYER.ordinal()).setSkullOwner(gameProfile.getName()).setLore(
-                    "§fPermet de voir le nombre de §bdiamants§f",
-                    "§fet d'§eor §fminé par ce joueur.",
+                    "§7Permet de voir le nombre de",
+                    "§bdiamants§f et d'§eor §7miné par",
+                    "§7ce joueur.",
                     " ",
                     " §8» §7Diamants minés: §b" + gameProfile.getMinedDiamonds(),
                     " §8» §7Ors minés: §e" + gameProfile.getMinedGold(),

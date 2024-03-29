@@ -30,7 +30,7 @@ public class Connect4Menu extends Menu {
     private boolean broadcast = false;
 
     @Override
-    public String getTitle(Player paramPlayer) {
+    public String getTitle(Player player) {
         return "Puissance 4";
     }
 
@@ -40,10 +40,10 @@ public class Connect4Menu extends Menu {
     }
 
     @Override
-    public Map<Integer, Button> getButtons(Player paramPlayer) {
+    public Map<Integer, Button> getButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
-        boolean canPlay = connect4Match.fromPlayer(paramPlayer).isCanPlay();
+        boolean canPlay = connect4Match.fromPlayer(player).isCanPlay();
         boolean win = connect4Match.getConnect4Win() != null;
         MatchPlayer canPlayMatchPlayer = connect4Match.getCanPlay();
         for (int i = 0; i < 45; i++) {
@@ -97,7 +97,7 @@ public class Connect4Menu extends Menu {
         buttons.put(49, new DisplayButton(Material.SKULL_ITEM, 1, SkullType.PLAYER.ordinal(), canPlayMatchPlayer.getProfile().getName()));
 
         for (int i = 0; i < 45; i++) {
-            if (buttons.get(i).getItem(paramPlayer).getType() == Material.STAINED_GLASS_PANE) {
+            if (buttons.get(i).getItem(player).getType() == Material.STAINED_GLASS_PANE) {
                 return buttons;
             }
         }
@@ -130,7 +130,7 @@ public class Connect4Menu extends Menu {
         private final Connect4Win connect4Win;
 
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.WOOL).setDurability((short) (connect4Win.isPlayerA() ? 14 : 11))
                     .setName("§e§lGagnant")
                     .setLore("§fLe gagnant est §e" + connect4Win.getWinner().getProfile().getName())

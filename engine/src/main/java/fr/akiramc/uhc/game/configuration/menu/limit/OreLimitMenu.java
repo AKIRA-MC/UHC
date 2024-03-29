@@ -36,7 +36,7 @@ public class OreLimitMenu extends GlassMenu {
 
         buttons.put(12, new Button() {
             @Override
-            public ItemStack getItem(Player p0) {
+            public ItemStack getItem(Player player) {
                 return getDiamondItem(gameEngine).toItemStack();
             }
 
@@ -47,7 +47,7 @@ public class OreLimitMenu extends GlassMenu {
         });
         buttons.put(13, new Button() {
             @Override
-            public ItemStack getItem(Player p0) {
+            public ItemStack getItem(Player player) {
                 return getGoldItem(gameEngine).toItemStack();
             }
 
@@ -58,7 +58,7 @@ public class OreLimitMenu extends GlassMenu {
         });
         buttons.put(14, new Button() {
             @Override
-            public ItemStack getItem(Player p0) {
+            public ItemStack getItem(Player player) {
                 return getIronItem(gameEngine).toItemStack();
             }
 
@@ -76,7 +76,7 @@ public class OreLimitMenu extends GlassMenu {
     }
 
     @Override
-    public String getTitle(Player paramPlayer) {
+    public String getTitle(Player player) {
         return "Limite des minerais";
     }
 
