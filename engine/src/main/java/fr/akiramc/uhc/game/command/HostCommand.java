@@ -5,7 +5,7 @@ import fr.akiramc.bukkit.command.annotations.Command;
 import fr.akiramc.bukkit.command.annotations.MainCommand;
 import fr.akiramc.bukkit.command.annotations.Param;
 import fr.akiramc.bukkit.command.annotations.SubCommand;
-import fr.akiramc.bukkit.command.impl.StopCommand;
+import fr.akiramc.bukkit.server.command.StopCommand;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.server.ServerHandler;

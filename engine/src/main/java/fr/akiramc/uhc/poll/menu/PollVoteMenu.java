@@ -57,7 +57,7 @@ public class PollVoteMenu extends Menu {
     private class ValidateButton extends Button {
         @Override
         public ItemStack getItem(Player player) {
-            return new ItemBuilder(Heads.VALIDATE.toItemStack()).setName("§a§l✔").setLore(
+            return new ItemBuilder(Heads.VALIDATE.createItemStack(player)).setName("§a§l✔").setLore(
                     "§fPermet de valider votre §achoix§f.",
                     " ",
                     "§f§l» §eCliquez-ici pour accépter"
@@ -74,7 +74,7 @@ public class PollVoteMenu extends Menu {
     private class CancelButton extends Button {
         @Override
         public ItemStack getItem(Player player) {
-            return new ItemBuilder(Heads.RED_FORWARD.toItemStack()).setName("§c§l✗").setLore(
+            return new ItemBuilder(Heads.RED_FORWARD.createItemStack(player)).setName("§c§l✗").setLore(
                     "§fPermet d'§cannuler§f votre §fchoix§f.",
                     " ",
                     "§f§l» §eCliquez-ici pour refuser"

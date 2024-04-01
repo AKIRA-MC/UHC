@@ -153,7 +153,7 @@ public class PollViewMenu extends SmallPaginatedMenu {
             lore.add(" ");
             lore.add("§4§l» §c§mCliquez-ici pour y accéder");
 
-            return new ItemBuilder(Heads.RED_DYE.toItemStack())
+            return new ItemBuilder(Heads.RED_DYE.createItemStack(player))
                     .setName("§6" + poll.getId())
                     .setLore(lore)
                     .hideItemFlags()

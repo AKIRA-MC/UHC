@@ -86,7 +86,7 @@ public class TicTacToeMenu extends Menu {
                 continue;
             }
 
-            buttons.put(slot, new DisplayButton(Heads.OAK_WOOD_O.toItemStack(), ticTacToeMatch.getPlayerA()));
+            buttons.put(slot, new DisplayButton(Heads.OAK_WOOD_O.createItemStack(paramPlayer), ticTacToeMatch.getPlayerA()));
         }
 
         for (Integer integer : ticTacToeMatch.getPlayerB().getBoard()) {
@@ -95,7 +95,7 @@ public class TicTacToeMenu extends Menu {
                 continue;
             }
 
-            buttons.put(slot, new DisplayButton(Heads.OAK_WOOD_X.toItemStack(), ticTacToeMatch.getPlayerB()));
+            buttons.put(slot, new DisplayButton(Heads.OAK_WOOD_X.createItemStack(paramPlayer), ticTacToeMatch.getPlayerB()));
         }
 
         for (Integer reservedSlot : RESERVED_SLOTS) {

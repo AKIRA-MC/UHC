@@ -117,7 +117,7 @@ public class SavedConfigurationMenu extends PaginatedMenu {
                 lore.add("§f§l» §eTouche-drop: §cSupprimer");
             }
 
-            return new ItemBuilder(savedConfiguration.getIcon() == Material.AIR ? Heads.CHEST_MINECART.toItemStack() :
+            return new ItemBuilder(savedConfiguration.getIcon() == Material.AIR ? Heads.CHEST_MINECART.createItemStack(player) :
                     new ItemStack(savedConfiguration.getIcon())).setName("§e§l" + savedConfiguration.getName()).setLore(lore).toItemStack();
         }
 

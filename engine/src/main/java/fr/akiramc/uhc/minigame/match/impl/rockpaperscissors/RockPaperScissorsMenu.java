@@ -171,7 +171,7 @@ public class RockPaperScissorsMenu extends GlassMenu {
         @Override
         public ItemStack getItem(Player p0) {
             if (winner == null) {
-                return new ItemBuilder(Heads.DICE.toItemStack()).setName("§aÉgalité").toItemStack();
+                return new ItemBuilder(Heads.DICE.createItemStack(p0)).setName("§aÉgalité").toItemStack();
             }
 
             return new ItemBuilder(winner.getType().getMaterial()).setName("§a§lVictoire de " + winner.getProfile().getName()).setLore(

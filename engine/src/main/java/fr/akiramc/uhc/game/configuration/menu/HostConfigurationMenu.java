@@ -183,7 +183,7 @@ public class HostConfigurationMenu extends GlassMenu {
     private class WorldManagementButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Heads.WORLD_2.toItemStack()).setName("§6§lGestion du monde").setLore(
+            return new ItemBuilder(Heads.WORLD_2.createItemStack(p0)).setName("§6§lGestion du monde").setLore(
                     "§7Permet de §bconfigurer§7 le monde",
                     "§7de la partie.",
                     "",

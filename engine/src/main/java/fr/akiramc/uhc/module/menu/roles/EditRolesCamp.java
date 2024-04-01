@@ -68,7 +68,7 @@ public class EditRolesCamp extends PaginatedMenu {
                 lore.add(" §8» §7Joueurs: §a§l" + gameEngine.getGameHandler().getPlayers().size() + "§a/§a§l" +
                         gameEngine.getGameHandler().getGameConfiguration().getSlots());
 
-                return new ItemBuilder(Heads.INFO.toItemStack()).setName("§6§lInformations").setLore(lore).toItemStack();
+                return new ItemBuilder(Heads.INFO.createItemStack(player)).setName("§6§lInformations").setLore(lore).toItemStack();
             }
         });
     }

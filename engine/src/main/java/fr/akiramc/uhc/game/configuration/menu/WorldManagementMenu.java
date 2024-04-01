@@ -82,7 +82,7 @@ public class WorldManagementMenu extends GlassMenu {
     private class StartGenerationButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Heads.WORLD_2.toItemStack()).setName("§a§lGénérer le monde").setLore(
+            return new ItemBuilder(Heads.WORLD_2.createItemStack(p0)).setName("§a§lGénérer le monde").setLore(
                     "§7Permet de lancer la génération",
                     "§7du monde.",
                     "",

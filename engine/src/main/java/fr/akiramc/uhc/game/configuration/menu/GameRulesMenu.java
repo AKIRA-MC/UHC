@@ -111,7 +111,7 @@ public class GameRulesMenu extends GlassMenu {
     private class OreLimitButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Heads.DIAMOND_ORE.toItemStack()).setName("§6§lLimites des minerais").setLore(
+            return new ItemBuilder(Heads.DIAMOND_ORE.createItemStack(p0)).setName("§6§lLimites des minerais").setLore(
                     "§7Permet de définir la §blimite",
                     "§7des §aminerais§7.",
                     "",

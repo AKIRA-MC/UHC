@@ -52,7 +52,7 @@ public class CoHostsPlayersMenu extends PaginatedMenu {
     private class AddButton extends Button {
         @Override
         public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Heads.LIME_PLUS.toItemStack()).setName("§e§lAjouter un joueur").setLore(
+            return new ItemBuilder(Heads.LIME_PLUS.createItemStack(p0)).setName("§e§lAjouter un joueur").setLore(
                     "§fPermet d'ajouter un joueur à la",
                     "§fliste des §aco-hosts§f.",
                     "",

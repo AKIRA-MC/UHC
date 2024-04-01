@@ -120,7 +120,7 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
         public ItemStack getItem(Player player) {
 
             boolean isDefault = savedConfiguration.getIcon() == Material.AIR;
-            ItemBuilder builder = new ItemBuilder(isDefault ? Heads.CHEST_MINECART.toItemStack() : new ItemStack(savedConfiguration.getIcon()));
+            ItemBuilder builder = new ItemBuilder(isDefault ? Heads.CHEST_MINECART.createItemStack(player) : new ItemStack(savedConfiguration.getIcon()));
             builder.setName("§6§lChanger l'icône");
             builder.setLore(
                     "§7Permet de changer l'icône",
@@ -150,7 +150,7 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
 
         @Override
         public ItemStack getItem(Player player) {
-            return new ItemBuilder(Heads.LIME_PLUS.toItemStack()).setName("§a§lSauvegarder").setLore(
+            return new ItemBuilder(Heads.LIME_PLUS.createItemStack(player)).setName("§a§lSauvegarder").setLore(
                     "§7Permet de §asauvegarder§7 la",
                     "§7configuration avec les",
                     "§7modifications apportées",

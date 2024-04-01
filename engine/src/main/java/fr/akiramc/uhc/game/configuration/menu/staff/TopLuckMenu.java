@@ -52,7 +52,7 @@ public class TopLuckMenu extends PaginatedMenu {
                 lore.add(" ");
                 lore.add("§f§l» §eCliquez-ici pour changer le filtre");
 
-                return new ItemBuilder(Heads.VALIDATE.toItemStack()).setName("§a§lFiltre").setLore(lore).toItemStack();
+                return new ItemBuilder(Heads.VALIDATE.createItemStack(player)).setName("§a§lFiltre").setLore(lore).toItemStack();
             }
 
             @Override

@@ -45,8 +45,8 @@ public class WhitelistPlayersMenu extends PaginatedMenu {
 
     private class AddToWhitelistButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Heads.LIME_PLUS.toItemStack()).setName("§e§lAjouter un joueur").setLore(
+        public ItemStack getItem(Player player) {
+            return new ItemBuilder(Heads.LIME_PLUS.createItemStack(player)).setName("§e§lAjouter un joueur").setLore(
                     "§fPermet d'ajouter un joueur à ",
                     "§fla §awhitelist§f.",
                     "",

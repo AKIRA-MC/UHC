@@ -64,7 +64,7 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
                 lore.add(" ");
                 lore.add("§f§l» §eCliquez-ici pour changer");
 
-                return new ItemBuilder(Heads.INFO.toItemStack()).setName("§a§lCamp").setLore(lore).toItemStack();
+                return new ItemBuilder(Heads.INFO.createItemStack(player)).setName("§a§lCamp").setLore(lore).toItemStack();
             }
 
             @Override
@@ -112,7 +112,7 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
                     lore.set(4, " §8» §aTous les joueurs depuis le début");
                 }
 
-                return new ItemBuilder(Heads.VALIDATE.toItemStack()).setName("§a§lFiltrage").setLore(lore).toItemStack();
+                return new ItemBuilder(Heads.VALIDATE.createItemStack(player)).setName("§a§lFiltrage").setLore(lore).toItemStack();
             }
 
             @Override
