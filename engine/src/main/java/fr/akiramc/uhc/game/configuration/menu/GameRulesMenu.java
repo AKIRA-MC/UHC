@@ -67,13 +67,13 @@ public class GameRulesMenu extends GlassMenu {
     }
 
     @Override
-    public String getTitle(Player paramPlayer) {
+    public String getTitle(Player player) {
         return "Règles de la partie";
     }
 
     private class InventoriesButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.CHEST).setName("§6§lInventaire").setLore(
                     "§7Permet de §bconfigurer§7 les",
                     "§7inventaires de la partie.",
@@ -90,7 +90,7 @@ public class GameRulesMenu extends GlassMenu {
 
     private class SpectatorButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             boolean spectators = gameEngine.getGameHandler().getGameConfiguration().isSpectator();
             return new ItemBuilder(Material.FIREWORK_CHARGE).setName("§6§lSpectateurs").setLore(
                     "§7Permet d'activer l'§baccès§7 aux",
@@ -110,8 +110,8 @@ public class GameRulesMenu extends GlassMenu {
 
     private class OreLimitButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Heads.DIAMOND_ORE.createItemStack(p0)).setName("§6§lLimites des minerais").setLore(
+        public ItemStack getItem(Player player) {
+            return new ItemBuilder(Heads.DIAMOND_ORE.createItemStack(player)).setName("§6§lLimites des minerais").setLore(
                     "§7Permet de définir la §blimite",
                     "§7des §aminerais§7.",
                     "",
@@ -127,7 +127,7 @@ public class GameRulesMenu extends GlassMenu {
 
     private class EnchantementLimitButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.ENCHANTED_BOOK).setName("§6§lLimites des enchantements").setLore(
                     "§7Permet de définir la §blimite",
                     "§7des §aenchantements§7.",
@@ -144,7 +144,7 @@ public class GameRulesMenu extends GlassMenu {
 
     private class BorderTimerButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return getBorderTimerItem(gameEngine).toItemStack();
         }
 
@@ -156,7 +156,7 @@ public class GameRulesMenu extends GlassMenu {
 
     private class PvPTimerButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return getPvPTimerItem(gameEngine).toItemStack();
         }
 
@@ -168,7 +168,7 @@ public class GameRulesMenu extends GlassMenu {
 
     private class DropRateButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.APPLE).setName("§6§lDrop Rates").setLore(
                     "§7Permet de modifier les taux",
                     "§7de drops.",
@@ -185,7 +185,7 @@ public class GameRulesMenu extends GlassMenu {
 
     private class CycleTimerButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return getCycleTimerItem(gameEngine).toItemStack();
         }
 
@@ -197,7 +197,7 @@ public class GameRulesMenu extends GlassMenu {
 
     private class DeconnexionTimerButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return getDisconnectTimerItem(gameEngine).toItemStack();
         }
 
@@ -209,7 +209,7 @@ public class GameRulesMenu extends GlassMenu {
 
     private class BorderConfigurationButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.STAINED_GLASS).setDurability(9).setName("§6§lConfiguration Bordure").setLore(
                     "§7Permet de §bconfigurer §7toutes",
                     "§7les options de la §cbordure§7.",
@@ -226,7 +226,7 @@ public class GameRulesMenu extends GlassMenu {
 
     private class RulesButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.ITEM_FRAME).setName("§6§lRègles").setLore(
                     "§7Permet de §bconfigurer §7les",
                     "§7règles de la partie.",

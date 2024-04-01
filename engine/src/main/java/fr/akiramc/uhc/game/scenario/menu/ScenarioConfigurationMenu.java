@@ -24,12 +24,12 @@ public class ScenarioConfigurationMenu extends GlassMenu {
     private final Scenario scenario;
 
     @Override
-    public String getTitle(Player p0) {
+    public String getTitle(Player player) {
         return "Configuration du scénario";
     }
 
     @Override
-    public Map<Integer, Button> getAllButtons(Player p0) {
+    public Map<Integer, Button> getAllButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
         int i = 10;
@@ -54,7 +54,7 @@ public class ScenarioConfigurationMenu extends GlassMenu {
         private final ScenarioConfiguration configuration;
 
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return configuration.toItemStack();
         }
 

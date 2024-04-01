@@ -71,7 +71,7 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
                     "§7Permet de changer la visibilité",
                     "§7de la configuration",
                     " ",
-                    " §8» §7Status: " + (savedConfiguration.isPublicConfiguration() ? "§aPublique" : "§cPrivée"),
+                    " §8» §7Status: " + (savedConfiguration.isPublicConfiguration() ? "§aPublic" : "§cPrivée"),
                     " ",
                     "§f§l» §eCliquez-ici pour changer le status"
             );

@@ -24,7 +24,7 @@ public class EnchantmentLimitMenu extends GlassMenu {
     private final Menu oldMenu;
 
     @Override
-    public String getTitle(Player p0) {
+    public String getTitle(Player player) {
         return "Limites d'Enchantements";
     }
 
@@ -34,7 +34,7 @@ public class EnchantmentLimitMenu extends GlassMenu {
     }
 
     @Override
-    public Map<Integer, Button> getAllButtons(Player p0) {
+    public Map<Integer, Button> getAllButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
         buttons.put(11, new PowerLimitButton());
@@ -52,7 +52,7 @@ public class EnchantmentLimitMenu extends GlassMenu {
 
     private class PowerLimitButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.BOW).setName("§6§lPower")
                     .setAmount(gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getPowerLimit()).setLore(
                             "§7Permet de définir la §alimite",
@@ -78,13 +78,12 @@ public class EnchantmentLimitMenu extends GlassMenu {
 
     private class IronProtectionLimit extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.IRON_CHESTPLATE).setName("§e§lIron Protection")
+        public ItemStack getItem(Player player) {
+            return new ItemBuilder(Material.IRON_CHESTPLATE).setName("§6§lIron Protection")
                     .setAmount(gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getIronProtectionLimit()).setLore(
-                            "§fPermet de définir la §alimite §fde",
-                            "§fl'enchantement §aprotection §fsur",
-                            "§fle §afer.",
-                            "§ffer.",
+                            "§7Permet de définir la §alimite §7de",
+                            "§7l'enchantement §aprotection §7sur",
+                            "§7le §bfer§7.",
                             "",
                             " §8» §7Limite: §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getIronProtectionLimit(),
                             "",
@@ -106,13 +105,12 @@ public class EnchantmentLimitMenu extends GlassMenu {
 
     private class DiamondProtectionLimit extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.DIAMOND_CHESTPLATE).setName("§e§lDiamond Protection")
+        public ItemStack getItem(Player player) {
+            return new ItemBuilder(Material.DIAMOND_CHESTPLATE).setName("§6§lDiamond Protection")
                     .setAmount(gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getDiamondProtectionLimit()).setLore(
-                            "§fPermet de définir la §alimite",
-                            "§fl'enchantement §aprotection §fsur",
-                            "§fle §bdiamant.",
-                            "§fdiamant.",
+                            "§7Permet de définir la §alimite",
+                            "§7l'enchantement §aprotection §7sur",
+                            "§7le §bdiamant.",
                             "",
                             " §8» §7Limite: §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getDiamondProtectionLimit(),
                             "",
@@ -135,13 +133,12 @@ public class EnchantmentLimitMenu extends GlassMenu {
 
     private class IronSharpnessLimit extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.IRON_SWORD).setName("§e§lIron Sharpness")
+        public ItemStack getItem(Player player) {
+            return new ItemBuilder(Material.IRON_SWORD).setName("§6§lIron Sharpness")
                     .setAmount(gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getIronSharpnessLimit()).setLore(
-                            "§fPermet de définir la §alimite §fde",
-                            "§fl'enchantement §asharpness §fsur",
-                            "§fle §afer.",
-                            "§ffer.",
+                            "§7Permet de définir la §alimite §7de",
+                            "§7l'enchantement §asharpness §7sur",
+                            "§7le §afer.",
                             "",
                             " §8» §7Limite: §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getIronSharpnessLimit(),
                             "",
@@ -163,13 +160,12 @@ public class EnchantmentLimitMenu extends GlassMenu {
 
     private class DiamondSharpnessLimit extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.DIAMOND_SWORD).setName("§e§lDiamond Sharpness")
+        public ItemStack getItem(Player player) {
+            return new ItemBuilder(Material.DIAMOND_SWORD).setName("§6§lDiamond Sharpness")
                     .setAmount(gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getDiamondSharpnessLimit()).setLore(
-                            "§fPermet de définir la §alimite",
-                            "§fl'enchantement §asharpness §fsur",
-                            "§fle §bdiamant.",
-                            "§fdiamant.",
+                            "§7Permet de définir la §alimite",
+                            "§7l'enchantement §asharpness §7sur",
+                            "§7le §bdiamant.",
                             "",
                             " §8» §7Limite: §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getDiamondSharpnessLimit(),
                             "",

@@ -10,9 +10,12 @@ import fr.akiramc.shared.server.protocol.queue.QueueCreatePacket;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.state.GameState;
+import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
+import net.md_5.bungee.api.chat.HoverEvent;
+import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -43,15 +46,28 @@ public class WaitingListener implements Listener {
             gameHandler.getBlacklistHandler().initializeBlacklist(player.getUniqueId());
             gameHandler.getGameEngine().getWorldHandler().loadHologram(player.getName());
 
-            player.sendMessage("§8§m+----------------------------------------+");
-            player.sendMessage(CC.prefix("§fBienvenue sur votre §aserveur§f."));
+            player.sendMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
             player.sendMessage(" ");
-            player.sendMessage(" §8» §7Commandes d'hosts: §e/host");
-            player.sendMessage(" §8» §7Gérer la whitelist: §e/whitelist");
-            player.sendMessage(" §8» §7Gérer les groupes: §e/group");
-            player.sendMessage("§8§m+----------------------------------------+");
-            player.sendMessage("§4⚠ §fLe §eMumble Link§f prend environ §c3 minutes §fà se créer. Il est conseillé de le créer le plus " +
-                    "§atôt§f possible");
+            player.sendMessage(" §8» §6§lServeur Public §7▪ §e§l" + player.getName());
+            player.sendMessage(" ");
+            player.sendMessage("  §7■ §eHost: §3" + player.getName());
+            player.sendMessage("  §7■ §eJeu: §c§l" + gameEngine.getModuleHandler().getCurrentModule().getDisplayName());
+            player.sendMessage(" ");
+            player.sendMessage("  §7§l[§6§l!§7§l] §f§lBesoin d'aide ?");
+
+            TextComponent textComponent = new TextComponent("  §8[§b§l▪ Commandes - Aide§8]");
+            textComponent.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new TextComponent[]{
+                    new TextComponent("§8┃ §7Commandes utiles & Aide:\n"),
+                    new TextComponent(" §8» §fRègles de la partie: §e/rules\n"),
+                    new TextComponent(" §8» §fConfiguration: §e/host\n"),
+                    new TextComponent(" §8» §fWhitelist: §e/whitelist\n"),
+                    new TextComponent(" §8» §fGroupes: §e/groups\n"),
+                    new TextComponent(" §8» §fAide & Infos: §e/helpop §f& §e/aide"),
+            }));
+            player.spigot().sendMessage(textComponent);
+
+            player.sendMessage(" ");
+            player.sendMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
 
             ClientAPI.getInstance().getProtocolHandler().sendPacket(new QueueCreatePacket(API.getServerHandler().getServerId(Bukkit.getPort())));
         } else {
@@ -60,14 +76,28 @@ public class WaitingListener implements Listener {
                 return;
             }
 
-            player.sendMessage("§8§m+----------------------------------------+");
-            player.sendMessage(CC.prefix("§fBienvenue sur le serveur de §c" + hostProfile.getName() + "§F."));
+            player.sendMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
             player.sendMessage(" ");
-            player.sendMessage(" §8» §7Mode de jeu: §c" + gameEngine.getModuleHandler().getCurrentModule().getDisplayName());
-            player.sendMessage(" §8» §7Règles de la partie: §e/rules");
-            player.sendMessage(" §8» §7Scénarios: §e/scenarios");
-            player.sendMessage(" §8» §7Aide & infos: §e/helpop §7& §e/aide");
-            player.sendMessage("§8§m+----------------------------------------+");
+            player.sendMessage(" §8» §6§lServeur Public §7▪ §e§l" + hostProfile.getName());
+            player.sendMessage(" ");
+            player.sendMessage("  §7■ §eHost: §3§l" + hostProfile.getName());
+            player.sendMessage("  §7■ §eJeu: §c§l" + gameEngine.getModuleHandler().getCurrentModule().getDisplayName());
+            player.sendMessage(" ");
+            player.sendMessage("  §7§l[§6§l!§7§l] §f§lBesoin d'aide ?");
+
+            Module module = gameEngine.getModuleHandler().getCurrentModule();
+            String prefix = module.getCommandPrefix();
+            TextComponent textComponent = new TextComponent("  §8[§b§l▪ Commandes - Aide§8]");
+            textComponent.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new TextComponent[]{
+                    new TextComponent("§8┃ §7Commandes utiles & Aide:\n"),
+                    new TextComponent(" §8» §fRègles de la partie: §e/rules\n"),
+                    new TextComponent(" §8» §fComposition: §e/" + prefix + " compo\n"),
+                    new TextComponent(" §8» §fAide & Infos: §e/helpop §f& §e/aide"),
+            }));
+            player.spigot().sendMessage(textComponent);
+
+            player.sendMessage(" ");
+            player.sendMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
         }
 
         EngineGameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
@@ -124,13 +154,13 @@ public class WaitingListener implements Listener {
         }
 
         if (gameHandler.getPlayers().size() > gameHandler.getGameConfiguration().getSlots()) {
-            event.disallow(PlayerLoginEvent.Result.KICK_OTHER, "Il semblerait que la partie soit pleine.");
+            event.disallow(PlayerLoginEvent.Result.KICK_OTHER, "La partie est pleine.");
             return;
         }
 
         Profile realProfile = ClientAPI.getInstance().getProfileHandler().getProfile(player.getUniqueId());
         if (gameHandler.getGameConfiguration().isWhitelist() && !realProfile.getRanks().isModerator()) {
-            event.disallow(PlayerLoginEvent.Result.KICK_OTHER, "Il semblerait que la whitelist soit activée.");
+            event.disallow(PlayerLoginEvent.Result.KICK_OTHER, "La whitelist est déjà activée.");
         }
     }
 

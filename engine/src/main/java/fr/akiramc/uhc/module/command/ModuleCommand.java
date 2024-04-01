@@ -104,7 +104,7 @@ public class ModuleCommand {
     public void seeRole(Player sender) {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(sender);
         if (profile.getRole() == null) {
-            sender.sendMessage(CC.error("Il semblerait que vous n'avez pas de rôle"));
+            sender.sendMessage(CC.error("Vous n'avez pas de rôle"));
             return;
         }
 
@@ -121,11 +121,11 @@ public class ModuleCommand {
         sender.sendMessage(CC.prefix("§e" + module.getDocumentURL() + " §8(§e« §7Clique§8)"));
     }
 
-    @SubCommand(names = {"effet"}, description = "Afficher les effets de votre rôle")
+    @SubCommand(names = {"effect", "effects", "effet", "effets"}, description = "Afficher les effets de votre rôle")
     public void seeEffects(Player sender) {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(sender);
         if (profile.getRole() == null) {
-            sender.sendMessage(CC.error("Il semblerait que vous n'avez pas de rôle"));
+            sender.sendMessage(CC.error("Vous n'avez pas de rôle"));
             return;
         }
 
@@ -140,13 +140,15 @@ public class ModuleCommand {
 
         DecimalFormat decimalFormat = new DecimalFormat("#.##");
 
-        sender.sendMessage("");
-        sender.sendMessage(" §e§lEffets §f▕ §e" + profile.getRole().getName());
+        sender.sendMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
         sender.sendMessage(" ");
-        sender.sendMessage(" §8▪ §eForce §8- §f" + decimalFormat.format(incrementation) + "%");
-        sender.sendMessage(" §8▪ §eRésistance §8- §f" + decimalFormat.format(resistance) + "%");
-        sender.sendMessage(" §8▪ §eVitesse §8- §f" + decimalFormat.format(speed) + "%");
+        sender.sendMessage(" §8» §6§lVos Effets §7▪ " + profile.getCamp().getColor() + "§l" + profile.getRole().getName());
         sender.sendMessage(" ");
+        sender.sendMessage("  §7■ §fForce: §c" + decimalFormat.format(incrementation) + "% §c§l⚔");
+        sender.sendMessage("  §7■ §fRésistance:§a " + decimalFormat.format(resistance) + "% §a§l☘");
+        sender.sendMessage("  §7■ §fVitesse:§b " + decimalFormat.format(speed) + "% §b§l✪");
+        sender.sendMessage(" ");
+        sender.sendMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
     }
 
     @SneakyThrows

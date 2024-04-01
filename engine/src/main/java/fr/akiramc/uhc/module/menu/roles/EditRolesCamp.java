@@ -35,7 +35,7 @@ public class EditRolesCamp extends PaginatedMenu {
     }
 
     @Override
-    public String getPrePaginatedTitle(Player p0) {
+    public String getPrePaginatedTitle(Player player) {
         if (camp.size() == 1) {
             return "Rôles " + camp.get(0).getName();
         } else {
@@ -74,7 +74,7 @@ public class EditRolesCamp extends PaginatedMenu {
     }
 
     @Override
-    public Map<Integer, Button> getAllPagesButtons(Player p0) {
+    public Map<Integer, Button> getAllPagesButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
         for (QuickRoleInfo role : gameEngine.getModuleHandler().getCurrentModule().getRoles()) {
@@ -91,7 +91,7 @@ public class EditRolesCamp extends PaginatedMenu {
         private final QuickRoleInfo role;
 
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             int count = gameEngine.getGameHandler().getGameConfiguration().getEnabledRolesCount(role);
             return new ItemBuilder(Material.INK_SACK).setDurability(count > 0 ? 10 : 8).setAmount(count)
                     .hideItemFlags().setName(role.getCamp().getColor() + role.getName()).setLore(

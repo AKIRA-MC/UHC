@@ -6,6 +6,7 @@ import fr.akiramc.shared.server.bukkit.impl.uhc.UHCGameMode;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.profile.info.GameProfile;
+import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -36,6 +37,10 @@ public abstract class Module {
     public abstract List<Camp> getCamps();
 
     public abstract List<QuickRoleInfo> getRoles();
+
+    public abstract ChatColor getMainColor();
+
+    public abstract ChatColor getSecondaryColor();
 
     public abstract <T extends JavaPlugin> T getPlugin();
 

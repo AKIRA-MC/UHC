@@ -55,6 +55,14 @@ public abstract class Power implements Listener {
 
     public abstract boolean onEnable(Player player);
 
+    public String getDefaultPowerName() {
+        return this.getPowerName();
+    }
+
+    public ChatColor getDefaultColor() {
+        return this.getColor();
+    }
+
     public boolean isSpectatorAccessible() {
         return false;
     }

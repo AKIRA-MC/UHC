@@ -28,7 +28,7 @@ public class RockPaperScissorsMenu extends GlassMenu {
     private boolean broadcasted = false;
 
     @Override
-    public String getTitle(Player paramPlayer) {
+    public String getTitle(Player player) {
         return "Pierre Feuille Ciseaux";
     }
 
@@ -90,10 +90,10 @@ public class RockPaperScissorsMenu extends GlassMenu {
 
     public class QuitButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.BARRIER).setName("§c§lQuitter").setLore(
-                    "§fPermet de §cquitter§f la partie",
-                    "§fsi vous ne voulez plus jouer.",
+                    "§7Permet de §cquitter§7 la partie",
+                    "§7si vous ne voulez plus jouer.",
                     " ",
                     "§f§l» §eCliquez pour quitter la partie."
             ).toItemStack();
@@ -144,7 +144,7 @@ public class RockPaperScissorsMenu extends GlassMenu {
         private final MatchPlayer matchPlayer;
 
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.SKULL_ITEM).setDurability((short) 3).setSkullOwner(matchPlayer.getProfile().getName())
                     .setName("§e" + matchPlayer.getPlayer().getName()).toItemStack();
         }
@@ -155,7 +155,7 @@ public class RockPaperScissorsMenu extends GlassMenu {
         private final MatchPlayer matchPlayer;
 
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             if (matchPlayer.getType() == null) {
                 return new ItemStack(Material.AIR);
             }
@@ -169,9 +169,9 @@ public class RockPaperScissorsMenu extends GlassMenu {
         private final MatchPlayer winner;
 
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             if (winner == null) {
-                return new ItemBuilder(Heads.DICE.createItemStack(p0)).setName("§aÉgalité").toItemStack();
+                return new ItemBuilder(Heads.DICE.createItemStack(player)).setName("§aÉgalité").toItemStack();
             }
 
             return new ItemBuilder(winner.getType().getMaterial()).setName("§a§lVictoire de " + winner.getProfile().getName()).setLore(

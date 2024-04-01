@@ -112,7 +112,7 @@ public class StartInventoryMenu extends Menu {
             player.sendMessage("     §fles zones libres de votre inventaire.");
             player.sendMessage("  §e§lCommandes:");
             player.sendMessage("  §7■ §6/§efinish §f§l» §7Sauvegarde l'inventaire");
-            player.sendMessage("  §7■ §6/§eenchant §f§l» §7Enchanter un item");
+            player.sendMessage("  §7■ §6/§eh enchant §f§l» §7Enchanter un item");
             player.sendMessage(" ");
             player.sendMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
 

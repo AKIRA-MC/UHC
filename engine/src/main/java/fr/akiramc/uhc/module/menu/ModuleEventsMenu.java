@@ -25,12 +25,12 @@ public class ModuleEventsMenu extends PaginatedMenu {
     }
 
     @Override
-    public String getPrePaginatedTitle(Player p0) {
+    public String getPrePaginatedTitle(Player player) {
         return "Events";
     }
 
     @Override
-    public Map<Integer, Button> getAllPagesButtons(Player p0) {
+    public Map<Integer, Button> getAllPagesButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
         for (ModuleEvent event : gameEngine.getModuleHandler().getEvents()) {
@@ -45,10 +45,10 @@ public class ModuleEventsMenu extends PaginatedMenu {
         private final ModuleEvent event;
 
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return new ItemBuilder(event.getDisplay()).setName("§e§l" + event.getName()).setLore(
-                    "§fPermet d'§aactiver §fou de §cdésactiver",
-                    "§fl'évènement.",
+                    "§7Permet d'§aactiver §7ou de",
+                    "§cdésactiver§7 l'évènement.",
                     "",
                     " §8» §7Status: §a" + (event.isActive() ? "§aActivé" : "§cDésactivé"),
                     "",

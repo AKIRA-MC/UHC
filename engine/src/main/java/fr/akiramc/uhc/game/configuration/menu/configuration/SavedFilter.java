@@ -11,7 +11,7 @@ import java.util.function.BiPredicate;
 @RequiredArgsConstructor
 public enum SavedFilter {
     MINE(0, "Mes configurations", (savedConfiguration, player) -> savedConfiguration.getAuthorId().equals(player.getUniqueId())),
-    PUBLIC(0, "Configurations publiques", (savedConfiguration, player) -> savedConfiguration.isPublicConfiguration()),
+    PUBLIC(0, "Configurations publics", (savedConfiguration, player) -> savedConfiguration.isPublicConfiguration()),
     ALL(100, "Toutes les configurations", (savedConfiguration, player) -> true);
 
     private final int weight;

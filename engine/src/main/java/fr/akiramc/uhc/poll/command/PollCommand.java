@@ -35,7 +35,7 @@ public class PollCommand {
         Poll poll = pollHandler.getActivePoll();
 
         if (poll != null) {
-            player.sendMessage(CC.error("Il semblerait qu'un sondage soit déjà en cours."));
+            player.sendMessage(CC.error("Un sondage est déjà en cours."));
             return;
         }
 
@@ -54,7 +54,7 @@ public class PollCommand {
         Poll poll = pollHandler.getActivePoll();
 
         if (poll == null) {
-            player.sendMessage(CC.error("Il semblerait que aucun sondage ne soit actif pour le moment."));
+            player.sendMessage(CC.error("Aucun sondage n'est actif pour le moment."));
             return;
         }
 
@@ -72,14 +72,14 @@ public class PollCommand {
         Poll poll = pollHandler.getActivePoll();
 
         if (poll == null) {
-            player.sendMessage(CC.error("Il semblerait que aucun sondage ne soit actif pour le moment."));
+            player.sendMessage(CC.error("Aucun sondage n'est actif pour le moment."));
             return;
         }
 
         Map<UUID, Boolean> voters = poll.getVoters();
 
         if (voters.containsKey(player.getUniqueId())) {
-            player.sendMessage(CC.error("Il semblerait que vous ayez déjà voté pour ce sondage."));
+            player.sendMessage(CC.error("Vous avez déjà voté pour ce sondage."));
             return;
         }
 
@@ -93,12 +93,12 @@ public class PollCommand {
         Poll poll = pollHandler.getPoll(id);
 
         if (poll == null || !poll.isActive()) {
-            player.sendMessage(CC.error("Il semblerait que ce sondage n'existe pas."));
+            player.sendMessage(CC.error("Ce sondage n'existe pas."));
             return;
         }
 
         if (poll.getVoters().containsKey(player.getUniqueId())) {
-            player.sendMessage(CC.error("Il semblerait que vous ayez déjà voté pour ce sondage."));
+            player.sendMessage(CC.error("Vous ayez déjà voté pour ce sondage."));
             return;
         }
 

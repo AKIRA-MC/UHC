@@ -36,7 +36,7 @@ public class EngineEpisodeHandler implements EpisodeHandler {
                     episode++;
                     gameEngine.getModuleHandler().getCurrentModule().onEpisode(episode);
                     for (Player player : Bukkit.getOnlinePlayers()) {
-                        Title.sendTitle(player, 10, 20, 10, "", "§B§LÉpisode" + episode);
+                        Title.sendTitle(player, 10, 20, 10, "", "§b§lÉpisode " + episode);
                         player.playSound(player.getLocation(), Sound.NOTE_PLING, 1, 1);
                         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
                         if (profile.getRole() != null) {

@@ -58,7 +58,6 @@ public class RoleTimer extends CustomTimer {
 
             Role role = roles.remove(0).getRoleClass().getDeclaredConstructor(module.getPlugin().getClass(), GameProfile.class)
                     .newInstance(module.getPlugin(), profile);
-
             this.handleDistribution(profile, role);
         }
 
@@ -92,9 +91,9 @@ public class RoleTimer extends CustomTimer {
         try {
             Bukkit.getServer().getPluginManager().registerEvents(role, gameEngine);
 
-            profile.setRole(role);
             profile.setCamp(role.getCamp());
             profile.setOriginalCamp(role.getCamp());
+            profile.setRole(role);
         } catch (Exception e) {
             e.printStackTrace();
         }

@@ -19,13 +19,13 @@ public class DisconnectTask extends BukkitRunnable {
 
     @Override
     public void run() {
-        EngineProfileHandler corePlayerHandler = gameEngine.getProfileHandler();
+        EngineProfileHandler playerHandler = gameEngine.getProfileHandler();
         for (UUID uuid : gameEngine.getGameHandler().getPlayers()) {
             if (Bukkit.getPlayer(uuid) != null)
                 continue;
 
             if (gameEngine.getProfileHandler().getProfile(uuid) != null) {
-                GameProfile profile = corePlayerHandler.getProfile(uuid);
+                GameProfile profile = playerHandler.getProfile(uuid);
                 if (profile == null)
                     continue;
 

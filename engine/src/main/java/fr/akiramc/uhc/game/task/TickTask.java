@@ -15,7 +15,7 @@ public class TickTask extends BukkitRunnable {
     private final GameEngine gameEngine;
     private final GameHandler gameHandler;
 
-    private int seconds = 0;
+    private long seconds = 0;
 
     public TickTask(GameEngine gameEngine, GameHandler gameHandler) {
         this.gameEngine = gameEngine;
@@ -45,7 +45,7 @@ public class TickTask extends BukkitRunnable {
                 role.onTick(player);
 
                 if (second) {
-                    role.onSecond(player);
+                    role.onSecond(player, (int) (seconds / 20));
                     role.updatePermanentEffects(player);
                 }
             }

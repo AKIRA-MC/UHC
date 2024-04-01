@@ -306,7 +306,7 @@ public class HostCommand {
         switch (timer.toLowerCase()) {
             case "pvp" -> {
                 if (!Timers.PVP.isLoading() || Timers.PVP.getCustomTimer().getTimer() < 10) {
-                    sender.sendMessage(CC.error("Il semblerait que le PvP soit déjà activé."));
+                    sender.sendMessage(CC.error("Le PvP est déjà activé."));
                     break;
                 }
                 Bukkit.broadcastMessage(CC.prefix("§fActivation du §cPvP §fdans §a10 §fsecondes."));
@@ -314,7 +314,7 @@ public class HostCommand {
             }
             case "mur" -> {
                 if (!Timers.BORDER.isLoading() || Timers.BORDER.getCustomTimer().getTimer() < 10) {
-                    sender.sendMessage(CC.error("Il semblerait que la bordure soit déjà activée."));
+                    sender.sendMessage(CC.error("La bordure est déjà activée."));
                     break;
                 }
                 Bukkit.broadcastMessage(CC.prefix("§fActivation de la §eBordure §fdans §a10 §fsecondes."));
@@ -322,7 +322,7 @@ public class HostCommand {
             }
             case "roles" -> {
                 if (!Timers.ROLES.isLoading() || Timers.ROLES.getCustomTimer().getTimer() < 10) {
-                    sender.sendMessage(CC.error("Il semblerait que les rôles soient déjà distribués."));
+                    sender.sendMessage(CC.error("Les rôles ont déjà été distribués."));
                     break;
                 }
                 sender.sendMessage(CC.prefix("§fAnnonce des §eRôles §fdans §a10 §fsecondes."));
@@ -340,8 +340,9 @@ public class HostCommand {
             return;
         }
 
-        if (sender.getItemInHand() == null || Arrays.stream(Enchantment.values())
-                .noneMatch(enchantment -> enchantment.canEnchantItem(sender.getItemInHand()))) {
+        ItemStack itemStack = sender.getItemInHand();
+        if (itemStack == null || itemStack.getType() == Material.AIR || Arrays.stream(Enchantment.values())
+                .noneMatch(enchantment -> enchantment.canEnchantItem(itemStack))) {
             sender.sendMessage(CC.error("Vous ne pouvez pas enchant cet item."));
             return;
         }

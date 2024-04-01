@@ -65,9 +65,9 @@ public class LogMenu extends PaginatedMenu {
     private class EmptyButton extends Button {
         @Override
         public ItemStack getItem(Player player) {
-            return new ItemBuilder(Material.BARRIER).setName("§c§lAucune Log").setLore(
-                    "§cIl semblerait qu'il n'y ai aucune",
-                    "§clog à afficher"
+            return new ItemBuilder(Material.INK_SACK).setDurability(1).setName("§c§lAucune Log").setLore(
+                    "§7Il n'y a aucun log",
+                    "§7à afficher"
             ).toItemStack();
         }
     }

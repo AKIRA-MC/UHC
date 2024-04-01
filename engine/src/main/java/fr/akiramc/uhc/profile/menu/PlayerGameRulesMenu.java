@@ -48,7 +48,7 @@ public class PlayerGameRulesMenu extends GlassMenu {
         GameConfiguration configuration = gameHandler.getGameConfiguration();
         ConfigurationRules rules = configuration.getRules();
 
-        buttons.put(10, new DisplayButton(new ItemBuilder(Material.ITEM_FRAME).setName("§e§lRègles").setLore(
+        buttons.put(10, new DisplayButton(new ItemBuilder(Material.ITEM_FRAME).setName("§6§lRègles").setLore(
                 " §8» §7End: §e" + format(false),
                 " §8» §7Nether: §e" + format(false),
                 " ",
@@ -61,7 +61,7 @@ public class PlayerGameRulesMenu extends GlassMenu {
                 " §8» §7Vitesse: §e" + configuration.getBorder().getBorderBlockPerSecond() + " b/s"
         ).toItemStack()));
 
-        buttons.put(11, new DisplayButton(new ItemBuilder(Material.WATCH).setName("§e§lTimers").setLore(
+        buttons.put(11, new DisplayButton(new ItemBuilder(Material.WATCH).setName("§6§lTimers").setLore(
                 " §8» §7PvP: §e" + TimeUtil.getReallyNiceTime2(configuration.getTimers().getPvPTimer() * 1000L),
                 " §8» §7Bordure: §e" + TimeUtil.getReallyNiceTime2(configuration.getTimers().getBorderTimer() * 1000L),
                 " §8» §7Invulnérabilité: §e00:30"
@@ -78,7 +78,7 @@ public class PlayerGameRulesMenu extends GlassMenu {
                 host = hostProfile.getName();
             }
         }
-        buttons.put(22, new DisplayButton(new ItemBuilder(Material.INK_SACK).setDurability(6).setName("§e§lGame").setLore(
+        buttons.put(22, new DisplayButton(new ItemBuilder(Material.INK_SACK).setDurability(6).setName("§6§lGame").setLore(
                 " §8» §7Slots: §e" + configuration.getSlots(),
                 " §8» §7Whitelist: §e" + format(configuration.isWhitelist()),
                 " §8» §7Spectateurs: §e" + format(configuration.isSpectator()),
@@ -87,7 +87,7 @@ public class PlayerGameRulesMenu extends GlassMenu {
                 " §8» §7Mode de Jeu: §e" + gameEngine.getModuleHandler().getCurrentModule().getName()
         ).toItemStack()));
 
-        buttons.put(15, new DisplayButton(new ItemBuilder(Material.DIAMOND_SWORD).setName("§e§lRègles").setLore(
+        buttons.put(15, new DisplayButton(new ItemBuilder(Material.DIAMOND_SWORD).setName("§6§lRègles").setLore(
                 " §8» §7Casque en Diamant: §e" + format(rules.isDiamondHelmet()),
                 " §8» §7Plastron en Diamant: §e" + format(rules.isDiamondChestplate()),
                 " §8» §7Pantalon en Diamant: §e" + format(rules.isDiamondLeggings()),
@@ -119,31 +119,31 @@ public class PlayerGameRulesMenu extends GlassMenu {
         buttons.put(16, new Button() {
             @Override
             public ItemStack getItem(Player player) {
-                return new ItemBuilder(Material.NETHER_STAR).setName("§e§lScénarios").setLore(scenarios).toItemStack();
+                return new ItemBuilder(Material.NETHER_STAR).setName("§6§lScénarios").setLore(scenarios).toItemStack();
             }
 
             @Override
             public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
                 if (gameEngine.getGameHandler().getScenarioHandler().getEnabledScenarios().isEmpty()) {
-                    player.sendMessage(CC.error("Il semblerait qu'aucun scénario ne soit activé."));
+                    player.sendMessage(CC.error("Aucun scénario n'est activé."));
                     return;
                 }
                 BukkitAPI.getMenuHandler().openMenu(player, new ViewScenariosMenu(gameEngine, PlayerGameRulesMenu.this));
             }
         });
 
-        buttons.put(28, new DisplayButton(new ItemBuilder(Material.APPLE).setName("§e§lDrop Rates").setLore(
+        buttons.put(28, new DisplayButton(new ItemBuilder(Material.APPLE).setName("§6§lDrop Rates").setLore(
                 " §8» §7Apple Rate: §e" + configuration.getRates().getAppleRate() + "%",
                 " §8» §7Flint Rate: §e" + configuration.getRates().getFlintRate() + "%",
                 " §8» §7Pearl Rate: §e" + configuration.getRates().getEnderPearlRate() + "%",
                 " §8» §7XP Rate: §e" + configuration.getRates().getExperienceRate() + "%"
         ).toItemStack()));
 
-        buttons.put(29, new DisplayButton(new ItemBuilder(Material.POTION).setName("§e§lPotions").setLore(
+        buttons.put(29, new DisplayButton(new ItemBuilder(Material.POTION).setName("§6§lPotions").setLore(
                 " §8» §7Potions: §e" + format(configuration.getRules().isPotions())
         ).toItemStack()));
 
-        buttons.put(33, new DisplayButton(new ItemBuilder(Material.ENCHANTED_BOOK).setName("§e§lEnchantements").setLore(
+        buttons.put(33, new DisplayButton(new ItemBuilder(Material.ENCHANTED_BOOK).setName("§6§lEnchantements").setLore(
                 " §8» §7Protection Fer: §e" + configuration.getEnchantments().getIronProtectionLimit() + " Maximum",
                 " §8» §7Protection Diamant: §e" + configuration.getEnchantments().getDiamondProtectionLimit() + " Maximum",
                 " ",
@@ -158,9 +158,9 @@ public class PlayerGameRulesMenu extends GlassMenu {
         buttons.put(34, new Button() {
             @Override
             public ItemStack getItem(Player player) {
-                return new ItemBuilder(Material.CHEST).setName("§e§lInventaire").setLore(
-                        "§fPermet de §aregarder §fles inventaires",
-                        "§fde la §epartie§f.",
+                return new ItemBuilder(Material.CHEST).setName("§6§lInventaire").setLore(
+                        "§7Permet de §aregarder §7les",
+                        "§7inventaires de la §bpartie§7.",
                         " ",
                         CC.CLICK_ME
                 ).toItemStack();

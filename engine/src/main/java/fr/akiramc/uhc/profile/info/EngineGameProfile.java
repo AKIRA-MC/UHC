@@ -10,6 +10,7 @@ import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.statistics.StatisticData;
 import fr.akiramc.shared.statistics.defaults.RoleStatisticData;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.events.game.list.player.list.GameStunPlayerEvent;
 import fr.akiramc.uhc.item.Item;
 import fr.akiramc.uhc.minigame.DuelRequest;
 import fr.akiramc.uhc.module.Module;
@@ -344,6 +345,13 @@ public class EngineGameProfile implements GameProfile {
         if (player == null || player.getHealth() <= 0)
             return;
 
+        EntityDamageEvent entityDamageEvent = new EntityDamageEvent(player, EntityDamageEvent.DamageCause.CUSTOM, health);
+        player.setLastDamageCause(entityDamageEvent);
+        Bukkit.getPluginManager().callEvent(entityDamageEvent);
+        if (entityDamageEvent.isCancelled()) {
+            return;
+        }
+
         float absorption = ((CraftPlayer) player).getHandle().getAbsorptionHearts();
         if (absorption - health > 0) {
             ((CraftPlayer) player).getHandle().setAbsorptionHearts(absorption - health);
@@ -448,6 +456,12 @@ public class EngineGameProfile implements GameProfile {
                 stunTask = -1;
             }
         } else {
+            GameStunPlayerEvent event = new GameStunPlayerEvent(player, this);
+            Bukkit.getPluginManager().callEvent(event);
+            if (event.isCancelled()) {
+                return;
+            }
+
             if (stunTask != -1) {
                 Bukkit.getScheduler().cancelTask(stunTask);
                 stunTask = -1;

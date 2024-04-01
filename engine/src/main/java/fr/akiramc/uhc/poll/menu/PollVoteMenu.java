@@ -58,7 +58,7 @@ public class PollVoteMenu extends Menu {
         @Override
         public ItemStack getItem(Player player) {
             return new ItemBuilder(Heads.VALIDATE.createItemStack(player)).setName("§a§l✔").setLore(
-                    "§fPermet de valider votre §achoix§f.",
+                    "§7Permet de valider votre §achoix§7.",
                     " ",
                     "§f§l» §eCliquez-ici pour accépter"
             ).toItemStack();
@@ -75,7 +75,7 @@ public class PollVoteMenu extends Menu {
         @Override
         public ItemStack getItem(Player player) {
             return new ItemBuilder(Heads.RED_FORWARD.createItemStack(player)).setName("§c§l✗").setLore(
-                    "§fPermet d'§cannuler§f votre §fchoix§f.",
+                    "§7Permet d'§cannuler§7 votre hoix.",
                     " ",
                     "§f§l» §eCliquez-ici pour refuser"
             ).toItemStack();

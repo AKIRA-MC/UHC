@@ -29,7 +29,7 @@ public class EditScenariosMenu extends PaginatedMenu {
     private final Menu oldMenu;
 
     @Override
-    public String getPrePaginatedTitle(Player p0) {
+    public String getPrePaginatedTitle(Player player) {
         return "Scénarios";
     }
 
@@ -54,7 +54,7 @@ public class EditScenariosMenu extends PaginatedMenu {
         private final Scenario scenario;
 
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             List<String> lore = new ArrayList<>();
             lore.add("§7Ce scénario est " + (gameEngine.getGameHandler().getScenarioHandler().getEnabledScenarios().contains(scenario) ?
                     "§aactivé" : "§cdésactivé") + " §7et");

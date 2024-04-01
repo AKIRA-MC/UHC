@@ -33,7 +33,7 @@ public class TicTacToeMenu extends Menu {
     private boolean broadcast = false;
 
     @Override
-    public String getTitle(Player paramPlayer) {
+    public String getTitle(Player player) {
         return "Morpion";
     }
 
@@ -43,10 +43,10 @@ public class TicTacToeMenu extends Menu {
     }
 
     @Override
-    public Map<Integer, Button> getButtons(Player paramPlayer) {
+    public Map<Integer, Button> getButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
-        boolean canPlay = ticTacToeMatch.fromPlayer(paramPlayer).isCanPlay();
+        boolean canPlay = ticTacToeMatch.fromPlayer(player).isCanPlay();
         boolean win = ticTacToeMatch.getTicTacToeWin() != null;
         MatchPlayer canPlayMatchPlayer = ticTacToeMatch.getCanPlay();
 
@@ -86,7 +86,7 @@ public class TicTacToeMenu extends Menu {
                 continue;
             }
 
-            buttons.put(slot, new DisplayButton(Heads.OAK_WOOD_O.createItemStack(paramPlayer), ticTacToeMatch.getPlayerA()));
+            buttons.put(slot, new DisplayButton(Heads.OAK_WOOD_O.createItemStack(player), ticTacToeMatch.getPlayerA()));
         }
 
         for (Integer integer : ticTacToeMatch.getPlayerB().getBoard()) {
@@ -95,11 +95,11 @@ public class TicTacToeMenu extends Menu {
                 continue;
             }
 
-            buttons.put(slot, new DisplayButton(Heads.OAK_WOOD_X.createItemStack(paramPlayer), ticTacToeMatch.getPlayerB()));
+            buttons.put(slot, new DisplayButton(Heads.OAK_WOOD_X.createItemStack(player), ticTacToeMatch.getPlayerB()));
         }
 
         for (Integer reservedSlot : RESERVED_SLOTS) {
-            if (buttons.get(reservedSlot).getItem(paramPlayer).getType() == Material.STAINED_GLASS_PANE) {
+            if (buttons.get(reservedSlot).getItem(player).getType() == Material.STAINED_GLASS_PANE) {
                 return buttons;
             }
         }
@@ -159,10 +159,10 @@ public class TicTacToeMenu extends Menu {
 
     public class QuitButton extends Button {
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.BARRIER).setName("§c§lQuitter").setLore(
-                    "§fPermet de §cquitter§f la partie",
-                    "§fsi vous ne voulez plus jouer.",
+                    "§7Permet de §cquitter§7 la partie",
+                    "§7si vous ne voulez plus jouer.",
                     " ",
                     "§f§l» §eCliquez pour quitter la partie."
             ).toItemStack();
@@ -203,7 +203,7 @@ public class TicTacToeMenu extends Menu {
         private final TicTacToeWin ticTacToeWin;
 
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.WOOL).setDurability((short) (ticTacToeWin.isPlayerA() ? 14 : 11))
                     .setName("§e§lGagnant")
                     .setLore("§fLe gagnant est §e" + ticTacToeWin.getWinner().getProfile().getName())
@@ -218,7 +218,7 @@ public class TicTacToeMenu extends Menu {
         private final MatchPlayer matchPlayer;
 
         @Override
-        public ItemStack getItem(Player p0) {
+        public ItemStack getItem(Player player) {
             if (itemStack.getType() == Material.SKULL_ITEM) {
                 return new ItemBuilder(itemStack).setName("§e" + matchPlayer.getProfile().getName()).toItemStack();
             }
