@@ -2,8 +2,8 @@ package fr.akiramc.uhc.profile.menu;
 
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.menu.Button;
-import fr.akiramc.bukkit.menu.impl.staff.ViewInventoryMenu;
 import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
+import fr.akiramc.bukkit.player.menu.staff.ViewInventoryMenu;
 import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.GameEngine;

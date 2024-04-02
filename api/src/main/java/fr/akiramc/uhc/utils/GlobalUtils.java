@@ -3,9 +3,6 @@ package fr.akiramc.uhc.utils;
 import com.google.common.base.Strings;
 import fr.akiramc.bukkit.util.particle.ParticleEffect;
 import fr.akiramc.uhc.GameAPI;
-import fr.akiramc.uhc.module.camp.Camp;
-import fr.akiramc.uhc.module.role.QuickRoleInfo;
-import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import net.minecraft.server.v1_8_R3.*;
 import org.apache.commons.lang.ArrayUtils;
@@ -411,6 +408,23 @@ public class GlobalUtils {
                 if (otherPlayer.getLocation().distance(player.getLocation()) < distance) {
                     nearest = otherPlayer;
                     distance = otherPlayer.getLocation().distance(player.getLocation());
+                }
+            }
+        }
+        return nearest;
+    }
+
+    public static Player getNearestPlayer(Location location, int i, Player... ignore) {
+        Player nearest = null;
+        double distance = 0;
+        for (Player player : getNearbyPlayers(location, i, ignore)) {
+            if (nearest == null) {
+                nearest = player;
+                distance = player.getLocation().distance(location);
+            } else {
+                if (player.getLocation().distance(location) < distance) {
+                    nearest = player;
+                    distance = player.getLocation().distance(location);
                 }
             }
         }

@@ -14,7 +14,6 @@ import fr.akiramc.uhc.module.listener.PowerListener;
 import fr.akiramc.uhc.module.overrider.GameCommandOverrider;
 import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.module.power.defaults.CommandPower;
-import fr.akiramc.uhc.module.power.defaults.ItemPower;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.module.timer.ModuleTimer;
@@ -135,7 +134,7 @@ public class EngineModuleHandler implements ModuleHandler {
     public void sendRoleDescription(Player player, Role role) {
         String mainColor = currentModule.getMainColor().toString();
         String secondaryColor = currentModule.getSecondaryColor().toString();
-        
+
         player.sendMessage("§f§m+-------" + secondaryColor + "§m-------" + mainColor + "§m--------------" + secondaryColor + "§m-------§f§m-------+");
         player.sendMessage(" ");
         player.sendMessage(" §7▎ " + mainColor + "Informations");
@@ -146,18 +145,17 @@ public class EngineModuleHandler implements ModuleHandler {
         if (role.getPassives() != null) {
             player.sendMessage(" ");
             player.sendMessage(" §7▎ " + mainColor + "Passifs");
-                player.sendMessage("  §8» §f" + formatLine(role.getPassives(), 44, 44, 5));
+            player.sendMessage("  §8» §f" + formatLine(role.getPassives(), 44, 44, 5));
         }
 
-        if (!role.getPowers().isEmpty()) {
+        List<Power> validPowers = role.getPowers().stream()
+                .filter(power -> power.isRoleDescriptionDisplay() && !power.getDescription().isEmpty())
+                .toList();
+        if (!validPowers.isEmpty()) {
             player.sendMessage(" ");
             player.sendMessage(" §7▎ " + mainColor + "Capacités");
 
-            for (Power power : role.getPowers()) {
-                if (!power.isRoleDescriptionDisplay() || power.getDescription().isEmpty()) {
-                    continue;
-                }
-
+            for (Power power : validPowers) {
                 player.spigot().sendMessage(new TextComponent("  §8» "),
                         getPowerHoverComponent(power));
 
@@ -177,14 +175,16 @@ public class EngineModuleHandler implements ModuleHandler {
                 }
                 player.spigot().sendMessage(components.toArray(new TextComponent[0]));
             }
-
         }
 
         if (!role.getParticularities().isEmpty() || !role.getOtherParticularities().isEmpty()) {
             player.sendMessage(" ");
-            player.sendMessage(" §7▎ " + secondaryColor + "§lParticularités:");
+            player.sendMessage(" §7▎ " + mainColor + "Particularités:");
             role.getParticularities().forEach(content -> player.sendMessage("  §8» §f" + formatLine(content, 44, 44, 4)));
 
+            if (!role.getOtherParticularities().isEmpty()) {
+                player.sendMessage(" ");
+            }
             role.getOtherParticularities().forEach((name, lines) -> {
                 TextComponent textComponent = new TextComponent("  §8» §f" + name + " §8(" + secondaryColor + "➽§7 Survole§8)");
                 StringBuilder description = new StringBuilder();

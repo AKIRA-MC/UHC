@@ -4,6 +4,7 @@ import fr.akiramc.bukkit.server.command.StopCommand;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.API;
+import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.server.ServerHandler;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.GameHandler;
@@ -133,13 +134,15 @@ public class EngineWinHandler implements WinHandler {
 
         API.getExecutorService().execute(StopCommand::uploadLogs);
 
-        Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
-            Bukkit.getOnlinePlayers().forEach(target -> target.kickPlayer("§cArrêt du serveur..."));
-            ServerHandler serverHandler = API.getServerHandler();
-            serverHandler.setStopped(true);
-            serverHandler.removeServer(Bukkit.getPort());
-            Bukkit.shutdown();
-        }, 20 * 60 * 3);
+        if (!ClientAPI.DEV) {
+            Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
+                Bukkit.getOnlinePlayers().forEach(target -> target.kickPlayer("§cArrêt du serveur..."));
+                ServerHandler serverHandler = API.getServerHandler();
+                serverHandler.setStopped(true);
+                serverHandler.removeServer(Bukkit.getPort());
+                Bukkit.shutdown();
+            }, 20 * 60 * 3);
+        }
     }
 
     @Override

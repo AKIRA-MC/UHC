@@ -4,7 +4,7 @@ import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.command.annotations.MainCommand;
 import fr.akiramc.bukkit.command.annotations.Param;
 import fr.akiramc.bukkit.command.annotations.SubCommand;
-import fr.akiramc.bukkit.menu.impl.blacklist.BlacklistMenu;
+import fr.akiramc.bukkit.player.menu.blacklist.BlacklistMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.guild.Guild;
