@@ -15,6 +15,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public abstract class Power implements Listener {
+    public static final int NONE = -1;
+
     protected final GameProfile profile;
 
     protected final List<RestrictionType> restrictions = new ArrayList<>();
