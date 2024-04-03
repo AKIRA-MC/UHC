@@ -169,6 +169,7 @@ public class ModuleCommand {
 
         Module module = gameEngine.getModuleHandler().getCurrentModule();
         GameProfile profile = gameEngine.getProfileHandler().getProfile(target);
+        profile.setRole(null);
         Role role = quickRoleInfo.getRoleClass().getDeclaredConstructor(module.getPlugin().getClass(), GameProfile.class)
                 .newInstance(module.getPlugin(), profile);
 
