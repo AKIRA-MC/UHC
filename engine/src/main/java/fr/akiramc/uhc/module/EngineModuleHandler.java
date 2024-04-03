@@ -182,7 +182,7 @@ public class EngineModuleHandler implements ModuleHandler {
             player.sendMessage(" §7▎ " + mainColor + "Particularités:");
             role.getParticularities().forEach(content -> player.sendMessage("  §8» §f" + formatLine(content, 44, 44, 4)));
 
-            if (!role.getOtherParticularities().isEmpty()) {
+            if (!role.getParticularities().isEmpty() && !role.getOtherParticularities().isEmpty()) {
                 player.sendMessage(" ");
             }
             role.getOtherParticularities().forEach((name, lines) -> {

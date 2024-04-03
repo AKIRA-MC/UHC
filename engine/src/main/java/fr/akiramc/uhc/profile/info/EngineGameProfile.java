@@ -312,9 +312,9 @@ public class EngineGameProfile implements GameProfile {
 
         String campDisplay = this.camp == null ? "§6" : this.camp.getColor().toString();
         messages.add("§8§m+----------------------------------------+");
-        messages.add(" §8» §b§l" + this.name + " §7est mort." + disconnectDeath);
+        messages.add(" §8» §b§l" + this.name + " §fest mort." + disconnectDeath);
         if (this.role != null) {
-            messages.add(" §8» §7Il était: " + campDisplay + this.role.getName() + "§7.");
+            messages.add(" §8» §fIl était: " + campDisplay + this.role.getName() + "§f.");
         }
         messages.add("§8§m+----------------------------------------+");
 

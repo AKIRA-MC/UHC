@@ -117,10 +117,10 @@ public class EngineStartHandler implements StartHandler {
         Bukkit.broadcastMessage(" §8» §6§lLa partie commence §7▪ §e§lBonne chance");
         Bukkit.broadcastMessage(" ");
         Bukkit.broadcastMessage("  §7■ §eHost: §3§l" + gameHandler.getHostProfile().getName());
-        Bukkit.broadcastMessage("  §7■ §eJeu: §c§l" + module.getDisplayName());
+        Bukkit.broadcastMessage("  §7■ §eJeu: §c§l" + module.getGameMode().getCustomName());
         Bukkit.broadcastMessage(" ");
-        Bukkit.broadcastMessage("  §7§l[§6§l!§7§l] §f§lBesoin de plus d'informations ?");
-        TextComponent textComponent = new TextComponent("  §8[§b§l▪ Commandes Utiles - Aide §8]");
+        Bukkit.broadcastMessage("  §7[§6§l!§7] §f§lBesoin de plus d'informations ?");
+        TextComponent textComponent = new TextComponent("  §8[§b§l▪ Commandes Utiles - Aide§8]");
         textComponent.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new TextComponent[]{
                 new TextComponent("§8┃ §7Commandes utiles & Aide:\n"),
                 new TextComponent(" §8» §fRègles de la partie: §e/rules\n"),

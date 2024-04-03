@@ -51,9 +51,9 @@ public class WaitingListener implements Listener {
             player.sendMessage(" §8» §6§lServeur Public §7▪ §e§l" + player.getName());
             player.sendMessage(" ");
             player.sendMessage("  §7■ §eHost: §3" + player.getName());
-            player.sendMessage("  §7■ §eJeu: §c§l" + gameEngine.getModuleHandler().getCurrentModule().getDisplayName());
+            player.sendMessage("  §7■ §eJeu: §c§l" + gameEngine.getModuleHandler().getCurrentModule().getGameMode().getCustomName());
             player.sendMessage(" ");
-            player.sendMessage("  §7§l[§6§l!§7§l] §f§lBesoin d'aide ?");
+            player.sendMessage("  §7[§6§l!§7] §f§lBesoin d'aide ?");
 
             TextComponent textComponent = new TextComponent("  §8[§b§l▪ Commandes - Aide§8]");
             textComponent.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new TextComponent[]{
@@ -81,9 +81,9 @@ public class WaitingListener implements Listener {
             player.sendMessage(" §8» §6§lServeur Public §7▪ §e§l" + hostProfile.getName());
             player.sendMessage(" ");
             player.sendMessage("  §7■ §eHost: §3§l" + hostProfile.getName());
-            player.sendMessage("  §7■ §eJeu: §c§l" + gameEngine.getModuleHandler().getCurrentModule().getDisplayName());
+            player.sendMessage("  §7■ §eJeu: §c§l" + gameEngine.getModuleHandler().getCurrentModule().getGameMode().getCustomName());
             player.sendMessage(" ");
-            player.sendMessage("  §7§l[§6§l!§7§l] §f§lBesoin d'aide ?");
+            player.sendMessage("  §7[§6§l!§7] §f§lBesoin d'aide ?");
 
             Module module = gameEngine.getModuleHandler().getCurrentModule();
             String prefix = module.getCommandPrefix();
