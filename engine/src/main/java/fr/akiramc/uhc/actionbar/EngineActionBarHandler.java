@@ -4,11 +4,13 @@ import fr.akiramc.uhc.GameEngine;
 import org.bukkit.entity.Player;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentLinkedQueue;
 
 public class EngineActionBarHandler implements ActionBarHandler {
     private final GameEngine gameEngine;
 
-    private final Map<UUID, List<ActionBarValue>> actionBarValues = new HashMap<>();
+    private final Map<UUID, Queue<ActionBarValue>> actionBarValues = new ConcurrentHashMap<>();
 
     public EngineActionBarHandler(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
@@ -18,14 +20,14 @@ public class EngineActionBarHandler implements ActionBarHandler {
     public void addActionBarValue(Player player, ActionBarValue actionBarValue) {
         UUID uniqueId = player.getUniqueId();
         if (actionBarValues.containsKey(uniqueId)) {
-            List<ActionBarValue> values = this.actionBarValues.get(uniqueId);
+            Queue<ActionBarValue> values = this.actionBarValues.get(uniqueId);
 
             values.removeIf(actionBarValue1 -> actionBarValue1.getId().equals(actionBarValue.getId()));
             values.add(actionBarValue);
 
             actionBarValues.put(uniqueId, values);
         } else {
-            actionBarValues.put(uniqueId, new ArrayList<>(Collections.singletonList(actionBarValue)));
+            actionBarValues.put(uniqueId, new ConcurrentLinkedQueue<>(Collections.singletonList(actionBarValue)));
         }
     }
 
