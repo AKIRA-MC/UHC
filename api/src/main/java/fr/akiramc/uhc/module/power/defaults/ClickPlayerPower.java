@@ -1,38 +1,35 @@
 package fr.akiramc.uhc.module.power.defaults;
 
+import fr.akiramc.uhc.log.AbstractLog;
+import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.entity.Player;
 
 public abstract class ClickPlayerPower extends ItemPower {
     private Player target;
 
-    public ClickPlayerPower(int cooldown, int maxUses, String... metadata) {
-        super(cooldown, maxUses, metadata);
+    public ClickPlayerPower(GameProfile gameProfile, int cooldown, int maxUses) {
+        super(gameProfile, cooldown, maxUses);
     }
 
-    /**
-     * @return la distance maximale pour le click
-     */
+
+    @Override
+    public final boolean onEnable(Player player) {
+        return this.onEnable(player, target);
+    }
+
+    public abstract boolean onEnable(Player player, Player target);
+
     public abstract int getDistance();
 
-    /**
-     * Permet de récupérer le joueur ciblé
-     *
-     * @return le joueur ciblé
-     */
     public Player getTarget() {
         return target;
     }
 
-    /**
-     * Permet de définir le joueur ciblé
-     *
-     * @param target le joueur ciblé
-     */
     public void setTarget(Player target) {
         this.target = target;
     }
 
-    public boolean sendNoTargetMessage() {
+    public boolean isSendMissMessage() {
         return true;
     }
 }

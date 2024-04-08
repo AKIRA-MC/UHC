@@ -16,32 +16,16 @@ public class Cooldown {
     private BukkitTask runnable;
     private int seconds;
 
-    /**
-     * Cette classe permet de créer un cooldown.
-     * Pour lancer le cooldown, il faut définir la valeur du cooldown avec
-     * {@link Cooldown#setCooldown(int)} et lancer le cooldown avec {@link Cooldown#task()}
-     *
-     * @param name     le nom du cooldown
-     * @param consumer le consumer à executer à la fin du cooldown
-     */
     public Cooldown(String name, @Nullable Consumer<Player> consumer) {
         this.name = name;
         this.consumer = consumer;
     }
 
-    /**
-     * Permet de démarrer le cooldown
-     */
-    public void task() {
-        this.task(null);
+    public void start() {
+        this.start(null);
     }
 
-    /**
-     * Permet de démarrer le cooldown
-     *
-     * @param player le joueur à passer en paramètre du consumer
-     */
-    public void task(@Nullable Player player) {
+    public void start(@Nullable Player player) {
         if (runnable != null)
             runnable.cancel();
 
@@ -62,83 +46,42 @@ public class Cooldown {
         }.runTaskTimer(GameAPI.getPlugin(), 0, 20);
     }
 
-    /**
-     * Permet de décrémenter le cooldown
-     */
     public void onSecond() {
         this.seconds--;
     }
 
-    /**
-     * Permet de récupérer le message de cooldown
-     *
-     * @return le message de cooldown
-     */
     public String getCooldownMessage() {
-        return CC.error("Vous ne pouvez pas utiliser cette capacité. Elle sera de nouveau disponible dans " +
-                TimeUtil.getReallyNiceTime2(this.getSeconds() * 1000L));
+        return CC.error("Vous êtes en cooldown pour encore §4" + TimeUtil.millisToRoundedTime(this.getCooldown() * 1000L) + "§c.");
     }
 
-    /**
-     * Permet de vérifier si le joueur est en cooldown.
-     * Si le joueur est en cooldown, le message de cooldown sera envoyé.
-     *
-     * @param player le joueur à vérifier
-     * @return true si le joueur est en cooldown
-     */
-    public boolean isCooldown(Player player) {
-        if (this.getSeconds() <= 0)
+    public boolean hasCooldown(Player player) {
+        if (this.getCooldown() <= 0) {
             return false;
+        }
 
         player.sendMessage(getCooldownMessage());
 
         return true;
     }
 
-    /**
-     * Permet de vérifier si le joueur est en cooldown.
-     * Si le joueur est en cooldown, le message de cooldown ne sera pas envoyé.
-     *
-     * @return true si le joueur est en cooldown
-     */
-    public boolean isCooldownNoMessage() {
-        return this.getSeconds() > 0;
+    public boolean hasCooldown() {
+        return this.getCooldown() > 0;
     }
 
-    /**
-     * Permet de terminer le cooldown.
-     * Le consumer sera executé si le joueur n'est pas null.
-     *
-     * @param player le joueur à passer en paramètre du consumer
-     */
     public void onEnd(Player player) {
-        if (this.consumer != null)
+        if (this.consumer != null) {
             this.consumer.accept(player);
+        }
     }
 
-    /**
-     * Permet de définir le cooldown
-     *
-     * @param seconds le nombre de secondes du cooldown
-     */
     public void setCooldown(int seconds) {
         this.seconds = seconds;
     }
 
-    /**
-     * Permet de récupérer le nombre de secondes restantes du cooldown
-     *
-     * @return le nombre de secondes restantes du cooldown
-     */
-    public int getSeconds() {
+    public int getCooldown() {
         return seconds;
     }
 
-    /**
-     * Permet de récupérer le nom du cooldown
-     *
-     * @return le nom du cooldown
-     */
     public String getName() {
         return name;
     }

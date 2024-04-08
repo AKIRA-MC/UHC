@@ -8,12 +8,14 @@ import fr.akiramc.uhc.item.list.spectator.RandomTeleportationItem;
 import fr.akiramc.uhc.item.list.spectator.SpectatorNavigationItem;
 import fr.akiramc.uhc.item.list.spectator.SpectatorReturnToLobbyItem;
 import fr.akiramc.uhc.item.list.spectator.TeleportToCenterItem;
-import fr.akiramc.uhc.item.list.staff.FreezeItem;
+import fr.akiramc.uhc.item.list.staff.InventoryItem;
 import fr.akiramc.uhc.item.list.staff.LogItem;
 import fr.akiramc.uhc.item.list.staff.TopLuckItem;
+import fr.akiramc.uhc.item.listener.ItemListener;
 import lombok.Getter;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.plugin.PluginManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -33,20 +35,23 @@ public class EngineItemHandler implements ItemHandler {
     @Override
     public void loadItems() {
         // lobby
-        this.items.add(new ScenarioItem());
-        this.items.add(new ConfigurationItem());
-        this.items.add(new ReturnToLobbyItem());
+        this.items.add(new ScenarioItem(gameEngine));
+        this.items.add(new ConfigurationItem(gameEngine));
+        this.items.add(new ReturnToLobbyItem(gameEngine));
 
         // spectator
-        this.items.add(new RandomTeleportationItem());
-        this.items.add(new SpectatorNavigationItem());
-        this.items.add(new SpectatorReturnToLobbyItem());
-        this.items.add(new TeleportToCenterItem());
+        this.items.add(new RandomTeleportationItem(gameEngine));
+        this.items.add(new SpectatorNavigationItem(gameEngine));
+        this.items.add(new SpectatorReturnToLobbyItem(gameEngine));
+        this.items.add(new TeleportToCenterItem(gameEngine));
 
         //this.items.add(new KillCheckerItem());
-        this.items.add(new LogItem());
-        this.items.add(new FreezeItem());
-        this.items.add(new TopLuckItem());
+        this.items.add(new LogItem(gameEngine));
+        this.items.add(new InventoryItem(gameEngine));
+        this.items.add(new TopLuckItem(gameEngine));
+
+        PluginManager pluginManager = gameEngine.getServer().getPluginManager();
+        pluginManager.registerEvents(new ItemListener(gameEngine, gameEngine.getGameHandler(), this), gameEngine);
     }
 
     @Override
@@ -56,25 +61,12 @@ public class EngineItemHandler implements ItemHandler {
         }
 
         for (Item lobbyItem : this.items) {
-            if (!lobbyItem.isStaff() && lobbyItem.isSpectator() != spectator)
+            if (!lobbyItem.isStaff() && lobbyItem.isSpectator() != spectator) {
                 continue;
+            }
 
             if (lobbyItem.getItemStack().isSimilar(itemStack)) {
-                if (lobbyItem.getCommand() != null) {
-                    String command = lobbyItem.getCommand();
-
-                    if (!command.contains("<player>")) {
-                        player.performCommand(command);
-                        return;
-                    }
-
-                    if (target != null) {
-                        command = command.replace("<player>", target.getName());
-                        player.performCommand(command);
-                    }
-                } else {
-                    lobbyItem.clicked(player, target);
-                }
+                lobbyItem.clicked(player, target);
                 break;
             }
         }

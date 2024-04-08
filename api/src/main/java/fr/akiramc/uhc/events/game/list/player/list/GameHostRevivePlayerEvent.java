@@ -8,12 +8,6 @@ import org.bukkit.event.HandlerList;
 public class GameHostRevivePlayerEvent extends GamePlayerEvent {
     public static final HandlerList HANDLERS = new HandlerList();
 
-    /**
-     * Cet event est appelée quand un joueur respawn.
-     *
-     * @param player      Le joueur qui respawn
-     * @param gameProfile Le profile du joueur
-     */
     public GameHostRevivePlayerEvent(Player player, GameProfile gameProfile) {
         super(player, gameProfile);
     }

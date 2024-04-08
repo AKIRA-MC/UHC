@@ -1,6 +1,5 @@
 package fr.akiramc.uhc.poll;
 
-import java.util.Collection;
 import java.util.Map;
 import java.util.UUID;
 

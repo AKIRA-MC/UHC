@@ -11,14 +11,6 @@ public abstract class Camp {
     private final boolean solo;
     private final boolean displayAsSolo;
 
-    /**
-     * @param name    le nom du camp
-     * @param color   la couleur du camp
-     * @param darkColor   la couleur du camp
-     * @param display l'item de présentation du camp
-     * @param solo    si le camp est solo ou non
-     * @param displayAsSolo si le camp doit être affiché comme un camp solo
-     */
     public Camp(String name, ChatColor color, ChatColor darkColor, ItemStack display, boolean solo, boolean displayAsSolo) {
         this.name = name;
         this.color = color;
@@ -28,20 +20,10 @@ public abstract class Camp {
         this.displayAsSolo = displayAsSolo;
     }
 
-    /**
-     * Permet de récupérer le nom du camp.
-     *
-     * @return le nom du camp
-     */
     public String getName() {
         return name;
     }
 
-    /**
-     * Permet de récupérer la couleur du camp.
-     *
-     * @return la couleur du camp
-     */
     public ChatColor getColor() {
         return color;
     }
@@ -50,25 +32,27 @@ public abstract class Camp {
         return darkColor;
     }
 
-    /**
-     * Permet de récupérer l'item de présentation du camp.
-     *
-     * @return l'item de présentation du camp
-     */
     public ItemStack getDisplay() {
         return display;
     }
 
-    /**
-     * Permet de savoir si le camp est solo ou non.
-     *
-     * @return si le camp est solo ou non
-     */
     public boolean isSolo() {
         return solo;
     }
 
     public boolean isDisplayAsSolo() {
         return displayAsSolo;
+    }
+
+    @Override
+    public String toString() {
+        return "Camp{" +
+                "name='" + name + '\'' +
+                ", color=" + color +
+                ", darkColor=" + darkColor +
+                ", display=" + display +
+                ", solo=" + solo +
+                ", displayAsSolo=" + displayAsSolo +
+                '}';
     }
 }

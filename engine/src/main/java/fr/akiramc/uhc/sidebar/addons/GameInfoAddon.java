@@ -5,18 +5,20 @@ import fr.akiramc.bukkit.scoreboard.sidebar.SidebarAddon;
 import fr.akiramc.bukkit.scoreboard.sidebar.entries.KeyValueSidebarEntry;
 import fr.akiramc.bukkit.scoreboard.sidebar.entries.SidebarEntry;
 import fr.akiramc.shared.util.TimeUtil;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.module.Module;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Arrays;
 import java.util.List;
 
 public class GameInfoAddon extends SidebarAddon {
-    public GameInfoAddon(JavaPlugin plugin) {
-        super(plugin, "GameInfo");
+    private final GameEngine gameEngine;
+
+    public GameInfoAddon(GameEngine gameEngine) {
+        super(gameEngine, "GameInfo");
+        this.gameEngine = gameEngine;
     }
 
     @Override
@@ -25,23 +27,23 @@ public class GameInfoAddon extends SidebarAddon {
                 new KeyValueSidebarEntry(sidebar, "Joueurs") {
                     @Override
                     public String getValueFor(Player player) {
-                        Module module = GameAPI.getModuleHandler().getCurrentModule();
-                        int normalAmount = GameAPI.getGameHandler().getPlayers().size();
+                        Module module = gameEngine.getModuleHandler().getCurrentModule();
+                        int normalAmount = gameEngine.getGameHandler().getPlayers().size();
 
-                        return ChatColor.GOLD.toString() + (module.overridePlayerCount(player) == -1 ? normalAmount :
-                                module.overridePlayerCount(player));
+                        int overridePlayerCount = module.getOverridePlayerCount(player);
+                        return ChatColor.GOLD.toString() + (overridePlayerCount == -1 ? normalAmount : overridePlayerCount);
                     }
                 },
                 new KeyValueSidebarEntry(sidebar, "Groupes") {
                     @Override
                     public String getValue() {
-                        return ChatColor.YELLOW.toString() + GameAPI.getGameHandler().getGroupHandler().getGroupSize();
+                        return ChatColor.YELLOW.toString() + gameEngine.getGameHandler().getGroupHandler().getGroupSize();
                     }
                 },
                 new KeyValueSidebarEntry(sidebar, "Durée") {
                     @Override
                     public String getValue() {
-                        return ChatColor.GREEN + TimeUtil.niceTimeOM(GameAPI.getGameHandler().getDuration());
+                        return ChatColor.GREEN + TimeUtil.niceTimeOM(gameEngine.getGameHandler().getDuration());
                     }
                 }
         );

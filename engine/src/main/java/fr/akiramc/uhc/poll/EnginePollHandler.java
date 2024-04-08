@@ -1,19 +1,30 @@
 package fr.akiramc.uhc.poll;
 
+import fr.akiramc.bukkit.BukkitAPI;
+import fr.akiramc.bukkit.BukkitEngine;
+import fr.akiramc.bukkit.command.CommandHandler;
+import fr.akiramc.bukkit.command.EngineCommandHandler;
 import fr.akiramc.bukkit.scheduler.Scheduler;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameEngine;
-import lombok.RequiredArgsConstructor;
+import fr.akiramc.uhc.poll.command.PollCommand;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
 
 import java.util.*;
 
-@RequiredArgsConstructor
 public class EnginePollHandler implements PollHandler {
     private final GameEngine gameEngine;
+
     private final Map<String, EnginePoll> pollMap = new HashMap<>();
+
+    public EnginePollHandler(GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
+
+        CommandHandler commandHandler = BukkitAPI.getCommandHandler();
+        commandHandler.registerCommandWithSubCommands(new PollCommand(gameEngine));
+    }
 
     @Override
     public void startPoll(String question, UUID uuid, int seconds) {

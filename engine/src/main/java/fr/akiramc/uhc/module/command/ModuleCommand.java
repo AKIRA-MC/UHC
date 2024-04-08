@@ -1,0 +1,211 @@
+package fr.akiramc.uhc.module.command;
+
+import com.google.common.collect.Lists;
+import fr.akiramc.bukkit.BukkitAPI;
+import fr.akiramc.bukkit.command.annotations.Command;
+import fr.akiramc.bukkit.command.annotations.MainCommand;
+import fr.akiramc.bukkit.command.annotations.Param;
+import fr.akiramc.bukkit.command.annotations.SubCommand;
+import fr.akiramc.bukkit.util.chat.CC;
+import fr.akiramc.shared.rank.RankWeight;
+import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.state.GameState;
+import fr.akiramc.uhc.module.Module;
+import fr.akiramc.uhc.module.camp.Camp;
+import fr.akiramc.uhc.module.role.QuickRoleInfo;
+import fr.akiramc.uhc.module.role.Role;
+import fr.akiramc.uhc.profile.info.EngineGameProfile;
+import fr.akiramc.uhc.profile.info.GameProfile;
+import fr.akiramc.uhc.profile.info.color.menu.ColorChangeMenu;
+import fr.akiramc.uhc.profile.info.color.menu.ColorMenu;
+import lombok.RequiredArgsConstructor;
+import lombok.SneakyThrows;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+import org.bukkit.potion.PotionEffectType;
+
+import java.text.DecimalFormat;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+@RequiredArgsConstructor
+@MainCommand(displayName = "Module", names = "module", description = "Commandes du mode de jeu", helpCommand = "help")
+public class ModuleCommand {
+    private final GameEngine gameEngine;
+
+    @SubCommand(names = {"compo", "roles"}, description = "Affiche la composition de la partie")
+    public void seeRoles(Player sender) {
+        if (gameEngine.getGameHandler().getGameState() != GameState.PLAYING) {
+            sender.sendMessage(CC.error("Vous ne pouvez pas faire cela en dehors d'une partie."));
+            return;
+        }
+
+        boolean hasRoles = gameEngine.getProfileHandler().getProfiles().stream()
+                .anyMatch(profile -> profile.getRole() != null);
+        if (!hasRoles) {
+            sender.sendMessage(CC.error("Les rôles n'ont pas encore été distribués."));
+            return;
+        }
+
+        List<Camp> camps = gameEngine.getModuleHandler().getCurrentModule().getCamps();
+
+        Map<Camp, List<GameProfile>> campProfiles = new HashMap<>();
+        for (Camp value : camps) {
+            campProfiles.put(value, Lists.newArrayList());
+        }
+
+        Module module = gameEngine.getModuleHandler().getCurrentModule();
+        for (GameProfile profile : gameEngine.getProfileHandler().getProfiles()) {
+            if (profile.getRole() != null && profile.getOriginalCamp() != null) {
+                Camp camp = profile.getOriginalCamp().isDisplayAsSolo() ? module.getSoloCamp() : profile.getOriginalCamp();
+
+                List<GameProfile> profiles = campProfiles.get(camp);
+                profiles.add(profile);
+
+                campProfiles.put(camp, profiles);
+            }
+        }
+
+        sender.sendMessage(" §8§m+----------------------------------------+");
+        sender.sendMessage(" §6§l┃§e §e§lComposition §fde la partie");
+        sender.sendMessage(" ");
+        List<EngineGameProfile> alivePlayers = gameEngine.getGameHandler().getPlayers().stream()
+                .map(gameEngine.getProfileHandler()::getProfile)
+                .toList();
+
+        for (Camp camp : camps) {
+            List<GameProfile> profiles = campProfiles.get(camp);
+
+            if (profiles == null || profiles.isEmpty()) {
+                continue;
+            }
+
+            int aliveProfiles = (int) profiles.stream()
+                    .filter(gameProfile -> gameEngine.getGameHandler().getPlayers().contains(gameProfile.getUniqueId()))
+                    .count();
+
+            sender.sendMessage(" ");
+            sender.sendMessage("§7§l┃ " + camp.getColor() + "§l" + camp.getName() + " §8(" + camp.getColor() + aliveProfiles + "§8)");
+            for (GameProfile profile : profiles) {
+                boolean alive = alivePlayers.contains(profile);
+                if (profile.getRole() == null) {
+                    continue;
+                }
+
+                sender.sendMessage(" §8» " + (alive ? "§f" : "§7§m") + profile.getRole().getName());
+            }
+        }
+        sender.sendMessage(" ");
+        sender.sendMessage(" §8§m+----------------------------------------+");
+    }
+
+    @SubCommand(names = {"role", "me"}, description = "Afficher votre rôle")
+    public void seeRole(Player sender) {
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(sender);
+        if (profile.getRole() == null) {
+            sender.sendMessage(CC.error("Vous n'avez pas de rôle"));
+            return;
+        }
+
+        Role role = profile.getRole();
+        gameEngine.getModuleHandler().sendRoleDescription(profile.getPlayer(), role);
+        role.onDescription(sender);
+    }
+
+    @Command(names = {"doc", "docs", "document"})
+    @SubCommand(names = {"doc", "docs", "document"}, description = "Lien du doc")
+    public void seeDoc(Player sender) {
+        Module module = gameEngine.getModuleHandler().getCurrentModule();
+
+        sender.sendMessage(CC.prefix("§e" + module.getDocumentURL() + " §8(§e« §7Clique§8)"));
+    }
+
+    @SubCommand(names = {"effect", "effects", "effet", "effets"}, description = "Afficher les effets de votre rôle")
+    public void seeEffects(Player sender) {
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(sender);
+        if (profile.getRole() == null) {
+            sender.sendMessage(CC.error("Vous n'avez pas de rôle"));
+            return;
+        }
+
+        double incrementation = sender.hasPotionEffect(PotionEffectType.INCREASE_DAMAGE) ? 15 : 0;
+        incrementation += (profile.getRole().getStrengthAmplifier() - 1) * 100;
+
+        double resistance = sender.hasPotionEffect(PotionEffectType.DAMAGE_RESISTANCE) ? 20 : 0;
+        resistance += (1 - profile.getRole().getResistanceAmplifier()) * 100;
+
+        float speed = sender.hasPotionEffect(PotionEffectType.SPEED) ? 20 : 0;
+        speed += (profile.getRole().getSpeedAmplifier() - 1) * 100;
+
+        DecimalFormat decimalFormat = new DecimalFormat("#.##");
+
+        sender.sendMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
+        sender.sendMessage(" ");
+        sender.sendMessage(" §8» §6§lVos Effets §7▪ " + profile.getCamp().getColor() + "§l" + profile.getRole().getName());
+        sender.sendMessage(" ");
+        sender.sendMessage("  §7■ §fForce: §c" + decimalFormat.format(incrementation) + "% §c§l⚔");
+        sender.sendMessage("  §7■ §fRésistance:§a " + decimalFormat.format(resistance) + "% §a§l☘");
+        sender.sendMessage("  §7■ §fVitesse:§b " + decimalFormat.format(speed) + "% §b§l✪");
+        sender.sendMessage(" ");
+        sender.sendMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
+    }
+
+    @SneakyThrows
+    @SubCommand(names = "forcerole", disableHelp = true, description = "Forcer un rôle à un joueur", weight = RankWeight.RESP)
+    public void forceRole(Player player, @Param(name = "joueur") Player target, @Param(name = "rôle") String roleName) {
+        QuickRoleInfo quickRoleInfo = null;
+        for (QuickRoleInfo quickRoleInfo1 : gameEngine.getModuleHandler().getCurrentModule().getRoles()) {
+            if (quickRoleInfo1.getName().replace(" ", "").equalsIgnoreCase(roleName)) {
+                quickRoleInfo = quickRoleInfo1;
+                break;
+            }
+        }
+
+        if (quickRoleInfo == null) {
+            player.sendMessage(CC.error("Ce rôle n'existe pas."));
+            return;
+        }
+
+        Module module = gameEngine.getModuleHandler().getCurrentModule();
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(target);
+        profile.setRole(null);
+        Role role = quickRoleInfo.getRoleClass().getDeclaredConstructor(module.getPlugin().getClass(), GameProfile.class)
+                .newInstance(module.getPlugin(), profile);
+
+        Bukkit.getServer().getPluginManager().registerEvents(role, gameEngine);
+
+        profile.setRole(role);
+        profile.setCamp(quickRoleInfo.getCamp());
+        profile.setOriginalCamp(quickRoleInfo.getCamp());
+
+        role.onDistribute(profile, target);
+        role.giveItemsToPlayer();
+
+        role.onDay(target);
+        target.setHealth(target.getMaxHealth());
+
+        gameEngine.getModuleHandler().sendRoleDescription(target, role);
+        role.onDescription(target);
+    }
+
+    @SubCommand(names = "add", description = "Ajouter un rôle à un joueur")
+    public void addRole(Player player, @Param(name = "joueur") Player target, @Param(name = "camp") Camp camp) {
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
+        GameProfile targetProfile = gameEngine.getProfileHandler().getProfile(target);
+
+        profile.getColor().setColor(targetProfile, camp);
+        player.sendMessage(CC.prefix("Vous avez ajouté le joueur " + camp.getColor() + target.getName() + " §fà votre liste personnelle."));
+    }
+
+    @SubCommand(names = {"color"}, description = "Ajouter une couleur à un joueur")
+    public void addColor(Player player, @Param(name = "joueur", baseValue = "self") Player target) {
+        if (target.equals(player)) {
+            BukkitAPI.getMenuHandler().openMenu(player, new ColorMenu(gameEngine));
+            return;
+        }
+
+        GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(target);
+        BukkitAPI.getMenuHandler().openMenu(player, new ColorChangeMenu(gameEngine, gameProfile, null));
+    }
+}

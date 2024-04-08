@@ -1,25 +1,27 @@
 package fr.akiramc.uhc.game;
 
-import com.google.common.collect.Sets;
+import fr.akiramc.bukkit.BukkitAPI;
+import fr.akiramc.bukkit.command.CommandHandler;
 import fr.akiramc.bukkit.protocol.HostAnnouncePacket;
 import fr.akiramc.shared.API;
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.blacklist.EngineBlacklistHandler;
-import fr.akiramc.uhc.game.config.EngineGameConfiguration;
-import fr.akiramc.uhc.game.config.GameConfiguration;
+import fr.akiramc.uhc.game.command.HostCommand;
+import fr.akiramc.uhc.game.command.SpectatorCommand;
+import fr.akiramc.uhc.game.command.StaffCommand;
+import fr.akiramc.uhc.game.command.WhitelistCommand;
+import fr.akiramc.uhc.game.configuration.EngineGameConfiguration;
+import fr.akiramc.uhc.game.configuration.GameConfiguration;
 import fr.akiramc.uhc.game.cycle.EngineCycleHandler;
 import fr.akiramc.uhc.game.episode.EngineEpisodeHandler;
 import fr.akiramc.uhc.game.group.EngineGroupHandler;
+import fr.akiramc.uhc.game.listener.GameListener;
+import fr.akiramc.uhc.game.listener.WaitingListener;
 import fr.akiramc.uhc.game.scenario.EngineScenarioHandler;
 import fr.akiramc.uhc.game.start.EngineStartHandler;
 import fr.akiramc.uhc.game.start.task.StartTask;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.game.win.EngineWinHandler;
-import fr.akiramc.uhc.listeners.CancelListener;
-import fr.akiramc.uhc.listeners.GameListener;
-import fr.akiramc.uhc.listeners.PowerListener;
-import fr.akiramc.uhc.listeners.WaitingListener;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.Getter;
 import lombok.Setter;
@@ -28,7 +30,8 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.plugin.PluginManager;
 
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Setter
@@ -36,48 +39,57 @@ import java.util.UUID;
 public class EngineGameHandler implements GameHandler {
     private final GameEngine gameEngine;
 
-    private final EngineScenarioHandler scenarioHandler = new EngineScenarioHandler(this);
-    private final EngineStartHandler startHandler = new EngineStartHandler(this);
-    private final EngineEpisodeHandler episodeHandler = new EngineEpisodeHandler(this);
-    private final EngineCycleHandler cycleHandler = new EngineCycleHandler(this);
-    private final EngineWinHandler winHandler = new EngineWinHandler(this);
-    private final EngineGroupHandler groupHandler = new EngineGroupHandler(this);
-    private final EngineBlacklistHandler blacklistHandler = new EngineBlacklistHandler(this);
-    private final Set<UUID> whitelistSetup = Sets.newConcurrentHashSet();
-    private final Set<String> whitelistedPlayers = Sets.newConcurrentHashSet();
-    private final Set<UUID> coHosts = Sets.newConcurrentHashSet();
-    private final Set<UUID> players = Sets.newConcurrentHashSet();
-    private final Set<UUID> waitingSpectators = Sets.newConcurrentHashSet();
+    private final EngineScenarioHandler scenarioHandler;
+    private final EngineStartHandler startHandler;
+    private final EngineEpisodeHandler episodeHandler;
+    private final EngineCycleHandler cycleHandler;
+    private final EngineWinHandler winHandler;
+    private final EngineGroupHandler groupHandler;
+    private final EngineBlacklistHandler blacklistHandler;
+    private final List<UUID> whitelistSetup = new ArrayList<>();
+    private final List<String> whitelistedPlayers = new ArrayList<>();
+    private final List<UUID> coHosts = new ArrayList<>();
+    private final List<UUID> players = new ArrayList<>();
+    private final List<UUID> waitingSpectators = new ArrayList<>();
     private final World lobbyWorld;
     private final Location lobbyLocation;
-    private EngineGameConfiguration gameConfiguration = new EngineGameConfiguration(this);
+    private EngineGameConfiguration gameConfiguration;
+    private GameState gameState = GameState.WAITING;
     private int duration = 0;
     private UUID host = null;
-    private boolean chat = true;
-
-    private StartTask startExecutorRunnable = null;
-    private GameState gameState = GameState.WAITING;
-
     private int announceCooldown = 0;
-
+    private boolean chat = true;
+    private StartTask startTask = null;
     private long startTime = -1L;
 
     public EngineGameHandler(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
 
+        this.scenarioHandler = new EngineScenarioHandler(gameEngine, this);
+        this.startHandler = new EngineStartHandler(gameEngine, this);
+        this.episodeHandler = new EngineEpisodeHandler(gameEngine, this);
+        this.cycleHandler = new EngineCycleHandler(gameEngine, this);
+        this.winHandler = new EngineWinHandler(gameEngine, this);
+        this.groupHandler = new EngineGroupHandler(gameEngine, this);
+        this.blacklistHandler = new EngineBlacklistHandler(gameEngine, this);
+        this.gameConfiguration = new EngineGameConfiguration(gameEngine, this);
+
         this.lobbyWorld = Bukkit.getWorld("world");
         this.lobbyLocation = new Location(lobbyWorld, 0.5, 180, 0.5, 90, 0);
 
-        this.registerListeners();
-    }
+        PluginManager pluginManager = Bukkit.getPluginManager();
+        pluginManager.registerEvents(new GameListener(gameEngine, this), gameEngine);
+        pluginManager.registerEvents(new WaitingListener(gameEngine, this), gameEngine);
 
-    private void registerListeners() {
-        PluginManager pluginManager = Bukkit.getServer().getPluginManager();
+        CommandHandler commandHandler = BukkitAPI.getCommandHandler();
+        HostCommand hostCommand = new HostCommand(gameEngine);
 
-        pluginManager.registerEvents(new WaitingListener(this), gameEngine);
-        pluginManager.registerEvents(new CancelListener(this), gameEngine);
-        pluginManager.registerEvents(new GameListener(this), gameEngine);
-        pluginManager.registerEvents(new PowerListener(this), gameEngine);
+        commandHandler.registerCommandWithSubCommands(hostCommand);
+        commandHandler.registerCommands(hostCommand);
+
+        commandHandler.registerCommandWithSubCommands(new WhitelistCommand(gameEngine));
+        commandHandler.registerCommandWithSubCommands(new SpectatorCommand(gameEngine));
+        commandHandler.registerCommands(new StaffCommand(gameEngine));
     }
 
     public Location getLobbyLocation() {
@@ -91,7 +103,7 @@ public class EngineGameHandler implements GameHandler {
 
     @Override
     public boolean isWhitelisted(String target) {
-        for (String s : GameAPI.getGameHandler().getWhitelistedPlayers()) {
+        for (String s : gameEngine.getGameHandler().getWhitelistedPlayers()) {
             if (s.equalsIgnoreCase(target)) {
                 return true;
             }
@@ -106,7 +118,7 @@ public class EngineGameHandler implements GameHandler {
             return null;
         }
 
-        return GameAPI.getProfileHandler().getProfile(this.host);
+        return gameEngine.getProfileHandler().getProfile(this.host);
     }
 
     public void announceHost() {

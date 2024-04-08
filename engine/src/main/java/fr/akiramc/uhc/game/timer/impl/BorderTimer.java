@@ -1,7 +1,9 @@
 package fr.akiramc.uhc.game.timer.impl;
 
 import fr.akiramc.bukkit.util.chat.CC;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.GameHandler;
+import fr.akiramc.uhc.game.configuration.list.ConfigurationBorder;
 import fr.akiramc.uhc.game.timer.CustomTimer;
 import lombok.Getter;
 import lombok.Setter;
@@ -11,14 +13,13 @@ import org.bukkit.WorldBorder;
 @Getter
 @Setter
 public class BorderTimer extends CustomTimer {
-
-    public BorderTimer() {
-        super(GameAPI.getGameHandler().getGameConfiguration().getTimers().getBorderTimer());
+    public BorderTimer(GameEngine gameEngine, GameHandler gameHandler) {
+        super(gameEngine, gameHandler, gameHandler.getGameConfiguration().getTimers().getBorderTimer());
     }
 
     @Override
     public void onEnable() {
-        Bukkit.getOnlinePlayers().forEach(player -> GameAPI.getActionBarHandler().removeActionBarValue(player, "border"));
+        Bukkit.getOnlinePlayers().forEach(player -> gameEngine.getActionBarHandler().removeActionBarValue(player, "border"));
         Bukkit.broadcastMessage(CC.prefix("§fLa §ebordure §fcommence à se reduire."));
         startGameBorder();
     }
@@ -33,13 +34,14 @@ public class BorderTimer extends CustomTimer {
     }
 
     public void startGameBorder() {
-        WorldBorder worldBorder = GameAPI.getWorldHandler().getGameWorld().getWorldBorder();
+        WorldBorder worldBorder = gameEngine.getWorldHandler().getGameWorld().getWorldBorder();
         shrinkBorder(worldBorder);
     }
 
     private void shrinkBorder(WorldBorder worldBorder) {
-        int finalSize = GameAPI.getGameHandler().getGameConfiguration().getBorder().getFinalBorder() * 2;
-        double blocksSecond = GameAPI.getGameHandler().getGameConfiguration().getBorder().getBorderBlockPerSecond();
+        ConfigurationBorder border = gameHandler.getGameConfiguration().getBorder();
+        int finalSize = border.getFinalBorder() * 2;
+        double blocksSecond = border.getBorderBlockPerSecond();
         double size = worldBorder.getSize();
         double dif = Math.abs(size - finalSize);
         double time = dif / blocksSecond;

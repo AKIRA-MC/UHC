@@ -5,6 +5,7 @@ import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.menu.button.BackButton;
 import fr.akiramc.bukkit.menu.button.DisplayButton;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
+import fr.akiramc.uhc.GameEngine;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.ChatColor;
 import org.bukkit.DyeColor;
@@ -22,6 +23,8 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class FloatConfigurationMenu extends Menu {
     public static final DecimalFormat FORMAT = new DecimalFormat("#.#");
+
+    private final GameEngine gameEngine;
 
     private final Menu oldMenu;
     private final FloatConfiguration floatConfiguration;
@@ -49,7 +52,7 @@ public class FloatConfigurationMenu extends Menu {
     }
 
     @Override
-    public String getTitle(Player paramPlayer) {
+    public String getTitle(Player player) {
         return floatConfiguration.getName();
     }
 
@@ -60,10 +63,12 @@ public class FloatConfigurationMenu extends Menu {
         private final float value;
 
         @Override
-        public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.BANNER).setBannerColor(color)
-                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_MIDDLE))
-                    .addBannerPattern(new Pattern(color, PatternType.BORDER))
+        public ItemStack getItem(Player player) {
+            return new ItemBuilder(Material.BANNER).setBannerColor(DyeColor.WHITE)
+                    .addBannerPattern(new Pattern(color, PatternType.STRIPE_MIDDLE))
+                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_TOP))
+                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_BOTTOM))
+                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.BORDER))
                     .setName(chatColor.toString() + FORMAT.format(value))
                     .hideItemFlags()
                     .toItemStack();
@@ -88,14 +93,13 @@ public class FloatConfigurationMenu extends Menu {
         private final float value;
 
         @Override
-        public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.BANNER).setBannerColor(color)
-                    // basic cross
-                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_MIDDLE))
-                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_CENTER))
-                    .addBannerPattern(new Pattern(color, PatternType.BORDER))
-                    .addBannerPattern(new Pattern(color, PatternType.STRIPE_TOP))
-                    .addBannerPattern(new Pattern(color, PatternType.STRIPE_BOTTOM))
+        public ItemStack getItem(Player player) {
+            return new ItemBuilder(Material.BANNER).setBannerColor(DyeColor.WHITE)
+                    .addBannerPattern(new Pattern(color, PatternType.STRIPE_CENTER))
+                    .addBannerPattern(new Pattern(color, PatternType.STRIPE_MIDDLE))
+                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_TOP))
+                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_BOTTOM))
+                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.BORDER))
                     .setName(chatColor + "+" + FORMAT.format(value))
                     .hideItemFlags()
                     .toItemStack();

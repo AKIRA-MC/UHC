@@ -1,9 +1,9 @@
 package fr.akiramc.uhc.game.scenario.list;
 
 import fr.akiramc.bukkit.util.item.ItemBuilder;
-import fr.akiramc.uhc.GameAPI;
-import fr.akiramc.uhc.game.scenario.Scenario;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.scenario.ScenarioType;
+import fr.akiramc.uhc.game.scenario.WrappedScenario;
 import fr.akiramc.uhc.game.scenario.configuration.number.NumberConfiguration;
 import fr.akiramc.uhc.game.scenario.configuration.number.NumberConfigurationType;
 import org.bukkit.Bukkit;
@@ -16,9 +16,9 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 
-public class GoneFishingScenario extends Scenario {
-    public GoneFishingScenario() {
-        super(new LureConfiguration());
+public class GoneFishingScenario extends WrappedScenario {
+    public GoneFishingScenario(GameEngine gameEngine) {
+        super(gameEngine, new LureConfiguration(gameEngine));
     }
 
     @Override
@@ -29,9 +29,9 @@ public class GoneFishingScenario extends Scenario {
     @Override
     public List<String> getDescription() {
         return Arrays.asList(
-                "§fAu démarrage de la partie, §ctous les joueurs",
-                "§freçoivent une §ecanne à pêche §favec §eLuck of",
-                "§ethe Sea §6255§f."
+                "§7Au démarrage de la partie, §ctous",
+                "§cles joueurs §7reçoivent une §ecanne",
+                "§eà pêche §7avec §eLuck of the Sea §6255§7."
         );
     }
 
@@ -60,7 +60,7 @@ public class GoneFishingScenario extends Scenario {
             builder.addEnchant(Enchantment.LURE, lureValue);
         }
 
-        for (UUID uuid : GameAPI.getGameHandler().getPlayers()) {
+        for (UUID uuid : gameEngine.getGameHandler().getPlayers()) {
             Player player = Bukkit.getPlayer(uuid);
 
             if (player != null) {
@@ -70,8 +70,8 @@ public class GoneFishingScenario extends Scenario {
     }
 
     private static class LureConfiguration extends NumberConfiguration {
-        public LureConfiguration() {
-            super(3, " §8(§7Niveau§8)");
+        public LureConfiguration(GameEngine gameEngine) {
+            super(gameEngine, 3, " §8(§7Niveau§8)");
         }
 
         @Override
@@ -87,8 +87,9 @@ public class GoneFishingScenario extends Scenario {
         @Override
         public List<String> getDescription() {
             return Arrays.asList(
-                    "§fPermet d'ajouter l'enchantement §eLure §faux",
-                    "§ecannes à pêches §fque les joueurs reçoivent."
+                    "§7Permet d'ajouter l'enchantement",
+                    "§eLure §7aux §ecannes à pêches",
+                    "§7que les joueurs reçoivent."
             );
         }
 

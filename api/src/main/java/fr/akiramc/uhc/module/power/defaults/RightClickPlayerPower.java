@@ -1,10 +1,9 @@
 package fr.akiramc.uhc.module.power.defaults;
 
-/**
- * Ce pouvoir s'active lorsque le joueur clique sur un joueur avec l'item
- */
+import fr.akiramc.uhc.profile.info.GameProfile;
+
 public abstract class RightClickPlayerPower extends ClickPlayerPower {
-    public RightClickPlayerPower(int cooldown, int maxUses, String... metadata) {
-        super(cooldown, maxUses, metadata);
+    public RightClickPlayerPower(GameProfile gameProfile, int cooldown, int maxUses) {
+        super(gameProfile, cooldown, maxUses);
     }
 }

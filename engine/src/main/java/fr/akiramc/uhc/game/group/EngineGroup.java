@@ -6,7 +6,6 @@ import java.util.*;
 
 @Getter
 public class EngineGroup implements Group {
-
     private final List<UUID> playersList = new ArrayList<>();
 
     @Override

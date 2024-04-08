@@ -7,12 +7,6 @@ public class ActionBarValue {
     private final long time;
     private final boolean permanent;
 
-    /**
-     * @param id        l'id de la valeur
-     * @param name      le nom de la valeur
-     * @param value     la valeur
-     * @param permanent si la valeur est permanente
-     */
     public ActionBarValue(String id, String name, String value, boolean permanent) {
         this.id = id;
         this.name = name;
@@ -25,29 +19,18 @@ public class ActionBarValue {
         this(id, name, value, false);
     }
 
-    /**
-     * Permet de récupérer l'id de la valeur.
-     *
-     * @return l'id de la valeur
-     */
+    public ActionBarValue(String id, String value) {
+        this(id, "", value, false);
+    }
+
     public String getId() {
         return id;
     }
 
-    /**
-     * Permet de récupérer le nom de la valeur.
-     *
-     * @return le nom de la valeur
-     */
     public String getName() {
         return name;
     }
 
-    /**
-     * Permet de récupérer la valeur.
-     *
-     * @return la valeur
-     */
     public String getValue() {
         return value;
     }

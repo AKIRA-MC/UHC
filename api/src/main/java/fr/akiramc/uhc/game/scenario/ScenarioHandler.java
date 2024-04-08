@@ -3,36 +3,17 @@ package fr.akiramc.uhc.game.scenario;
 import java.util.Collection;
 
 public interface ScenarioHandler {
-    /**
-     * Permet de récupérer la liste des scénarios.
-     *
-     * @return la liste des scénarios
-     */
     Collection<Scenario> getScenarios();
 
-    /**
-     * Permet de récupérer la liste des scénarios activés.
-     *
-     * @return la liste des scénarios activés
-     */
     Collection<Scenario> getEnabledScenarios();
 
     void addEnabledScenario(Scenario scenario);
 
     void removeEnabledScenario(Scenario scenario);
 
-    /**
-     * Permet d'enregistrer un scénario.
-     * Ce scénario sera ajouté à la liste des scénarios.
-     *
-     * @param scenario le scénario à enregistrer
-     */
     void registerScenario(Scenario scenario);
 
     boolean isEnabled(Class<? extends Scenario> scenario);
 
-    /**
-     * Permet de gérer le commencement de la partie.
-     */
     void handleStart();
 }

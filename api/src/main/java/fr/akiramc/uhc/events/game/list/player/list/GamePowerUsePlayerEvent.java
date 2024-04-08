@@ -6,21 +6,11 @@ import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 
-/**
- * Event appelé quand un joueur utilise un pouvoir.
- */
 public class GamePowerUsePlayerEvent extends GamePlayerEvent {
     public static final HandlerList HANDLERS = new HandlerList();
 
     private final Power power;
 
-    /**
-     * Cet event est appelée quand un joueur utilise un pouvoir.
-     *
-     * @param player      Le joueur qui utilise le pouvoir
-     * @param gameProfile Le profile du joueur
-     * @param power       Le pouvoir utilisé
-     */
     public GamePowerUsePlayerEvent(Player player, GameProfile gameProfile, Power power) {
         super(player, gameProfile);
         this.power = power;
@@ -30,11 +20,6 @@ public class GamePowerUsePlayerEvent extends GamePlayerEvent {
         return HANDLERS;
     }
 
-    /**
-     * Permet de récupérer le pouvoir utilisé.
-     *
-     * @return Le pouvoir utilisé
-     */
     public Power getPower() {
         return power;
     }

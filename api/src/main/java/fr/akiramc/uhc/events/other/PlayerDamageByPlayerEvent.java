@@ -12,13 +12,6 @@ public class PlayerDamageByPlayerEvent extends Event {
     private final Player player;
     private final Player damager;
 
-    /**
-     * Cet event est appelée quand un joueur est touché par un autre joueur.
-     *
-     * @param entityEvent L'EntityDamageByEntityEvent de Bukkit
-     * @param player      Le joueur attaqué
-     * @param damager     Le joueur qui a attaqué
-     */
     public PlayerDamageByPlayerEvent(EntityDamageByEntityEvent entityEvent, Player player, Player damager) {
         this.entityEvent = entityEvent;
         this.player = player;
@@ -29,30 +22,14 @@ public class PlayerDamageByPlayerEvent extends Event {
         return HANDLERS;
     }
 
-    /**
-     * Permet de récupérer l'EntityDamageByEntityEvent de Bukkit.
-     * Pour annuler l'event, il faut utiliser {@link EntityDamageByEntityEvent#setCancelled(boolean)}
-     *
-     * @return L'EntityDamageByEntityEvent de Bukkit
-     */
     public EntityDamageByEntityEvent getEntityEvent() {
         return entityEvent;
     }
 
-    /**
-     * Permet de récupérer le joueur attaqué.
-     *
-     * @return Le joueur attaqué
-     */
     public Player getPlayer() {
         return player;
     }
 
-    /**
-     * Permet de récupérer le joueur qui a attaqué.
-     *
-     * @return Le joueur qui a attaqué
-     */
     public Player getDamager() {
         return damager;
     }

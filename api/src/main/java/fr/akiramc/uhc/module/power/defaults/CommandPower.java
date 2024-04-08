@@ -1,39 +1,56 @@
 package fr.akiramc.uhc.module.power.defaults;
 
+import fr.akiramc.bukkit.util.chat.CC;
+import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.module.power.Power;
+import fr.akiramc.uhc.profile.info.GameProfile;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 
-/**
- * Ce pouvoir s'active lorsque le joueur execute la commande /module argument
- */
 public abstract class CommandPower extends Power {
     private String[] args;
 
-    public CommandPower(int cooldown, int maxUses, String... metadata) {
-        super(cooldown, maxUses, metadata);
+    public CommandPower(GameProfile gameProfile, int cooldown, int maxUses) {
+        super(gameProfile, cooldown, maxUses);
     }
 
-    /**
-     * Permet de récupérer l'argument de la commande.
-     *
-     * @return l'argument de la commande
-     */
+    @Override
+    public final boolean onEnable(Player player) {
+        return this.onEnable(player, args);
+    }
+
+    public abstract boolean onEnable(Player player, String[] args);
+
     public abstract String getArgument();
 
-    /**
-     * Permet de récupérer les arguments de la commande.
-     *
-     * @return les arguments de la commande
-     */
     public String[] getArgs() {
         return args;
     }
 
-    /**
-     * Permet de définir les arguments de la commande.
-     *
-     * @param args les arguments de la commande
-     */
     public void setArgs(String[] args) {
         this.args = args;
+    }
+
+    protected Player validatePlayer(Player player, int index, boolean canBeSelf) {
+        if (args.length <= index) {
+            return null;
+        }
+
+        Player target = Bukkit.getPlayer(args[index]);
+        GameProfile gameProfile = target == null ? null : GameAPI.getProfileHandler().getProfile(target);
+        if (gameProfile == null) {
+            player.sendMessage(CC.error("Le joueur §4" + args[index] + "§c n'est pas connecté."));
+            return null;
+        }
+        if (!gameProfile.isAlive()) {
+            player.sendMessage(CC.error("Le joueur §4" + args[index] + "§c est mort."));
+            return null;
+
+        }
+        if (!canBeSelf && player.equals(target)) {
+            player.sendMessage(CC.error("Vous ne pouvez pas vous cibler."));
+            return null;
+        }
+        return target;
     }
 }

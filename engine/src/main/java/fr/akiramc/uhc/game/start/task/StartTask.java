@@ -1,7 +1,7 @@
 package fr.akiramc.uhc.game.start.task;
 
 import fr.akiramc.bukkit.util.nms.Title;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import org.bukkit.Bukkit;
@@ -12,11 +12,14 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class StartTask extends BukkitRunnable {
-    private final Map<Integer, String> titles = new HashMap<>();
-    private int timer = 10;
+    private final GameEngine gameEngine;
 
-    public StartTask() {
-        this.runTaskTimer(GameAPI.getPlugin(), 0, 20);
+    private final Map<Integer, String> titles = new HashMap<>();
+    private int timer = ClientAPI.DEV ? 2 : 10;
+
+    public StartTask(GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
+        this.runTaskTimer(gameEngine, 0, 20);
 
         titles.put(10, "§a10");
         titles.put(5, "§a➎");
@@ -29,10 +32,10 @@ public class StartTask extends BukkitRunnable {
     @Override
     public void run() {
         if (timer <= 0) {
-            EngineGameHandler gameHandler = GameEngine.getInstance().getGameHandler();
+            EngineGameHandler gameHandler = gameEngine.getGameHandler();
 
             gameHandler.getStartHandler().startProcess();
-            gameHandler.setStartExecutorRunnable(null);
+            gameHandler.setStartTask(null);
             cancel();
         }
 

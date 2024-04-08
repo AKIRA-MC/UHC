@@ -1,7 +1,8 @@
 package fr.akiramc.uhc.game.scenario.list;
 
-import fr.akiramc.uhc.game.scenario.Scenario;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.scenario.ScenarioType;
+import fr.akiramc.uhc.game.scenario.WrappedScenario;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.event.EventHandler;
@@ -12,7 +13,11 @@ import org.bukkit.inventory.meta.ItemMeta;
 import java.util.Arrays;
 import java.util.List;
 
-public class HasteyBoysScenario extends Scenario {
+public class HasteyBoysScenario extends WrappedScenario {
+    public HasteyBoysScenario(GameEngine gameEngine) {
+        super(gameEngine);
+    }
+
     @Override
     public String getName() {
         return "HasteyBoys";
@@ -21,8 +26,9 @@ public class HasteyBoysScenario extends Scenario {
     @Override
     public List<String> getDescription() {
         return Arrays.asList(
-                "§fTous les outils que vous craftez seront",
-                "§fEfficiency 3 et Unbreaking 3."
+                "§7Tous les outils que vous",
+                "§7craftez seront §bEfficiency 3",
+                "§7et §bUnbreaking 3§7."
         );
     }
 

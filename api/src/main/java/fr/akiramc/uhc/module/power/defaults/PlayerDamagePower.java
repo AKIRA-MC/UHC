@@ -1,31 +1,22 @@
 package fr.akiramc.uhc.module.power.defaults;
 
+import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.entity.Player;
 
-/**
- * Ce pouvoir s'active lorsque le joueur touche un joueur avec l'item
- */
 public abstract class PlayerDamagePower extends ItemPower {
     private Player target;
 
-    public PlayerDamagePower(int cooldown, int maxUses, String... metadata) {
-        super(cooldown, maxUses, metadata);
+    public PlayerDamagePower(GameProfile gameProfile, int cooldown, int maxUses) {
+        super(gameProfile, cooldown, maxUses);
     }
 
-    /**
-     * Permet de récupérer le joueur ciblé
-     *
-     * @return le joueur ciblé
-     */
-    public Player getTarget() {
-        return target;
+    @Override
+    public final boolean onEnable(Player player) {
+        return this.onEnable(player, target);
     }
 
-    /**
-     * Permet de définir le joueur ciblé
-     *
-     * @param target le joueur ciblé
-     */
+    public abstract boolean onEnable(Player player, Player target);
+
     public void setTarget(Player target) {
         this.target = target;
     }

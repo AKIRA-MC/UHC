@@ -1,10 +1,10 @@
 package fr.akiramc.uhc.game.scenario.list;
 
 import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.game.scenario.EngineScenarioHandler;
-import fr.akiramc.uhc.game.scenario.Scenario;
 import fr.akiramc.uhc.game.scenario.ScenarioType;
+import fr.akiramc.uhc.game.scenario.WrappedScenario;
 import fr.akiramc.uhc.game.timer.Timers;
+import fr.akiramc.uhc.utils.Random;
 import net.minecraft.server.v1_8_R3.BlockPosition;
 import net.minecraft.server.v1_8_R3.PacketPlayOutWorldEvent;
 import org.bukkit.GameMode;
@@ -24,10 +24,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class TimberScenario extends Scenario {
+public class TimberScenario extends WrappedScenario {
     private static final int MAX_TIMER = 90;
 
     private final Map<Location, Integer> limitTimber = new HashMap<>();
+
+    public TimberScenario(GameEngine gameEngine) {
+        super(gameEngine);
+    }
 
     @Override
     public String getName() {
@@ -42,9 +46,9 @@ public class TimberScenario extends Scenario {
     @Override
     public List<String> getDescription() {
         return Arrays.asList(
-                "§fLorsque vous minerez un bloc appartenant",
-                "§fà un §ctronc d'arbre§f, l'arbre entier",
-                "§ftombera."
+                "§7Lorsque vous minerez un bloc",
+                "§7appartenant à un §ctronc d'arbre§7,",
+                "§7l'arbre entier tombera."
         );
     }
 
@@ -73,7 +77,7 @@ public class TimberScenario extends Scenario {
     }
 
     public void breakBlock(Block b, Location model, Player player) {
-        JavaPlugin main = GameEngine.getInstance();
+        JavaPlugin main = gameEngine;
 
         if (limitTimber.containsKey(model)) {
             if (limitTimber.get(model) >= MAX_TIMER) {
@@ -159,11 +163,11 @@ public class TimberScenario extends Scenario {
         return above.getBlock();
     }
 
-    private int gRi() {
-        return EngineScenarioHandler.RANDOM.nextInt(100) + 1;
+    private int getRandom() {
+        return Random.RANDOM.nextInt(100) + 1;
     }
 
     public boolean percentChance(int zeroAcent) {
-        return gRi() <= zeroAcent;
+        return getRandom() <= zeroAcent;
     }
 }

@@ -6,6 +6,7 @@ import fr.akiramc.bukkit.menu.button.BackButton;
 import fr.akiramc.bukkit.menu.button.DisplayButton;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.shared.util.TimeUtil;
+import fr.akiramc.uhc.GameEngine;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.ChatColor;
 import org.bukkit.DyeColor;
@@ -21,6 +22,8 @@ import java.util.Map;
 
 @RequiredArgsConstructor
 public class TimerConfigurationMenu extends Menu {
+    private final GameEngine gameEngine;
+
     private final Menu oldMenu;
     private final TimerConfiguration timerConfiguration;
 
@@ -47,7 +50,7 @@ public class TimerConfigurationMenu extends Menu {
     }
 
     @Override
-    public String getTitle(Player paramPlayer) {
+    public String getTitle(Player player) {
         return timerConfiguration.getName();
     }
 
@@ -58,10 +61,12 @@ public class TimerConfigurationMenu extends Menu {
         private final int value;
 
         @Override
-        public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.BANNER).setBannerColor(color)
-                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_MIDDLE))
-                    .addBannerPattern(new Pattern(color, PatternType.BORDER))
+        public ItemStack getItem(Player player) {
+            return new ItemBuilder(Material.BANNER).setBannerColor(DyeColor.WHITE)
+                    .addBannerPattern(new Pattern(color, PatternType.STRIPE_MIDDLE))
+                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_TOP))
+                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_BOTTOM))
+                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.BORDER))
                     .setName(chatColor + "-" + TimeUtil.niceTime(-value))
                     .hideItemFlags()
                     .toItemStack();
@@ -86,14 +91,13 @@ public class TimerConfigurationMenu extends Menu {
         private final int value;
 
         @Override
-        public ItemStack getItem(Player p0) {
-            return new ItemBuilder(Material.BANNER).setBannerColor(color)
-                    // basic cross
-                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_MIDDLE))
-                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_CENTER))
-                    .addBannerPattern(new Pattern(color, PatternType.BORDER))
-                    .addBannerPattern(new Pattern(color, PatternType.STRIPE_TOP))
-                    .addBannerPattern(new Pattern(color, PatternType.STRIPE_BOTTOM))
+        public ItemStack getItem(Player player) {
+            return new ItemBuilder(Material.BANNER).setBannerColor(DyeColor.WHITE)
+                    .addBannerPattern(new Pattern(color, PatternType.STRIPE_CENTER))
+                    .addBannerPattern(new Pattern(color, PatternType.STRIPE_MIDDLE))
+                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_TOP))
+                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_BOTTOM))
+                    .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.BORDER))
                     .setName(chatColor + TimeUtil.niceTime(value))
                     .hideItemFlags()
                     .toItemStack();

@@ -1,7 +1,8 @@
 package fr.akiramc.uhc.game.scenario.list;
 
-import fr.akiramc.uhc.game.scenario.Scenario;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.scenario.ScenarioType;
+import fr.akiramc.uhc.game.scenario.WrappedScenario;
 import fr.akiramc.uhc.game.scenario.configuration.number.NumberConfiguration;
 import fr.akiramc.uhc.game.scenario.configuration.number.NumberConfigurationType;
 import lombok.Getter;
@@ -15,9 +16,9 @@ import java.util.Arrays;
 import java.util.List;
 
 @Getter
-public class SafeMinersScenario extends Scenario {
-    public SafeMinersScenario() {
-        super(new YLevelConfiguration());
+public class SafeMinersScenario extends WrappedScenario {
+    public SafeMinersScenario(GameEngine gameEngine) {
+        super(gameEngine, new YLevelConfiguration(gameEngine));
     }
 
     @Override
@@ -38,8 +39,9 @@ public class SafeMinersScenario extends Scenario {
     @Override
     public List<String> getDescription() {
         return Arrays.asList(
-                "§fEn dessous d'une certaine couche, les joueurs",
-                "§fne prendront §caucun dégât de lave§f."
+                "§7En dessous d'une certaine couche,",
+                "§7les joueurs ne prendront §caucun",
+                "§cdégât de lave§7."
         );
     }
 
@@ -67,8 +69,8 @@ public class SafeMinersScenario extends Scenario {
     }
 
     private static class YLevelConfiguration extends NumberConfiguration {
-        public YLevelConfiguration() {
-            super(40, "y");
+        public YLevelConfiguration(GameEngine gameEngine) {
+            super(gameEngine, 40, "y");
         }
 
         @Override
@@ -84,8 +86,9 @@ public class SafeMinersScenario extends Scenario {
         @Override
         public List<String> getDescription() {
             return Arrays.asList(
-                    "§fLa couche à partir de laquelle les joueurs",
-                    "§fne prendront §caucun dégât de lave§f."
+                    "§7La couche à partir de laquelle",
+                    "§7les joueurs ne prendront",
+                    "§caucun dégât de lave§7."
             );
         }
 

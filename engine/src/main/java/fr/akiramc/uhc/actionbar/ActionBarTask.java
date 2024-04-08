@@ -1,37 +1,36 @@
 package fr.akiramc.uhc.actionbar;
 
-import com.google.common.collect.Sets;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.util.TimeUtil;
-import fr.akiramc.uhc.GameAPI;
-import fr.akiramc.uhc.game.GameHandler;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.module.power.RestrictionType;
 import fr.akiramc.uhc.module.power.defaults.*;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.GameProfile;
-import fr.akiramc.uhc.utils.GlobalUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
+import org.bukkit.Effect;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
 
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 
 public class ActionBarTask extends BukkitRunnable {
-    private final GameHandler gameHandler;
+    private final GameEngine gameEngine;
+    private final ActionBarHandler actionBarHandler;
 
-    public ActionBarTask(GameHandler gameHandler) {
-        this.gameHandler = gameHandler;
+    public ActionBarTask(GameEngine gameEngine, ActionBarHandler actionBarHandler) {
+        this.gameEngine = gameEngine;
+        this.actionBarHandler = actionBarHandler;
 
-        this.runTaskTimerAsynchronously(GameAPI.getPlugin(), 0, 2);
+        this.runTaskTimer(gameEngine, 0, 2);
     }
 
     @Override
     public void run() {
-        for (UUID uuid : gameHandler.getPlayers()) {
+        for (UUID uuid : gameEngine.getGameHandler().getPlayers()) {
             if (Bukkit.getPlayer(uuid) != null) {
                 Player player = Bukkit.getPlayer(uuid);
                 this.checkActionBar(player);
@@ -42,7 +41,6 @@ public class ActionBarTask extends BukkitRunnable {
     private void checkActionBar(Player player) {
         this.handlePlayerActionBarPowers(player);
 
-        ActionBarHandler actionBarHandler = GameAPI.getActionBarHandler();
         String finalRender = actionBarHandler.getFinalRender(player);
         if (!finalRender.isEmpty()) {
             Title.sendActionBar(player, actionBarHandler.getFinalRender(player));
@@ -50,34 +48,39 @@ public class ActionBarTask extends BukkitRunnable {
     }
 
     private void handlePlayerActionBarPowers(Player player) {
-        ActionBarHandler actionBarHandler = GameAPI.getActionBarHandler();
-        actionBarHandler.getActionBarValues(player).stream()
-                .filter(value -> value.getId().startsWith("power_cooldown_"))
-                .forEach(actionBarValue -> actionBarHandler.removeActionBarValue(player, actionBarValue.getId()));
+        for (ActionBarValue actionBarValue : actionBarHandler.getActionBarValues(player)) {
+            if (actionBarValue.getId().startsWith("power_cooldown_")) {
+                actionBarHandler.removeActionBarValue(player, actionBarValue.getId());
+            }
+        }
 
-        Set<ActionBarValue> actionBarValues = this.getPowerActionBarValues(player);
+        List<ActionBarValue> actionBarValues = this.getPowerActionBarValues(player);
         for (ActionBarValue actionBarValue : actionBarValues) {
             actionBarHandler.addActionBarValue(player, actionBarValue);
         }
     }
 
-    private Set<ActionBarValue> getPowerActionBarValues(Player player) {
+    private List<ActionBarValue> getPowerActionBarValues(Player player) {
         ItemStack item = player.getItemInHand();
-        GameProfile profile = GameAPI.getProfileHandler().getProfile(player);
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         Role role = profile.getRole();
 
         if (role == null || role.getPowers().isEmpty() || item == null) {
-            return Sets.newConcurrentHashSet();
+            return Collections.emptyList();
         }
 
-        Set<ActionBarValue> actionBarValues = Sets.newConcurrentHashSet();
+        List<ActionBarValue> actionBarValues = new ArrayList<>();
         for (Power power : role.getPowers()) {
-            if (!(power instanceof ItemPower itemPower)) {
+            if (!(power instanceof ItemPower itemPower) || !itemPower.isShowCooldown()) {
                 continue;
             }
 
+            boolean doubloon = role.getPowers().stream()
+                    .filter(targetPower -> !targetPower.equals(power))
+                    .anyMatch(targetPower -> targetPower.getPowerName().equals(power.getPowerName()));
+
             if (itemPower.isSimilar(item)) {
-                ActionBarValue actionBarValue = this.getActionBarValueFromPower(power, role);
+                ActionBarValue actionBarValue = this.getActionBarValueFromPower(power, role, doubloon);
                 if (actionBarValue != null) {
                     actionBarValues.add(actionBarValue);
                 }
@@ -87,26 +90,23 @@ public class ActionBarTask extends BukkitRunnable {
         return actionBarValues;
     }
 
-    public ActionBarValue getActionBarValueFromPower(Power power, Role role) {
-        String name = this.getClickTypeFromPower(power, role);
+    public ActionBarValue getActionBarValueFromPower(Power power, Role role, boolean doubloon) {
+        String color = power.getColor().toString() + ChatColor.BOLD;
         String value;
 
         if (power.hasRestriction(RestrictionType.USES) && power.getUses() >= power.getMaxUses()) {
             value = "§cAucune utilisation";
-        } else if (power.hasRestriction(RestrictionType.COOLDOWN) && power.getCooldown().getSeconds() > 0) {
-            String progress = GlobalUtils.getProgressBar(power.getCooldownAmount() - power.getCooldown().getSeconds(),
-                    power.getCooldownAmount(), 15, '|', ChatColor.GREEN, ChatColor.GOLD, ChatColor.GRAY);
-            String timer = TimeUtil.getReallyNiceTime2(power.getCooldown().getSeconds() * 1000L);
-            value = "§8[" + progress + "§8] §f" + timer;
+        } else if (power.hasRestriction(RestrictionType.COOLDOWN) && power.getCooldown().getCooldown() > 0) {
+            value = color + TimeUtil.compactedDuration(power.getCooldown().getCooldown() * 1000L);
         } else {
             return null;
         }
 
         if (power.hasRestriction(RestrictionType.USES) && power.getUses() < power.getMaxUses()) {
-            value += " §8(§e" + power.getUses() + "§8/§e" + power.getMaxUses() + "§8)";
+            value += " §f(" + power.getColor() + power.getUses() + "§f/" + power.getColor() + power.getMaxUses() + "§f)";
         }
 
-        return new ActionBarValue("power_cooldown_" + UUID.randomUUID(), name, value);
+        return new ActionBarValue("power_cooldown_" + UUID.randomUUID(), doubloon ? getClickTypeFromPower(power, role) : power.getPowerName(), value);
     }
 
     public String getClickTypeFromPower(Power power, Role role) {
@@ -120,17 +120,11 @@ public class ActionBarTask extends BukkitRunnable {
         }
 
         if (power instanceof ItemPower itemPower) {
-            if (itemPower.onlyWorksWhileSneaking()) {
+            if (itemPower.isOnlySneaking()) {
                 clickType += " §8(§eSneak§8)";
             }
         }
 
-        for (Power rolePower : role.getPowers()) {
-            if (rolePower.getPowerName().equals(power.getPowerName())) {
-                return clickType;
-            }
-        }
-
-        return "";
+        return clickType;
     }
 }

@@ -27,10 +27,10 @@ public abstract class ScenarioConfiguration {
     public ItemStack toItemStack() {
         List<String> lore = new ArrayList<>(this.getDescription());
         lore.add(" ");
-        lore.add(" §8» §fValeur actuelle: §e" + this.getColor() + this);
+        lore.add(" §8» §7Valeur actuelle: §e" + this.getColor() + this);
         lore.add(" ");
-        lore.add("§6§l» §eCliquez-ici pour changer");
+        lore.add("§f§l» §eCliquez-ici pour changer");
 
-        return new ItemBuilder(this.getItem().clone()).setName("§e§l" + this.getName()).setLore(lore).toItemStack();
+        return new ItemBuilder(this.getItem().clone()).setName("§6§l" + this.getName()).setLore(lore).toItemStack();
     }
 }

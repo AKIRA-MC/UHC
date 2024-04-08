@@ -1,14 +1,16 @@
 package fr.akiramc.uhc.game.group;
 
+import fr.akiramc.bukkit.BukkitAPI;
+import fr.akiramc.bukkit.command.CommandHandler;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
+import fr.akiramc.uhc.game.group.command.GroupCommand;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -19,16 +21,27 @@ import java.util.function.Predicate;
 
 @Getter
 @Setter
-@RequiredArgsConstructor
 public class EngineGroupHandler implements GroupHandler {
+    private final GameEngine gameEngine;
     private final EngineGameHandler gameHandler;
+
     private final List<EngineGroup> groupsList = new ArrayList<>();
     private final List<EngineGroupParameter> parameters = new ArrayList<>();
+
     private int groupSize = 5;
     private int groupDistance = 30;
 
+    public EngineGroupHandler(GameEngine gameEngine, EngineGameHandler gameHandler) {
+        this.gameEngine = gameEngine;
+        this.gameHandler = gameHandler;
+
+        CommandHandler commandHandler = BukkitAPI.getCommandHandler();
+        commandHandler.registerCommandWithSubCommands(new GroupCommand(gameEngine));
+        commandHandler.registerCommands(new GroupCommand(gameEngine));
+    }
+
     @Override
-    public void startGroupRunnable() {
+    public void startGroupTask() {
         new BukkitRunnable() {
             private int i = 0;
 
@@ -47,11 +60,8 @@ public class EngineGroupHandler implements GroupHandler {
                     group.getPlayersList().add(uuid);
 
                     for (UUID uuid2 : players) {
-                        if (group.getPlayersList().contains(uuid2))
-                            continue;
-
                         Player player2 = Bukkit.getPlayer(uuid2);
-                        if (player2 == null)
+                        if (group.getPlayersList().contains(uuid2) || player2 == null)
                             continue;
 
                         if (player.getUniqueId().equals(player2.getUniqueId()) || !player.getWorld().getName().equals(player2.getWorld().getName()))
@@ -68,14 +78,13 @@ public class EngineGroupHandler implements GroupHandler {
                     alertSpectators();
                 }
             }
-        }.runTaskTimer(GameAPI.getPlugin(), 0, 1);
+        }.runTaskTimer(gameEngine, 0, 1);
     }
 
     @Override
     public void alertGroup() {
-        Bukkit.getOnlinePlayers().forEach(player ->
-                Title.sendTitle(player, 10, 50, 10, "§c" + CC.UNICODE_CAUTION + " Groupes de " +
-                        GameAPI.getGameHandler().getGroupHandler().getGroupSize() + " " + CC.UNICODE_CAUTION, "§cVeuillez respecter les groupes")
+        Bukkit.getOnlinePlayers().forEach(player -> Title.sendTitle(player, 10, 50, 10, "§c" + CC.UNICODE_CAUTION + " Groupes de " +
+                gameEngine.getGameHandler().getGroupHandler().getGroupSize() + " " + CC.UNICODE_CAUTION, "§cVeuillez respecter les groupes")
         );
     }
 
@@ -127,7 +136,7 @@ public class EngineGroupHandler implements GroupHandler {
     public void alertSpectators() {
         for (Player player : Bukkit.getOnlinePlayers()) {
             Profile profile = API.getProfileHandler().getProfile(player.getUniqueId());
-            if (!profile.isStaff()) {
+            if (!profile.getStaff().isStaff()) {
                 continue;
             }
 
@@ -138,7 +147,7 @@ public class EngineGroupHandler implements GroupHandler {
 
                 List<String> players = new ArrayList<>();
                 for (UUID uuid2 : group.getPlayers()) {
-                    GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(uuid2);
+                    GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(uuid2);
                     players.add(gameProfile.getName());
                 }
 

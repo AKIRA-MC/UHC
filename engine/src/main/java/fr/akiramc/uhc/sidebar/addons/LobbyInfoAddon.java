@@ -4,19 +4,21 @@ import fr.akiramc.bukkit.scoreboard.sidebar.Sidebar;
 import fr.akiramc.bukkit.scoreboard.sidebar.SidebarAddon;
 import fr.akiramc.bukkit.scoreboard.sidebar.entries.KeyValueSidebarEntry;
 import fr.akiramc.bukkit.scoreboard.sidebar.entries.SidebarEntry;
-import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Arrays;
 import java.util.List;
 
 public class LobbyInfoAddon extends SidebarAddon {
-    public LobbyInfoAddon(JavaPlugin plugin) {
-        super(plugin, "LobbyInfo");
+    private final GameEngine gameEngine;
+
+    public LobbyInfoAddon(GameEngine gameEngine) {
+        super(gameEngine, "LobbyInfo");
+        this.gameEngine = gameEngine;
     }
 
     @Override
@@ -25,11 +27,11 @@ public class LobbyInfoAddon extends SidebarAddon {
                 new KeyValueSidebarEntry(sidebar, "Host") {
                     @Override
                     public String getValue() {
-                        GameHandler gameHandler = GameAPI.getGameHandler();
+                        GameHandler gameHandler = gameEngine.getGameHandler();
 
                         if (gameHandler.getHost() == null)
                             return ChatColor.RED + "Aucun";
-                        GameProfile host = GameAPI.getProfileHandler().getProfile(gameHandler.getHost());
+                        GameProfile host = gameEngine.getProfileHandler().getProfile(gameHandler.getHost());
                         if (host == null)
                             return ChatColor.RED + "Aucun";
 
@@ -39,7 +41,7 @@ public class LobbyInfoAddon extends SidebarAddon {
                 new KeyValueSidebarEntry(sidebar, "Joueurs") {
                     @Override
                     public String getValueFor(Player player) {
-                        GameHandler gameHandler = GameAPI.getGameHandler();
+                        GameHandler gameHandler = gameEngine.getGameHandler();
 
                         return ChatColor.YELLOW.toString() + gameHandler.getPlayers().size() + ChatColor.DARK_GRAY +
                                 "/" + ChatColor.YELLOW + gameHandler.getGameConfiguration().getSlots();
@@ -48,7 +50,7 @@ public class LobbyInfoAddon extends SidebarAddon {
                 new KeyValueSidebarEntry(sidebar, "Jeu") {
                     @Override
                     public String getValueFor(Player player) {
-                        return ChatColor.GREEN + GameAPI.getModuleHandler().getCurrentModule().getName();
+                        return ChatColor.GREEN + gameEngine.getModuleHandler().getCurrentModule().getName();
                     }
                 }
         );
