@@ -13,7 +13,6 @@ import fr.akiramc.bukkit.util.block.BlockUtils;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.schematics.Schematic;
 import fr.akiramc.shared.API;
-import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.task.PlayersCheckTask;
 import fr.akiramc.uhc.nametag.impl.BundledWaitingAdapter;
@@ -70,15 +69,8 @@ public class EngineWorldHandler implements WorldHandler {
         pluginManager.registerEvents(new CancelListener(gameEngine, gameEngine.getGameHandler()), gameEngine);
         pluginManager.registerEvents(new GlobalListener(gameEngine, gameEngine.getGameHandler()), gameEngine);
 
-        boolean dev = ClientAPI.DEV;
-        if (dev) {
-            Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
-                pasteLobby();
-                Bukkit.getScheduler().runTaskLater(gameEngine, () -> API.getServerHandler().setServerUpdater(new GameServerUpdater(gameEngine)), 10);
-            }, 10);
-        } else {
-            Bukkit.getScheduler().runTaskLater(gameEngine, () -> API.getServerHandler().setServerUpdater(new GameServerUpdater(gameEngine)), 3 * 20);
-        }
+        pasteLobby();
+        Bukkit.getScheduler().runTaskLater(gameEngine, () -> API.getServerHandler().setServerUpdater(new GameServerUpdater(gameEngine)), 3 * 20);
 
         this.loadWorld();
     }
@@ -222,7 +214,7 @@ public class EngineWorldHandler implements WorldHandler {
 
     @Override
     public void pasteLobby() {
-        Schematic schematic = new Schematic(new File(gameEngine.getDataFolder() + "/lobby.schematic"));
+        Schematic schematic = new Schematic(new File(gameEngine.getDataFolder() + "/lobby.schematic"), false);
         schematic.paste(new Location(Bukkit.getWorld("world"), -60, 115, -60), true, new Schematic.SchematicEvent() {
             @Override
             public Schematic.BlockInfo onPaste(Location loc, Schematic.BlockInfo info) {
