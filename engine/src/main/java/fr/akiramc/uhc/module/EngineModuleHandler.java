@@ -148,6 +148,32 @@ public class EngineModuleHandler implements ModuleHandler {
             player.sendMessage("  §8» §f" + formatLine(role.getPassives(), 44, 44, 5));
         }
 
+        if (!role.getParticularities().isEmpty() || !role.getOtherParticularities().isEmpty()) {
+            player.sendMessage(" ");
+            player.sendMessage(" §7▎ " + mainColor + "Particularités:");
+            role.getParticularities().forEach(content -> player.sendMessage("  §8» §f" + formatLine(content, 44, 44, 4)));
+
+            if (!role.getParticularities().isEmpty() && !role.getOtherParticularities().isEmpty()) {
+                player.sendMessage(" ");
+            }
+            role.getOtherParticularities().forEach((name, lines) -> {
+                TextComponent textComponent = new TextComponent("  §8» §f" + name + " §8(" + secondaryColor + "➽§7 Survole§8)");
+                StringBuilder description = new StringBuilder();
+                boolean addMargin = false;
+                for (String s : lines) {
+                    if (addMargin) {
+                        description.append("\n");
+                    } else {
+                        addMargin = true;
+                    }
+
+                    description.append(formatLine(s, 44, 44, 4));
+                }
+                textComponent.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new ComponentBuilder(description.toString()).create()));
+                player.spigot().sendMessage(textComponent);
+            });
+        }
+
         List<Power> validPowers = role.getPowers().stream()
                 .filter(power -> power.isRoleDescriptionDisplay() && !power.getDescription().isEmpty())
                 .toList();
@@ -175,32 +201,6 @@ public class EngineModuleHandler implements ModuleHandler {
                 }
                 player.spigot().sendMessage(components.toArray(new TextComponent[0]));
             }
-        }
-
-        if (!role.getParticularities().isEmpty() || !role.getOtherParticularities().isEmpty()) {
-            player.sendMessage(" ");
-            player.sendMessage(" §7▎ " + mainColor + "Particularités:");
-            role.getParticularities().forEach(content -> player.sendMessage("  §8» §f" + formatLine(content, 44, 44, 4)));
-
-            if (!role.getParticularities().isEmpty() && !role.getOtherParticularities().isEmpty()) {
-                player.sendMessage(" ");
-            }
-            role.getOtherParticularities().forEach((name, lines) -> {
-                TextComponent textComponent = new TextComponent("  §8» §f" + name + " §8(" + secondaryColor + "➽§7 Survole§8)");
-                StringBuilder description = new StringBuilder();
-                boolean addMargin = false;
-                for (String s : lines) {
-                    if (addMargin) {
-                        description.append("\n");
-                    } else {
-                        addMargin = true;
-                    }
-
-                    description.append(formatLine(s, 44, 44, 4));
-                }
-                textComponent.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new ComponentBuilder(description.toString()).create()));
-                player.spigot().sendMessage(textComponent);
-            });
         }
 
         player.sendMessage(" ");
