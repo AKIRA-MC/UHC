@@ -103,7 +103,7 @@ public class ActionBarTask extends BukkitRunnable {
         }
 
         if (power.hasRestriction(RestrictionType.USES) && power.getUses() < power.getMaxUses()) {
-            value += " §f(" + power.getColor() + power.getUses() + "§f/" + power.getColor() + power.getMaxUses() + "§f)";
+            value += " §7(" + power.getColor() + power.getUses() + "§7/" + power.getColor() + power.getMaxUses() + "§7)";
         }
 
         return new ActionBarValue("power_cooldown_" + UUID.randomUUID(), doubloon ? getClickTypeFromPower(power, role) : power.getPowerName(), value);
