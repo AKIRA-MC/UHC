@@ -1,7 +1,6 @@
 package fr.akiramc.uhc.game.start;
 
 import fr.akiramc.bukkit.BukkitAPI;
-import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;

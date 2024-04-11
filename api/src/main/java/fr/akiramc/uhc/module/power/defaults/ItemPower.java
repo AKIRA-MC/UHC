@@ -119,4 +119,8 @@ public abstract class ItemPower extends Power {
     protected ItemBuilder format(Material material, String name) {
         return format(new ItemStack(material));
     }
+
+    public static boolean isPowerName(String name) {
+        return name.startsWith("§8» §") && name.endsWith(" §8«");
+    }
 }

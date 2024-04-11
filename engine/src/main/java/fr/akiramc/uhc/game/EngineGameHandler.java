@@ -1,5 +1,7 @@
 package fr.akiramc.uhc.game;
 
+import com.github.retrooper.packetevents.PacketEvents;
+import com.github.retrooper.packetevents.event.EventManager;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.command.CommandHandler;
 import fr.akiramc.bukkit.protocol.HostAnnouncePacket;
@@ -15,6 +17,7 @@ import fr.akiramc.uhc.game.configuration.GameConfiguration;
 import fr.akiramc.uhc.game.cycle.EngineCycleHandler;
 import fr.akiramc.uhc.game.episode.EngineEpisodeHandler;
 import fr.akiramc.uhc.game.group.EngineGroupHandler;
+import fr.akiramc.uhc.game.listener.FakeItemListener;
 import fr.akiramc.uhc.game.listener.GameListener;
 import fr.akiramc.uhc.game.listener.WaitingListener;
 import fr.akiramc.uhc.game.scenario.EngineScenarioHandler;
@@ -80,6 +83,9 @@ public class EngineGameHandler implements GameHandler {
         PluginManager pluginManager = Bukkit.getPluginManager();
         pluginManager.registerEvents(new GameListener(gameEngine, this), gameEngine);
         pluginManager.registerEvents(new WaitingListener(gameEngine, this), gameEngine);
+
+        EventManager eventManager = PacketEvents.getAPI().getEventManager();
+        eventManager.registerListener(new FakeItemListener(gameEngine));
 
         CommandHandler commandHandler = BukkitAPI.getCommandHandler();
         HostCommand hostCommand = new HostCommand(gameEngine);
