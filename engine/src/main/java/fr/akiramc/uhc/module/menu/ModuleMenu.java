@@ -13,7 +13,6 @@ import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.configuration.GameConfiguration;
 import fr.akiramc.uhc.game.group.EngineGroupHandler;
 import fr.akiramc.uhc.module.Module;
-import fr.akiramc.uhc.module.ModuleHandler;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.menu.roles.EditRolesCamp;
 import fr.akiramc.uhc.module.menu.timer.RolesTimerMenu;

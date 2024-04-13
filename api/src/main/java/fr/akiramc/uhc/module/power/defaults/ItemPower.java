@@ -4,7 +4,6 @@ import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.utils.GlobalUtils;
-import org.apache.logging.log4j.util.Strings;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
