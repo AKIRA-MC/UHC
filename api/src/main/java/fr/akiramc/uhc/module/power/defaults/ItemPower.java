@@ -102,15 +102,15 @@ public abstract class ItemPower extends Power {
             itemBuilder.hideItemFlags();
         }
 
-        itemBuilder.addLoreLine(Strings.EMPTY);
+        itemBuilder.addLoreLine("");
         List<String> description = new ArrayList<>();
-        description.add(Strings.EMPTY);
+        description.add("");
         for (String s : getDescription()) {
             for (String s1 : GlobalUtils.formatLineList(s, 40, 40, 4)) {
                 description.add("§f" + s1);
             }
         }
-        description.add(Strings.EMPTY);
+        description.add("");
         itemBuilder.setLore(description);
 
         return itemBuilder;

@@ -216,7 +216,7 @@ public class EngineModuleHandler implements ModuleHandler {
 
         String moduleCommandPrefix = currentModule.getCommandPrefix();
         String type = power instanceof CommandPower commandPower ? "§8(§7/" + moduleCommandPrefix + " " +
-                commandPower.getArgument() + "§8)" : Strings.EMPTY;
+                commandPower.getArgument() + "§8)" : "";
         StringBuilder description = new StringBuilder("§8» " + power.getColor() + "§l" + name + " §8« " + type + "\n \n");
 
         boolean addMargin = false;
