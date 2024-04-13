@@ -10,8 +10,8 @@ import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.module.power.defaults.ItemPower;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.GameProfile;
-import fr.akiramc.uhc.utils.Random;
 import fr.akiramc.uhc.utils.GlobalUtils;
+import fr.akiramc.uhc.utils.Random;
 import lombok.Getter;
 import lombok.Setter;
 import org.bukkit.Bukkit;
@@ -42,7 +42,8 @@ public class EngineProfileDeath implements ProfileDeath {
     private boolean respawned = false;
     private boolean ended = false;
 
-    public EngineProfileDeath(GameEngine gameEngine, GameProfile profile, Player killer, Location deathLocation, ItemStack[] inventory, ItemStack[] armor) {
+    public EngineProfileDeath(GameEngine gameEngine, GameProfile profile, Player killer, Location deathLocation,
+                              ItemStack[] inventory, ItemStack[] armor) {
         this.gameEngine = gameEngine;
         this.profile = profile;
         this.killer = killer;

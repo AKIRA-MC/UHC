@@ -44,7 +44,6 @@ public abstract class Item {
         return staff;
     }
 
-
     public ItemStack format(Material material, String name, ChatColor color, boolean glow) {
         return format(new ItemStack(material), name, color, glow);
     }

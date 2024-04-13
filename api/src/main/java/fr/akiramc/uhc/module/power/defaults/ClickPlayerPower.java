@@ -1,6 +1,5 @@
 package fr.akiramc.uhc.module.power.defaults;
 
-import fr.akiramc.uhc.log.AbstractLog;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.entity.Player;
 
@@ -10,7 +9,6 @@ public abstract class ClickPlayerPower extends ItemPower {
     public ClickPlayerPower(GameProfile gameProfile, int cooldown, int maxUses) {
         super(gameProfile, cooldown, maxUses);
     }
-
 
     @Override
     public final boolean onEnable(Player player) {

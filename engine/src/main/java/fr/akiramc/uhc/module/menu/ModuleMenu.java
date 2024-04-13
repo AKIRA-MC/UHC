@@ -65,7 +65,6 @@ public class ModuleMenu extends GlassMenu {
         biggestCamps.removeIf(camp -> camp.isSolo() || camp.isDisplayAsSolo());
         buttons.putAll(module.getCustomButtons());
 
-
         if (!biggestCamps.isEmpty()) {
             Camp camp = biggestCamps.get(0);
             buttons.put(21, new ViewCampButton(gameEngine, oldMenu, camp));
@@ -185,7 +184,8 @@ public class ModuleMenu extends GlassMenu {
             int campEnabledRoles = (int) gameEngine.getGameHandler().getGameConfiguration().getEnabledRoles(camp).stream()
                     .filter(quickRoleInfo -> quickRoleInfo.getCamp().equals(camp))
                     .count();
-            return new ItemBuilder(camp.getDisplay()).setAmount(campEnabledRoles).setName(camp.getColor() + "§l" + camp.getName()).setLore(lore).toItemStack();
+            return new ItemBuilder(camp.getDisplay()).setAmount(campEnabledRoles).setName(camp.getColor() + "§l" + camp.getName())
+                    .setLore(lore).toItemStack();
         }
 
         @Override
@@ -240,7 +240,8 @@ public class ModuleMenu extends GlassMenu {
                     .filter(info -> otherCamps.contains(info.getCamp()))
                     .count();
 
-            return new ItemBuilder(Material.INK_SACK).setDurability(14).setAmount(otherCampsEnabledRoles).setName("§6§lAutres Rôles").setLore(lore).toItemStack();
+            return new ItemBuilder(Material.INK_SACK).setDurability(14).setAmount(otherCampsEnabledRoles).setName("§6§lAutres Rôles")
+                    .setLore(lore).toItemStack();
         }
 
         @Override

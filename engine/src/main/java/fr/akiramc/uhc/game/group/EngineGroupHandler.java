@@ -151,7 +151,8 @@ public class EngineGroupHandler implements GroupHandler {
                     players.add(gameProfile.getName());
                 }
 
-                player.sendMessage(CC.prefix("§6" + group.getPlayers().size() + "§f joueurs dans le groupe §8(§a" + String.join("§7,§a ", players) + "§8)"));
+                player.sendMessage(CC.prefix("§6" + group.getPlayers().size() + "§f joueurs dans le groupe §8(§a" +
+                        String.join("§7,§a ", players) + "§8)"));
             }
         }
     }

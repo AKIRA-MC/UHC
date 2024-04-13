@@ -149,7 +149,8 @@ public class PollViewMenu extends SmallPaginatedMenu {
             lore.add(" ");
             lore.add("§8┃ Sondage:");
             lore.add(" §8» §7Question: §e" + poll.getQuestion());
-            lore.add(" §8» §7Vote: §b" + (!voters.containsKey(player.getUniqueId()) ? "§6§l?" : (voters.get(player.getUniqueId()) ? "§a§l✔" : "§c§l✗")) + " §8(§a§l" + poll.getYes() + "§8) (§c§l" + poll.getNo() + "§8)");
+            lore.add(" §8» §7Vote: §b" + (!voters.containsKey(player.getUniqueId()) ? "§6§l?" : (voters.get(player.getUniqueId()) ? "§a§l✔" : "§c§l✗"))
+                    + " §8(§a§l" + poll.getYes() + "§8) (§c§l" + poll.getNo() + "§8)");
             lore.add(" ");
             lore.add("§4§l» §c§mCliquez-ici pour y accéder");
 
