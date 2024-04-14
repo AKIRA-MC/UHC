@@ -1,5 +1,6 @@
 package fr.akiramc.uhc.npc;
 
+import fr.akiramc.bukkit.util.Skin;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.npc.listener.NPCListener;
 import lombok.Getter;
@@ -21,8 +22,8 @@ public class EngineNPCHandler implements AttackNPCHandler {
         pluginManager.registerEvents(new NPCListener(this), this.gameEngine);
     }
 
-    public EngineNPC create(String name, String skinName) {
-        EngineNPC engineNPC = new EngineNPC(gameEngine, this, name, skinName);
+    public EngineNPC create(String name, Skin skin) {
+        EngineNPC engineNPC = new EngineNPC(gameEngine, this, name, skin);
         this.npcs.put(engineNPC.getId(), engineNPC);
 
         return engineNPC;

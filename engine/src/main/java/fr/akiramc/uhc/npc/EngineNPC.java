@@ -1,6 +1,8 @@
 package fr.akiramc.uhc.npc;
 
+import fr.akiramc.bukkit.util.Skin;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.Getter;
 import net.citizensnpcs.api.CitizensAPI;
 import net.citizensnpcs.api.ai.EntityTarget;
@@ -17,25 +19,27 @@ import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.metadata.FixedMetadataValue;
+import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.UUID;
 
 @Getter
 public class EngineNPC implements NPC {
+    public static final String NPC_METADATA = "NPC";
     private final GameEngine gameEngine;
 
     private final UUID id;
     private final net.citizensnpcs.api.npc.NPC npc;
     private final EngineNPCHandler npcHandler;
-    private int cps = 12;
+    private int cps = 17;
     private int reach = 3;
 
-    public EngineNPC(GameEngine gameEngine, EngineNPCHandler npcHandler, String name, String skinName) {
+    public EngineNPC(GameEngine gameEngine, EngineNPCHandler npcHandler, String name, Skin skin) {
         this.gameEngine = gameEngine;
         this.npcHandler = npcHandler;
 
         this.npc = CitizensAPI.getNPCRegistry().createNPC(EntityType.PLAYER, name);
-        this.npc.getTrait(SkinTrait.class).setSkinName(skinName);
+        this.npc.getTrait(SkinTrait.class).setTexture(skin.getValue(), skin.getSignature());
 
         this.id = this.npc.getUniqueId();
 
@@ -45,15 +49,13 @@ public class EngineNPC implements NPC {
 
     public void spawn(Location location) {
         this.npc.spawn(location);
-        this.npc.getEntity().setMetadata("npc_hit_cooldown", new FixedMetadataValue(gameEngine, false));
+        this.npc.getEntity().setMetadata(NPC_METADATA, new FixedMetadataValue(gameEngine, false));
 
         Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
             Navigator navigator = this.npc.getNavigator();
             // get the location where he is going
             EntityTarget targetPlayer = navigator.getEntityTarget();
             Location target = navigator.getTargetAsLocation();
-
-            this.refreshNPC();
 
             if (targetPlayer != null) {
                 navigator.setTarget(target);
@@ -139,12 +141,32 @@ public class EngineNPC implements NPC {
             return;
         }
 
+        GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
+
         Navigator navigator = getNavigator();
         navigator.cancelNavigation();
         navigator.setTarget(player, true);
-        navigator.getLocalParameters().attackRange(this.reach).attackDelayTicks(getDelayTicks());
 
-        Bukkit.getScheduler().runTaskLater(gameEngine, () -> this.attack(player), 30);
+        NavigatorParameters parameters = navigator.getDefaultParameters();
+        parameters.attackRange(this.reach + 0.5).attackDelayTicks(getDelayTicks()).updatePathRate(40).useNewPathfinder(true)
+                .speedModifier(2.5f);
+
+        new BukkitRunnable() {
+            @Override
+            public void run() {
+
+                if (!hasSpawned() || !player.isOnline() || !player.isValid() || !gameProfile.isAlive()) {
+                    cancel();
+                    return;
+                }
+
+                NavigatorParameters parameters = navigator.getDefaultParameters();
+                parameters.attackRange(reach + 0.5).attackDelayTicks(getDelayTicks()).updatePathRate(40).useNewPathfinder(true)
+                        .speedModifier(2.5f);
+
+                navigator.setTarget(player, true);
+            }
+        }.runTaskTimer(gameEngine, 0, 40);
     }
 
     @Override

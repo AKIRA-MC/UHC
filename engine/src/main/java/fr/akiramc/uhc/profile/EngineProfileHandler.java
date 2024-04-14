@@ -3,6 +3,7 @@ package fr.akiramc.uhc.profile;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.command.CommandHandler;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.npc.EngineNPC;
 import fr.akiramc.uhc.profile.command.ProfileCommand;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
@@ -25,6 +26,7 @@ public class EngineProfileHandler implements GameProfileHandler {
     public EngineProfileHandler(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
         this.defaultNPCProfile = new EngineGameProfile(gameEngine, "NPC", UUID.randomUUID());
+        this.defaultNPCProfile.setNpc(true);
 
         CommandHandler commandHandler = BukkitAPI.getCommandHandler();
         commandHandler.registerCommands(new ProfileCommand(gameEngine));
@@ -41,7 +43,7 @@ public class EngineProfileHandler implements GameProfileHandler {
             return null;
         }
 
-        if (player.hasMetadata("npc_hit_cooldown")) {
+        if (player.hasMetadata(EngineNPC.NPC_METADATA)) {
             return this.defaultNPCProfile;
         }
 

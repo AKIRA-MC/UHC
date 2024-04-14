@@ -178,4 +178,6 @@ public interface GameProfile {
     <T> T getData();
 
     void setData(Object data);
+
+    boolean isNPC();
 }

@@ -89,24 +89,16 @@ public class CancelListener implements Listener {
 
     @EventHandler
     public void onDamage(EntityDamageEvent event) {
-        if (event.getEntity().hasMetadata("npc_hit_cooldown")) {
-            return;
-        }
-
-        if (gameHandler.getGameState() == GameState.WAITING || (!gameHandler.getPlayers().contains(event.getEntity().getUniqueId())
-                && event.getEntity() instanceof Player)) {
+        if (gameHandler.getGameState() == GameState.WAITING || (event.getEntity() instanceof Player player &&
+                !gameEngine.getProfileHandler().getProfile(player).isAlive())) {
             event.setCancelled(true);
         }
     }
 
     @EventHandler
     public void onDamageByEntity(EntityDamageByEntityEvent event) {
-        if (event.getDamager().hasMetadata("npc_hit_cooldown")) {
-            return;
-        }
-
-        if (gameHandler.getGameState() == GameState.WAITING || (!gameHandler.getPlayers().contains(event.getDamager().getUniqueId()))
-                && event.getDamager() instanceof Player) {
+        if (gameHandler.getGameState() == GameState.WAITING || (event.getDamager() instanceof Player damager &&
+                !gameEngine.getProfileHandler().getProfile(damager).isAlive())) {
             event.setCancelled(true);
         }
     }

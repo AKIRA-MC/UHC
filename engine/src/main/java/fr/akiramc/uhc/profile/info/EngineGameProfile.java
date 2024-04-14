@@ -92,6 +92,8 @@ public class EngineGameProfile implements GameProfile {
 
     private Object data;
 
+    private boolean npc = false;
+
     public EngineGameProfile(GameEngine gameEngine, String name, UUID uniqueId) {
         this.gameEngine = gameEngine;
         this.name = name;
@@ -336,7 +338,7 @@ public class EngineGameProfile implements GameProfile {
 
     @Override
     public boolean isAlive() {
-        return gameEngine.getGameHandler().getPlayers().contains(this.uniqueId);
+        return npc || gameEngine.getGameHandler().getPlayers().contains(this.uniqueId);
     }
 
     @Override
@@ -687,5 +689,10 @@ public class EngineGameProfile implements GameProfile {
     @Override
     public <T> T getData() {
         return (T) data;
+    }
+
+    @Override
+    public boolean isNPC() {
+        return npc;
     }
 }
