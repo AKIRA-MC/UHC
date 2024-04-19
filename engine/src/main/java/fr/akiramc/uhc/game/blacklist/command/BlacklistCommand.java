@@ -58,7 +58,7 @@ public class BlacklistCommand {
             }
         }
 
-        sender.sendMessage(CC.prefix("Vous avez ajouté §a" + targetProfile.getName() + " §fà votre liste noire."));
+        sender.sendMessage(CC.prefix("Vous avez ajouté §a" + targetProfile.getDisplayName() + " §fà votre liste noire."));
     }
 
     @SubCommand(names = "remove", description = "Un-blacklist un joueur")
@@ -88,7 +88,7 @@ public class BlacklistCommand {
         gameEngine.getGameHandler().getBlacklistHandler().removeBlacklist(blacklist.getUniqueId());
         profileHandler.saveProfile(profile);
 
-        sender.sendMessage(CC.prefix("Vous avez retiré §c" + targetProfile.getName() + " §fde votre liste noire."));
+        sender.sendMessage(CC.prefix("Vous avez retiré §c" + targetProfile.getDisplayName() + " §fde votre liste noire."));
     }
 
     @SubCommand(names = "list", description = "Liste des blacklistés")
