@@ -28,7 +28,7 @@ public class FakeItemListener extends PacketListenerAbstract {
                     .filter(equipment2 -> equipment2.getSlot() == EquipmentSlot.MAIN_HAND)
                     .findFirst()
                     .orElse(null);
-            if (equipment == null) {
+            if (equipment == null || equipment.getItem() == null) {
                 return;
             }
 
