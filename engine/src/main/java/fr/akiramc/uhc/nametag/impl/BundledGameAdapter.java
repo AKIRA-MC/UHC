@@ -3,6 +3,8 @@ package fr.akiramc.uhc.nametag.impl;
 import fr.akiramc.bukkit.nametag.BufferedNametag;
 import fr.akiramc.bukkit.nametag.HealthView;
 import fr.akiramc.bukkit.nametag.NametagAdapter;
+import fr.akiramc.shared.API;
+import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.Role;
@@ -32,17 +34,24 @@ public class BundledGameAdapter implements NametagAdapter {
                 continue;
             }
 
+            Profile targetProfileData = API.getProfileHandler().getProfile(uuid);
+            if (targetProfileData == null) {
+                continue;
+            }
+
             Player nullablePlayer = targetProfile.getPlayer();
             boolean same = uuid.equals(player.getUniqueId());
             boolean visibility = !(nullablePlayer != null && nullablePlayer.hasPotionEffect(PotionEffectType.INVISIBILITY));
 
             Camp camp = profile.getColor().getColor(targetProfile);
             if (camp == null) {
-                nametags.add(new BufferedNametag(targetProfile.getName(), "", "", same, visibility, targetProfile.getName()));
+                nametags.add(new BufferedNametag(targetProfileData.getDisplayName(), "", "", same, visibility,
+                        targetProfileData.getDisplayName()));
                 continue;
             }
 
-            nametags.add(new BufferedNametag(targetProfile.getName(), camp.getColor().toString(), "", same, visibility, targetProfile.getName()));
+            nametags.add(new BufferedNametag(targetProfileData.getDisplayName(), camp.getColor().toString(), "", same, visibility,
+                    targetProfileData.getDisplayName()));
         }
 
         return nametags;
