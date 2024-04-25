@@ -32,7 +32,7 @@ public class LoadPlayersTask extends BukkitRunnable {
     @Override
     public void run() {
         if (this.remaining.isEmpty()) {
-            Bukkit.getScheduler().runTaskLater(gameEngine, () -> new TeleportPlayersTask(gameEngine), ClientAPI.DEV ? 10 : 40);
+            Bukkit.getScheduler().runTaskLater(gameEngine, () -> new TeleportPlayersTask(gameEngine), !ClientAPI.DEV ? 10 : 40);
             this.cancel();
             return;
         }

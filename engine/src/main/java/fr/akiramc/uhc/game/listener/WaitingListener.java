@@ -159,7 +159,7 @@ public class WaitingListener implements Listener {
         }
 
         Profile realProfile = ClientAPI.getInstance().getProfileHandler().getProfile(player.getUniqueId());
-        if (gameHandler.getGameConfiguration().isWhitelist() && !realProfile.getRanks().isModerator()) {
+        if (gameHandler.isWhitelist() && !realProfile.getRanks().isModerator()) {
             event.disallow(PlayerLoginEvent.Result.KICK_OTHER, "La whitelist est déjà activée.");
         }
     }

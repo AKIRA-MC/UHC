@@ -45,4 +45,6 @@ public interface NPC {
     void setCps(int cps);
 
     void setReach(int reach);
+
+    Object getCitizensNavigator();
 }

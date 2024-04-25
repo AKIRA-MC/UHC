@@ -32,7 +32,6 @@ public class EngineGameConfiguration implements GameConfiguration, Cloneable {
     private EngineConfigurationRules rules = new EngineConfigurationRules();
     private EngineConfigurationInventories inventories = new EngineConfigurationInventories();
 
-    private boolean whitelist = true;
     private String name = "UHC";
     private int slots = 30;
     private boolean spectator = true;
@@ -49,7 +48,7 @@ public class EngineGameConfiguration implements GameConfiguration, Cloneable {
     public EngineGameConfiguration(UUID uniqueId, List<QuickRoleInfo> enabledRoles, List<Scenario> enabledScenarios, EngineConfigurationBorder border,
                                    EngineConfigurationEnchantments enchantments, EngineConfigurationRates rates, EngineConfigurationLimits limits,
                                    EngineConfigurationTimers timers, EngineConfigurationRules rules, EngineConfigurationInventories inventories,
-                                   boolean whitelist, String name, int slots, boolean spectator, boolean hiddenComposition, boolean automaticGroup) {
+                                   String name, int slots, boolean spectator, boolean hiddenComposition, boolean automaticGroup) {
         this.gameEngine = GameEngine.getInstance();
         this.gameHandler = this.gameEngine.getGameHandler();
         this.uniqueId = uniqueId;
@@ -62,7 +61,6 @@ public class EngineGameConfiguration implements GameConfiguration, Cloneable {
         this.timers = timers;
         this.rules = rules;
         this.inventories = inventories;
-        this.whitelist = whitelist;
         this.name = name;
         this.slots = slots;
         this.spectator = spectator;
@@ -141,7 +139,6 @@ public class EngineGameConfiguration implements GameConfiguration, Cloneable {
                 timers.clone(),
                 rules.clone(),
                 inventories.clone(),
-                whitelist,
                 name,
                 slots,
                 spectator,

@@ -29,14 +29,15 @@ public abstract class Role implements Listener {
     private final List<PermanentEffect> permanentEffects = new ArrayList<>();
     private final List<QuickRoleInfo> knownRoles = new ArrayList<>();
 
+    private final QuickRoleInfo roleInfo;
+
     private double strengthAmplifier = 1D;
     private double resistanceAmplifier = 1D;
     private float speedAmplifier = 1F;
 
-    private int seconds = 0;
-
-    public Role(GameProfile profile, Power... powers) {
+    public Role(QuickRoleInfo roleInfo, GameProfile profile, Power... powers) {
         this.profile = profile;
+        this.roleInfo = roleInfo;
 
         for (Power power : powers) {
             this.powers.add(power);
@@ -90,25 +91,12 @@ public abstract class Role implements Listener {
         this.addPermanentEffect(new PermanentEffect(type, 0, true, false));
     }
 
-    public RoleMeta getMeta() {
-        return this.getClass().getAnnotation(RoleMeta.class);
-    }
-
     public String getName() {
-        return this.getMeta().name();
-    }
-
-    public Class<? extends Camp> getCampClass() {
-        return this.getMeta().camp();
+        return this.roleInfo.getName();
     }
 
     public Camp getCamp() {
-        for (Camp camp : GameAPI.getModuleHandler().getCurrentModule().getCamps()) {
-            if (camp.getClass().equals(this.getCampClass())) {
-                return camp;
-            }
-        }
-        return null;
+        return this.roleInfo.getCamp();
     }
 
     public void addPower(Power power) {

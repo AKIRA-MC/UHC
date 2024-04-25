@@ -41,43 +41,132 @@ import java.util.UUID;
 public class HostCommand {
     private final GameEngine gameEngine;
 
-    @SubCommand(names = "stop", description = "Fermer la partie")
-    public void stopGame(Player player) {
-        GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
-        if (!gameProfile.isMainHost()) {
-            player.sendMessage(CC.error("Vous devez être l'hôte de la partie."));
+    @Command(names = "say", description = "Envoyer une annonce")
+    @SubCommand(names = "say", description = "Envoyer une annonce", priority = 1)
+    public void say(Player player, @Param(name = "message", wildcard = true) String message) {
+        if (!gameEngine.getProfileHandler().getProfile(player).hasHostAccess()) {
+            player.sendMessage(CC.error("Vous devez être hôte pour effectuer cette commande."));
             return;
         }
 
-        if (gameEngine.getGameHandler().getGameState() == GameState.PLAYING && !gameEngine.getGameHandler().getWinHandler().isWon()) {
-            player.sendMessage(CC.error("Vous ne pouvez pas arrêter la partie en cours."));
-            return;
-        }
-
-        Bukkit.getOnlinePlayers().forEach(target -> target.kickPlayer("§cArrêt du serveur..."));
-
-        API.getExecutorService().execute(StopCommand::uploadLogs);
-
-        ServerHandler serverHandler = API.getServerHandler();
-        serverHandler.setStopped(true);
-        serverHandler.removeServer(Bukkit.getPort());
-
-        player.getServer().shutdown();
+        Bukkit.broadcastMessage("§f §f\n§f┃ §e§lHOTE " + player.getName() + " §8» §f" + message + "\n§f §f");
     }
 
-    @SubCommand(names = "config", description = "Ouvrir le menu de configuration")
-    public void config(Player player) {
+    @SubCommand(names = "add", description = "Ajouter un hôte", priority = 2)
+    public void addCoHost(CommandSender sender, @Param(name = "joueur") Player target) {
+        if (sender instanceof Player player) {
+            if (!gameEngine.getProfileHandler().getProfile((Player) sender).isMainHost()
+                    && !API.getProfileHandler().getProfile(player.getUniqueId()).getRanks().isModerator()) {
+                sender.sendMessage(CC.error("Vous devez être hôte pour effectuer cette commande."));
+                return;
+            }
+        }
+        if (gameEngine.getGameHandler().getCoHosts().contains(target.getUniqueId())) {
+            sender.sendMessage(CC.error("Ce joueur est déjà hôte."));
+            return;
+        }
+
+        if (gameEngine.getGameHandler().getGameState() == GameState.WAITING) {
+            GameProfile targetProfile = gameEngine.getProfileHandler().getProfile(target);
+            targetProfile.refreshHotbar();
+        }
+
+        gameEngine.getGameHandler().getCoHosts().add(target.getUniqueId());
+        sender.sendMessage(CC.prefix("§fVous avez ajouté §a" + target.getName() + " §fà la liste des hôtes."));
+        if (gameEngine.getGameHandler().getGameState() == GameState.WAITING) {
+            gameEngine.getProfileHandler().getProfile(target).refreshHotbar();
+        }
+    }
+
+    @SubCommand(names = "remove", description = "Retirer un hôte", priority = 3)
+    public void removeCoHost(Player player, @Param(name = "joueur") Player target) {
+        if (!gameEngine.getProfileHandler().getProfile(player).isMainHost()) {
+            player.sendMessage(CC.error("Vous devez être hôte pour effectuer cette commande."));
+            return;
+        }
+
+        if (!gameEngine.getGameHandler().getCoHosts().contains(target.getUniqueId())) {
+            player.sendMessage(CC.error("Ce joueur n'est pas hôte."));
+            return;
+        }
+
+        if (gameEngine.getGameHandler().getGameState() == GameState.WAITING) {
+            GameProfile targetProfile = gameEngine.getProfileHandler().getProfile(target);
+            targetProfile.refreshHotbar();
+        }
+        gameEngine.getGameHandler().getCoHosts().remove(target.getUniqueId());
+        player.sendMessage(CC.prefix("§fVous avez retiré §a" + target.getName() + " §fde la liste des hôtes."));
+        if (gameEngine.getGameHandler().getGameState() == GameState.WAITING) {
+            gameEngine.getProfileHandler().getProfile(target).refreshHotbar();
+        }
+    }
+
+    @SubCommand(names = "list", description = "Liste des hôtes", priority = 4)
+    public void listCoHost(Player player) {
+        if (!gameEngine.getProfileHandler().getProfile(player).isMainHost()) {
+            player.sendMessage(CC.error("Vous devez être hôte pour effectuer cette commande."));
+            return;
+        }
+
+        BukkitAPI.getMenuHandler().openMenu(player, new CoHostsPlayersMenu(gameEngine, null));
+    }
+
+    @Command(names = "kick", description = "Expulser un joueur")
+    @SubCommand(names = "kick", description = "Expulser un joueur", priority = 5)
+    public void kick(Player player, @Param(name = "joueur") Player target) {
+        if (!gameEngine.getProfileHandler().getProfile(player).hasHostAccess()) {
+            player.sendMessage(CC.error("Vous devez être hôte pour effectuer cette commande."));
+            return;
+        }
+
+        target.kickPlayer(CC.prefix("§cVous avez été kick de la partie."));
+        Bukkit.broadcastMessage(CC.prefix("§c" + target.getName() + " a été kick de la partie."));
+    }
+
+    @Command(names = "chat", description = "Rendre ou non le chat muet")
+    @SubCommand(names = "chat", description = "Rendre ou non le chat muet", priority = 6)
+    public void chat(Player player) {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         if (!profile.hasHostAccess()) {
             player.sendMessage(CC.error("Vous devez être hôte pour effectuer cette commande."));
             return;
         }
 
-        BukkitAPI.getMenuHandler().openMenu(player, new HostConfigurationMenu(gameEngine));
+        gameEngine.getGameHandler().setChat(!gameEngine.getGameHandler().isChat());
+        if (gameEngine.getGameHandler().isChat()) {
+            Bukkit.broadcastMessage(CC.prefix("§fLe chat a été §aactivé §fpar §e" + player.getName() + "§f."));
+        } else {
+            Bukkit.broadcastMessage(CC.prefix("§fLe chat a été §cdésactivé §fpar §e" + player.getName() + "§f."));
+        }
+    }
+
+    @Command(names = "finish", description = "Finaliser l'inventaire de départ")
+    public void finish(Player player) {
+        if (!gameEngine.getProfileHandler().getProfile(player).hasHostAccess()) {
+            player.sendMessage(CC.error("Vous devez être hôte pour effectuer cette commande."));
+            return;
+        }
+
+        UUID playerEditing = gameEngine.getGameHandler().getGameConfiguration().getInventories().getInventoryEditor();
+        if (playerEditing == null || !playerEditing.equals(player.getUniqueId())) {
+            player.sendMessage(CC.error("Aucun inventaire n'est en cours d'édition."));
+            return;
+        }
+
+        gameEngine.getGameHandler().getGameConfiguration().getInventories().setInventoryEditor(null);
+        gameEngine.getGameHandler().getGameConfiguration().getInventories().setStartInventory(player.getInventory().getContents());
+        gameEngine.getGameHandler().getGameConfiguration().getInventories().setStartArmor(player.getInventory().getArmorContents());
+
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
+
+        profile.teleportToLobby();
+        profile.refreshHotbar();
+
+        player.sendMessage(CC.prefix("§fVous avez §asauvegardé §fl'inventaire de départ."));
     }
 
     @Command(names = "revive", description = "Ressusciter un joueur")
-    @SubCommand(names = "revive", description = "Ressusciter un joueur")
+    @SubCommand(names = "revive", description = "Ressusciter un joueur", priority = 7)
     public void revive(Player player, @Param(name = "joueur") Player target) {
         if (gameEngine.getGameHandler().getPlayers().contains(target.getUniqueId())) {
             player.sendMessage(CC.error("Ce joueur n'est pas mort."));
@@ -123,7 +212,7 @@ public class HostCommand {
     }
 
     @Command(names = "heal", description = "Soigner tous les joueurs")
-    @SubCommand(names = "heal", description = "Soigner tous les joueurs")
+    @SubCommand(names = "heal", description = "Soigner tous les joueurs", priority = 8)
     public void heal(Player player) {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         if (!profile.hasHostAccess()) {
@@ -139,131 +228,7 @@ public class HostCommand {
         Bukkit.broadcastMessage(CC.prefix("§fTous les joueurs ont été §asoignés §fpar §e" + player.getName() + "§f."));
     }
 
-    @Command(names = "chat", description = "Rendre ou non le chat muet")
-    @SubCommand(names = "chat", description = "Rendre ou non le chat muet")
-    public void chat(Player player) {
-        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
-        if (!profile.hasHostAccess()) {
-            player.sendMessage(CC.error("Vous devez être hôte pour effectuer cette commande."));
-            return;
-        }
-
-        gameEngine.getGameHandler().setChat(!gameEngine.getGameHandler().isChat());
-        if (gameEngine.getGameHandler().isChat()) {
-            Bukkit.broadcastMessage(CC.prefix("§fLe chat a été §aactivé §fpar §e" + player.getName() + "§f."));
-        } else {
-            Bukkit.broadcastMessage(CC.prefix("§fLe chat a été §cdésactivé §fpar §e" + player.getName() + "§f."));
-        }
-    }
-
-    @Command(names = "say", description = "Envoyer une annonce")
-    @SubCommand(names = "say", description = "Envoyer une annonce")
-    public void say(Player player, @Param(name = "message", wildcard = true) String message) {
-        if (!gameEngine.getProfileHandler().getProfile(player).hasHostAccess()) {
-            player.sendMessage(CC.error("Vous devez être hôte pour effectuer cette commande."));
-            return;
-        }
-
-        Bukkit.broadcastMessage("§f §f\n§f┃ §e§lHOTE " + player.getName() + " §8» §f" + message + "\n§f §f");
-    }
-
-    @SubCommand(names = "add", description = "Ajouter un hôte")
-    public void addCoHost(CommandSender sender, @Param(name = "joueur") Player target) {
-        if (sender instanceof Player player) {
-            if (!gameEngine.getProfileHandler().getProfile((Player) sender).isMainHost()
-                    && !API.getProfileHandler().getProfile(player.getUniqueId()).getRanks().isModerator()) {
-                sender.sendMessage(CC.error("Vous devez être hôte pour effectuer cette commande."));
-                return;
-            }
-        }
-        if (gameEngine.getGameHandler().getCoHosts().contains(target.getUniqueId())) {
-            sender.sendMessage(CC.error("Ce joueur est déjà hôte."));
-            return;
-        }
-
-        if (gameEngine.getGameHandler().getGameState() == GameState.WAITING) {
-            GameProfile targetProfile = gameEngine.getProfileHandler().getProfile(target);
-            targetProfile.refreshHotbar();
-        }
-
-        gameEngine.getGameHandler().getCoHosts().add(target.getUniqueId());
-        sender.sendMessage(CC.prefix("§fVous avez ajouté §a" + target.getName() + " §fà la liste des hôtes."));
-        if (gameEngine.getGameHandler().getGameState() == GameState.WAITING) {
-            gameEngine.getProfileHandler().getProfile(target).refreshHotbar();
-        }
-    }
-
-    @SubCommand(names = "remove", description = "Retirer un hôte")
-    public void removeCoHost(Player player, @Param(name = "joueur") Player target) {
-        if (!gameEngine.getProfileHandler().getProfile(player).isMainHost()) {
-            player.sendMessage(CC.error("Vous devez être hôte pour effectuer cette commande."));
-            return;
-        }
-
-        if (!gameEngine.getGameHandler().getCoHosts().contains(target.getUniqueId())) {
-            player.sendMessage(CC.error("Ce joueur n'est pas hôte."));
-            return;
-        }
-
-        if (gameEngine.getGameHandler().getGameState() == GameState.WAITING) {
-            GameProfile targetProfile = gameEngine.getProfileHandler().getProfile(target);
-            targetProfile.refreshHotbar();
-        }
-        gameEngine.getGameHandler().getCoHosts().remove(target.getUniqueId());
-        player.sendMessage(CC.prefix("§fVous avez retiré §a" + target.getName() + " §fde la liste des hôtes."));
-        if (gameEngine.getGameHandler().getGameState() == GameState.WAITING) {
-            gameEngine.getProfileHandler().getProfile(target).refreshHotbar();
-        }
-    }
-
-    @SubCommand(names = "list", description = "Liste des hôtes")
-    public void listCoHost(Player player) {
-        if (!gameEngine.getProfileHandler().getProfile(player).isMainHost()) {
-            player.sendMessage(CC.error("Vous devez être hôte pour effectuer cette commande."));
-            return;
-        }
-
-        BukkitAPI.getMenuHandler().openMenu(player, new CoHostsPlayersMenu(gameEngine, null));
-    }
-
-    @Command(names = "kick", description = "Expulser un joueur")
-    @SubCommand(names = "kick", description = "Expulser un joueur")
-    public void kick(Player player, @Param(name = "joueur") Player target) {
-        if (!gameEngine.getProfileHandler().getProfile(player).hasHostAccess()) {
-            player.sendMessage(CC.error("Vous devez être hôte pour effectuer cette commande."));
-            return;
-        }
-
-        target.kickPlayer(CC.prefix("§cVous avez été kick de la partie."));
-        Bukkit.broadcastMessage(CC.prefix("§c" + target.getName() + " a été kick de la partie."));
-    }
-
-    @Command(names = "finish", description = "Finaliser l'inventaire de départ")
-    public void finish(Player player) {
-        if (!gameEngine.getProfileHandler().getProfile(player).hasHostAccess()) {
-            player.sendMessage(CC.error("Vous devez être hôte pour effectuer cette commande."));
-            return;
-        }
-
-        UUID playerEditing = gameEngine.getGameHandler().getGameConfiguration().getInventories().getInventoryEditor();
-        if (playerEditing == null || !playerEditing.equals(player.getUniqueId())) {
-            player.sendMessage(CC.error("Aucun inventaire n'est en cours d'édition."));
-            return;
-        }
-
-        gameEngine.getGameHandler().getGameConfiguration().getInventories().setInventoryEditor(null);
-        gameEngine.getGameHandler().getGameConfiguration().getInventories().setStartInventory(player.getInventory().getContents());
-        gameEngine.getGameHandler().getGameConfiguration().getInventories().setStartArmor(player.getInventory().getArmorContents());
-
-        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
-
-        profile.teleportToLobby();
-        profile.refreshHotbar();
-
-        player.sendMessage(CC.prefix("§fVous avez §asauvegardé §fl'inventaire de départ."));
-    }
-
-    @SubCommand(names = "give", description = "Donner un item aux joueurs")
+    @SubCommand(names = "give", description = "Donner un item", priority = 9)
     public void onCommand(Player player, @Param(name = "item") Material material, @Param(name = "amount", baseValue = "1") int amount,
                           @Param(name = "data", baseValue = "0") int data) {
         if (!gameEngine.getProfileHandler().getProfile(player).hasHostAccess()) {
@@ -291,7 +256,7 @@ public class HostCommand {
     }
 
     @Command(names = "force", description = "Permet de forcer un timer")
-    @SubCommand(names = "force", description = "Permet de forcer un timer")
+    @SubCommand(names = "force", description = "Permet de forcer un timer", priority = 10)
     public void force(Player sender, @Param(name = "timer", tabCompleteFlags = {"pvp", "mur", "roles"}) String timer) {
         if (gameEngine.getGameHandler().getGameState() != GameState.PLAYING) {
             sender.sendMessage(CC.error("Vous ne pouvez pas forcer un timer en dehors d'une partie."));
@@ -332,7 +297,7 @@ public class HostCommand {
         }
     }
 
-    @SubCommand(names = "enchant", description = "Permet d'enchanter un item")
+    @SubCommand(names = "enchant", description = "Permet d'enchanter un item", priority = 11)
     public void enchant(Player sender) {
         UUID playerEditing = gameEngine.getGameHandler().getGameConfiguration().getInventories().getInventoryEditor();
         if (!(playerEditing != null && playerEditing.equals(sender.getUniqueId()))) {
@@ -348,5 +313,40 @@ public class HostCommand {
         }
 
         BukkitAPI.getMenuHandler().openMenu(sender, new EnchantmentMenu(gameEngine));
+    }
+
+    @SubCommand(names = "config", description = "Ouvrir le menu de configuration", priority = 12)
+    public void config(Player player) {
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
+        if (!profile.hasHostAccess()) {
+            player.sendMessage(CC.error("Vous devez être hôte pour effectuer cette commande."));
+            return;
+        }
+
+        BukkitAPI.getMenuHandler().openMenu(player, new HostConfigurationMenu(gameEngine));
+    }
+
+    @SubCommand(names = "stop", description = "Fermer la partie", priority = 13)
+    public void stopGame(Player player) {
+        GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
+        if (!gameProfile.isMainHost()) {
+            player.sendMessage(CC.error("Vous devez être l'hôte de la partie."));
+            return;
+        }
+
+        if (gameEngine.getGameHandler().getGameState() == GameState.PLAYING && !gameEngine.getGameHandler().getWinHandler().isWon()) {
+            player.sendMessage(CC.error("Vous ne pouvez pas arrêter la partie en cours."));
+            return;
+        }
+
+        Bukkit.getOnlinePlayers().forEach(target -> target.kickPlayer("§cArrêt du serveur..."));
+
+        API.getExecutorService().execute(StopCommand::uploadLogs);
+
+        ServerHandler serverHandler = API.getServerHandler();
+        serverHandler.setStopped(true);
+        serverHandler.removeServer(Bukkit.getPort());
+
+        player.getServer().shutdown();
     }
 }

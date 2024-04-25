@@ -231,12 +231,17 @@ public class EngineWorldHandler implements WorldHandler {
             this.waitingHologram = null;
         }
 
-        API.getExecutorService().execute(() -> {
+        BukkitAPI.getExecutorService().execute(() -> {
             World world = gameEngine.getGameHandler().getLobbyWorld();
 
             for (Location location : this.pastedLocations) {
-                if (location.getBlock().getType().name().contains("SIGN")) {
-                    Bukkit.getScheduler().runTask(gameEngine, () -> location.getBlock().setType(Material.AIR));
+                Block block = location.getBlock();
+                if (block.getType() == Material.AIR) {
+                    continue;
+                }
+
+                if (block.getType().name().contains("SIGN")) {
+                    Bukkit.getScheduler().runTask(gameEngine, () -> block.setType(Material.AIR));
                 } else {
                     BlockUtils.setBlockInNativeDataPalette(world, location.getBlockX(), location.getBlockY(), location.getBlockZ(), 0, (byte) 0);
                 }

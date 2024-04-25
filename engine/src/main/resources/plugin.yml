@@ -3,6 +3,7 @@ name: UHCEngine
 version: ${project.version}
 api-version: 1.8.8
 author: Rhodless
-depend:
+softdepend:
   - Citizens
+depend:
   - BukkitEngine

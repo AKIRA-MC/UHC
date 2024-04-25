@@ -140,7 +140,7 @@ public class HostConfigurationMenu extends GlassMenu {
                     "§7Permet de §bconfigurer§7 l'accès",
                     "§7à la partie.",
                     "",
-                    " §8» §7État: " + (gameEngine.getGameHandler().getGameConfiguration().isWhitelist() ? "§c§lFermé" : "§a§lOuvert"),
+                    " §8» §7État: " + (gameEngine.getGameHandler().isWhitelist() ? "§c§lFermé" : "§a§lOuvert"),
                     "",
                     CC.CLICK_ME
             ).toItemStack();
@@ -148,7 +148,13 @@ public class HostConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            gameEngine.getGameHandler().getGameConfiguration().setWhitelist(!gameEngine.getGameHandler().getGameConfiguration().isWhitelist());
+            if (gameEngine.getGameHandler().isPrivateServer()) {
+                player.sendMessage(CC.error("Votre partie est privée, vous ne pouvez pas l'ouvrir."));
+                Button.playFail(player);
+                return;
+            }
+
+            gameEngine.getGameHandler().setWhitelist(!gameEngine.getGameHandler().isWhitelist());
         }
     }
 
@@ -173,6 +179,12 @@ public class HostConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, ClickType clickType) {
+            if (gameEngine.getGameHandler().isPrivateServer()) {
+                player.sendMessage(CC.error("Votre partie est privée, vous ne pouvez pas l'annoncer."));
+                Button.playFail(player);
+                return;
+            }
+
             if (gameEngine.getGameHandler().getAnnounceCooldown() > 0) {
                 Button.playFail(player);
                 return;

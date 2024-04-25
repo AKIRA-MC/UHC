@@ -5,6 +5,7 @@ import fr.akiramc.bukkit.scoreboard.sidebar.SidebarAddon;
 import fr.akiramc.bukkit.scoreboard.sidebar.entries.KeyValueSidebarEntry;
 import fr.akiramc.bukkit.scoreboard.sidebar.entries.SidebarEntry;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -33,7 +34,7 @@ public class BorderInfoAddon extends SidebarAddon {
                         if (!border.contains(".")) {
                             border += ".0";
                         }
-                        return ChatColor.LIGHT_PURPLE + "±" + border;
+                        return ChatColor.GREEN + "±" + border;
                     }
                 },
                 new KeyValueSidebarEntry(sidebar, "Centre") {

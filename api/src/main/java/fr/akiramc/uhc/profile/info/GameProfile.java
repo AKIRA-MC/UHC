@@ -131,6 +131,10 @@ public interface GameProfile {
 
     void addDamageInvulnerability(EntityDamageEvent.DamageCause cause, int seconds);
 
+    boolean isIgnoreResistance();
+
+    void setIgnoreResistance(boolean ignoreResistance);
+
     void removeDamageAbility(int seconds);
 
     boolean isPowerDisabled();

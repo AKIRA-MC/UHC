@@ -23,12 +23,12 @@ import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.module.power.defaults.BlockPlacePower;
 import fr.akiramc.uhc.module.power.defaults.ItemPower;
 import fr.akiramc.uhc.module.role.Role;
+import fr.akiramc.uhc.npc.EngineNPC;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.profile.info.death.EngineProfileDeath;
 import fr.akiramc.uhc.utils.Random;
 import lombok.RequiredArgsConstructor;
-import net.citizensnpcs.api.event.NPCDamageEvent;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
@@ -39,6 +39,7 @@ import org.bukkit.block.Block;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Arrow;
 import org.bukkit.entity.Enderman;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -88,19 +89,18 @@ public class GameListener implements Listener {
     }
 
     @EventHandler
-    public void onNPC(NPCDamageEvent event) {
-        if (!(event.getNPC().getEntity() instanceof Player player)) {
+    public void onNPC(EntityDamageEvent event) {
+        Entity entity = event.getEntity();
+
+        if (!entity.hasMetadata(LAST_NPC_DAMAGE) || !entity.hasMetadata(EngineNPC.NPC_METADATA)) {
             return;
         }
 
-        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
-        if (profile.isNPC()) {
-            long lastDamage = player.getMetadata(LAST_NPC_DAMAGE).get(0).asLong();
-            if (System.currentTimeMillis() - lastDamage < 500) {
-                event.setCancelled(true);
-            } else {
-                player.setMetadata(LAST_NPC_DAMAGE, new FixedMetadataValue(gameEngine, System.currentTimeMillis()));
-            }
+        long lastDamage = entity.getMetadata(LAST_NPC_DAMAGE).get(0).asLong();
+        if (System.currentTimeMillis() - lastDamage < 500) {
+            event.setCancelled(true);
+        } else {
+            entity.setMetadata(LAST_NPC_DAMAGE, new FixedMetadataValue(gameEngine, System.currentTimeMillis()));
         }
     }
 
@@ -666,7 +666,7 @@ public class GameListener implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.LOW)
+    @EventHandler(priority = EventPriority.MONITOR)
     public void onDamage(PlayerDamageByPlayerEvent event) {
         Player player = event.getPlayer();
         Player damager = event.getDamager();
@@ -684,7 +684,7 @@ public class GameListener implements Listener {
         Bukkit.getScheduler().runTaskLater(gameEngine, () -> damagerInfo.removeRecentlyDamagedPlayer(player.getUniqueId()), 15 * 20);
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @EventHandler(priority = EventPriority.MONITOR)
     public void onResistanceDamage(EntityDamageEvent event) {
         if (!(event.getEntity() instanceof Player player)) {
             return;
@@ -693,7 +693,8 @@ public class GameListener implements Listener {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         Role role = profile.getRole();
 
-        if (role == null) {
+        if (role == null || profile.isIgnoreResistance()) {
+            profile.setIgnoreResistance(false);
             return;
         }
 

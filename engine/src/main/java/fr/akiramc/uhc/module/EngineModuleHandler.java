@@ -63,6 +63,7 @@ public class EngineModuleHandler implements ModuleHandler {
 
         String commandPrefix = module.getCommandPrefix();
         commandHandler.getNonFixedCommands().put("module", commandPrefix);
+        commandHandler.getNonFixedMainCommand().put("module", module.getName());
         commandHandler.registerType(new CampTypeAdapter(gameEngine, module), Camp.class);
 
         if (otherCommands != null) {

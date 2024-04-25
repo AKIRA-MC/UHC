@@ -61,7 +61,8 @@ public class GameServerUpdater implements ServerUpdater {
                         Timers.BORDER.getCustomTimer().getTimer(),
                 gameState == GameState.WAITING ? gameConfiguration.getBorder().getInitialBorder() :
                         (int) worldHandler.getGameWorld().getWorldBorder().getSize() / 2,
-                gameHandler.getGameConfiguration().isWhitelist(),
+                gameHandler.isWhitelist(),
+                gameHandler.isPrivateServer(),
                 new ArrayList<>(gameHandler.getWhitelistedPlayers()),
                 gameHandler.getGameConfiguration().getEnabledScenarios().stream().map(Scenario::getName).toList(),
                 new ArrayList<>(gameHandler.getPlayers()),

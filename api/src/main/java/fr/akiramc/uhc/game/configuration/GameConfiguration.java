@@ -27,10 +27,6 @@ public interface GameConfiguration {
 
     void setSlots(int slots);
 
-    boolean isWhitelist();
-
-    void setWhitelist(boolean whitelist);
-
     boolean isHiddenComposition();
 
     void setHiddenComposition(boolean hiddenComposition);

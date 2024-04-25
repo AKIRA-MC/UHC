@@ -13,7 +13,7 @@ import java.util.List;
 public class FinalStartTask extends BukkitRunnable {
     private final GameEngine gameEngine;
 
-    private int timer = ClientAPI.DEV ? 2 : 10;
+    private int timer = !ClientAPI.DEV ? 2 : 10;
 
     public FinalStartTask(GameEngine gameEngine) {
         this.gameEngine = gameEngine;

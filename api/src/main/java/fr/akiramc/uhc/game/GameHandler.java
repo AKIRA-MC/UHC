@@ -39,6 +39,10 @@ public interface GameHandler {
 
     void setHost(UUID host);
 
+    boolean isWhitelist();
+
+    void setWhitelist(boolean whitelist);
+
     List<UUID> getCoHosts();
 
     List<UUID> getPlayers();
@@ -68,4 +72,6 @@ public interface GameHandler {
     Location getLobbyLocation();
 
     GameProfile getHostProfile();
+
+    boolean isPrivateServer();
 }

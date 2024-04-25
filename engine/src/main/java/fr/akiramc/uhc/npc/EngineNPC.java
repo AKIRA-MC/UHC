@@ -2,6 +2,7 @@ package fr.akiramc.uhc.npc;
 
 import fr.akiramc.bukkit.util.Skin;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.listener.GameListener;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.Getter;
 import net.citizensnpcs.api.CitizensAPI;
@@ -49,11 +50,15 @@ public class EngineNPC implements NPC {
 
     public void spawn(Location location) {
         this.npc.spawn(location);
-        this.npc.getEntity().setMetadata(NPC_METADATA, new FixedMetadataValue(gameEngine, false));
+        this.npc.getEntity().setMetadata(NPC_METADATA, new FixedMetadataValue(gameEngine, true));
+        this.npc.getEntity().setMetadata(GameListener.LAST_NPC_DAMAGE, new FixedMetadataValue(gameEngine, System.currentTimeMillis()));
+
+        Navigator navigator = this.npc.getNavigator();
+        NavigatorParameters parameters = navigator.getDefaultParameters();
+        parameters.attackRange(this.reach + 0.5).attackDelayTicks(getDelayTicks()).updatePathRate(40).useNewPathfinder(true)
+                .speedModifier(1.8F);
 
         Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
-            Navigator navigator = this.npc.getNavigator();
-            // get the location where he is going
             EntityTarget targetPlayer = navigator.getEntityTarget();
             Location target = navigator.getTargetAsLocation();
 
@@ -63,6 +68,10 @@ public class EngineNPC implements NPC {
                 navigator.setTarget(target);
             }
         }, 30);
+    }
+
+    public Navigator getCitizensNavigator() {
+        return this.npc.getNavigator();
     }
 
     public void equip(ItemStack weapon, ItemStack helmet, ItemStack chestplate, ItemStack leggings, ItemStack boots) {
@@ -149,7 +158,7 @@ public class EngineNPC implements NPC {
 
         NavigatorParameters parameters = navigator.getDefaultParameters();
         parameters.attackRange(this.reach + 0.5).attackDelayTicks(getDelayTicks()).updatePathRate(40).useNewPathfinder(true)
-                .speedModifier(2.5f);
+                .speedModifier(1.8F);
 
         new BukkitRunnable() {
             @Override
@@ -162,7 +171,7 @@ public class EngineNPC implements NPC {
 
                 NavigatorParameters parameters = navigator.getDefaultParameters();
                 parameters.attackRange(reach + 0.5).attackDelayTicks(getDelayTicks()).updatePathRate(40).useNewPathfinder(true)
-                        .speedModifier(2.5f);
+                        .speedModifier(1.8f);
 
                 navigator.setTarget(player, true);
             }

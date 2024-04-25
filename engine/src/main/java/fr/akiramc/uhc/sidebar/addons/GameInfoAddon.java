@@ -24,6 +24,12 @@ public class GameInfoAddon extends SidebarAddon {
     @Override
     public Iterable<? extends SidebarEntry> registerEntries(Sidebar sidebar, List<SidebarEntry> list) {
         return Arrays.asList(
+                new KeyValueSidebarEntry(sidebar, "Épisode") {
+                    @Override
+                    public String getValue() {
+                        return ChatColor.GREEN + String.valueOf(gameEngine.getGameHandler().getEpisodeHandler().getEpisode());
+                    }
+                },
                 new KeyValueSidebarEntry(sidebar, "Joueurs") {
                     @Override
                     public String getValueFor(Player player) {
@@ -38,12 +44,6 @@ public class GameInfoAddon extends SidebarAddon {
                     @Override
                     public String getValue() {
                         return ChatColor.YELLOW.toString() + gameEngine.getGameHandler().getGroupHandler().getGroupSize();
-                    }
-                },
-                new KeyValueSidebarEntry(sidebar, "Durée") {
-                    @Override
-                    public String getValue() {
-                        return ChatColor.GREEN + TimeUtil.niceTimeOM(gameEngine.getGameHandler().getDuration());
                     }
                 }
         );

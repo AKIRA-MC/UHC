@@ -11,7 +11,7 @@ import org.bukkit.Bukkit;
 
 public class InvincibilityTimer extends CustomTimer {
     public InvincibilityTimer(GameEngine gameEngine, GameHandler gameHandler) {
-        super(gameEngine, gameHandler, ClientAPI.DEV ? 7 : 30);
+        super(gameEngine, gameHandler, !ClientAPI.DEV ? 7 : 30);
     }
 
     @Override

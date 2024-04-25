@@ -15,7 +15,7 @@ public class StartTask extends BukkitRunnable {
     private final GameEngine gameEngine;
 
     private final Map<Integer, String> titles = new HashMap<>();
-    private int timer = ClientAPI.DEV ? 2 : 10;
+    private int timer = !ClientAPI.DEV ? 2 : 10;
 
     public StartTask(GameEngine gameEngine) {
         this.gameEngine = gameEngine;

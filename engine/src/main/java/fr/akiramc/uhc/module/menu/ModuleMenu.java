@@ -59,6 +59,7 @@ public class ModuleMenu extends GlassMenu {
         List<Camp> allCamps = new ArrayList<>(module.getCamps());
         List<Camp> biggestCamps = new ArrayList<>(allCamps);
         biggestCamps.sort(Comparator.comparingInt(camp -> (int) module.getRoles().stream()
+                .filter(Objects::nonNull)
                 .filter(info -> info.getCamp().equals(camp))
                 .count()).reversed());
         biggestCamps.removeIf(camp -> camp.isSolo() || camp.isDisplayAsSolo());

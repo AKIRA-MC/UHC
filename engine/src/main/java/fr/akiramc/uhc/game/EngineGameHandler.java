@@ -49,21 +49,32 @@ public class EngineGameHandler implements GameHandler {
     private final EngineWinHandler winHandler;
     private final EngineGroupHandler groupHandler;
     private final EngineBlacklistHandler blacklistHandler;
+
     private final List<UUID> whitelistSetup = new ArrayList<>();
     private final List<String> whitelistedPlayers = new ArrayList<>();
     private final List<UUID> coHosts = new ArrayList<>();
     private final List<UUID> players = new ArrayList<>();
     private final List<UUID> waitingSpectators = new ArrayList<>();
+
     private final World lobbyWorld;
     private final Location lobbyLocation;
+
     private EngineGameConfiguration gameConfiguration;
+
     private GameState gameState = GameState.WAITING;
+
     private int duration = 0;
+
     private UUID host = null;
     private int announceCooldown = 0;
+
     private boolean chat = true;
+
     private StartTask startTask = null;
     private long startTime = -1L;
+
+    private boolean privateServer;
+    private boolean whitelist = true;
 
     public EngineGameHandler(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
@@ -79,6 +90,9 @@ public class EngineGameHandler implements GameHandler {
 
         this.lobbyWorld = Bukkit.getWorld("world");
         this.lobbyLocation = new Location(lobbyWorld, 0.5, 180, 0.5, 90, 0);
+
+        this.privateServer = API.getServerHandler().isPrivateServer(Bukkit.getPort());
+        API.getServerHandler().removeFromPrivateServers(Bukkit.getPort());
 
         PluginManager pluginManager = Bukkit.getPluginManager();
         pluginManager.registerEvents(new GameListener(gameEngine, this), gameEngine);

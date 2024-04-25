@@ -79,7 +79,7 @@ public class WhitelistCommand {
 
     @SubCommand(names = "off", description = "Whitelist off")
     public void disableWhitelist(CommandSender sender) {
-        gameEngine.getGameHandler().getGameConfiguration().setWhitelist(false);
+        gameEngine.getGameHandler().setWhitelist(false);
         sender.sendMessage(CC.prefix("§fLa §awhitelist §fa été désactivée."));
     }
 

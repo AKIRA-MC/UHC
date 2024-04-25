@@ -71,6 +71,7 @@ public class EngineGameProfile implements GameProfile {
     private boolean cantHit = false;
     private boolean powerDisabled = false;
     private boolean hideDeadPlayers = true;
+    private boolean ignoreResistance = true;
 
     private int offlineRemainingTime = 15 * 60;
     private long deathTime = -1L;

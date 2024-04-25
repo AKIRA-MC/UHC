@@ -22,6 +22,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.event.HandlerList;
 import org.bukkit.potion.PotionEffectType;
 
 import java.text.DecimalFormat;
@@ -34,7 +35,7 @@ import java.util.Map;
 public class ModuleCommand {
     private final GameEngine gameEngine;
 
-    @SubCommand(names = {"compo", "roles"}, description = "Affiche la composition de la partie")
+    @SubCommand(names = {"compo", "roles"}, description = "Affiche la composition de la partie", priority = 2)
     public void seeRoles(Player sender) {
         if (gameEngine.getGameHandler().getGameState() != GameState.PLAYING) {
             sender.sendMessage(CC.error("Vous ne pouvez pas faire cela en dehors d'une partie."));
@@ -100,7 +101,7 @@ public class ModuleCommand {
         sender.sendMessage(" §8§m+----------------------------------------+");
     }
 
-    @SubCommand(names = {"role", "me"}, description = "Afficher votre rôle")
+    @SubCommand(names = {"role", "me"}, description = "Afficher votre rôle", priority = 1)
     public void seeRole(Player sender) {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(sender);
         if (profile.getRole() == null) {
@@ -114,14 +115,14 @@ public class ModuleCommand {
     }
 
     @Command(names = {"doc", "docs", "document"})
-    @SubCommand(names = {"doc", "docs", "document"}, description = "Lien du doc")
+    @SubCommand(names = {"doc", "docs", "document"}, description = "Lien du doc", priority = 3)
     public void seeDoc(Player sender) {
         Module module = gameEngine.getModuleHandler().getCurrentModule();
 
         sender.sendMessage(CC.prefix("§e" + module.getDocumentURL() + " §8(§e« §7Clique§8)"));
     }
 
-    @SubCommand(names = {"effect", "effects", "effet", "effets"}, description = "Afficher les effets de votre rôle")
+    @SubCommand(names = {"effect", "effects", "effet", "effets"}, description = "Afficher les effets de votre rôle", priority = 4)
     public void seeEffects(Player sender) {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(sender);
         if (profile.getRole() == null) {
@@ -169,10 +170,13 @@ public class ModuleCommand {
 
         Module module = gameEngine.getModuleHandler().getCurrentModule();
         GameProfile profile = gameEngine.getProfileHandler().getProfile(target);
+        if (profile.getRole() != null) {
+            HandlerList.unregisterAll((Role) profile.getRole());
+        }
         profile.setRole(null);
+
         Role role = quickRoleInfo.getRoleClass().getDeclaredConstructor(module.getPlugin().getClass(), GameProfile.class)
                 .newInstance(module.getPlugin(), profile);
-
         Bukkit.getServer().getPluginManager().registerEvents(role, gameEngine);
 
         profile.setRole(role);
@@ -189,7 +193,7 @@ public class ModuleCommand {
         role.onDescription(target);
     }
 
-    @SubCommand(names = "add", description = "Ajouter un rôle à un joueur")
+    @SubCommand(names = "add", description = "Ajouter une couleur", priority = 6)
     public void addRole(Player player, @Param(name = "joueur") Player target, @Param(name = "camp") Camp camp) {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         GameProfile targetProfile = gameEngine.getProfileHandler().getProfile(target);
@@ -198,7 +202,7 @@ public class ModuleCommand {
         player.sendMessage(CC.prefix("Vous avez ajouté le joueur " + camp.getColor() + target.getName() + " §fà votre liste personnelle."));
     }
 
-    @SubCommand(names = {"color"}, description = "Ajouter une couleur à un joueur")
+    @SubCommand(names = {"color"}, description = "Ajouter une couleur", priority = 5)
     public void addColor(Player player, @Param(name = "joueur", baseValue = "self") Player target) {
         if (target.equals(player)) {
             BukkitAPI.getMenuHandler().openMenu(player, new ColorMenu(gameEngine));

@@ -11,7 +11,7 @@ import org.bukkit.World;
 import org.bukkit.entity.Player;
 
 @RequiredArgsConstructor
-@MainCommand(names = {"world", "monde"}, displayName = "Monde", helpCommand = "help")
+@MainCommand(names = {"world", "monde"}, displayName = "Monde", helpCommand = "help", weight = RankWeight.ADMIN)
 public class WorldCommand {
     private final GameEngine gameEngine;
 
@@ -22,6 +22,13 @@ public class WorldCommand {
             sender.sendMessage("§f- §e" + world.getName());
         }
         sender.sendMessage("§8§m----------------------------------------");
+    }
+
+    @SubCommand(names = "save", description = "Sauvegarde des mondes", weight = RankWeight.ADMIN)
+    public void save(Player sender) {
+        Bukkit.savePlayers();
+        Bukkit.getWorlds().forEach(World::save);
+        sender.sendMessage("§aLes mondes ont été sauvegardés.");
     }
 
     @SubCommand(names = "tp", description = "Téléportation dans un monde", weight = RankWeight.ADMIN)
