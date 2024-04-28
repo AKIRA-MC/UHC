@@ -12,6 +12,7 @@ import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.camp.Camp;
+import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
@@ -153,6 +154,7 @@ public class ModuleCommand {
     }
 
     @SneakyThrows
+    @Command(names = {"forcerole", "forcer", "forcerôle"}, weight = RankWeight.RESP, privateUnlock = true)
     @SubCommand(names = "forcerole", disableHelp = true, description = "Forcer un rôle à un joueur", weight = RankWeight.RESP)
     public void forceRole(Player player, @Param(name = "joueur") Player target, @Param(name = "rôle") String roleName) {
         QuickRoleInfo quickRoleInfo = null;
@@ -171,7 +173,11 @@ public class ModuleCommand {
         Module module = gameEngine.getModuleHandler().getCurrentModule();
         GameProfile profile = gameEngine.getProfileHandler().getProfile(target);
         if (profile.getRole() != null) {
-            HandlerList.unregisterAll((Role) profile.getRole());
+            Role role = profile.getRole();
+            HandlerList.unregisterAll(role);
+            for (Power power : role.getPowers()) {
+                HandlerList.unregisterAll(power);
+            }
         }
         profile.setRole(null);
 
