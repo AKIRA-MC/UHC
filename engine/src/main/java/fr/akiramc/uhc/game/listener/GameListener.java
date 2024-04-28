@@ -144,6 +144,10 @@ public class GameListener implements Listener {
         event.setDeathMessage(null);
         event.setKeepInventory(true);
 
+        if (profile.isNPC()) {
+            return;
+        }
+
         if (player.getKiller() != null) {
             EngineGameProfile killerProfile = gameEngine.getProfileHandler().getProfile(player.getKiller());
 
@@ -194,7 +198,6 @@ public class GameListener implements Listener {
                         player.getInventory().getArmorContents()).end();
             }, 15);
         }
-
     }
 
     @EventHandler
@@ -652,6 +655,10 @@ public class GameListener implements Listener {
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onPlayerDamage(EntityDamageByEntityEvent event) {
         if (event.isCancelled()) {
+            return;
+        }
+
+        if (event.getDamager().hasMetadata(EngineNPC.NPC_METADATA) || event.getEntity().hasMetadata(EngineNPC.NPC_METADATA)) {
             return;
         }
 

@@ -130,11 +130,11 @@ public class EngineWinHandler implements WinHandler {
 
         module.onEnd(System.currentTimeMillis() - gameHandler.getStartTime());
 
-        Bukkit.broadcastMessage(CC.prefix("Votre partie est §aterminée§f, votre serveur se fermera dans §a3 minutes§f."));
+        //Bukkit.broadcastMessage(CC.prefix("Votre partie est §aterminée§f, votre serveur se fermera dans §a3 minutes§f."));
 
         API.getExecutorService().execute(StopCommand::uploadLogs);
 
-        if (!ClientAPI.DEV) {
+        if (ClientAPI.DEV) {
             Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
                 Bukkit.getOnlinePlayers().forEach(target -> target.kickPlayer("§cArrêt du serveur..."));
                 ServerHandler serverHandler = API.getServerHandler();

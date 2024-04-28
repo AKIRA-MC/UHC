@@ -45,7 +45,7 @@ public class ActionBarTask extends BukkitRunnable {
 
         String finalRender = actionBarHandler.getFinalRender(player);
         if (!finalRender.isEmpty()) {
-            Title.sendActionBar(player, actionBarHandler.getFinalRender(player));
+            Title.sendActionBar(player, finalRender);
         }
     }
 
