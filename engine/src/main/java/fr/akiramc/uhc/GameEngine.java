@@ -15,6 +15,7 @@ import fr.akiramc.uhc.nametag.EngineEffectNameTagHandler;
 import fr.akiramc.uhc.npc.EngineNPCHandler;
 import fr.akiramc.uhc.poll.EnginePollHandler;
 import fr.akiramc.uhc.profile.EngineProfileHandler;
+import fr.akiramc.uhc.world.overrider.GameEnginePrivateOverrider;
 import fr.akiramc.uhc.sidebar.GameSidebarHandler;
 import fr.akiramc.uhc.world.EngineWorldHandler;
 import fr.akiramc.uhc.world.tablist.GameEngineTabOverrider;
@@ -64,6 +65,7 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
         this.gameSidebarHandler = new GameSidebarHandler(this);
 
         BukkitAPI.setTabListOverrider(new GameEngineTabOverrider(this, profileHandler));
+        BukkitAPI.setPrivateOverrider(new GameEnginePrivateOverrider(this, gameHandler));
     }
 
     @Override
