@@ -30,16 +30,17 @@ public class GameEngineTabOverrider implements TabListAddon {
         Collection<PotionEffect> activePotionEffects = player.getActivePotionEffects();
         PotionEffect speedEffect = activePotionEffects.stream().filter(potionEffect -> potionEffect.getType().equals(PotionEffectType.SPEED))
                 .findFirst().orElse(null);
-        int speedPercent = ((int) role.getSpeedAmplifier() * 100) - 100 + (speedEffect == null ? 0 : (speedEffect.getAmplifier() + 1) * 20);
+        int speedPercent = (int) ((role.getSpeedAmplifier() - 1) * 100) + (speedEffect == null ? 0 : (speedEffect.getAmplifier() + 1) * 20);
 
         PotionEffect strengthEffect = activePotionEffects.stream().filter(potionEffect -> potionEffect.getType().equals(PotionEffectType.INCREASE_DAMAGE))
                 .findFirst().orElse(null);
-        int strengthPercent = ((int) role.getStrengthAmplifier() * 100) - 100 + (strengthEffect == null ? 0 : (strengthEffect.getAmplifier() + 1) * 15);
+        int strengthPercent = (int) ((role.getStrengthAmplifier() - 1) * 100) + (strengthEffect == null ? 0 :
+                (strengthEffect.getAmplifier() + 1) * 15);
 
         PotionEffect resistanceEffect = activePotionEffects.stream()
                 .filter(potionEffect -> potionEffect.getType().equals(PotionEffectType.DAMAGE_RESISTANCE))
                 .findFirst().orElse(null);
-        int resistancePercent = ((int) role.getStrengthAmplifier() * 100) - 100 + (resistanceEffect == null ? 0 :
+        int resistancePercent = (int) ((1 - role.getResistanceAmplifier()) * 100) + (resistanceEffect == null ? 0 :
                 (resistanceEffect.getAmplifier() + 1) * 20);
 
         return String.join("\n", List.of(
