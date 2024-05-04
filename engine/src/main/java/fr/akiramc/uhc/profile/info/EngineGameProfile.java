@@ -7,6 +7,8 @@ import fr.akiramc.bukkit.scheduler.ActionRunnable;
 import fr.akiramc.bukkit.scheduler.Scheduler;
 import fr.akiramc.bukkit.util.SitUtil;
 import fr.akiramc.bukkit.util.nms.Title;
+import fr.akiramc.shared.API;
+import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.statistics.StatisticData;
 import fr.akiramc.shared.statistics.defaults.RoleStatisticData;
 import fr.akiramc.uhc.GameEngine;
@@ -117,6 +119,17 @@ public class EngineGameProfile implements GameProfile {
 
         this.fakePlayer = new EntityPlayer(MinecraftServer.getServer(), worldServer, gameProfile, new PlayerInteractManager(worldServer));
         this.skinProperty = realEntityPlayer.getProfile().getProperties().get("textures").iterator().next();
+    }
+
+    @Override
+    public UUID getDisplayUniqueId() {
+        Profile profile = API.getProfileHandler().getProfile(this.uniqueId);
+
+        if (profile == null || !profile.getDisguise().isDisguised()) {
+            return this.uniqueId;
+        }
+
+        return profile.getDisguise().getUniqueId();
     }
 
     public void teleportToLobby() {
@@ -448,6 +461,11 @@ public class EngineGameProfile implements GameProfile {
     }
 
     @Override
+    public boolean isStunned() {
+        return this.stunTask != -1;
+    }
+
+    @Override
     public void setStun(long ticks, boolean stun) {
         Player player = this.getPlayer();
         if (player == null) {
@@ -480,7 +498,7 @@ public class EngineGameProfile implements GameProfile {
                 @Override
                 public void run() {
                     if (timer == 0) {
-                        player.teleport(player.getLocation().clone().add(0, 0.15, 0));
+                        //player.teleport(player.getLocation().clone().add(0, -0.34, 0));
                         SitUtil.sit(player, false);
 
                         stunTask = -1;

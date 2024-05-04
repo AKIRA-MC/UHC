@@ -23,6 +23,8 @@ import java.util.UUID;
 public interface GameProfile {
     UUID getUniqueId();
 
+    UUID getDisplayUniqueId();
+
     String getName();
 
     int getOfflineRemainingTime();
@@ -142,6 +144,8 @@ public interface GameProfile {
     void setPowerDisabled(boolean powersDisabled);
 
     void setExperienceCooldown(float cooldown);
+
+    boolean isStunned();
 
     void setStun(long ticks, boolean stun);
 
