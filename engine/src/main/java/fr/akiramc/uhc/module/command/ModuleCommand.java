@@ -36,6 +36,7 @@ import java.util.Map;
 public class ModuleCommand {
     private final GameEngine gameEngine;
 
+
     @SubCommand(names = {"compo", "roles"}, description = "Affiche la composition de la partie", priority = 2)
     public void seeRoles(Player sender) {
         if (gameEngine.getGameHandler().getGameState() != GameState.PLAYING) {
@@ -113,6 +114,12 @@ public class ModuleCommand {
         Role role = profile.getRole();
         gameEngine.getModuleHandler().sendRoleDescription(profile.getPlayer(), role);
         role.onDescription(sender);
+    }
+
+    @Command(names = "debugstun", weight = RankWeight.ADMIN)
+    public void debugStun(Player player) {
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
+        profile.setStun(3 * 20, true);
     }
 
     @Command(names = {"doc", "docs", "document"})
