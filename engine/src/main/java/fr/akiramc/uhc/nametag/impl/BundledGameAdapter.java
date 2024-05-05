@@ -42,6 +42,9 @@ public class BundledGameAdapter implements NametagAdapter {
             Player nullablePlayer = targetProfile.getPlayer();
             boolean same = uuid.equals(player.getUniqueId());
             boolean visibility = !(nullablePlayer != null && nullablePlayer.hasPotionEffect(PotionEffectType.INVISIBILITY));
+            if (profile.isNametagsHidden(targetProfile)) {
+                visibility = false;
+            }
 
             Camp camp = profile.getColor().getColor(targetProfile);
             if (camp == null) {

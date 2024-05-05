@@ -97,6 +97,8 @@ public class EngineGameProfile implements GameProfile {
 
     private boolean npc = false;
 
+    private final List<GameProfile> hiddenNametags = new ArrayList<>();
+
     public EngineGameProfile(GameEngine gameEngine, String name, UUID uniqueId) {
         this.gameEngine = gameEngine;
         this.name = name;
@@ -662,6 +664,27 @@ public class EngineGameProfile implements GameProfile {
     @Override
     public void removeRecentlyDamagedPlayer(UUID uuid) {
         this.recentlyDamagedPlayers.remove(uuid);
+    }
+
+    @Override
+    public void setHideNametags(GameProfile target, boolean hideNametags) {
+        if (hideNametags) {
+            if (!this.hiddenNametags.contains(target)) {
+                this.hiddenNametags.add(target);
+            }
+        } else {
+            this.hiddenNametags.remove(target);
+        }
+    }
+
+    @Override
+    public boolean isNametagsHidden(GameProfile target) {
+        return this.hiddenNametags.contains(target);
+    }
+
+    @Override
+    public Collection<GameProfile> getHiddenNametags() {
+        return Collections.unmodifiableCollection(hiddenNametags);
     }
 
     @Override

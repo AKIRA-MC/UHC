@@ -175,6 +175,12 @@ public interface GameProfile {
 
     void removeRecentlyDamagedPlayer(UUID uuid);
 
+    void setHideNametags(GameProfile target, boolean hideNametags);
+
+    boolean isNametagsHidden(GameProfile target);
+
+    Collection<GameProfile> getHiddenNametags();
+
     ProfileFight getFight();
 
     ProfileColor getColor();
