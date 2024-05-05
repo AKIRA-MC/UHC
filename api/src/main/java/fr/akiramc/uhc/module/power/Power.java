@@ -207,11 +207,10 @@ public abstract class Power implements Listener {
     }
 
     public boolean hasPower(Player player) {
-        GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(player);
-        if (gameProfile == null) {
+        if (!profile.getUniqueId().equals(player.getUniqueId())) {
             return false;
         }
-        return gameProfile.getRole() != null && gameProfile.getRole().getPowers().contains(this);
+        return profile.getRole() != null && profile.getRole().getPowers().contains(this);
     }
 
     public boolean hasPower(GameProfile gameProfile) {
