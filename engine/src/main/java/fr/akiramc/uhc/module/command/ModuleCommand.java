@@ -160,6 +160,22 @@ public class ModuleCommand {
         sender.sendMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
     }
 
+    @Command(names = {"resetcd", "resetcooldown", "resetcds", "resetcooldowns"}, weight = RankWeight.ADMIN, privateUnlock = true)
+    @SubCommand(names = "resetcd", description = "Reset les cooldowns", weight = RankWeight.ADMIN)
+    public void resetCooldowns(Player player, @Param(name = "joueur", baseValue = "self") Player target) {
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(target);
+        Role role = profile.getRole();
+        if (role == null) {
+            player.sendMessage(CC.error("Ce joueur n'a pas de rôle."));
+            return;
+        }
+
+        for (Power power : role.getPowers()) {
+            power.getCooldown().setCooldown(0);
+        }
+        player.sendMessage(CC.prefix("Vous avez reset les cooldowns de " + target.getName() + "."));
+    }
+
     @SneakyThrows
     @Command(names = {"forcerole", "forcer", "forcerôle"}, weight = RankWeight.RESP, privateUnlock = true)
     @SubCommand(names = "forcerole", disableHelp = true, description = "Forcer un rôle à un joueur", weight = RankWeight.RESP)
