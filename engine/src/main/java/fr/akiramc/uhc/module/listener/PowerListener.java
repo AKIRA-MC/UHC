@@ -2,6 +2,7 @@ package fr.akiramc.uhc.module.listener;
 
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.events.game.list.player.list.GamePowerOnTargetEvent;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.module.power.defaults.*;
@@ -165,6 +166,13 @@ public class PowerListener implements Listener {
                         event.setCancelled(true);
                     }
 
+                    GamePowerOnTargetEvent gamePowerOnTargetEvent = new GamePowerOnTargetEvent(player, profile, rightClickPlayerPower,
+                            profileHandler.getProfile(target), target);
+                    Bukkit.getPluginManager().callEvent(gamePowerOnTargetEvent);
+
+                    if (gamePowerOnTargetEvent.isCancelled()) {
+                        rightClickPlayerPower.setCancelled(true);
+                    }
                     rightClickPlayerPower.setTarget(target);
                     rightClickPlayerPower.usePower(event.getPlayer());
                     break;
@@ -203,6 +211,13 @@ public class PowerListener implements Listener {
                         event.setCancelled(true);
                     }
 
+                    GamePowerOnTargetEvent gamePowerOnTargetEvent = new GamePowerOnTargetEvent(player, profile, leftClickPlayerPower,
+                            profileHandler.getProfile(target), target);
+                    Bukkit.getPluginManager().callEvent(gamePowerOnTargetEvent);
+
+                    if (gamePowerOnTargetEvent.isCancelled()) {
+                        leftClickPlayerPower.setCancelled(true);
+                    }
                     leftClickPlayerPower.setTarget(target);
                     leftClickPlayerPower.usePower(event.getPlayer());
                     break;

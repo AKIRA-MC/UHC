@@ -5,6 +5,7 @@ import org.bukkit.entity.Player;
 
 public abstract class ClickPlayerPower extends ItemPower {
     private Player target;
+    private boolean cancelled;
 
     public ClickPlayerPower(GameProfile gameProfile, int cooldown, int maxUses) {
         super(gameProfile, cooldown, maxUses);
@@ -12,10 +13,10 @@ public abstract class ClickPlayerPower extends ItemPower {
 
     @Override
     public final boolean onEnable(Player player) {
-        return this.onEnable(player, target);
+        return this.onEnable(player, target, cancelled);
     }
 
-    public abstract boolean onEnable(Player player, Player target);
+    public abstract boolean onEnable(Player player, Player target, boolean cancelled);
 
     public abstract int getDistance();
 
@@ -25,6 +26,14 @@ public abstract class ClickPlayerPower extends ItemPower {
 
     public void setTarget(Player target) {
         this.target = target;
+    }
+
+    public void setCancelled(boolean cancelled) {
+        this.cancelled = cancelled;
+    }
+
+    public boolean isCancelled() {
+        return cancelled;
     }
 
     public boolean isSendMissMessage() {
