@@ -13,6 +13,7 @@ import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.configuration.Configuration;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.configuration.GameConfiguration;
+import fr.akiramc.uhc.game.state.GameState;
 import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
@@ -133,6 +134,17 @@ public class ShowConfigurationsMenu extends PaginatedMenu {
                 gameEngine.getConfigurationHandler().deleteConfiguration(configuration);
 
             } else if (clickType.isLeftClick()) {
+                GameHandler gameHandler = gameEngine.getGameHandler();
+                if (gameHandler.getGameState() != GameState.WAITING) {
+                    player.sendMessage(CC.error("Vous ne pouvez pas charger une configuration en jeu."));
+                    return;
+                }
+
+                if (gameHandler.getStartHandler().isStarting()) {
+                    player.sendMessage(CC.error("Vous ne pouvez pas charger une configuration en cours de lancement."));
+                    return;
+                }
+
                 gameEngine.getConfigurationHandler().loadConfiguration(configuration);
                 player.sendMessage(CC.prefix("§fConfiguration chargée avec §asuccès§f."));
             } else if (clickType.isRightClick()) {
