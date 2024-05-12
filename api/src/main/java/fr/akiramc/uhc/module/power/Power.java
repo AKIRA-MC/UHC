@@ -46,7 +46,7 @@ public abstract class Power implements Listener {
             this.restrictions.add(RestrictionType.USES);
         }
 
-        this.cooldown = new Cooldown(this.getPowerName(), null);
+        this.cooldown = new Cooldown(profile, this.getPowerName(), null);
 
         Bukkit.getPluginManager().registerEvents(this, GameAPI.getPlugin());
     }

@@ -3,6 +3,8 @@ package fr.akiramc.uhc.module.power;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.events.game.list.player.list.GameCooldownDecreaseEvent;
+import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
@@ -11,14 +13,17 @@ import javax.annotation.Nullable;
 import java.util.function.Consumer;
 
 public class Cooldown {
+    private final GameProfile profile;
+
     private final Consumer<Player> consumer;
     private final String name;
     private BukkitTask runnable;
     private int seconds;
 
-    public Cooldown(String name, @Nullable Consumer<Player> consumer) {
+    public Cooldown(GameProfile profile, String name, @Nullable Consumer<Player> consumer) {
         this.name = name;
         this.consumer = consumer;
+        this.profile = profile;
     }
 
     public void start() {
@@ -47,6 +52,12 @@ public class Cooldown {
     }
 
     public void onSecond() {
+        GameCooldownDecreaseEvent event = new GameCooldownDecreaseEvent(profile.getPlayer(), profile, this);
+        GameAPI.getPlugin().getServer().getPluginManager().callEvent(event);
+        if (event.isCancelled()) {
+            return;
+        }
+
         this.seconds--;
     }
 
