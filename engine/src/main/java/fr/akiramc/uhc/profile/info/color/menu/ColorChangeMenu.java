@@ -66,14 +66,14 @@ public class ColorChangeMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, ClickType clickType) {
+            GameProfile playerProfile = gameEngine.getProfileHandler().getProfile(player);
+            playerProfile.getColor().setColor(profile, camp);
+
             if (oldMenu == null) {
                 player.closeInventory();
             } else {
                 BukkitAPI.getMenuHandler().openMenu(player, oldMenu);
             }
-
-            GameProfile playerProfile = gameEngine.getProfileHandler().getProfile(player);
-            playerProfile.getColor().setColor(profile, camp);
         }
     }
 }
