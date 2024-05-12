@@ -35,6 +35,8 @@ public abstract class Role implements Listener {
     private double resistanceAmplifier = 1D;
     private float speedAmplifier = 1F;
 
+    protected boolean passivesDisabled = false;
+
     public Role(QuickRoleInfo roleInfo, GameProfile profile, Power... powers) {
         this.profile = profile;
         this.roleInfo = roleInfo;
@@ -289,6 +291,14 @@ public abstract class Role implements Listener {
 
     public List<QuickRoleInfo> getKnownRoles() {
         return knownRoles;
+    }
+
+    public boolean isPassivesDisabled() {
+        return passivesDisabled;
+    }
+
+    public void setPassivesDisabled(boolean passivesDisabled) {
+        this.passivesDisabled = passivesDisabled;
     }
 
     // Description
