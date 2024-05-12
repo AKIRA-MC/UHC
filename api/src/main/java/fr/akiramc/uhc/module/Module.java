@@ -44,6 +44,12 @@ public abstract class Module {
 
     public abstract <T extends JavaPlugin> T getPlugin();
 
+    public abstract String getColoredName();
+
+    public abstract Camp getSoloCamp();
+
+    public abstract ItemStack getItemStack();
+
     public void onStart() {
     }
 
@@ -97,12 +103,6 @@ public abstract class Module {
     public Map<String, String> getAdditionalInformation(GameProfile gameProfile) {
         return new HashMap<>();
     }
-
-    public abstract String getColoredName();
-
-    public abstract Camp getSoloCamp();
-
-    public abstract ItemStack getItemStack();
 
     public Map<Integer, Button> getCustomButtons() {
         return new HashMap<>();
