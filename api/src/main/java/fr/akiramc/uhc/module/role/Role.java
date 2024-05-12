@@ -11,6 +11,7 @@ import fr.akiramc.uhc.module.role.health.HealthType;
 import fr.akiramc.uhc.nametag.BufferedEffectNameTag;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
@@ -221,6 +222,31 @@ public abstract class Role implements Listener {
         }
 
         return freeSlots > 0;
+    }
+
+    public void knowsRoles(boolean list, ChatColor color, QuickRoleInfo... info) {
+        Player player = this.getPlayer();
+        if (player == null) {
+            return;
+        }
+
+        if (list) {
+            List<GameProfile> players = new ArrayList<>();
+            for (QuickRoleInfo quickRoleInfo : info) {
+                players.addAll(findPlayers(quickRoleInfo));
+            }
+
+            if (players.isEmpty()) {
+                return;
+            }
+
+            List<String> foundPlayers = players.stream().map(GameProfile::getName).toList();
+            player.sendMessage(" §8» " + color + String.join("§f, " + color, foundPlayers));
+        } else {
+            for (QuickRoleInfo quickRoleInfo : info) {
+                this.knowsRole(quickRoleInfo);
+            }
+        }
     }
 
     public void knowsRole(QuickRoleInfo info) {
