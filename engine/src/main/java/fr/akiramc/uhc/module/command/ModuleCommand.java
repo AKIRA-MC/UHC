@@ -138,7 +138,7 @@ public class ModuleCommand {
             return;
         }
 
-        double incrementation = sender.hasPotionEffect(PotionEffectType.INCREASE_DAMAGE) ? 15 : 0;
+        double incrementation = sender.hasPotionEffect(PotionEffectType.INCREASE_DAMAGE) ? 20 : 0;
         incrementation += (profile.getRole().getStrengthAmplifier() - 1) * 100;
 
         double resistance = sender.hasPotionEffect(PotionEffectType.DAMAGE_RESISTANCE) ? 20 : 0;

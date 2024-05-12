@@ -35,7 +35,7 @@ public class GameEngineTabOverrider implements TabListAddon {
         PotionEffect strengthEffect = activePotionEffects.stream().filter(potionEffect -> potionEffect.getType().equals(PotionEffectType.INCREASE_DAMAGE))
                 .findFirst().orElse(null);
         int strengthPercent = (int) ((role.getStrengthAmplifier() - 1) * 100) + (strengthEffect == null ? 0 :
-                (strengthEffect.getAmplifier() + 1) * 15);
+                (strengthEffect.getAmplifier() + 1) * 20);
 
         PotionEffect resistanceEffect = activePotionEffects.stream()
                 .filter(potionEffect -> potionEffect.getType().equals(PotionEffectType.DAMAGE_RESISTANCE))
