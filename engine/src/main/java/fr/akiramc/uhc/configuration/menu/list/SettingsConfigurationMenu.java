@@ -1,4 +1,4 @@
-package fr.akiramc.uhc.game.configuration.menu;
+package fr.akiramc.uhc.configuration.menu.list;
 
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.menu.Button;
@@ -6,13 +6,14 @@ import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.menu.button.BackButton;
 import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.chat.CC;
+import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.configuration.EngineSavedConfiguration;
+import fr.akiramc.uhc.configuration.EngineConfiguration;
 import fr.akiramc.uhc.game.configuration.EngineGameConfiguration;
-import fr.akiramc.uhc.game.configuration.menu.configuration.SavedConfigurationMenu;
-import fr.akiramc.uhc.game.configuration.menu.configuration.SavedFilter;
-import fr.akiramc.uhc.game.configuration.menu.configuration.SavedModifyConfigurationMenu;
+import fr.akiramc.uhc.configuration.menu.ShowConfigurationsMenu;
+import fr.akiramc.uhc.configuration.menu.ConfigurationFilter;
+import fr.akiramc.uhc.configuration.menu.EditConfigurationMenu;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
@@ -52,6 +53,16 @@ public class SettingsConfigurationMenu extends GlassMenu {
     private class SaveConfigurationButton extends Button {
         @Override
         public ItemStack getItem(Player player) {
+            if (gameEngine.getConfigurationHandler().getSavedConfigurations().stream()
+                    .anyMatch(savedConfiguration -> savedConfiguration.getId().equals(savedConfiguration.getId()))) {
+                return new ItemBuilder(Heads.RED_DYE.createItemStack(player)).setName("§c§l§mSauvegarder").setLore(
+                        "§7Vous avez §cdéjà§7 sauvegardé",
+                        "§7cette configuration",
+                        " ",
+                        "§4§l§m» §c§mCliquez-ici pour sauvegarder"
+                ).toItemStack();
+            }
+
             return new ItemBuilder(Material.BOOK_AND_QUILL).setName("§a§lSauvegarder").setLore(Arrays.asList(
                     "§7Permet de §asauvegarder§7 la",
                     "§7configuration actuelle pour",
@@ -85,8 +96,8 @@ public class SettingsConfigurationMenu extends GlassMenu {
             }
 
             EngineGameConfiguration clonedConfiguration = gameEngine.getGameHandler().getGameConfiguration().clone();
-            EngineSavedConfiguration savedConfiguration = new EngineSavedConfiguration(gameEngine, host, clonedConfiguration);
-            BukkitAPI.getMenuHandler().openMenu(player, new SavedModifyConfigurationMenu(gameEngine, savedConfiguration, SettingsConfigurationMenu.this));
+            EngineConfiguration savedConfiguration = new EngineConfiguration(gameEngine, host, clonedConfiguration);
+            BukkitAPI.getMenuHandler().openMenu(player, new EditConfigurationMenu(gameEngine, savedConfiguration, SettingsConfigurationMenu.this));
         }
 
         @Override
@@ -109,7 +120,7 @@ public class SettingsConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, ClickType clickType) {
-            BukkitAPI.getMenuHandler().openMenu(player, new SavedConfigurationMenu(gameEngine, SettingsConfigurationMenu.this, SavedFilter.PUBLIC));
+            BukkitAPI.getMenuHandler().openMenu(player, new ShowConfigurationsMenu(gameEngine, SettingsConfigurationMenu.this, ConfigurationFilter.PUBLIC));
         }
     }
 }

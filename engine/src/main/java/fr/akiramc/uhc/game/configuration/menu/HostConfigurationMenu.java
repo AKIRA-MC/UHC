@@ -9,6 +9,7 @@ import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.configuration.menu.list.SettingsConfigurationMenu;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.scenario.menu.EditScenariosMenu;
 import fr.akiramc.uhc.game.start.task.StartTask;
@@ -37,7 +38,7 @@ public class HostConfigurationMenu extends GlassMenu {
         buttons.put(22, new GameRulesButton());
         buttons.put(24, new WorldManagementButton());
 
-        buttons.put(37, new SavedConfigurationButton());
+        buttons.put(37, new ConfigurationButton());
         buttons.put(38, new ScenarioButton());
         buttons.put(39, new ChangeServerNameButton());
 
@@ -265,7 +266,7 @@ public class HostConfigurationMenu extends GlassMenu {
         }
     }
 
-    private class SavedConfigurationButton extends Button {
+    private class ConfigurationButton extends Button {
         @Override
         public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.STORAGE_MINECART).setName("§6§lPre-Configurations").setLore(

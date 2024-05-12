@@ -5,15 +5,15 @@ import com.google.gson.GsonBuilder;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.protocol.ProtocolHandler;
 import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.configuration.mongo.SavedCollection;
+import fr.akiramc.uhc.configuration.mongo.ConfigurationsCollection;
 import fr.akiramc.uhc.configuration.mongo.adapters.RoleTypeAdapter;
 import fr.akiramc.uhc.configuration.mongo.adapters.ScenarioTypeAdapter;
-import fr.akiramc.uhc.configuration.protocol.listener.SavedCreateListener;
-import fr.akiramc.uhc.configuration.protocol.listener.SavedDeleteListener;
-import fr.akiramc.uhc.configuration.protocol.listener.SavedUpdateListener;
-import fr.akiramc.uhc.configuration.protocol.packet.SavedCreatePacket;
-import fr.akiramc.uhc.configuration.protocol.packet.SavedDeletePacket;
-import fr.akiramc.uhc.configuration.protocol.packet.SavedUpdatePacket;
+import fr.akiramc.uhc.configuration.protocol.listener.CreateConfigurationListener;
+import fr.akiramc.uhc.configuration.protocol.listener.DeleteConfigurationListener;
+import fr.akiramc.uhc.configuration.protocol.listener.UpdateConfigurationListener;
+import fr.akiramc.uhc.configuration.protocol.packet.CreateConfigurationPacket;
+import fr.akiramc.uhc.configuration.protocol.packet.DeleteConfigurationPacket;
+import fr.akiramc.uhc.configuration.protocol.packet.UpdateConfigurationPacket;
 import fr.akiramc.uhc.game.configuration.EngineGameConfiguration;
 import fr.akiramc.uhc.game.scenario.Scenario;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
@@ -28,8 +28,8 @@ public class EngineConfigurationHandler implements ConfigurationHandler {
 
     private final Gson gson;
 
-    private final List<EngineSavedConfiguration> savedConfigurations = new ArrayList<>();
-    private final SavedCollection savedCollection;
+    private final List<EngineConfiguration> savedConfigurations = new ArrayList<>();
+    private final ConfigurationsCollection configurationsCollection;
 
     @SneakyThrows
     public EngineConfigurationHandler(GameEngine gameEngine) {
@@ -39,54 +39,59 @@ public class EngineConfigurationHandler implements ConfigurationHandler {
                 .registerTypeAdapter(Scenario.class, new ScenarioTypeAdapter(gameEngine))
                 .registerTypeAdapter(QuickRoleInfo.class, new RoleTypeAdapter(gameEngine))
                 .create();
-        this.savedCollection = new SavedCollection(ClientAPI.getInstance().getMongoHandler(), gson);
+        this.configurationsCollection = new ConfigurationsCollection(ClientAPI.getInstance().getMongoHandler(), gson);
 
         ProtocolHandler protocolHandler = ClientAPI.getInstance().getProtocolHandler();
-        protocolHandler.registerAdapter(SavedUpdatePacket.class, new SavedUpdateListener(gameEngine));
-        protocolHandler.registerAdapter(SavedCreatePacket.class, new SavedCreateListener(gameEngine));
-        protocolHandler.registerAdapter(SavedDeletePacket.class, new SavedDeleteListener(gameEngine));
+        protocolHandler.registerAdapter(UpdateConfigurationPacket.class, new UpdateConfigurationListener(gameEngine));
+        protocolHandler.registerAdapter(CreateConfigurationPacket.class, new CreateConfigurationListener(gameEngine));
+        protocolHandler.registerAdapter(DeleteConfigurationPacket.class, new DeleteConfigurationListener(gameEngine));
     }
 
-    public void loadSavedConfiguration() {
-        savedCollection.findAll(EngineSavedConfiguration.class).subscribe(savedConfigurations::add);
-    }
-
-    @Override
-    public void saveConfiguration(SavedConfiguration configuration) {
-        savedCollection.saveConfiguration((EngineSavedConfiguration) configuration).subscribe();
-        this.savedConfigurations.add((EngineSavedConfiguration) configuration);
-
-        ClientAPI.getInstance().getProtocolHandler().sendPacket(new SavedCreatePacket((EngineSavedConfiguration) configuration));
+    public void loadSavedConfigurations() {
+        configurationsCollection.findAll(EngineConfiguration.class).doOnError(Throwable::printStackTrace).subscribe(savedConfigurations::add);
     }
 
     @Override
-    public void deleteConfiguration(SavedConfiguration configuration) {
-        savedCollection.deleteSavedConfiguration(configuration.getId()).subscribe();
+    public void saveConfiguration(Configuration configuration) {
+        if (this.savedConfigurations.stream().anyMatch(savedConfiguration -> savedConfiguration.getId().equals(configuration.getId()))) {
+            updateConfiguration(configuration);
+            return;
+        }
+
+        configurationsCollection.saveConfiguration((EngineConfiguration) configuration).subscribe();
+        this.savedConfigurations.add((EngineConfiguration) configuration);
+
+        ClientAPI.getInstance().getProtocolHandler().sendPacket(new CreateConfigurationPacket((EngineConfiguration) configuration));
+    }
+
+    @Override
+    public void deleteConfiguration(Configuration configuration) {
+        configurationsCollection.deleteSavedConfiguration(configuration.getId()).subscribe();
         this.savedConfigurations.removeIf(savedConfiguration -> savedConfiguration.getId().equals(configuration.getId()));
 
-        ClientAPI.getInstance().getProtocolHandler().sendPacket(new SavedDeletePacket(configuration.getId()));
+        ClientAPI.getInstance().getProtocolHandler().sendPacket(new DeleteConfigurationPacket(configuration.getId()));
     }
 
     @Override
-    public void loadConfiguration(SavedConfiguration configuration) {
+    public void loadConfiguration(Configuration configuration) {
         gameEngine.getGameHandler().setGameConfiguration(((EngineGameConfiguration) configuration.getGameConfiguration()).clone());
     }
 
     @Override
-    public void updateConfiguration(SavedConfiguration configuration) {
+    public void updateConfiguration(Configuration configuration) {
         configuration.setLastUpdate(System.currentTimeMillis());
 
-        savedCollection.saveConfiguration((EngineSavedConfiguration) configuration).subscribe();
+        configurationsCollection.saveConfiguration((EngineConfiguration) configuration).subscribe();
         this.savedConfigurations.removeIf(savedConfiguration -> savedConfiguration.getId().equals(configuration.getId()));
-        this.savedConfigurations.add((EngineSavedConfiguration) configuration);
+        this.savedConfigurations.add((EngineConfiguration) configuration);
 
         ClientAPI.getInstance().getProtocolHandler().sendPacket(
-                new SavedUpdatePacket(configuration.getId(), (EngineSavedConfiguration) configuration));
+                new UpdateConfigurationPacket(configuration.getId(), (EngineConfiguration) configuration));
     }
 
     @Override
-    public SavedConfiguration getSavedConfiguration(String id) {
-        Optional<EngineSavedConfiguration> optionalSavedConfiguration = this.savedConfigurations.stream()
+    public Configuration getSavedConfiguration(String id) {
+        Optional<EngineConfiguration> optionalSavedConfiguration = this.savedConfigurations.stream()
                 .filter(savedConfiguration -> savedConfiguration.getId().equals(id))
                 .findFirst();
 
@@ -94,14 +99,14 @@ public class EngineConfigurationHandler implements ConfigurationHandler {
     }
 
     @Override
-    public Collection<SavedConfiguration> getSavedConfigurations() {
+    public Collection<Configuration> getSavedConfigurations() {
         return Collections.unmodifiableCollection(savedConfigurations);
     }
 
     @Override
-    public void addSavedConfiguration(SavedConfiguration savedConfiguration) {
-        this.savedConfigurations.removeIf(config -> config.getId().equals(savedConfiguration.getId()));
-        this.savedConfigurations.add((EngineSavedConfiguration) savedConfiguration);
+    public void addSavedConfiguration(Configuration configuration) {
+        this.savedConfigurations.removeIf(config -> config.getId().equals(configuration.getId()));
+        this.savedConfigurations.add((EngineConfiguration) configuration);
     }
 
     @Override

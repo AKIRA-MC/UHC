@@ -3,19 +3,19 @@ package fr.akiramc.uhc.configuration;
 import java.util.Collection;
 
 public interface ConfigurationHandler {
-    Collection<SavedConfiguration> getSavedConfigurations();
+    Collection<Configuration> getSavedConfigurations();
 
-    void addSavedConfiguration(SavedConfiguration configuration);
+    void addSavedConfiguration(Configuration configuration);
 
     void removeSavedConfiguration(String id);
 
-    void saveConfiguration(SavedConfiguration configuration);
+    void saveConfiguration(Configuration configuration);
 
-    void deleteConfiguration(SavedConfiguration configuration);
+    void deleteConfiguration(Configuration configuration);
 
-    void loadConfiguration(SavedConfiguration configuration);
+    void loadConfiguration(Configuration configuration);
 
-    void updateConfiguration(SavedConfiguration configuration);
+    void updateConfiguration(Configuration configuration);
 
-    SavedConfiguration getSavedConfiguration(String id);
+    Configuration getSavedConfiguration(String id);
 }

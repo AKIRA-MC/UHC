@@ -1,4 +1,4 @@
-package fr.akiramc.uhc.game.configuration.menu.configuration;
+package fr.akiramc.uhc.configuration.menu;
 
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.command.parameter.defaults.MaterialType;
@@ -11,8 +11,7 @@ import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.configuration.SavedConfiguration;
-import fr.akiramc.uhc.game.configuration.menu.configuration.list.SavedChooseIconMenu;
+import fr.akiramc.uhc.configuration.Configuration;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
@@ -25,14 +24,14 @@ import java.util.Map;
 
 @Getter
 @RequiredArgsConstructor
-public class SavedModifyConfigurationMenu extends GlassMenu {
+public class EditConfigurationMenu extends GlassMenu {
     private final GameEngine gameEngine;
-    private final SavedConfiguration savedConfiguration;
+    private final Configuration configuration;
     private final Menu oldMenu;
 
     @Override
     public String getTitle(Player player) {
-        return savedConfiguration.getName();
+        return configuration.getName();
     }
 
     @Override
@@ -45,10 +44,10 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
 
         Map<Integer, Button> buttons = new HashMap<>();
 
-        buttons.put(11, new ChangeNameButton(savedConfiguration));
-        buttons.put(12, new ChooseIconButton(savedConfiguration));
-        buttons.put(13, new SwitchPublicButton(savedConfiguration));
-        buttons.put(14, new SaveConfigurationButton(savedConfiguration));
+        buttons.put(11, new ChangeNameButton(configuration));
+        buttons.put(12, new ChooseIconButton(configuration));
+        buttons.put(13, new SwitchPublicButton(configuration));
+        buttons.put(14, new SaveConfigurationButton(configuration));
 
         if (oldMenu != null) {
             buttons.put(22, new BackButton(oldMenu));
@@ -60,7 +59,7 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
     @RequiredArgsConstructor
     private class SwitchPublicButton extends Button {
 
-        private final SavedConfiguration savedConfiguration;
+        private final Configuration configuration;
 
         @Override
         public ItemStack getItem(Player player) {
@@ -71,7 +70,7 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
                     "§7Permet de changer la visibilité",
                     "§7de la configuration",
                     " ",
-                    " §8» §7Status: " + (savedConfiguration.isPublicConfiguration() ? "§aPublic" : "§cPrivée"),
+                    " §8» §7Status: " + (configuration.isPublicConfiguration() ? "§aPublic" : "§cPrivée"),
                     " ",
                     "§f§l» §eCliquez-ici pour changer le status"
             );
@@ -81,7 +80,7 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarSlot) {
-            savedConfiguration.setPublicConfiguration(!savedConfiguration.isPublicConfiguration());
+            configuration.setPublicConfiguration(!configuration.isPublicConfiguration());
         }
 
         @Override
@@ -92,41 +91,41 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
 
     private class ChangeNameButton extends AnvilButton {
 
-        public ChangeNameButton(SavedConfiguration savedConfiguration) {
+        public ChangeNameButton(Configuration configuration) {
             super(new ItemBuilder(Material.PAPER).setName("§6§lChanger le nom").setLore(
                             "§7Permet de changer le §anom",
                             "§7de la configuration",
                             " ",
-                            " §8» §7Nom: §e" + savedConfiguration.getName(),
+                            " §8» §7Nom: §e" + configuration.getName(),
                             " ",
                             "§f§l» §eCliquez-ici pour changer le nom"
                     ).toItemStack(),
                     "Changer le nom",
-                    savedConfiguration.getName(),
+                    configuration.getName(),
                     (player, text) -> {
-                        savedConfiguration.setName(text);
+                        configuration.setName(text);
                         player.sendMessage(CC.prefix("Le nom de la configuration a été changé en §a" + text + "§f."));
 
-                        BukkitAPI.getMenuHandler().openMenu(player, SavedModifyConfigurationMenu.this);
+                        BukkitAPI.getMenuHandler().openMenu(player, EditConfigurationMenu.this);
                     });
         }
     }
 
     @RequiredArgsConstructor
     private class ChooseIconButton extends Button {
-        private final SavedConfiguration savedConfiguration;
+        private final Configuration configuration;
 
         @Override
         public ItemStack getItem(Player player) {
 
-            boolean isDefault = savedConfiguration.getIcon() == Material.AIR;
-            ItemBuilder builder = new ItemBuilder(isDefault ? Heads.CHEST_MINECART.createItemStack(player) : new ItemStack(savedConfiguration.getIcon()));
+            boolean isDefault = configuration.getIcon() == Material.AIR;
+            ItemBuilder builder = new ItemBuilder(isDefault ? Heads.CHEST_MINECART.createItemStack(player) : new ItemStack(configuration.getIcon()));
             builder.setName("§6§lChanger l'icône");
             builder.setLore(
                     "§7Permet de changer l'icône",
                     "§7de la configuration",
                     " ",
-                    " §8» §7Status: §e" + (isDefault ? "Icône par défaut" : MaterialType.getItemInternalName(savedConfiguration.getIcon())),
+                    " §8» §7Status: §e" + (isDefault ? "Icône par défaut" : MaterialType.getItemInternalName(configuration.getIcon())),
                     " ",
                     "§f§l» §eCliquez pour changer l'icône");
 
@@ -135,7 +134,7 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarSlot) {
-            BukkitAPI.getMenuHandler().openMenu(player, new SavedChooseIconMenu(gameEngine, savedConfiguration, SavedModifyConfigurationMenu.this));
+            BukkitAPI.getMenuHandler().openMenu(player, new ConfigurationIconMenu(gameEngine, configuration, EditConfigurationMenu.this));
         }
 
         @Override
@@ -146,7 +145,7 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
 
     @RequiredArgsConstructor
     private class SaveConfigurationButton extends Button {
-        private final SavedConfiguration savedConfiguration;
+        private final Configuration configuration;
 
         @Override
         public ItemStack getItem(Player player) {
@@ -161,8 +160,12 @@ public class SavedModifyConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, ClickType clickType) {
-            gameEngine.getConfigurationHandler().saveConfiguration(savedConfiguration);
-            BukkitAPI.getMenuHandler().openMenu(player, oldMenu);
+            gameEngine.getConfigurationHandler().saveConfiguration(configuration);
+            if (oldMenu.equals(EditConfigurationMenu.this)) {
+                player.closeInventory();
+            } else {
+                BukkitAPI.getMenuHandler().openMenu(player, oldMenu);
+            }
             player.sendMessage(CC.prefix("§fConfiguration sauvegardée avec §asuccès§f."));
         }
     }

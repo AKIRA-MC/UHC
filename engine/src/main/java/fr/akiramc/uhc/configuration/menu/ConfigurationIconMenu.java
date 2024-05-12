@@ -1,4 +1,4 @@
-package fr.akiramc.uhc.game.configuration.menu.configuration.list;
+package fr.akiramc.uhc.configuration.menu;
 
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.command.parameter.defaults.MaterialType;
@@ -8,8 +8,7 @@ import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.configuration.SavedConfiguration;
-import fr.akiramc.uhc.game.configuration.menu.configuration.SavedModifyConfigurationMenu;
+import fr.akiramc.uhc.configuration.Configuration;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -22,7 +21,7 @@ import java.util.List;
 import java.util.Map;
 
 @RequiredArgsConstructor
-public class SavedChooseIconMenu extends PaginatedMenu {
+public class ConfigurationIconMenu extends PaginatedMenu {
     private static final List<Material> COMPATIBLE_MATERIALS = Arrays.asList(
             Material.COAL, Material.COAL_BLOCK, Material.COAL_ORE, Material.DIAMOND, Material.DIAMOND_AXE,
             Material.DIAMOND_BLOCK, Material.DIAMOND_HOE, Material.DIAMOND_ORE, Material.DIAMOND_PICKAXE, Material.DIAMOND_SPADE,
@@ -36,12 +35,12 @@ public class SavedChooseIconMenu extends PaginatedMenu {
     );
     private final GameEngine gameEngine;
 
-    private final SavedConfiguration savedConfiguration;
+    private final Configuration configuration;
     private final Menu oldMenu;
 
     @Override
     public String getPrePaginatedTitle(Player player) {
-        return savedConfiguration.getName();
+        return configuration.getName();
     }
 
     @Override
@@ -49,7 +48,7 @@ public class SavedChooseIconMenu extends PaginatedMenu {
 
         Map<Integer, Button> buttons = new HashMap<>();
 
-        buttons.put(4, new DefaultIconButton(savedConfiguration, oldMenu));
+        buttons.put(4, new DefaultIconButton(configuration, oldMenu));
 
         return buttons;
     }
@@ -60,7 +59,7 @@ public class SavedChooseIconMenu extends PaginatedMenu {
         Map<Integer, Button> buttons = new HashMap<>();
 
         for (Material material : COMPATIBLE_MATERIALS) {
-            buttons.put(buttons.size(), new SavedChooseIconButton(savedConfiguration, oldMenu, material));
+            buttons.put(buttons.size(), new ChooseIconButton(configuration, oldMenu, material));
         }
 
         return buttons;
@@ -74,7 +73,7 @@ public class SavedChooseIconMenu extends PaginatedMenu {
     @RequiredArgsConstructor
     private class DefaultIconButton extends Button {
 
-        private final SavedConfiguration savedConfiguration;
+        private final Configuration configuration;
         private final Menu oldMenu;
 
         @Override
@@ -89,8 +88,8 @@ public class SavedChooseIconMenu extends PaginatedMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarSlot) {
-            savedConfiguration.setIcon(Material.AIR);
-            BukkitAPI.getMenuHandler().openMenu(player, new SavedModifyConfigurationMenu(gameEngine, savedConfiguration, oldMenu));
+            configuration.setIcon(Material.AIR);
+            BukkitAPI.getMenuHandler().openMenu(player, new EditConfigurationMenu(gameEngine, configuration, oldMenu));
         }
 
         @Override
@@ -100,9 +99,9 @@ public class SavedChooseIconMenu extends PaginatedMenu {
     }
 
     @RequiredArgsConstructor
-    private class SavedChooseIconButton extends Button {
+    private class ChooseIconButton extends Button {
 
-        private final SavedConfiguration savedConfiguration;
+        private final Configuration configuration;
         private final Menu oldMenu;
         private final Material material;
 
@@ -118,8 +117,8 @@ public class SavedChooseIconMenu extends PaginatedMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarSlot) {
-            savedConfiguration.setIcon(material);
-            BukkitAPI.getMenuHandler().openMenu(player, new SavedModifyConfigurationMenu(gameEngine, savedConfiguration, oldMenu));
+            configuration.setIcon(material);
+            BukkitAPI.getMenuHandler().openMenu(player, new EditConfigurationMenu(gameEngine, configuration, oldMenu));
         }
 
         @Override

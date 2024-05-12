@@ -12,7 +12,7 @@ import java.util.UUID;
 
 @Getter
 @Setter
-public class EngineSavedConfiguration implements SavedConfiguration {
+public class EngineConfiguration implements Configuration {
     @SerializedName("_id")
     private final String id = UUID.randomUUID().toString();
 
@@ -32,7 +32,7 @@ public class EngineSavedConfiguration implements SavedConfiguration {
 
     private EngineGameConfiguration gameConfiguration;
 
-    public EngineSavedConfiguration(GameEngine gameEngine, UUID authorId, EngineGameConfiguration gameConfiguration) {
+    public EngineConfiguration(GameEngine gameEngine, UUID authorId, EngineGameConfiguration gameConfiguration) {
         this.authorId = authorId;
         this.gameConfiguration = gameConfiguration;
         this.module = gameEngine.getModuleHandler().getCurrentModule().getName();
@@ -40,7 +40,7 @@ public class EngineSavedConfiguration implements SavedConfiguration {
     }
 
     // default constructor for mongo
-    public EngineSavedConfiguration(UUID authorId) {
+    public EngineConfiguration(UUID authorId) {
         this.authorId = authorId;
     }
 

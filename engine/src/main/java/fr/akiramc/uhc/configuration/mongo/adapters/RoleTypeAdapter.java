@@ -14,17 +14,16 @@ public class RoleTypeAdapter implements JsonSerializer<QuickRoleInfo>, JsonDeser
 
     @Override
     public QuickRoleInfo deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
-        JsonObject jsonObject = json.getAsJsonObject();
-
-        String roleName = jsonObject.get("name").getAsString();
+        String roleName = json.getAsString();
 
         return gameEngine.getModuleHandler().getCurrentModule().getRoles().stream()
-                .filter(role -> role.getName().equals(roleName))
+                .filter(role -> role.name().equals(roleName))
                 .findFirst().orElse(null);
     }
 
     @Override
     public JsonElement serialize(QuickRoleInfo src, Type typeOfSrc, JsonSerializationContext context) {
+        // this shouldn't be called
         JsonBuilder builder = new JsonBuilder();
         builder.append("name", src.getName());
 

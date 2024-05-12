@@ -5,7 +5,7 @@ import org.bukkit.Material;
 
 import java.util.UUID;
 
-public interface SavedConfiguration {
+public interface Configuration {
     String getId();
 
     UUID getAuthorId();
