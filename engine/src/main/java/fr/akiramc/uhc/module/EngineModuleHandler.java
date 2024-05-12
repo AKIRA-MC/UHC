@@ -77,7 +77,7 @@ public class EngineModuleHandler implements ModuleHandler {
 
         // update saved configurations
         gameEngine.getGameHandler().getGameConfiguration().getEnabledRoles().addAll(module.getRoles());
-        gameEngine.getConfigurationHandler().loadSavedConfiguration();
+        gameEngine.getConfigurationHandler().loadSavedConfigurations();
     }
 
     @Override
@@ -151,7 +151,13 @@ public class EngineModuleHandler implements ModuleHandler {
         if (!role.getParticularities().isEmpty() || !role.getOtherParticularities().isEmpty()) {
             player.sendMessage(" ");
             player.sendMessage(" §7▎ " + mainColor + "Particularités:");
-            role.getParticularities().forEach(content -> player.sendMessage("  §8» §f" + formatLine(content, 44, 44, 4)));
+            role.getParticularities().forEach(content -> {
+                if (content.isBlank() || content.isEmpty()) {
+                    player.sendMessage(" ");
+                } else {
+                    player.sendMessage("  §8» §f" + formatLine(content, 44, 44, 4));
+                }
+            });
 
             if (!role.getParticularities().isEmpty() && !role.getOtherParticularities().isEmpty()) {
                 player.sendMessage(" ");
