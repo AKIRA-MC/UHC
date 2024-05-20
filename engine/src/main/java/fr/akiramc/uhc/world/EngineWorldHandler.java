@@ -76,9 +76,10 @@ public class EngineWorldHandler implements WorldHandler {
     }
 
     public void loadHologram(String hostName) {
+        String serverType = gameEngine.getGameHandler().isPrivateServer() ? "§c§lServeur Privé" : "§6§lServeur Public";
         this.waitingHologram = new HologramBuilder(gameEngine.getGameHandler().getLobbyLocation().clone().add(-15, 0, 0))
                 .line(new TextLine("§f§m+----§e§m----§6§m-----------§e§m----§f§m----+"))
-                .line(new TextLine(" §8» §6§lServeur Public §7▪ §e§l" + hostName + "    "))
+                .line(new TextLine(" §8» " + serverType + " §7▪ §e§l" + hostName + "    "))
                 .line(SpacerLine.createSmall())
                 .line(new TextLine(" §7■ §eHost: §3§l" + hostName + "   "))
                 .line(new TextLine(" §7■ §eJeu: §c§l" + gameEngine.getModuleHandler().getCurrentModule().getDisplayName() + "   "))

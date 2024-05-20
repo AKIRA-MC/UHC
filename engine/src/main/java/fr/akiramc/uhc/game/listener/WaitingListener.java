@@ -46,9 +46,10 @@ public class WaitingListener implements Listener {
             gameHandler.getBlacklistHandler().initializeBlacklist(player.getUniqueId());
             gameHandler.getGameEngine().getWorldHandler().loadHologram(player.getName());
 
+            String serverType = gameEngine.getGameHandler().isPrivateServer() ? "§c§lServeur Privé" : "§6§lServeur Public";
             player.sendMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
             player.sendMessage(" ");
-            player.sendMessage(" §8» §6§lServeur Public §7▪ §e§l" + player.getName());
+            player.sendMessage(" §8» " + serverType + " §7▪ §e§l" + player.getName());
             player.sendMessage(" ");
             player.sendMessage("  §7■ §eHost: §3" + player.getName());
             player.sendMessage("  §7■ §eJeu: §c§l" + gameEngine.getModuleHandler().getCurrentModule().getGameMode().getCustomName());
@@ -76,9 +77,10 @@ public class WaitingListener implements Listener {
                 return;
             }
 
+            String serverType = gameEngine.getGameHandler().isPrivateServer() ? "§c§lServeur Privé" : "§6§lServeur Public";
             player.sendMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
             player.sendMessage(" ");
-            player.sendMessage(" §8» §6§lServeur Public §7▪ §e§l" + hostProfile.getName());
+            player.sendMessage(" §8» " + serverType + " §7▪ §e§l" + hostProfile.getName());
             player.sendMessage(" ");
             player.sendMessage("  §7■ §eHost: §3§l" + hostProfile.getName());
             player.sendMessage("  §7■ §eJeu: §c§l" + gameEngine.getModuleHandler().getCurrentModule().getGameMode().getCustomName());

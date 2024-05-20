@@ -7,21 +7,25 @@ import fr.akiramc.bukkit.command.annotations.SubCommand;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.API;
 import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.game.configuration.menu.WhitelistPlayersMenu;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
-import org.bukkit.command.CommandSender;
+import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
 
 @RequiredArgsConstructor
 @MainCommand(displayName = "Whitelist", names = {"whitelist", "wl"}, helpCommand = "help", description = "Commandes de whitelist")
 public class WhitelistCommand {
     private final GameEngine gameEngine;
 
-    @SubCommand(names = "add", description = "Ajouter un joueur à la whitelist")
-    public void addToWhitelist(Player player, @Param(name = "joueur", wildcard = true) String target) {
+    @SubCommand(names = "add", description = "Ajouter un joueur", priority = 1)
+    public void addToWhitelist(Player player, @Param(name = "joueurs...", wildcard = true) String target) {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
-        if (!profile.hasHostAccess() && !API.getProfileHandler().getProfile(player.getUniqueId()).getRanks().isModerator()) {
+        if (!profile.hasHostAccess()) {
             player.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
             return;
         }
@@ -37,7 +41,7 @@ public class WhitelistCommand {
         }
     }
 
-    @SubCommand(names = "remove", description = "Retirer un joueur de la whitelist")
+    @SubCommand(names = "remove", description = "Retirer un joueur", priority = 2)
     public void removeFromWhitelist(Player player, @Param(name = "joueur") String target) {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         if (!profile.hasHostAccess()) {
@@ -50,22 +54,58 @@ public class WhitelistCommand {
             return;
         }
 
-        gameEngine.getGameHandler().getWhitelistedPlayers().remove(target);
+        gameEngine.getGameHandler().getWhitelistedPlayers().removeIf(s -> s.equalsIgnoreCase(target));
         player.sendMessage(CC.prefix("§fVous avez retiré §a" + target + " §fde la whitelist."));
     }
 
-    @SubCommand(names = "list", description = "Liste des joueurs whitelistés")
-    public void listWhitelisted(Player player) {
+    @SubCommand(names = "list", description = "Liste des joueurs whitelistés", priority = 4)
+    public void whitelistStatus(Player player) {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         if (!profile.hasHostAccess()) {
             player.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
             return;
         }
 
-        BukkitAPI.getMenuHandler().openMenu(player, new WhitelistPlayersMenu(gameEngine, null));
+        List<String> whitelistedPlayers = gameEngine.getGameHandler().getWhitelistedPlayers();
+        API.getExecutorService().execute(() -> {
+            List<String> realNames = new ArrayList<>();
+
+            whitelistedPlayers.forEach(s -> {
+                UUID uuid = API.getProfileHandler().getUniqueId(s);
+                if (uuid != null) {
+                    realNames.add(API.getProfileHandler().getUsername(uuid));
+                } else {
+                    realNames.add(s);
+                }
+            });
+            realNames.sort(String::compareToIgnoreCase);
+
+            player.sendMessage("§8§m+---------------------------+");
+            player.sendMessage(CC.prefix("§6§lWHITELIST §8(§a" + realNames.size() + "§7/§c" +
+                    gameEngine.getGameHandler().getGameConfiguration().getSlots() + "§8)"));
+            player.sendMessage(" ");
+
+            if (realNames.isEmpty()) {
+                player.sendMessage(" §8» §cAucun joueur whitelisté.");
+                player.sendMessage("§8§m+---------------------------+");
+                return;
+            }
+            StringBuilder builder = new StringBuilder();
+            for (String realName : realNames) {
+                if (!builder.isEmpty()) {
+                    builder.append("§8, ");
+                }
+
+                boolean online = Bukkit.getPlayer(realName) != null;
+                ChatColor color = online ? ChatColor.GREEN : ChatColor.RED;
+                builder.append(color).append(realName);
+            }
+            player.sendMessage(" §8» " + builder);
+            player.sendMessage("§8§m+---------------------------+");
+        });
     }
 
-    @SubCommand(names = "clear", description = "Vider la whitelist")
+    @SubCommand(names = "clear", description = "Vider la whitelist", priority = 5)
     public void clearWhitelist(Player player) {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         if (!profile.hasHostAccess()) {
@@ -77,14 +117,42 @@ public class WhitelistCommand {
         player.sendMessage(CC.prefix("§fLa whitelist a été vidée avec §asuccès§f."));
     }
 
-    @SubCommand(names = "off", description = "Whitelist off")
-    public void disableWhitelist(CommandSender sender) {
+    @SubCommand(names = "off", description = "Whitelist off", priority = 6)
+    public void disableWhitelist(Player player) {
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
+        if (!profile.hasHostAccess()) {
+            player.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
+            return;
+        }
+
+        if (gameEngine.getGameHandler().isPrivateServer()) {
+            player.sendMessage(CC.error("Vous ne pouvez pas désactiver la whitelist sur un serveur privé."));
+            return;
+        }
+
+        if (!gameEngine.getGameHandler().isWhitelist()) {
+            player.sendMessage(CC.error("La whitelist est déjà désactivée."));
+            return;
+        }
+
         gameEngine.getGameHandler().setWhitelist(false);
-        sender.sendMessage(CC.prefix("§fLa §awhitelist §fa été désactivée."));
+        player.sendMessage(CC.prefix("§fLa §awhitelist §fa été §cdésactivée§f."));
     }
 
-    @SubCommand(names = "setup", description = "Processus d'ajout de joueurs à la whitelist")
-    public void setupWhitelist(Player player) {
-        player.sendMessage(CC.error("Fonctionnalité temporairement désactivée."));
+    @SubCommand(names = "on", description = "Whitelist on", priority = 7)
+    public void enabledWhitelist(Player player) {
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
+        if (!profile.hasHostAccess()) {
+            player.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
+            return;
+        }
+
+        if (gameEngine.getGameHandler().isWhitelist()) {
+            player.sendMessage(CC.error("La whitelist est déjà activée."));
+            return;
+        }
+
+        gameEngine.getGameHandler().setWhitelist(false);
+        player.sendMessage(CC.prefix("§fLa §awhitelist §fa été §aactivée."));
     }
 }
