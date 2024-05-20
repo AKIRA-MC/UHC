@@ -165,7 +165,7 @@ public class EngineModuleHandler implements ModuleHandler {
             }
 
             List<String> sortedNames = new ArrayList<>(role.getOtherParticularities().keySet());
-            sortedNames.sort(String::compareTo);
+            sortedNames.sort((o1, o2) -> o1.substring(2).compareToIgnoreCase(o2.substring(2)));
 
             for (String name : sortedNames) {
                 List<String> lines = role.getOtherParticularities().get(name);
