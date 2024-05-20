@@ -27,6 +27,7 @@ import org.bukkit.plugin.PluginManager;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import static fr.akiramc.uhc.utils.GlobalUtils.formatLine;
 
@@ -162,7 +163,12 @@ public class EngineModuleHandler implements ModuleHandler {
             if (!role.getParticularities().isEmpty() && !role.getOtherParticularities().isEmpty()) {
                 player.sendMessage(" ");
             }
-            role.getOtherParticularities().forEach((name, lines) -> {
+
+            List<String> sortedNames = new ArrayList<>(role.getOtherParticularities().keySet());
+            sortedNames.sort(String::compareTo);
+
+            for (String name : sortedNames) {
+                List<String> lines = role.getOtherParticularities().get(name);
                 TextComponent textComponent = new TextComponent("  §8» §f" + name + " §8(" + secondaryColor + "➽§7 Survole§8)");
                 StringBuilder description = new StringBuilder();
                 boolean addMargin = false;
@@ -177,7 +183,7 @@ public class EngineModuleHandler implements ModuleHandler {
                 }
                 textComponent.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new ComponentBuilder(description.toString()).create()));
                 player.spigot().sendMessage(textComponent);
-            });
+            }
         }
 
         List<Power> validPowers = role.getPowers().stream()

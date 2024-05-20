@@ -4,6 +4,7 @@ import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.events.game.list.player.list.GameCooldownDecreaseEvent;
+import fr.akiramc.uhc.events.game.list.player.list.GameCooldownStartEvent;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -33,6 +34,9 @@ public class Cooldown {
     public void start(@Nullable Player player) {
         if (runnable != null)
             runnable.cancel();
+
+        GameCooldownStartEvent event = new GameCooldownStartEvent(player, profile, this);
+        GameAPI.getPlugin().getServer().getPluginManager().callEvent(event);
 
         runnable = new BukkitRunnable() {
             @Override
