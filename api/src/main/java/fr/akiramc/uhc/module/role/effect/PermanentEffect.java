@@ -46,4 +46,9 @@ public class PermanentEffect {
     public PotionEffect toPotionEffect() {
         return new PotionEffect(type, 7 * 20, amplifier, false, false);
     }
+
+    @Override
+    public PermanentEffect clone() {
+        return new PermanentEffect(type, amplifier, onlyDay, onlyNight);
+    }
 }
