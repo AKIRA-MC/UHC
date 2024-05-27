@@ -12,7 +12,7 @@ import fr.akiramc.uhc.nametag.BufferedEffectNameTag;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
-import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
@@ -173,7 +173,7 @@ public abstract class Role implements Listener {
     public void giveItemToPlayer(Player player, ItemPower itemPower, int forceAmount) {
         itemPower.onGive(player);
         ItemStack toAdd = itemPower.getItemStack();
-        if (this.hasEnoughSpace(toAdd)) {
+        if (this.canFitInventory(player, toAdd)) {
             if (forceAmount != -1L) {
                 toAdd.setAmount(forceAmount);
             }
@@ -181,6 +181,12 @@ public abstract class Role implements Listener {
             player.getInventory().addItem(toAdd);
         } else {
             itemPower.setGiven(false);
+
+            Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> {
+                player.sendMessage(CC.error("L'item §4" + itemPower.getDefaultPowerName() + "§c n'a pas pu vous êtes donné car vous êtes plein. " +
+                        "Utilisez /claim pour récupérer vos items."));
+                player.playSound(player.getLocation(), Sound.VILLAGER_NO, 1f, 1f);
+            }, 20L);
         }
     }
 
@@ -197,31 +203,20 @@ public abstract class Role implements Listener {
 
             this.giveItemToPlayer(player, itemPower);
         }
-
-        boolean notReceivedItems = this.getPowers().stream()
-                .filter(power -> power instanceof ItemPower)
-                .map(power -> (ItemPower) power)
-                .anyMatch(itemPower -> !itemPower.isGiven());
-        if (notReceivedItems) {
-            Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> player.sendMessage(CC.error("Certaines de vos compétences n'ont pas pu être " +
-                    "distribuées car vous n'avez pas assez de place dans votre inventaire. Utilisez la commande /claim pour les récupérer.")), 5);
-        }
     }
 
-    public boolean hasEnoughSpace(ItemStack is) {
-        Player player = this.getPlayer();
-        if (player == null) {
-            return false;
-        }
+    public boolean canFitInventory(Player player, ItemStack itemStack) {
+        for (ItemStack item : player.getInventory().getContents()) {
+            if (item == null) {
+                return true;
+            }
 
-        int freeSlots = is.getAmount();
-        for (ItemStack stack : player.getInventory().getContents()) {
-            if (stack == null || stack.getType() == Material.AIR) {
-                freeSlots++;
+            if (item.isSimilar(itemStack) && item.getAmount() + itemStack.getAmount() <= item.getMaxStackSize()) {
+                return true;
             }
         }
 
-        return freeSlots > 0;
+        return false;
     }
 
     public void knowsRoles(boolean list, ChatColor color, QuickRoleInfo... info) {

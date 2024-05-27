@@ -60,7 +60,7 @@ public class ViewClaimMenu extends PaginatedMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            if (role.hasEnoughSpace(itemPower.getItemStack())) {
+            if (role.canFitInventory(player, itemPower.getItemStack())) {
                 player.getInventory().addItem(itemPower.getItemStack());
                 itemPower.setGiven(true);
 
