@@ -234,6 +234,7 @@ public class EngineWorldHandler implements WorldHandler {
 
         BukkitAPI.getExecutorService().execute(() -> {
             World world = gameEngine.getGameHandler().getLobbyWorld();
+            List<Chunk> chunks = new ArrayList<>();
 
             for (Location location : this.pastedLocations) {
                 Block block = location.getBlock();
@@ -246,6 +247,15 @@ public class EngineWorldHandler implements WorldHandler {
                 } else {
                     BlockUtils.setBlockInNativeDataPalette(world, location.getBlockX(), location.getBlockY(), location.getBlockZ(), 0, (byte) 0);
                 }
+
+                Chunk chunk = block.getChunk();
+                if (!chunks.contains(chunk)) {
+                    chunks.add(chunk);
+                }
+            }
+
+            for (Chunk chunk : chunks) {
+                chunk.getWorld().refreshChunk(chunk.getX(), chunk.getZ());
             }
         });
 
