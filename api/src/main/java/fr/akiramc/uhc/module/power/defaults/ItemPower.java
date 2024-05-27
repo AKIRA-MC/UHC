@@ -76,6 +76,18 @@ public abstract class ItemPower extends Power {
         this.given = given;
     }
 
+    public int first(Player player) {
+        int i = 0;
+        for (ItemStack content : player.getInventory().getContents()) {
+            if (content != null && isSimilar(content)) {
+                return i;
+            }
+            i++;
+        }
+
+        return -1;
+    }
+
     public boolean isSimilar(ItemStack itemStack) {
         if (itemStack == null || !itemStack.hasItemMeta() || !itemStack.getItemMeta().hasDisplayName()) {
             return false;
