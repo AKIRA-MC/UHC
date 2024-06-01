@@ -23,6 +23,10 @@ public abstract class CommandPower extends Power {
 
     public abstract String getArgument();
 
+    public boolean onPreCommand(Player player) {
+        return false;
+    }
+
     public String[] getArgs() {
         return args;
     }
