@@ -36,7 +36,6 @@ import java.util.Map;
 public class ModuleCommand {
     private final GameEngine gameEngine;
 
-
     @SubCommand(names = {"compo", "roles"}, description = "Affiche la composition de la partie", priority = 2)
     public void seeRoles(Player sender) {
         if (gameEngine.getGameHandler().getGameState() != GameState.PLAYING) {

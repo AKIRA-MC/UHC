@@ -10,10 +10,10 @@ import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.configuration.EngineConfiguration;
-import fr.akiramc.uhc.game.configuration.EngineGameConfiguration;
-import fr.akiramc.uhc.configuration.menu.ShowConfigurationsMenu;
 import fr.akiramc.uhc.configuration.menu.ConfigurationFilter;
 import fr.akiramc.uhc.configuration.menu.EditConfigurationMenu;
+import fr.akiramc.uhc.configuration.menu.ShowConfigurationsMenu;
+import fr.akiramc.uhc.game.configuration.EngineGameConfiguration;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
@@ -120,7 +120,8 @@ public class SettingsConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, ClickType clickType) {
-            BukkitAPI.getMenuHandler().openMenu(player, new ShowConfigurationsMenu(gameEngine, SettingsConfigurationMenu.this, ConfigurationFilter.PUBLIC));
+            BukkitAPI.getMenuHandler().openMenu(player, new ShowConfigurationsMenu(gameEngine, SettingsConfigurationMenu.this,
+                    ConfigurationFilter.PUBLIC));
         }
     }
 }
