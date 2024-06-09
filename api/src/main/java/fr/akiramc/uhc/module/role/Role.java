@@ -278,8 +278,8 @@ public abstract class Role implements Listener {
         return null;
     }
 
-    public Collection<Power> getPowers() {
-        return Collections.synchronizedCollection(powers);
+    public List<Power> getPowers() {
+        return powers;
     }
 
     public double getStrengthAmplifier() {
