@@ -142,7 +142,7 @@ public abstract class Role implements Listener {
     }
 
     protected Player getPlayer() {
-        return this.profile.getPlayer();
+        return this.profile == null || !this.profile.isAlive() ? null : this.profile.getPlayer();
     }
 
     protected boolean hasRole(Player player) {

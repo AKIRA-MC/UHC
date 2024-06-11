@@ -233,6 +233,6 @@ public abstract class Power implements Listener {
 
     @Nullable
     public Player getPlayer() {
-        return this.profile == null ? null : this.profile.getPlayer();
+        return this.profile == null || !profile.isAlive() ? null : this.profile.getPlayer();
     }
 }
