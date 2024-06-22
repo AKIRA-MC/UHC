@@ -15,7 +15,7 @@ public class LogItem extends Item {
     private final ItemStack itemStack = format(Material.BOOK, "Logs", ChatColor.RED, true);
 
     public LogItem(GameEngine gameEngine) {
-        super(7, false, false, true);
+        super(6, false, false, true);
         this.gameEngine = gameEngine;
     }
 

@@ -17,7 +17,7 @@ import java.util.Objects;
 public class RandomTeleportationItem extends Item {
     private final GameEngine gameEngine;
 
-    private final ItemStack itemStack = format(Material.WATCH, "Joueur Random", ChatColor.LIGHT_PURPLE, false);
+    private final ItemStack itemStack = format(Material.WATCH, "Joueur Aléatoire", ChatColor.DARK_AQUA, false);
 
     public RandomTeleportationItem(GameEngine gameEngine) {
         super(1, false, true, false);
@@ -41,7 +41,7 @@ public class RandomTeleportationItem extends Item {
         Player targetPlayer = validPlayers.get(0);
 
         player.teleport(targetPlayer);
-        player.sendMessage(CC.prefix("Vous avez été téléporté à §e" + targetPlayer.getName() + "§7."));
+        player.sendMessage(CC.prefix("Vous vous êtes téléporté à §e" + targetPlayer.getName() + "§7."));
     }
 
     @Override

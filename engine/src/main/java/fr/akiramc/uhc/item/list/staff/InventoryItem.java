@@ -1,5 +1,7 @@
 package fr.akiramc.uhc.item.list.staff;
 
+import fr.akiramc.bukkit.BukkitAPI;
+import fr.akiramc.bukkit.player.menu.staff.ViewInventoryMenu;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.item.Item;
 import lombok.Getter;
@@ -15,14 +17,14 @@ public class InventoryItem extends Item {
     private final ItemStack itemStack = format(Material.CHEST, "Inventaire", ChatColor.GOLD, false);
 
     public InventoryItem(GameEngine gameEngine) {
-        super(4, false, false, true);
+        super(2, false, false, true);
         this.gameEngine = gameEngine;
     }
 
     @Override
     public void clicked(Player player, Player target) {
         if (target != null) {
-            player.performCommand("invsee " + target.getName());
+            BukkitAPI.getMenuHandler().openMenu(player, new ViewInventoryMenu(target));
         }
     }
 }

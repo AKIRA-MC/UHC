@@ -1,6 +1,8 @@
 package fr.akiramc.uhc.item.list.staff;
 
+import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.configuration.menu.staff.TopLuckMenu;
 import fr.akiramc.uhc.item.Item;
 import lombok.Getter;
 import org.bukkit.ChatColor;
@@ -12,7 +14,7 @@ import org.bukkit.inventory.ItemStack;
 public class TopLuckItem extends Item {
     private final GameEngine gameEngine;
 
-    private final ItemStack itemStack = format(Material.GOLD_INGOT, "Top Luck", ChatColor.YELLOW, false);
+    private final ItemStack itemStack = format(Material.GOLD_INGOT, "Top Luck", ChatColor.WHITE, false);
 
     public TopLuckItem(GameEngine gameEngine) {
         super(8, false, false, true);
@@ -21,6 +23,6 @@ public class TopLuckItem extends Item {
 
     @Override
     public void clicked(Player player, Player target) {
-        player.performCommand("topluck");
+        BukkitAPI.getMenuHandler().openMenu(player, new TopLuckMenu(gameEngine));
     }
 }
