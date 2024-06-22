@@ -111,6 +111,10 @@ public abstract class Role implements Listener {
         return this.roleInfo.getCamp();
     }
 
+    public <T extends QuickRoleInfo> T getRoleInfo() {
+        return (T) roleInfo;
+    }
+
     public void addPower(Power power) {
         this.powers.add(power);
     }
