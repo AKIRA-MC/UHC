@@ -17,6 +17,7 @@ import fr.akiramc.uhc.item.Item;
 import fr.akiramc.uhc.minigame.DuelRequest;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.camp.Camp;
+import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.color.EngineProfileColor;
 import fr.akiramc.uhc.profile.info.color.ProfileColor;
@@ -83,6 +84,8 @@ public class EngineGameProfile implements GameProfile {
     private int minedDiamonds = 0;
     private int minedGold = 0;
     private int minedIron = 0;
+
+    private QuickRoleInfo forcedRole = null;
 
     private GameProfile killer = null;
 
