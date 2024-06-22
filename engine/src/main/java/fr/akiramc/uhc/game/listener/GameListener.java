@@ -110,6 +110,11 @@ public class GameListener implements Listener {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         Role role = profile.getRole();
 
+        if (event.getBlock().getType() == Material.BEDROCK) {
+            event.setCancelled(true);
+            return;
+        }
+
         if (role == null) {
             return;
         }
