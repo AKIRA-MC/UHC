@@ -193,7 +193,7 @@ public abstract class Power implements Listener {
             return false;
         }
 
-        GamePowerUsePlayerEvent event = new GamePowerUsePlayerEvent(player, gameProfile, this);
+        GamePowerPreUsePlayerEvent event = new GamePowerPreUsePlayerEvent(player, gameProfile, this);
         Bukkit.getPluginManager().callEvent(event);
 
         if (event.isCancelled()) {
