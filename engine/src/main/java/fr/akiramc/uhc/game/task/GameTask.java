@@ -1,6 +1,7 @@
 package fr.akiramc.uhc.game.task;
 
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.events.game.list.GameSecondEvent;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.group.GroupHandler;
 import fr.akiramc.uhc.game.group.GroupParameter;
@@ -25,6 +26,9 @@ public class GameTask extends BukkitRunnable {
         }
 
         gameHandler.setDuration(gameHandler.getDuration() + 1);
+        GameSecondEvent event = new GameSecondEvent(gameHandler.getDuration());
+        gameEngine.getServer().getPluginManager().callEvent(event);
+
         gameEngine.getModuleHandler().getTimers().forEach(moduleTimer -> {
             moduleTimer.setTimer(moduleTimer.getTimer() + 1);
 
