@@ -2,6 +2,7 @@ package fr.akiramc.uhc.module.power;
 
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.events.game.list.player.list.GamePowerPreUsePlayerEvent;
 import fr.akiramc.uhc.events.game.list.player.list.GamePowerUsePlayerEvent;
 import fr.akiramc.uhc.module.power.defaults.CommandPower;
 import fr.akiramc.uhc.module.power.defaults.ItemPower;
@@ -200,8 +201,12 @@ public abstract class Power implements Listener {
             return false;
         }
 
-        if (!this.onEnable(player))
+        if (!this.onEnable(player)) {
             return false;
+        }
+
+        GamePowerUsePlayerEvent useEvent = new GamePowerUsePlayerEvent(player, gameProfile, this);
+        Bukkit.getPluginManager().callEvent(useEvent);
 
         uses++;
 
