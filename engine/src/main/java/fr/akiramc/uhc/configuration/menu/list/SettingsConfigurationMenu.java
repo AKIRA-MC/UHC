@@ -6,7 +6,6 @@ import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.menu.button.BackButton;
 import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.chat.CC;
-import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.configuration.EngineConfiguration;
@@ -53,16 +52,6 @@ public class SettingsConfigurationMenu extends GlassMenu {
     private class SaveConfigurationButton extends Button {
         @Override
         public ItemStack getItem(Player player) {
-            if (gameEngine.getConfigurationHandler().getSavedConfigurations().stream()
-                    .anyMatch(savedConfiguration -> savedConfiguration.getId().equals(savedConfiguration.getId()))) {
-                return new ItemBuilder(Heads.RED_DYE.createItemStack(player)).setName("§c§l§mSauvegarder").setLore(
-                        "§7Vous avez §cdéjà§7 sauvegardé",
-                        "§7cette configuration",
-                        " ",
-                        "§4§l§m» §c§mCliquez-ici pour sauvegarder"
-                ).toItemStack();
-            }
-
             return new ItemBuilder(Material.BOOK_AND_QUILL).setName("§a§lSauvegarder").setLore(Arrays.asList(
                     "§7Permet de §asauvegarder§7 la",
                     "§7configuration actuelle pour",
