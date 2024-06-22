@@ -108,6 +108,8 @@ public class EngineGameProfile implements GameProfile {
 
     private final List<GameProfile> hiddenNametags = new ArrayList<>();
 
+    private boolean obfuscatedDeath = false;
+
     public EngineGameProfile(GameEngine gameEngine, String name, UUID uniqueId) {
         this.gameEngine = gameEngine;
         this.name = name;
@@ -366,14 +368,18 @@ public class EngineGameProfile implements GameProfile {
 
     @Override
     public void sendDeathMessage(Player reader, boolean disconnect, int announceAfter) {
-        String disconnectDeath = disconnect ? " §7(§cDéconnexion§7)" : "";
+        String disconnectDeath = disconnect ? " §c§ode déconnexion..." : "";
         List<String> messages = new ArrayList<>();
 
         String campDisplay = this.camp == null ? "§6" : this.camp.getColor().toString();
         messages.add("§8§m+----------------------------------------+");
-        messages.add(" §8» §b§l" + this.name + " §fest mort." + disconnectDeath);
+        messages.add(" §8» §f§l" + this.name + " §7est mort." + disconnectDeath);
         if (this.role != null) {
-            messages.add(" §8» §fIl était: " + campDisplay + this.role.getName() + "§f.");
+            if (obfuscatedDeath) {
+                campDisplay = "§6§kFauxrole";
+            }
+
+            messages.add(" §8» §7Il était: " + campDisplay + this.role.getName() + "§7.");
         }
         messages.add("§8§m+----------------------------------------+");
 
