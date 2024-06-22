@@ -50,9 +50,9 @@ public class ViewClaimMenu extends PaginatedMenu {
         @Override
         public ItemStack getItem(Player player) {
             return new ItemBuilder(itemPower.getItemStack()).setLore(
-                    "§fVous n'aviez pas assez de §aplace §fdans",
-                    "§fvotre inventaire lors de l'annonce des",
-                    "§erôles§f.",
+                    "§7Vous n'aviez pas assez de §aplace",
+                    "§7dans votre inventaire lors de",
+                    "§7l'annonce des §6rôles§f.",
                     " ",
                     "§f§l» §eCliquez-ici pour récupérer l'item"
             ).toItemStack();
