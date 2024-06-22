@@ -200,4 +200,7 @@ public interface GameProfile {
 
     void setForcedRole(QuickRoleInfo roleInfo);
 
+    boolean isObfuscatedDeath();
+
+    void setObfuscatedDeath(boolean obfuscatedDeath);
 }

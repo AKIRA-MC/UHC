@@ -55,54 +55,59 @@ public class ModuleCommand {
 
         List<Camp> camps = gameEngine.getModuleHandler().getCurrentModule().getCamps();
 
-        Map<Camp, List<GameProfile>> campProfiles = new HashMap<>();
+        Map<Camp, List<EngineGameProfile>> campProfiles = new HashMap<>();
         for (Camp value : camps) {
             campProfiles.put(value, Lists.newArrayList());
         }
 
         Module module = gameEngine.getModuleHandler().getCurrentModule();
-        for (GameProfile profile : gameEngine.getProfileHandler().getProfiles()) {
+        for (EngineGameProfile profile : gameEngine.getProfileHandler().getProfiles()) {
             if (profile.getRole() != null && profile.getOriginalCamp() != null) {
                 Camp camp = profile.getOriginalCamp().isDisplayAsSolo() ? module.getSoloCamp() : profile.getOriginalCamp();
 
-                List<GameProfile> profiles = campProfiles.get(camp);
+                List<EngineGameProfile> profiles = campProfiles.get(camp);
                 profiles.add(profile);
 
                 campProfiles.put(camp, profiles);
             }
         }
 
-        sender.sendMessage(" §8§m+----------------------------------------+");
-        sender.sendMessage(" §6§l┃§e §e§lComposition §fde la partie");
+        sender.sendMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
+        sender.sendMessage(" ");
+        sender.sendMessage(" §8» §6§lComposition de la partie");
         sender.sendMessage(" ");
         List<EngineGameProfile> alivePlayers = gameEngine.getGameHandler().getPlayers().stream()
                 .map(gameEngine.getProfileHandler()::getProfile)
                 .toList();
 
         for (Camp camp : camps) {
-            List<GameProfile> profiles = campProfiles.get(camp);
+            List<EngineGameProfile> profiles = campProfiles.get(camp);
 
             if (profiles == null || profiles.isEmpty()) {
                 continue;
             }
 
             int aliveProfiles = (int) profiles.stream()
-                    .filter(gameProfile -> gameEngine.getGameHandler().getPlayers().contains(gameProfile.getUniqueId()))
+                    .filter(gameProfile -> gameEngine.getGameHandler().getPlayers().contains(gameProfile.getUniqueId()) || gameProfile.isObfuscatedDeath())
                     .count();
 
             sender.sendMessage(" ");
-            sender.sendMessage("§7§l┃ " + camp.getColor() + "§l" + camp.getName() + " §8(" + camp.getColor() + aliveProfiles + "§8)");
-            for (GameProfile profile : profiles) {
+            sender.sendMessage(" §8▪ " + camp.getColor() + "§l" + camp.getName() + " §8(" + camp.getColor() + aliveProfiles + "§7/" +
+                    camp.getColor() + profiles.size() + "§8)");
+            for (EngineGameProfile profile : profiles) {
                 boolean alive = alivePlayers.contains(profile);
                 if (profile.getRole() == null) {
                     continue;
                 }
 
-                sender.sendMessage(" §8» " + (alive ? "§f" : "§7§m") + profile.getRole().getName());
+                if (!alive && profile.isObfuscatedDeath()) {
+                    alive = true;
+                }
+                sender.sendMessage("  §8» " + (alive ? "§f" : "§7§m") + profile.getRole().getName());
             }
         }
         sender.sendMessage(" ");
-        sender.sendMessage(" §8§m+----------------------------------------+");
+        sender.sendMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
     }
 
     @SubCommand(names = {"role", "me"}, description = "Afficher votre rôle", priority = 1)
