@@ -1,5 +1,6 @@
 package fr.akiramc.uhc.module.role;
 
+import com.google.common.collect.Maps;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.game.cycle.CycleState;
@@ -64,6 +65,14 @@ public abstract class Role implements Listener {
 
     public Collection<BufferedEffectNameTag> getPlate(Player player) {
         return Collections.emptyList();
+    }
+
+    public Map<GameProfile, String> getSuffixes() {
+        return Maps.newHashMap();
+    }
+
+    public Map<GameProfile, String> getPrefixes() {
+        return Maps.newHashMap();
     }
 
     public void addPermanentEffect(PermanentEffect effect) {
