@@ -44,10 +44,10 @@ public class EditConfigurationMenu extends GlassMenu {
 
         Map<Integer, Button> buttons = new HashMap<>();
 
-        buttons.put(11, new ChangeNameButton(configuration));
-        buttons.put(12, new ChooseIconButton(configuration));
-        buttons.put(13, new SwitchPublicButton(configuration));
-        buttons.put(14, new SaveConfigurationButton(configuration));
+        buttons.put(11, new ChangeNameButton());
+        buttons.put(12, new ChooseIconButton());
+        buttons.put(13, new SwitchPublicButton());
+        buttons.put(14, new SaveConfigurationButton());
 
         if (oldMenu != null) {
             buttons.put(22, new BackButton(oldMenu));
@@ -56,11 +56,7 @@ public class EditConfigurationMenu extends GlassMenu {
         return buttons;
     }
 
-    @RequiredArgsConstructor
     private class SwitchPublicButton extends Button {
-
-        private final Configuration configuration;
-
         @Override
         public ItemStack getItem(Player player) {
 
@@ -90,8 +86,7 @@ public class EditConfigurationMenu extends GlassMenu {
     }
 
     private class ChangeNameButton extends AnvilButton {
-
-        public ChangeNameButton(Configuration configuration) {
+        public ChangeNameButton() {
             super(new ItemBuilder(Material.PAPER).setName("§6§lChanger le nom").setLore(
                             "§7Permet de changer le §anom",
                             "§7de la configuration",
@@ -111,10 +106,7 @@ public class EditConfigurationMenu extends GlassMenu {
         }
     }
 
-    @RequiredArgsConstructor
     private class ChooseIconButton extends Button {
-        private final Configuration configuration;
-
         @Override
         public ItemStack getItem(Player player) {
 
@@ -143,10 +135,7 @@ public class EditConfigurationMenu extends GlassMenu {
         }
     }
 
-    @RequiredArgsConstructor
     private class SaveConfigurationButton extends Button {
-        private final Configuration configuration;
-
         @Override
         public ItemStack getItem(Player player) {
             return new ItemBuilder(Heads.LIME_PLUS.createItemStack(player)).setName("§a§lSauvegarder").setLore(
