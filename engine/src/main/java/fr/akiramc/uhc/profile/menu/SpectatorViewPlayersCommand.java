@@ -34,12 +34,7 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
 
     @Override
     public String getPrePaginatedTitle(Player player) {
-        return "Joueurs";
-    }
-
-    @Override
-    public int getGlassColor() {
-        return 5;
+        return "Spectateur";
     }
 
     @Override
@@ -54,6 +49,7 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
                         "§7menu spectateur.",
                         " "
                 ));
+                lore.add(" §8» " + (onlyCamp == null ? "§c" : "§7") + "Tous les joueurs");
                 for (Camp camp : gameEngine.getModuleHandler().getCurrentModule().getCamps()) {
                     if (camp.equals(onlyCamp)) {
                         lore.add(" §8» " + camp.getColor() + camp.getName());
@@ -152,7 +148,7 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
         validProfiles.sort(Comparator.comparing(GameProfile::isAlive));
 
         if (validProfiles.isEmpty()) {
-            buttons.put(7, new Button() {
+            buttons.put(10, new Button() {
                 @Override
                 public ItemStack getItem(Player player) {
                     return new ItemBuilder(Material.INK_SACK).setDurability(1).setName("§c§lAucun Joueur").setLore(
@@ -182,6 +178,7 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
 
             String roleFormat = (profile.getRole() == null ? "§cAucun" :
                     (profile.getCamp() == null ? "§a" : profile.getCamp().getColor()) + profile.getRole().getName());
+            boolean fullAccess = gameEngine.getGameHandler().isPrivateServer() || gameEngine.getProfileHandler().getProfile(player).hasHostAccess();
 
             lore.add(" ");
             lore.add("§8┃ Statistiques:");
@@ -190,25 +187,27 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
             lore.add(" §8» §7Or miné: §e" + profile.getMinedGold());
             lore.add(" §8» §7Diamants miné: §b" + profile.getMinedDiamonds());
             lore.add(" ");
-            lore.add("§8┃ Rôle:");
-            lore.add(" §8» §7Rôle : " + roleFormat);
-            lore.add(" §8» §7Camp : " + (profile.getCamp() == null ? "§cAucun" : profile.getCamp().getColor() + profile.getCamp().getName()));
-            gameEngine.getModuleHandler().getCurrentModule().getAdditionalInformation(profile).forEach((key, value) -> {
-                lore.add(" §8» §7" + key + ": §e" + value);
-            });
-            lore.add(" ");
+            if (fullAccess) {
+                lore.add("§8┃ Rôle:");
+                lore.add(" §8» §7Rôle: " + roleFormat);
+                lore.add(" §8» §7Camp: " + (profile.getCamp() == null ? "§cAucun" : profile.getCamp().getColor() + profile.getCamp().getName()));
+                gameEngine.getModuleHandler().getCurrentModule().getAdditionalInformation(profile).forEach((key, value) -> {
+                    lore.add(" §8» §7" + key + ": §e" + value);
+                });
+                lore.add(" ");
+            }
             if (profile.isAlive()) {
                 if (profile.getPlayer() == null) {
                     lore.add("§4§l» §cCe joueur est hors-ligne");
                 } else {
-                    lore.add("§f§l» §eClic-droit :§f Se téléporter");
-                    lore.add("§f§l» §eClic-gauche :§f Ouvrir l'inventaire");
+                    lore.add("§f§l» §eClic-gauche:§f Se téléporter");
+                    lore.add("§f§l» §eClic-droit:§f Ouvrir l'inventaire");
                 }
             } else {
                 lore.add("§4§l» §cCe joueur est mort");
             }
 
-            return new ItemBuilder(Material.SKULL_ITEM).setName("§e§l" + profile.getName()).setDurability((byte) SkullType.PLAYER.ordinal())
+            return new ItemBuilder(Material.SKULL_ITEM).setName("§6§l" + profile.getName()).setDurability((byte) SkullType.PLAYER.ordinal())
                     .setSkullOwner(profile.getName()).setAmount(profile.isAlive() ? 1 : 0).setLore(lore).toItemStack();
         }
 
@@ -220,10 +219,10 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
             Player playerProfile = profile.getPlayer();
 
             if (clickType.isRightClick()) {
+                BukkitAPI.getMenuHandler().openMenu(player, new ViewInventoryMenu(playerProfile));
+            } else if (clickType.isLeftClick()) {
                 player.closeInventory();
                 player.teleport(playerProfile);
-            } else if (clickType.isLeftClick()) {
-                BukkitAPI.getMenuHandler().openMenu(player, new ViewInventoryMenu(playerProfile));
             }
         }
     }
