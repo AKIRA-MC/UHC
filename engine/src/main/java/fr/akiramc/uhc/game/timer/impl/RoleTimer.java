@@ -1,6 +1,5 @@
 package fr.akiramc.uhc.game.timer.impl;
 
-import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.timer.CustomTimer;
@@ -10,7 +9,6 @@ import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.GameProfileHandler;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.Getter;
-import lombok.SneakyThrows;
 import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -27,7 +25,6 @@ public class RoleTimer extends CustomTimer {
     }
 
     @Override
-    @SneakyThrows
     public void onEnable() {
         Module module = gameEngine.getModuleHandler().getCurrentModule();
         GameProfileHandler profileHandler = gameEngine.getProfileHandler();
@@ -37,11 +34,34 @@ public class RoleTimer extends CustomTimer {
 
         module.onRoles();
         gameHandler.setChat(false);
-        Bukkit.broadcastMessage(CC.prefix("§fLe chat a été §cdésactivé §fpar la §eConsole§f."));
         List<QuickRoleInfo> roles = new ArrayList<>(gameHandler.getGameConfiguration().getEnabledRoles());
         Collections.shuffle(roles);
 
-        Bukkit.broadcastMessage(CC.prefix("§fAttribution des §erôles §fen cours..."));
+        List<UUID> affectedPlayers = new ArrayList<>();
+        for (UUID uuid : gameHandler.getPlayers()) {
+            if (roles.isEmpty()) {
+                break;
+            }
+
+            Player player = Bukkit.getPlayer(uuid);
+            if (player == null) {
+                continue;
+            }
+            GameProfile profile = profileHandler.getProfile(player);
+            if (profile.getForcedRole() == null) {
+                continue;
+            }
+
+            QuickRoleInfo forceRole = profile.getForcedRole();
+            profile.setForcedRole(null);
+            if (!roles.contains(forceRole) || profile.getRole() != null) {
+                continue;
+            }
+
+            roles.remove(forceRole);
+            attributeRole(profile, forceRole);
+            affectedPlayers.add(uuid);
+        }
 
         List<UUID> toKill = new ArrayList<>();
         for (UUID uuid : gameHandler.getPlayers()) {
@@ -55,15 +75,18 @@ public class RoleTimer extends CustomTimer {
                 continue;
             }
             GameProfile profile = profileHandler.getProfile(player);
+            if (profile.getRole() != null) {
+                continue;
+            }
 
-            Role role = roles.remove(0).getRoleClass().getDeclaredConstructor(module.getPlugin().getClass(), GameProfile.class)
-                    .newInstance(module.getPlugin(), profile);
-            this.handleDistribution(profile, role);
+            QuickRoleInfo roleInfo = roles.remove(0);
+            attributeRole(profile, roleInfo);
+            affectedPlayers.add(uuid);
         }
 
         Bukkit.getOnlinePlayers().forEach(player -> player.playSound(player.getLocation(), Sound.ENDERDRAGON_GROWL, 1, 1));
 
-        for (UUID uuid : gameHandler.getPlayers()) {
+        for (UUID uuid : affectedPlayers) {
             Player player = Bukkit.getPlayer(uuid);
             if (player == null) {
                 continue;
@@ -87,15 +110,22 @@ public class RoleTimer extends CustomTimer {
         }
     }
 
-    private void handleDistribution(GameProfile profile, Role role) {
+    private void attributeRole(GameProfile profile, QuickRoleInfo roleInfo) {
+        Module module = gameEngine.getModuleHandler().getCurrentModule();
         try {
-            Bukkit.getServer().getPluginManager().registerEvents(role, gameEngine);
-
-            profile.setCamp(role.getCamp());
-            profile.setOriginalCamp(role.getCamp());
-            profile.setRole(role);
+            Role role = roleInfo.getRoleClass().getDeclaredConstructor(module.getPlugin().getClass(), GameProfile.class)
+                    .newInstance(module.getPlugin(), profile);
+            this.handleDistribution(profile, role);
         } catch (Exception e) {
-            e.printStackTrace();
+            System.out.println("Une erreur est survenue lors de la distribution des rôles... (" + roleInfo.getName() + ")");
         }
+    }
+
+    private void handleDistribution(GameProfile profile, Role role) {
+        Bukkit.getServer().getPluginManager().registerEvents(role, gameEngine);
+
+        profile.setCamp(role.getCamp());
+        profile.setOriginalCamp(role.getCamp());
+        profile.setRole(role);
     }
 }

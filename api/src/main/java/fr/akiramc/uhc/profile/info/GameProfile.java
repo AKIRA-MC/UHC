@@ -4,6 +4,7 @@ import com.mojang.authlib.properties.Property;
 import fr.akiramc.shared.statistics.StatisticData;
 import fr.akiramc.shared.statistics.defaults.RoleStatisticData;
 import fr.akiramc.uhc.module.camp.Camp;
+import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.color.ProfileColor;
 import fr.akiramc.uhc.profile.info.death.ProfileDeath;
@@ -194,4 +195,9 @@ public interface GameProfile {
     void setData(Object data);
 
     boolean isNPC();
+
+    QuickRoleInfo getForcedRole();
+
+    void setForcedRole(QuickRoleInfo roleInfo);
+
 }
