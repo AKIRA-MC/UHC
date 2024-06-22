@@ -28,6 +28,7 @@ import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
+import org.bukkit.craftbukkit.v1_8_R3.CraftChunk;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
@@ -256,6 +257,7 @@ public class EngineWorldHandler implements WorldHandler {
 
             for (Chunk chunk : chunks) {
                 chunk.getWorld().refreshChunk(chunk.getX(), chunk.getZ());
+                ((CraftChunk) chunk).getHandle().initLighting();
             }
         });
 
@@ -264,7 +266,7 @@ public class EngineWorldHandler implements WorldHandler {
 
             Cuboid cuboid = new Cuboid(lobbyLocation.clone().add(5, 4, 5), lobbyLocation.clone().add(-5, -1, -5));
             for (BlockLocation blockLocation : cuboid.getBlockList(true)) {
-                blockLocation.getBlock().setType(Material.BARRIER);
+                BlockUtils.setBlockInNativeDataPalette(blockLocation.getLocation(), Material.BARRIER);
             }
         }, 15 * 20L);
     }
