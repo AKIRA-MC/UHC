@@ -121,7 +121,6 @@ public class GameListener implements Listener {
 
         for (Power power : role.getPowers()) {
             if (power instanceof BlockPlacePower blockPlacePower) {
-
                 if (blockPlacePower.isSimilar(player.getItemInHand()) && blockPlacePower.isCancelInteraction(player)) {
                     event.setCancelled(true);
                 }
@@ -344,48 +343,43 @@ public class GameListener implements Listener {
                         target.spigot().sendMessage(component);
                         target.playSound(target.getLocation(), Sound.LEVEL_UP, 2L, 2L);
                     }
-
                     return;
                 }
 
-                if (limits.getDiamondLimit() <= 0) {
-                    return;
-                }
-                if (profile.getMinedDiamonds() >= limits.getDiamondLimit()) {
-                    event.setCancelled(true);
-                    block.setType(Material.AIR);
-
-                    ItemStack gold = new ItemStack(Material.GOLD_INGOT, 1);
-                    player.getInventory().addItem(gold);
-                    player.giveExp(2 * 4);
-                    break;
-                }
                 profile.setMinedDiamonds(profile.getMinedDiamonds() + 1);
-                player.sendMessage(CC.prefix("§fVous venez de miner un §ediamant§f. §8(§a" + profile.getMinedDiamonds() +
-                        "§8/§a" + limits.getDiamondLimit() + "§8)"));
+                if (limits.getDiamondLimit() > 0) {
+                    if (profile.getMinedDiamonds() >= limits.getDiamondLimit()) {
+                        event.setCancelled(true);
+                        block.setType(Material.AIR);
+
+                        ItemStack gold = new ItemStack(Material.GOLD_INGOT, 1);
+                        player.getInventory().addItem(gold);
+                        player.giveExp(2 * 4);
+                        break;
+                    }
+                    player.sendMessage(CC.prefix("§fVous venez de miner un §ediamant§f. §8(§a" + profile.getMinedDiamonds() +
+                            "§8/§a" + limits.getDiamondLimit() + "§8)"));
+                }
             }
             case GOLD_ORE -> {
+                profile.setMinedGold(profile.getMinedGold() + 1);
                 if (limits.getGoldLimit() > 0) {
                     if (profile.getMinedGold() >= limits.getGoldLimit()) {
                         event.setCancelled(true);
                         block.setType(Material.AIR);
                         player.giveExp(2 * 4);
-                        break;
                     }
                 }
-                profile.setMinedGold(profile.getMinedGold() + 1);
             }
             case IRON_ORE -> {
-                if (limits.getIronLimit() <= 0) {
-                    return;
-                }
-                if (profile.getMinedIron() >= limits.getIronLimit()) {
-                    event.setCancelled(true);
-                    block.setType(Material.AIR);
-                    player.giveExp(2 * 4);
-                    break;
-                }
                 profile.setMinedIron(profile.getMinedIron() + 1);
+                if (limits.getIronLimit() > 0) {
+                    if (profile.getMinedIron() >= limits.getIronLimit()) {
+                        event.setCancelled(true);
+                        block.setType(Material.AIR);
+                        player.giveExp(2 * 4);
+                    }
+                }
             }
         }
     }
