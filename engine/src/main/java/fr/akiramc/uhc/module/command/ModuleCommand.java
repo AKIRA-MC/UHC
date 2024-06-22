@@ -24,9 +24,12 @@ import lombok.SneakyThrows;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
+import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
+import org.github.paperspigot.PaperSpigotConfig;
 
 import java.text.DecimalFormat;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -130,33 +133,41 @@ public class ModuleCommand {
     }
 
     @SubCommand(names = {"effect", "effects", "effet", "effets"}, description = "Afficher les effets de votre rôle", priority = 4)
-    public void seeEffects(Player sender) {
-        GameProfile profile = gameEngine.getProfileHandler().getProfile(sender);
+    public void seeEffects(Player player) {
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         if (profile.getRole() == null) {
-            sender.sendMessage(CC.error("Vous n'avez pas de rôle"));
+            player.sendMessage(CC.error("Vous n'avez pas de rôle"));
             return;
         }
 
-        double incrementation = sender.hasPotionEffect(PotionEffectType.INCREASE_DAMAGE) ? 20 : 0;
-        incrementation += (profile.getRole().getStrengthAmplifier() - 1) * 100;
+        Role role = profile.getRole();
+        Collection<PotionEffect> activePotionEffects = player.getActivePotionEffects();
+        PotionEffect speedEffect = activePotionEffects.stream().filter(potionEffect -> potionEffect.getType().equals(PotionEffectType.SPEED))
+                .findFirst().orElse(null);
+        int speedPercent = (int) ((role.getSpeedAmplifier() - 1) * 100) + (speedEffect == null ? 0 : (speedEffect.getAmplifier() + 1) * 20);
 
-        double resistance = sender.hasPotionEffect(PotionEffectType.DAMAGE_RESISTANCE) ? 20 : 0;
-        resistance += (1 - profile.getRole().getResistanceAmplifier()) * 100;
+        PotionEffect strengthEffect = activePotionEffects.stream().filter(potionEffect -> potionEffect.getType().equals(PotionEffectType.INCREASE_DAMAGE))
+                .findFirst().orElse(null);
+        int strengthEffectModifier = (int) (PaperSpigotConfig.strengthEffectModifier * 100);
+        int strengthPercent = (int) ((role.getStrengthAmplifier() - 1) * 100) + (strengthEffect == null ? 0 :
+                (strengthEffect.getAmplifier() + 1) * strengthEffectModifier);
 
-        float speed = sender.hasPotionEffect(PotionEffectType.SPEED) ? 20 : 0;
-        speed += (profile.getRole().getSpeedAmplifier() - 1) * 100;
-
+        PotionEffect resistanceEffect = activePotionEffects.stream()
+                .filter(potionEffect -> potionEffect.getType().equals(PotionEffectType.DAMAGE_RESISTANCE))
+                .findFirst().orElse(null);
+        int resistancePercent = (int) ((1 - role.getResistanceAmplifier()) * 100) + (resistanceEffect == null ? 0 :
+                (resistanceEffect.getAmplifier() + 1) * 20);
         DecimalFormat decimalFormat = new DecimalFormat("#.##");
 
-        sender.sendMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
-        sender.sendMessage(" ");
-        sender.sendMessage(" §8» §6§lVos Effets §7▪ " + profile.getCamp().getColor() + "§l" + profile.getRole().getName());
-        sender.sendMessage(" ");
-        sender.sendMessage("  §7■ §fForce: §c" + decimalFormat.format(incrementation) + "% §c§l⚔");
-        sender.sendMessage("  §7■ §fRésistance:§a " + decimalFormat.format(resistance) + "% §a§l☘");
-        sender.sendMessage("  §7■ §fVitesse:§b " + decimalFormat.format(speed) + "% §b§l✪");
-        sender.sendMessage(" ");
-        sender.sendMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
+        player.sendMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
+        player.sendMessage(" ");
+        player.sendMessage(" §8» §6§lVos Effets §7▪ " + profile.getCamp().getColor() + "§l" + profile.getRole().getName());
+        player.sendMessage(" ");
+        player.sendMessage("  §7■ §fForce: §c" + decimalFormat.format(strengthPercent) + "% §c§l⚔");
+        player.sendMessage("  §7■ §fRésistance:§a " + decimalFormat.format(resistancePercent) + "% §a§l☘");
+        player.sendMessage("  §7■ §fVitesse:§b " + decimalFormat.format(speedPercent) + "% §b§l✪");
+        player.sendMessage(" ");
+        player.sendMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
     }
 
     @Command(names = {"resetcd", "resetcooldown", "resetcds", "resetcooldowns"}, weight = RankWeight.ADMIN, privateUnlock = true)

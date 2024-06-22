@@ -9,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
+import org.github.paperspigot.PaperSpigotConfig;
 
 import java.util.Collection;
 import java.util.List;
@@ -34,8 +35,9 @@ public class GameEngineTabOverrider implements TabListAddon {
 
         PotionEffect strengthEffect = activePotionEffects.stream().filter(potionEffect -> potionEffect.getType().equals(PotionEffectType.INCREASE_DAMAGE))
                 .findFirst().orElse(null);
+        int strengthEffectModifier = (int) (PaperSpigotConfig.strengthEffectModifier * 100);
         int strengthPercent = (int) ((role.getStrengthAmplifier() - 1) * 100) + (strengthEffect == null ? 0 :
-                (strengthEffect.getAmplifier() + 1) * 20);
+                (strengthEffect.getAmplifier() + 1) * strengthEffectModifier);
 
         PotionEffect resistanceEffect = activePotionEffects.stream()
                 .filter(potionEffect -> potionEffect.getType().equals(PotionEffectType.DAMAGE_RESISTANCE))
