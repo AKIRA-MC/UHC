@@ -88,9 +88,11 @@ public interface GameProfile {
 
     void handleDeath(Player killer, boolean disconnect);
 
-    void createFakeSpectatorProfile(Player player);
+    void sendFakeSpectatorProfileFor(Player player);
 
-    void deleteFakeSpectatorProfile(Player player);
+    void deleteFakeSpectatorProfileFor(Player player);
+
+    void showRealProfileFor(Player target);
 
     void handleDeath(Player killer, boolean disconnect, int announceAfter);
 
@@ -185,10 +187,6 @@ public interface GameProfile {
     ProfileFight getFight();
 
     ProfileColor getColor();
-
-    EntityPlayer getFakePlayer();
-
-    Property getSkinProperty();
 
     <T> T getData();
 

@@ -209,28 +209,39 @@ public class GameListener implements Listener {
 
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
+        Player player = event.getPlayer();
+        EngineGameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
+        Profile profile = API.getProfileHandler().getProfile(event.getPlayer().getUniqueId());
+
+        String name = profile.getDisplayName();
+        gameProfile.setName(name);
+
         if (gameHandler.getGameState() == GameState.WAITING) {
             return;
         }
 
-        Player player = event.getPlayer();
-        EngineGameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
-        gameProfile.setName(player.getName());
+        boolean alive = gameHandler.getPlayers().contains(player.getUniqueId());
+        for (Player otherPlayer : Bukkit.getOnlinePlayers()) {
+            boolean otherAlive = gameHandler.getPlayers().contains(otherPlayer.getUniqueId());
+            if (!otherAlive) {
+                player.hidePlayer(otherPlayer);
 
-        for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
-            if (!gameHandler.getPlayers().contains(onlinePlayer.getUniqueId())) {
-                player.hidePlayer(onlinePlayer);
+                Profile otherProfile = API.getProfileHandler().getProfile(otherPlayer.getUniqueId());
+                GameProfile otherGameProfile = gameEngine.getProfileHandler().getProfile(otherPlayer);
+                if (otherGameProfile != gameProfile && otherProfile != null && !otherProfile.getStaff().isStaff()) {
+                    otherGameProfile.sendFakeSpectatorProfileFor(player);
+                }
             }
 
-            if (!gameProfile.isAlive()) {
-                onlinePlayer.hidePlayer(player);
+            if (!alive) {
+                otherPlayer.hidePlayer(player);
             }
         }
 
-        if (!gameHandler.getPlayers().contains(player.getUniqueId())) {
-            Profile profile = API.getProfileHandler().getProfile(player.getUniqueId());
+        if (!alive) {
             ProfileStaff staff = profile.getStaff();
             gameProfile.setSpectator(staff.isStaff());
+            Bukkit.getScheduler().runTaskLater(gameEngine, () -> gameProfile.sendFakeSpectatorProfileFor(player), 20);
 
             GameSpectatorJoinPlayerEvent gameSpectatorJoinEvent = new GameSpectatorJoinPlayerEvent(player, gameProfile);
             Bukkit.getPluginManager().callEvent(gameSpectatorJoinEvent);
@@ -269,11 +280,11 @@ public class GameListener implements Listener {
         }
 
         if (!profile.isAlive()) {
-            profile.deleteFakeSpectatorProfile(player);
+            Bukkit.getOnlinePlayers().forEach(profile::deleteFakeSpectatorProfileFor);
             return;
         }
 
-        Bukkit.broadcastMessage(CC.prefix("§c" + player.getName() + " §fs'est déconnecté. Il a un total de §e" +
+        Bukkit.broadcastMessage(CC.prefix("§c" + player.getName() + " §fs'est déconnecté. Il a un total de §6" +
                 TimeUtil.niceTimeOM(profile.getOfflineRemainingTime()) + " minutes §fpour se reconnecter."));
 
         profile.setDeathArmor(player.getInventory().getArmorContents());

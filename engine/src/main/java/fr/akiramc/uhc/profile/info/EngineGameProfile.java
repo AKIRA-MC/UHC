@@ -1,8 +1,12 @@
 package fr.akiramc.uhc.profile.info;
 
+import com.github.retrooper.packetevents.PacketEvents;
+import com.github.retrooper.packetevents.manager.player.PlayerManager;
+import com.github.retrooper.packetevents.protocol.player.TextureProperty;
+import com.github.retrooper.packetevents.protocol.player.UserProfile;
+import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerPlayerInfo;
 import com.lunarclient.apollo.Apollo;
 import com.lunarclient.apollo.module.staffmod.StaffModModule;
-import com.mojang.authlib.properties.Property;
 import fr.akiramc.bukkit.scheduler.ActionRunnable;
 import fr.akiramc.bukkit.scheduler.Scheduler;
 import fr.akiramc.bukkit.util.SitUtil;
@@ -30,11 +34,13 @@ import fr.akiramc.uhc.utils.GlobalUtils;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.SneakyThrows;
-import net.minecraft.server.v1_8_R3.*;
-import org.bukkit.Material;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
+import net.minecraft.server.v1_8_R3.EntityPlayer;
+import net.minecraft.server.v1_8_R3.MinecraftServer;
+import net.minecraft.server.v1_8_R3.WorldServer;
 import org.bukkit.*;
 import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
-import org.bukkit.craftbukkit.v1_8_R3.util.CraftChatMessage;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.inventory.ItemStack;
@@ -54,6 +60,8 @@ public class EngineGameProfile implements GameProfile {
     private final UUID uniqueId;
     private String name;
 
+    private final UUID randomId = UUID.randomUUID();
+
     private final List<UUID> recentlyDamagedPlayers = new ArrayList<>();
     private final List<GameProfile> killedPlayers = new ArrayList<>();
     private final List<DuelRequest> duelRequests = new ArrayList<>();
@@ -67,8 +75,6 @@ public class EngineGameProfile implements GameProfile {
     private Camp originalCamp;
 
     private boolean soloButInCamp = false;
-    private Property skinProperty;
-    private EntityPlayer fakePlayer;
     private int stunTask = -1;
 
     private boolean cantHit = false;
@@ -106,7 +112,6 @@ public class EngineGameProfile implements GameProfile {
         this.gameEngine = gameEngine;
         this.name = name;
         this.uniqueId = uniqueId;
-        this.fakePlayer = null;
 
         this.fight = new EngineProfileFight(gameEngine, this);
         this.color = new EngineProfileColor(gameEngine, this);
@@ -121,9 +126,6 @@ public class EngineGameProfile implements GameProfile {
         EntityPlayer realEntityPlayer = ((CraftPlayer) player).getHandle();
         realEntityPlayer.getProfile().getProperties().entries().forEach(entry ->
                 gameProfile.getProperties().put(entry.getKey(), entry.getValue()));
-
-        this.fakePlayer = new EntityPlayer(MinecraftServer.getServer(), worldServer, gameProfile, new PlayerInteractManager(worldServer));
-        this.skinProperty = realEntityPlayer.getProfile().getProperties().get("textures").iterator().next();
     }
 
     @Override
@@ -209,7 +211,7 @@ public class EngineGameProfile implements GameProfile {
         player.setFlying(true);
 
         if (!staff) {
-            createFakeSpectatorProfile(player);
+            Bukkit.getOnlinePlayers().forEach(this::sendFakeSpectatorProfileFor);
         }
 
         Bukkit.getOnlinePlayers().forEach(player1 -> player1.hidePlayer(player));
@@ -251,34 +253,70 @@ public class EngineGameProfile implements GameProfile {
     }
 
     @Override
-    public void createFakeSpectatorProfile(Player player) {
-        String name = this.role == null ? "§f§o" + this.name : "§f" + this.name + " §7§o[" + this.role.getName() + "]";
-        this.fakePlayer.listName = CraftChatMessage.fromString(name)[0];
+    public void sendFakeSpectatorProfileFor(Player target) {
+        String name = this.role == null ? "§f§o" + this.name : "§f☠ " + this.name + " §7§o[" + this.role.getName() + "]";
+        Profile profile = API.getProfileHandler().getProfile(this.getUniqueId());
 
-        for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
-            if (onlinePlayer.equals(player)) {
-                continue;
-            }
+        Component displayName = LegacyComponentSerializer.legacyAmpersand().deserialize(name);
+        WrapperPlayServerPlayerInfo.PlayerData addData = new WrapperPlayServerPlayerInfo.PlayerData(displayName,
+                new UserProfile(target.getUniqueId().equals(this.uniqueId) ? this.randomId : this.getDisplayUniqueId(), this.name, List.of(
+                        new TextureProperty("textures", profile.getDisplayTextureValue(), profile.getDisplayTextureSignature())
+                )), com.github.retrooper.packetevents.protocol.player.GameMode.SPECTATOR, 10);
 
-            PacketPlayOutPlayerInfo packetPlayOutPlayerInfo = new PacketPlayOutPlayerInfo(
-                    PacketPlayOutPlayerInfo.EnumPlayerInfoAction.ADD_PLAYER, this.fakePlayer);
-            ((CraftPlayer) onlinePlayer).getHandle().playerConnection.sendPacket(packetPlayOutPlayerInfo);
-        }
+        WrapperPlayServerPlayerInfo addPacket = new WrapperPlayServerPlayerInfo(WrapperPlayServerPlayerInfo.Action.ADD_PLAYER, addData);
 
-        this.fakePlayer.playerInteractManager.setGameMode(WorldSettings.EnumGamemode.SPECTATOR);
+        PlayerManager playerManager = PacketEvents.getAPI().getPlayerManager();
+        deleteFakeSpectatorProfileFor(target);
+        playerManager.sendPacket(target, addPacket);
     }
 
     @Override
-    public void deleteFakeSpectatorProfile(Player player) {
-        for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
-            if (onlinePlayer.equals(player)) {
-                continue;
-            }
+    public void deleteFakeSpectatorProfileFor(Player target) {
+        Profile profile = API.getProfileHandler().getProfile(this.getUniqueId());
 
-            PacketPlayOutPlayerInfo packetPlayOutPlayerInfo = new PacketPlayOutPlayerInfo(
-                    PacketPlayOutPlayerInfo.EnumPlayerInfoAction.REMOVE_PLAYER, this.fakePlayer);
-            ((CraftPlayer) onlinePlayer).getHandle().playerConnection.sendPacket(packetPlayOutPlayerInfo);
+        WrapperPlayServerPlayerInfo.PlayerData firstData = new WrapperPlayServerPlayerInfo.PlayerData(null,
+                new UserProfile(this.getDisplayUniqueId(), this.name, List.of(
+                        new TextureProperty("textures", profile.getTextureValue(), profile.getTextureSignature())
+                )), com.github.retrooper.packetevents.protocol.player.GameMode.SPECTATOR, 10);
+        WrapperPlayServerPlayerInfo.PlayerData secondData = new WrapperPlayServerPlayerInfo.PlayerData(null,
+                new UserProfile(this.getUniqueId(), this.name, List.of(
+                        new TextureProperty("textures", profile.getTextureValue(), profile.getTextureSignature())
+                )), com.github.retrooper.packetevents.protocol.player.GameMode.SPECTATOR, 10);
+        WrapperPlayServerPlayerInfo.PlayerData thirdData = new WrapperPlayServerPlayerInfo.PlayerData(null,
+                new UserProfile(this.randomId, this.name, List.of(
+                        new TextureProperty("textures", profile.getTextureValue(), profile.getTextureSignature())
+                )), com.github.retrooper.packetevents.protocol.player.GameMode.SPECTATOR, 10);
+
+        WrapperPlayServerPlayerInfo firstRemovePacket = new WrapperPlayServerPlayerInfo(WrapperPlayServerPlayerInfo.Action.REMOVE_PLAYER, firstData);
+        WrapperPlayServerPlayerInfo secondRemovePacket = new WrapperPlayServerPlayerInfo(WrapperPlayServerPlayerInfo.Action.REMOVE_PLAYER, secondData);
+        WrapperPlayServerPlayerInfo thirdRemovePacket = new WrapperPlayServerPlayerInfo(WrapperPlayServerPlayerInfo.Action.REMOVE_PLAYER, thirdData);
+
+        PlayerManager playerManager = PacketEvents.getAPI().getPlayerManager();
+        playerManager.sendPacket(target, firstRemovePacket);
+        playerManager.sendPacket(target, secondRemovePacket);
+
+        if (target.getUniqueId().equals(this.uniqueId)) {
+            playerManager.sendPacket(target, thirdRemovePacket);
         }
+    }
+
+    @Override
+    public void showRealProfileFor(Player target) {
+        Profile profile = API.getProfileHandler().getProfile(this.getUniqueId());
+        Player player = this.getPlayer();
+        if (player == null) {
+            return;
+        }
+
+        WrapperPlayServerPlayerInfo.PlayerData addData = new WrapperPlayServerPlayerInfo.PlayerData(null,
+                new UserProfile(this.getUniqueId(), this.name, List.of(
+                        new TextureProperty("textures", profile.getDisplayTextureValue(), profile.getDisplayTextureSignature())
+                )), com.github.retrooper.packetevents.protocol.player.GameMode.valueOf(player.getGameMode().name()), 10);
+
+        WrapperPlayServerPlayerInfo addPacket = new WrapperPlayServerPlayerInfo(WrapperPlayServerPlayerInfo.Action.ADD_PLAYER, addData);
+
+        PlayerManager playerManager = PacketEvents.getAPI().getPlayerManager();
+        playerManager.sendPacket(target, addPacket);
     }
 
     @Override
