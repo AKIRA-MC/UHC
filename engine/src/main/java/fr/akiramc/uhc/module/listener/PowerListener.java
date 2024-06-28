@@ -179,7 +179,7 @@ public class PowerListener implements Listener {
                 }
 
                 if (!foundTarget && rightClickPlayerPower.isSendMissMessage()) {
-                    player.sendMessage(CC.error("Vous devez viser un joueur pour utiliser ce pouvoir"));
+                    player.sendMessage(CC.error("Vous ne visez aucun joueur."));
                 }
             }
 
@@ -224,7 +224,7 @@ public class PowerListener implements Listener {
                 }
 
                 if (!foundTarget && leftClickPlayerPower.isSendMissMessage()) {
-                    player.sendMessage(CC.error("Vous devez viser un joueur pour utiliser ce pouvoir"));
+                    player.sendMessage(CC.error("Vous ne visez aucun joueur."));
                 }
             }
         }
