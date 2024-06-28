@@ -27,7 +27,6 @@ import org.bukkit.plugin.PluginManager;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 import static fr.akiramc.uhc.utils.GlobalUtils.formatLine;
 
@@ -146,7 +145,7 @@ public class EngineModuleHandler implements ModuleHandler {
         if (role.getPassives() != null) {
             player.sendMessage(" ");
             player.sendMessage(" §7▎ " + mainColor + "Passifs");
-            player.sendMessage("  §8» §f" + formatLine(role.getPassives(), 44, 44, 5));
+            player.sendMessage("  §8» §f" + formatLine(role.getPassives(), 40, 40, 5));
         }
 
         if (!role.getParticularities().isEmpty() || !role.getOtherParticularities().isEmpty()) {
@@ -156,7 +155,12 @@ public class EngineModuleHandler implements ModuleHandler {
                 if (content.isBlank() || content.isEmpty()) {
                     player.sendMessage(" ");
                 } else {
-                    player.sendMessage("  §8» §f" + formatLine(content, 44, 44, 4));
+                    String formattedLine = formatLine(content, 40, 40, 4);
+                    if (content.startsWith(" ")) {
+                        player.sendMessage(formattedLine);
+                    } else {
+                        player.sendMessage("  §8» §f" + formattedLine);
+                    }
                 }
             });
 
