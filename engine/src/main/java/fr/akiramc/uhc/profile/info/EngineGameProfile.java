@@ -16,6 +16,7 @@ import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.statistics.StatisticData;
 import fr.akiramc.shared.statistics.defaults.RoleStatisticData;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.events.game.list.player.list.GameAddHealthPlayerEvent;
 import fr.akiramc.uhc.events.game.list.player.list.GameStunPlayerEvent;
 import fr.akiramc.uhc.item.Item;
 import fr.akiramc.uhc.minigame.DuelRequest;
@@ -406,11 +407,17 @@ public class EngineGameProfile implements GameProfile {
 
     @Override
     public void removeHealth(float health) {
-        Player player = this.getPlayer();
-        if (player == null || player.getHealth() <= 0)
-            return;
+        removeHealth(health, EntityDamageEvent.DamageCause.CUSTOM);
+    }
 
-        EntityDamageEvent entityDamageEvent = new EntityDamageEvent(player, EntityDamageEvent.DamageCause.CUSTOM, health);
+    @Override
+    public void removeHealth(float health, EntityDamageEvent.DamageCause cause) {
+        Player player = this.getPlayer();
+        if (player == null || player.getHealth() <= 0) {
+            return;
+        }
+
+        EntityDamageEvent entityDamageEvent = new EntityDamageEvent(player, cause, health);
         player.setLastDamageCause(entityDamageEvent);
         Bukkit.getPluginManager().callEvent(entityDamageEvent);
         if (entityDamageEvent.isCancelled()) {
@@ -447,9 +454,23 @@ public class EngineGameProfile implements GameProfile {
 
     @Override
     public void addHealth(float health) {
+        addHealth(health, false);
+    }
+
+    @Override
+    public void addHealth(float health, boolean bypassEvent) {
         Player player = this.getPlayer();
-        if (player == null)
+        if (player == null) {
             return;
+        }
+
+        if (!bypassEvent) {
+            GameAddHealthPlayerEvent event = new GameAddHealthPlayerEvent(player, this, health);
+            Bukkit.getPluginManager().callEvent(event);
+            if (event.isCancelled()) {
+                return;
+            }
+        }
 
         double playerHealth = player.getHealth();
         player.setHealth(Math.min(playerHealth + health, player.getMaxHealth()));

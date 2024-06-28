@@ -122,9 +122,13 @@ public interface GameProfile {
 
     void removeHealth(float health);
 
+    void removeHealth(float health, EntityDamageEvent.DamageCause cause);
+
     double getHealth();
 
     void addHealth(float health);
+
+    void addHealth(float health, boolean bypassEvent);
 
     float getAbsorptionHearts();
 
