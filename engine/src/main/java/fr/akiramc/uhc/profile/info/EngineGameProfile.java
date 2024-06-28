@@ -17,6 +17,7 @@ import fr.akiramc.shared.statistics.StatisticData;
 import fr.akiramc.shared.statistics.defaults.RoleStatisticData;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.events.game.list.player.list.GameAddHealthPlayerEvent;
+import fr.akiramc.uhc.events.game.list.player.list.GameFireTicksPlayerEvent;
 import fr.akiramc.uhc.events.game.list.player.list.GameStunPlayerEvent;
 import fr.akiramc.uhc.item.Item;
 import fr.akiramc.uhc.minigame.DuelRequest;
@@ -213,11 +214,11 @@ public class EngineGameProfile implements GameProfile {
         player.setAllowFlight(true);
         player.setFlying(true);
 
+        Bukkit.getOnlinePlayers().forEach(target -> target.hidePlayer(player));
         if (!staff) {
             Bukkit.getOnlinePlayers().forEach(this::sendFakeSpectatorProfileFor);
         }
 
-        Bukkit.getOnlinePlayers().forEach(player1 -> player1.hidePlayer(player));
         for (Item item : gameEngine.getItemHandler().getItems()) {
             if (item.isDisabledInStaffMode() && staff) {
                 continue;
@@ -613,6 +614,12 @@ public class EngineGameProfile implements GameProfile {
 
     @Override
     public void setFireTicks(int ticks, boolean overrideWater) {
+        GameFireTicksPlayerEvent event = new GameFireTicksPlayerEvent(this.getPlayer(), this, ticks);
+        Bukkit.getPluginManager().callEvent(event);
+        if (event.isCancelled()) {
+            return;
+        }
+
         new Scheduler.Builder().asTimerTask(20).asTask(new ActionRunnable() {
             private int timer = ticks;
 
