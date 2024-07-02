@@ -85,7 +85,10 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
                             EntityArmorStand hologram = entry.getValue();
 
                             Player target = Bukkit.getPlayer(uuid);
-                            if (target == null || isInvalid(player, target)) {
+                            Optional<BufferedEffectNameTag> foundNameTag = bufferedEffectNameTags.stream().filter(bufferedEffectNameTag ->
+                                    bufferedEffectNameTag.getOtherPlayer().equals(target)).findFirst();
+                            boolean ignoreSneaking = foundNameTag.isPresent() && foundNameTag.get().isIgnoreSneaking();
+                            if (target == null || isInvalid(player, target, ignoreSneaking)) {
                                 HologramUtils.deleteHologram(hologram, player);
                                 iterator.remove();
                                 continue;
@@ -99,8 +102,6 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
                                 continue;
                             }
 
-                            Optional<BufferedEffectNameTag> foundNameTag = bufferedEffectNameTags.stream().filter(bufferedEffectNameTag ->
-                                    bufferedEffectNameTag.getOtherPlayer().equals(target)).findFirst();
                             if (foundNameTag.isEmpty()) {
                                 HologramUtils.deleteHologram(hologram, player);
                                 iterator.remove();
@@ -138,7 +139,7 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
                         continue;
                     }
 
-                    if (distance >= 20 || isInvalid(player, target)) {
+                    if (distance >= 20 || isInvalid(player, target, bufferedEffectNameTag.isIgnoreSneaking())) {
                         continue;
                     }
 
@@ -155,11 +156,19 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
         }
     }
 
-    private boolean isInvalid(Player player, Player target) {
+    private boolean isInvalid(Player player, Player target, boolean ignoreSneaking) {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(target);
 
-        return target == null || target.hasPotionEffect(PotionEffectType.INVISIBILITY) || !target.isOnline() || target.isDead()
-                || !player.canSee(target) || target.isSneaking() || !profile.isAlive() || target.getGameMode() != GameMode.SURVIVAL;
+        boolean returnValue = target == null || target.hasPotionEffect(PotionEffectType.INVISIBILITY) || !target.isOnline() || target.isDead()
+                || !player.canSee(target) || !profile.isAlive() || target.getGameMode() != GameMode.SURVIVAL;
+        if (returnValue) {
+            return true;
+        }
+
+        if (player.isSneaking()) {
+            return !ignoreSneaking;
+        }
+        return false;
     }
 
     @EventHandler
