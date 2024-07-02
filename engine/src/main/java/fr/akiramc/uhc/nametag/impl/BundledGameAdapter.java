@@ -30,11 +30,12 @@ public class BundledGameAdapter implements NametagAdapter {
     public List<BufferedNametag> getPlate(Player player) {
         List<BufferedNametag> nametags = new ArrayList<>();
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
-        Map<GameProfile, String> suffixes = profile.getRole() == null ? new HashMap<>() : profile.getRole().getSuffixes();
-        Map<GameProfile, String> prefixes = profile.getRole() == null ? new HashMap<>() : profile.getRole().getPrefixes();
+        Role role = profile.getRole();
+        Map<GameProfile, String> suffixes = role == null ? new HashMap<>() : role.getSuffixes();
+        Map<GameProfile, String> prefixes = role == null ? new HashMap<>() : role.getPrefixes();
         for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
             GameProfile onlineGameProfile = gameEngine.getProfileHandler().getProfile(onlinePlayer);
-            if (onlineGameProfile == null) {
+            if (onlineGameProfile == null || player.equals(onlinePlayer)) {
                 continue;
             }
 
@@ -43,31 +44,17 @@ public class BundledGameAdapter implements NametagAdapter {
                 continue;
             }
 
-            Player nullablePlayer = onlineGameProfile.getPlayer();
-            boolean same = onlinePlayer.getUniqueId().equals(player.getUniqueId());
-            if (same && !onlineGameProfile.isAlive()) {
-                Role role = profile.getRole();
-                String roleName = role == null ? "" : role.getName().length() > 9 ? role.getName().substring(0, 9) : role.getName();
-
-                String prefix = role == null ? "§7§o" : "§7☠ ";
-                String suffix = role == null ? "" : " §7§o[" + roleName + "]";
-                nametags.add(new BufferedNametag(onlinePlayer.getDisplayName(), prefix, suffix, false, true,
-                        onlineProfile.getDisplayName()));
-                continue;
-            }
-
-            boolean visibility = !(nullablePlayer != null && nullablePlayer.hasPotionEffect(PotionEffectType.INVISIBILITY));
+            boolean visibility = !onlinePlayer.hasPotionEffect(PotionEffectType.INVISIBILITY);
             if (profile.isNametagsHidden(onlineGameProfile)) {
                 visibility = false;
             }
 
-            Role role = onlineGameProfile.getRole();
             String suffix = suffixes.getOrDefault(onlineGameProfile, "");
             String prefix = prefixes.getOrDefault(onlineGameProfile, "");
             Camp camp = profile.getColor().getColor(onlineGameProfile);
+
             if (camp == null) {
-                nametags.add(new BufferedNametag(onlineProfile.getDisplayName(), prefix, suffix, false, visibility,
-                        onlineProfile.getDisplayName()));
+                nametags.add(new BufferedNametag(onlineProfile.getDisplayName(), prefix, suffix, false, visibility, onlineProfile.getDisplayName()));
                 continue;
             }
 
