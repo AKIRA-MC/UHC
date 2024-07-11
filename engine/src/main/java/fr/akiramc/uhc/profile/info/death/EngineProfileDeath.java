@@ -108,8 +108,8 @@ public class EngineProfileDeath implements ProfileDeath {
     public void respawn(@Nullable Location nullableLocation) {
         if (nullableLocation == null) {
             int size = (int) gameEngine.getWorldHandler().getGameWorld().getWorldBorder().getSize();
-            int x = (int) (Random.RANDOM.nextDouble() * (size / 3));
-            int z = (int) (Random.RANDOM.nextDouble() * (size / 3));
+            int x = (int) (Random.RANDOM.nextDouble() * ((double) size / 3));
+            int z = (int) (Random.RANDOM.nextDouble() * ((double) size / 3));
 
             Block block = gameEngine.getWorldHandler().getGameWorld().getBlockAt(x, 50, z);
             int y = GlobalUtils.getHighestBlockYAt(block);
@@ -123,14 +123,12 @@ public class EngineProfileDeath implements ProfileDeath {
         }
 
         Location finalToRespawn = nullableLocation;
-        Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
-            this.respawned = true;
-            player.setHealth(player.getMaxHealth());
-            player.teleport(finalToRespawn);
-            profile.setDeathProcess(null);
+        this.respawned = true;
+        player.setHealth(player.getMaxHealth());
+        player.teleport(finalToRespawn);
+        profile.setDeathProcess(null);
 
-            Bukkit.getPluginManager().callEvent(new GameRespawnPlayerEvent(this.profile.getPlayer(), this.profile, finalToRespawn));
-        }, 10);
+        Bukkit.getPluginManager().callEvent(new GameRespawnPlayerEvent(this.profile.getPlayer(), this.profile, finalToRespawn));
     }
 
     public void end() {
