@@ -21,13 +21,14 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentLinkedQueue;
 
 import static fr.akiramc.uhc.utils.RoleUtils.findPlayers;
 
 public abstract class Role implements Listener {
     protected final GameProfile profile;
 
-    private final List<Power> powers = new ArrayList<>();
+    private final Queue<Power> powers = new ConcurrentLinkedQueue<>();
     private final List<PermanentEffect> permanentEffects = new ArrayList<>();
     private final List<QuickRoleInfo> knownRoles = new ArrayList<>();
 
@@ -291,7 +292,7 @@ public abstract class Role implements Listener {
         return null;
     }
 
-    public List<Power> getPowers() {
+    public Queue<Power> getPowers() {
         return powers;
     }
 
