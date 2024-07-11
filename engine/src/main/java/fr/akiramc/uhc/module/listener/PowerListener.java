@@ -84,8 +84,10 @@ public class PowerListener implements Listener {
         GameProfile profile = profileHandler.getProfile(player);
         Role role = profile.getRole();
 
-        if (role == null)
+        if (role == null) {
             return;
+        }
+
         for (Power power : role.getPowers()) {
             if (!(power instanceof BlockPlacePower blockPlacePower)) {
                 continue;
@@ -103,28 +105,47 @@ public class PowerListener implements Listener {
 
     @EventHandler
     public void onDamage(EntityDamageByEntityEvent event) {
-        if (!(event.getDamager() instanceof Player player))
+        if (!(event.getDamager() instanceof Player player) || !(event.getEntity() instanceof Player)) {
             return;
-        if (!(event.getEntity() instanceof Player))
-            return;
+        }
 
         GameProfile profile = profileHandler.getProfile(player);
         Role role = profile.getRole();
-
-        if (role == null)
+        if (role == null) {
             return;
+        }
+
         for (Power power : role.getPowers()) {
-            if (!(power instanceof PlayerDamagePower playerDamagePower)) {
-                continue;
+            if (power instanceof PlayerDamagePower playerDamagePower) {
+                if (playerDamagePower.isSimilar(player.getItemInHand())) {
+                    if (playerDamagePower.isCancelInteraction(player)) {
+                        event.setCancelled(true);
+                    }
+
+                    playerDamagePower.setTarget((Player) event.getEntity());
+                    playerDamagePower.usePower(player);
+                }
             }
 
-            if (playerDamagePower.isSimilar(player.getItemInHand())) {
-                if (playerDamagePower.isCancelInteraction(player)) {
-                    event.setCancelled(true);
-                }
+            if (power instanceof LeftClickPower leftClickPower) {
+                if (leftClickPower.isSimilar(player.getItemInHand())) {
+                    if (leftClickPower.isCancelInteraction(player)) {
+                        event.setCancelled(true);
+                    }
 
-                playerDamagePower.setTarget((Player) event.getEntity());
-                playerDamagePower.usePower(player);
+                    leftClickPower.usePower(player);
+                }
+            }
+
+            if (power instanceof LeftClickPlayerPower leftClickPlayerPower) {
+                if (leftClickPlayerPower.isSimilar(player.getItemInHand())) {
+                    if (leftClickPlayerPower.isCancelInteraction(player)) {
+                        event.setCancelled(true);
+                    }
+
+                    leftClickPlayerPower.setTarget((Player) event.getEntity());
+                    leftClickPlayerPower.usePower(player);
+                }
             }
         }
     }
@@ -135,23 +156,20 @@ public class PowerListener implements Listener {
         GameProfile profile = profileHandler.getProfile(player);
         Role role = profile.getRole();
 
-        if (role == null)
+        if (role == null) {
             return;
+        }
+
         for (Power power : role.getPowers()) {
             if (event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK) {
-                if (!(power instanceof RightClickPlayerPower rightClickPlayerPower)) {
-                    continue;
-                }
-
-                if (!rightClickPlayerPower.isSimilar(event.getItem())) {
+                if (!(power instanceof RightClickPlayerPower rightClickPlayerPower) || !rightClickPlayerPower.isSimilar(event.getItem())) {
                     continue;
                 }
 
                 boolean foundTarget = false;
                 for (UUID uuid : gameHandler.getPlayers()) {
                     Player target = Bukkit.getPlayer(uuid);
-                    if (target == null || !target.getWorld().getName().equals(player.getWorld().getName())
-                            || !PlayerUtils.isLookingAt(player, target)
+                    if (target == null || !target.getWorld().getName().equals(player.getWorld().getName()) || !PlayerUtils.isLookingAt(player, target)
                             || target.getLocation().distance(player.getLocation()) > rightClickPlayerPower.getDistance()) {
                         continue;
                     }
@@ -161,7 +179,6 @@ public class PowerListener implements Listener {
                     }
 
                     foundTarget = true;
-
                     if (rightClickPlayerPower.isCancelInteraction(player)) {
                         event.setCancelled(true);
                     }
@@ -184,19 +201,14 @@ public class PowerListener implements Listener {
             }
 
             if (event.getAction() == Action.LEFT_CLICK_AIR || event.getAction() == Action.LEFT_CLICK_BLOCK) {
-                if (!(power instanceof LeftClickPlayerPower leftClickPlayerPower)) {
-                    continue;
-                }
-
-                if (!leftClickPlayerPower.isSimilar(event.getItem())) {
+                if (!(power instanceof LeftClickPlayerPower leftClickPlayerPower) || !leftClickPlayerPower.isSimilar(event.getItem())) {
                     continue;
                 }
 
                 boolean foundTarget = false;
                 for (UUID uuid : gameHandler.getPlayers()) {
                     Player target = Bukkit.getPlayer(uuid);
-                    if (target == null || !target.getWorld().getName().equals(player.getWorld().getName())
-                            || !PlayerUtils.isLookingAt(player, target)
+                    if (target == null || !target.getWorld().getName().equals(player.getWorld().getName()) || !PlayerUtils.isLookingAt(player, target)
                             || target.getLocation().distance(player.getLocation()) > leftClickPlayerPower.getDistance()) {
                         continue;
                     }
@@ -240,8 +252,10 @@ public class PowerListener implements Listener {
         GameProfile profile = profileHandler.getProfile(player);
         Role role = profile.getRole();
 
-        if (role == null)
+        if (role == null) {
             return;
+        }
+
         for (Power power : role.getPowers()) {
             if (power instanceof ProjectilePlayerHitPower projectilePlayerHitPower) {
                 if (!projectilePlayerHitPower.isSimilar(player.getItemInHand())) {
@@ -249,8 +263,7 @@ public class PowerListener implements Listener {
                 }
 
                 if (projectilePlayerHitPower.usePower(player)) {
-                    projectile.setMetadata("power_" + projectilePlayerHitPower.getClass().getSimpleName(),
-                            new FixedMetadataValue(gameEngine, true));
+                    projectile.setMetadata("power_" + projectilePlayerHitPower.getClass().getSimpleName(), new FixedMetadataValue(gameEngine, true));
                 } else {
                     event.setCancelled(true);
                 }
@@ -260,29 +273,21 @@ public class PowerListener implements Listener {
 
     @EventHandler
     public void onProjectileEntityHit(EntityDamageByEntityEvent event) {
-        if (!(event.getEntity() instanceof Player player)) {
-            return;
-        }
-
-        if (!(event.getDamager() instanceof Projectile projectile)) {
-            return;
-        }
-
-        if (!(projectile.getShooter() instanceof Player shooter)) {
+        if (!(event.getEntity() instanceof Player player) || !(event.getDamager() instanceof Projectile projectile) ||
+                !(projectile.getShooter() instanceof Player shooter)) {
             return;
         }
 
         GameProfile profile = profileHandler.getProfile(shooter);
         Role role = profile.getRole();
 
-        if (role == null)
+        if (role == null) {
             return;
-        for (Power power : role.getPowers()) {
-            if (!(power instanceof ProjectilePlayerHitPower projectilePlayerHitPower)) {
-                continue;
-            }
+        }
 
-            if (!projectile.hasMetadata("power_" + projectilePlayerHitPower.getClass().getSimpleName())) {
+        for (Power power : role.getPowers()) {
+            if (!(power instanceof ProjectilePlayerHitPower projectilePlayerHitPower) ||
+                    !projectile.hasMetadata("power_" + projectilePlayerHitPower.getClass().getSimpleName())) {
                 continue;
             }
 
@@ -308,15 +313,13 @@ public class PowerListener implements Listener {
         GameProfile profile = profileHandler.getProfile(shooter);
         Role role = profile.getRole();
 
-        if (role == null)
+        if (role == null) {
             return;
+        }
 
         for (Power power : role.getPowers()) {
-            if (!(power instanceof ProjectilePlayerHitPower projectileHitPower)) {
-                continue;
-            }
-
-            if (!projectile.hasMetadata("power_" + projectileHitPower.getClass().getSimpleName())) {
+            if (!(power instanceof ProjectilePlayerHitPower projectileHitPower) ||
+                    !projectile.hasMetadata("power_" + projectileHitPower.getClass().getSimpleName())) {
                 continue;
             }
 
