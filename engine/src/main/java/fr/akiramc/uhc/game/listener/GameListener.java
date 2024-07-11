@@ -184,9 +184,7 @@ public class GameListener implements Listener {
                     player.getInventory().getContents(), player.getInventory().getArmorContents());
             profile.setDeathProcess(deathProcess);
 
-            Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
-                deathProcess.setDeathLocation(player.getLocation());
-            }, 10);
+            Bukkit.getScheduler().runTaskLater(gameEngine, () -> deathProcess.setDeathLocation(player.getLocation()), 10);
 
             Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
                 deathProcess.setDeathLocation(player.getLocation());
@@ -245,7 +243,11 @@ public class GameListener implements Listener {
         if (!alive) {
             ProfileStaff staff = profile.getStaff();
             gameProfile.setSpectator(staff.isStaff());
-            Bukkit.getScheduler().runTaskLater(gameEngine, () -> gameProfile.sendFakeSpectatorProfileFor(player), 20);
+            Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
+                if (gameProfile.getPlayer() != null) {
+                    gameProfile.sendFakeSpectatorProfileFor(player);
+                }
+            }, 20);
 
             GameSpectatorJoinPlayerEvent gameSpectatorJoinEvent = new GameSpectatorJoinPlayerEvent(player, gameProfile);
             Bukkit.getPluginManager().callEvent(gameSpectatorJoinEvent);
