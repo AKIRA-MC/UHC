@@ -1,6 +1,5 @@
 package fr.akiramc.uhc.profile.info;
 
-import com.mojang.authlib.properties.Property;
 import fr.akiramc.shared.statistics.StatisticData;
 import fr.akiramc.shared.statistics.defaults.RoleStatisticData;
 import fr.akiramc.uhc.module.camp.Camp;
@@ -10,7 +9,6 @@ import fr.akiramc.uhc.profile.info.color.ProfileColor;
 import fr.akiramc.uhc.profile.info.death.ProfileDeath;
 import fr.akiramc.uhc.profile.info.fight.ProfileFight;
 import fr.akiramc.uhc.profile.info.plate.ProfilePlate;
-import net.minecraft.server.v1_8_R3.EntityPlayer;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;

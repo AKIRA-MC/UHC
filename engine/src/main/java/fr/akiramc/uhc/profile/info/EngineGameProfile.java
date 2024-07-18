@@ -39,8 +39,6 @@ import lombok.SneakyThrows;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import net.minecraft.server.v1_8_R3.EntityPlayer;
-import net.minecraft.server.v1_8_R3.MinecraftServer;
-import net.minecraft.server.v1_8_R3.WorldServer;
 import org.bukkit.*;
 import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
 import org.bukkit.entity.Player;
@@ -123,13 +121,6 @@ public class EngineGameProfile implements GameProfile {
 
     public EngineGameProfile(GameEngine gameEngine, Player player) {
         this(gameEngine, player.getName(), player.getUniqueId());
-
-        WorldServer worldServer = MinecraftServer.getServer().getWorldServer(0);
-        com.mojang.authlib.GameProfile gameProfile = new com.mojang.authlib.GameProfile(UUID.randomUUID(), player.getName());
-
-        EntityPlayer realEntityPlayer = ((CraftPlayer) player).getHandle();
-        realEntityPlayer.getProfile().getProperties().entries().forEach(entry ->
-                gameProfile.getProperties().put(entry.getKey(), entry.getValue()));
     }
 
     @Override
