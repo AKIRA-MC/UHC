@@ -84,21 +84,15 @@ public interface GameProfile {
 
     boolean hasHostAccess();
 
-    void handleDeath(Player killer, boolean disconnect);
-
     void sendFakeSpectatorProfileFor(Player player);
 
     void deleteFakeSpectatorProfileFor(Player player);
 
     void showRealProfileFor(Player target);
 
-    void handleDeath(Player killer, boolean disconnect, int announceAfter);
+    void handleDeath(Player killer, boolean disconnect);
 
     void handleDeath(Player killer);
-
-    void sendDeathMessage(Player reader, boolean disconnect, int announceAfter);
-
-    void sendDeathMessage(boolean disconnect, int announceAfter);
 
     Camp getCamp();
 
@@ -115,6 +109,8 @@ public interface GameProfile {
     <T extends Role> T getRole();
 
     void setRole(@Nullable Role role);
+
+    void sendDeathMessage(boolean disconnect);
 
     boolean isAlive();
 

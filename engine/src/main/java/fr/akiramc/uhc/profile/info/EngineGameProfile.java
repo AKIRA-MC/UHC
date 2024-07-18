@@ -315,7 +315,7 @@ public class EngineGameProfile implements GameProfile {
     }
 
     @Override
-    public void handleDeath(Player killer, boolean disconnect, int announceAfter) {
+    public void handleDeath(Player killer, boolean disconnect) {
         Module module = gameEngine.getModuleHandler().getCurrentModule();
 
         Bukkit.getScheduler().cancelTask(this.stunTask);
@@ -325,9 +325,8 @@ public class EngineGameProfile implements GameProfile {
 
         this.deathTime = System.currentTimeMillis();
 
-        if (module.isAnnounceDeath() || disconnect) {
-            this.sendDeathMessage(disconnect, announceAfter);
-            Bukkit.getOnlinePlayers().forEach(player -> player.playSound(player.getLocation(), Sound.WITHER_DEATH, 0.5f, 1f));
+        if (module.isAnnounceDeath()) {
+            this.sendDeathMessage(disconnect);
 
             if (disconnect && role != null) {
                 ItemStack[] deathInventory = this.getDeathInventory();
@@ -350,17 +349,12 @@ public class EngineGameProfile implements GameProfile {
     }
 
     @Override
-    public void handleDeath(Player killer, boolean disconnect) {
-        this.handleDeath(killer, disconnect, 0);
-    }
-
-    @Override
     public void handleDeath(Player killer) {
         this.handleDeath(killer, false);
     }
 
     @Override
-    public void sendDeathMessage(Player reader, boolean disconnect, int announceAfter) {
+    public void sendDeathMessage(boolean disconnect) {
         String disconnectDeath = disconnect ? " §c§ode déconnexion..." : "";
         List<String> messages = new ArrayList<>();
 
@@ -368,28 +362,16 @@ public class EngineGameProfile implements GameProfile {
         messages.add("§8§m+----------------------------------------+");
         messages.add(" §8» §f§l" + this.name + " §7est mort." + disconnectDeath);
         if (this.role != null) {
-            if (obfuscatedDeath) {
-                campDisplay = "§6§kFauxrole";
-            }
-
             messages.add(" §8» §7Il était: " + campDisplay + this.role.getName() + "§7.");
         }
         messages.add("§8§m+----------------------------------------+");
 
-        Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
-            if (!reader.isOnline() || !reader.isValid()) {
-                return;
-            }
-
+        if (!obfuscatedDeath) {
             for (String message : messages) {
-                reader.sendMessage(message);
+                Bukkit.broadcastMessage(message);
             }
-        }, announceAfter * 20L);
-    }
-
-    @Override
-    public void sendDeathMessage(boolean disconnect, int announceAfter) {
-        Bukkit.getOnlinePlayers().forEach(player -> this.sendDeathMessage(player, disconnect, announceAfter));
+            Bukkit.getOnlinePlayers().forEach(player -> player.playSound(player.getLocation(), Sound.WITHER_DEATH, 0.5f, 1f));
+        }
     }
 
     @Override
