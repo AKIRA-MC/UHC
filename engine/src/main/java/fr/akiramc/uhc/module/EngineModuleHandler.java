@@ -175,6 +175,7 @@ public class EngineModuleHandler implements ModuleHandler {
                 List<String> lines = role.getOtherParticularities().get(name);
                 TextComponent textComponent = new TextComponent("  §8» §f" + name + " §8(" + secondaryColor + "➽§7 Survole§8)");
                 StringBuilder description = new StringBuilder();
+                description.append(name).append("\n\n");
                 boolean addMargin = false;
                 for (String s : lines) {
                     if (addMargin) {
@@ -243,7 +244,7 @@ public class EngineModuleHandler implements ModuleHandler {
                 addMargin = true;
             }
 
-            description.append(formatLine(s, 40, 40, 4));
+            description.append(formatLine(s, 45, 45, 4));
         }
         description.append("\n");
         textComponent.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new BaseComponent[]{
