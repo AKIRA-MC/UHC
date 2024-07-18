@@ -17,6 +17,7 @@ import lombok.Setter;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -107,13 +108,14 @@ public class EngineProfileDeath implements ProfileDeath {
 
     public void respawn(@Nullable Location nullableLocation) {
         if (nullableLocation == null) {
-            int size = (int) gameEngine.getWorldHandler().getGameWorld().getWorldBorder().getSize();
+            World world = gameEngine.getWorldHandler().getGameWorld();
+            int size = (int) world.getWorldBorder().getSize();
             int x = (int) (Random.RANDOM.nextDouble() * ((double) size / 3));
             int z = (int) (Random.RANDOM.nextDouble() * ((double) size / 3));
 
-            Block block = gameEngine.getWorldHandler().getGameWorld().getBlockAt(x, 50, z);
-            int y = GlobalUtils.getHighestBlockYAt(block);
-            nullableLocation = new Location(gameEngine.getWorldHandler().getGameWorld(), x, y + 1, z);
+            Block block = world.getBlockAt(x, 50, z);
+            int y = world.getHighestBlockYAt(block.getLocation());
+            nullableLocation = new Location(world, x, y + 1, z);
         }
 
         Player player = getProfile().getPlayer();
