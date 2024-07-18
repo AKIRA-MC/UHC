@@ -5,12 +5,15 @@ import com.github.retrooper.packetevents.event.PacketSendEvent;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
 import com.github.retrooper.packetevents.protocol.player.Equipment;
 import com.github.retrooper.packetevents.protocol.player.EquipmentSlot;
+import com.github.retrooper.packetevents.protocol.player.GameMode;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityEquipment;
+import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerPlayerInfo;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.module.power.defaults.ItemPower;
 import io.github.retrooper.packetevents.util.SpigotConversionUtil;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 @RequiredArgsConstructor
@@ -37,15 +40,33 @@ public class FakeItemListener extends PacketListenerAbstract {
                 Material material = itemStack.getType();
                 switch (material) {
                     case DIAMOND_SWORD, IRON_SWORD, GOLD_SWORD, STONE_SWORD, WOOD_SWORD,
-                            DIAMOND_AXE, IRON_AXE, GOLD_AXE, STONE_AXE, WOOD_AXE,
-                            DIAMOND_PICKAXE, IRON_PICKAXE, GOLD_PICKAXE, STONE_PICKAXE, WOOD_PICKAXE,
-                            BOW, FISHING_ROD -> {
+                         DIAMOND_AXE, IRON_AXE, GOLD_AXE, STONE_AXE, WOOD_AXE,
+                         DIAMOND_PICKAXE, IRON_PICKAXE, GOLD_PICKAXE, STONE_PICKAXE, WOOD_PICKAXE,
+                         BOW, FISHING_ROD -> {
                     }
                     default -> {
                         if (ItemPower.isPowerName(itemStack.getItemMeta().getDisplayName())) {
                             equipment.setItem(SpigotConversionUtil.fromBukkitItemStack(FAKE_ITEM));
                         }
                     }
+                }
+            }
+        }
+
+        if (event.getPacketType() == PacketType.Play.Server.PLAYER_INFO) {
+            WrapperPlayServerPlayerInfo packet = new WrapperPlayServerPlayerInfo(event);
+            Player player = (Player) event.getPlayer();
+            if (packet.getAction() == WrapperPlayServerPlayerInfo.Action.UPDATE_GAME_MODE) {
+                packet.getPlayerDataList().removeIf(playerData -> {
+                    if (player.getUniqueId().equals(playerData.getUserProfile().getUUID())) {
+                        return false;
+                    }
+
+                    return playerData.getGameMode() == GameMode.SPECTATOR;
+                });
+
+                if (packet.getPlayerDataList().isEmpty()) {
+                    event.setCancelled(true);
                 }
             }
         }
