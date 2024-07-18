@@ -105,7 +105,7 @@ public class PowerListener implements Listener {
 
     @EventHandler
     public void onDamage(EntityDamageByEntityEvent event) {
-        if (!(event.getDamager() instanceof Player player) || !(event.getEntity() instanceof Player)) {
+        if (!(event.getDamager() instanceof Player player) || !(event.getEntity() instanceof Player damaged)) {
             return;
         }
 
@@ -122,7 +122,14 @@ public class PowerListener implements Listener {
                         event.setCancelled(true);
                     }
 
-                    playerDamagePower.setTarget((Player) event.getEntity());
+                    GamePowerOnTargetEvent gamePowerOnTargetEvent = new GamePowerOnTargetEvent(player, profile, playerDamagePower,
+                            profileHandler.getProfile(damaged), damaged);
+                    Bukkit.getPluginManager().callEvent(gamePowerOnTargetEvent);
+
+                    if (gamePowerOnTargetEvent.isCancelled()) {
+                        playerDamagePower.setCancelled(true);
+                    }
+                    playerDamagePower.setTarget(damaged);
                     playerDamagePower.usePower(player);
                 }
             }
