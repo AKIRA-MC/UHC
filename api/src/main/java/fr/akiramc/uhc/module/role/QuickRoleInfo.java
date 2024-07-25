@@ -7,7 +7,13 @@ public interface QuickRoleInfo {
 
     String getName();
 
+    void setName(String name);
+
     Camp getCamp();
 
+    void setCamp(Camp camp);
+
     Class<? extends Role> getRoleClass();
+
+    void setRoleClass(Class<? extends Role> roleClass);
 }
