@@ -345,6 +345,10 @@ public abstract class Role implements Listener {
         return new HashMap<>();
     }
 
+    public Map<String, String> getParticularitiesLinks() {
+        return new HashMap<>();
+    }
+
     public Map<String, String> getAdditionalParticularities() {
         return new HashMap<>();
     }

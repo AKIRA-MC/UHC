@@ -18,15 +18,13 @@ import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.module.timer.ModuleTimer;
 import lombok.Getter;
-import net.md_5.bungee.api.chat.BaseComponent;
-import net.md_5.bungee.api.chat.ComponentBuilder;
-import net.md_5.bungee.api.chat.HoverEvent;
-import net.md_5.bungee.api.chat.TextComponent;
+import net.md_5.bungee.api.chat.*;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import static fr.akiramc.uhc.utils.GlobalUtils.formatLine;
 
@@ -148,7 +146,7 @@ public class EngineModuleHandler implements ModuleHandler {
             player.sendMessage("  §8» §f" + formatLine(role.getPassives(), 40, 40, 5));
         }
 
-        if (!role.getParticularities().isEmpty() || !role.getOtherParticularities().isEmpty()) {
+        if (!role.getParticularities().isEmpty() || !role.getOtherParticularities().isEmpty() || !role.getParticularitiesLinks().isEmpty()) {
             player.sendMessage(" ");
             player.sendMessage(" §7▎ " + mainColor + "Particularités:");
             role.getParticularities().forEach(content -> {
@@ -164,7 +162,19 @@ public class EngineModuleHandler implements ModuleHandler {
                 }
             });
 
-            if (!role.getParticularities().isEmpty() && !role.getOtherParticularities().isEmpty()) {
+            if (!role.getParticularities().isEmpty() && (!role.getOtherParticularities().isEmpty() || !role.getParticularitiesLinks().isEmpty())) {
+                player.sendMessage(" ");
+            }
+
+            for (Map.Entry<String, String> entry : role.getParticularitiesLinks().entrySet()) {
+                String name = entry.getKey();
+                String description = entry.getValue();
+                TextComponent textComponent = new TextComponent("  §8» §f" + name + " §8(" + secondaryColor + "➽§7 Lien§8)");
+                textComponent.setClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, description));
+                player.spigot().sendMessage(textComponent);
+            }
+
+            if (!role.getOtherParticularities().isEmpty()) {
                 player.sendMessage(" ");
             }
 
