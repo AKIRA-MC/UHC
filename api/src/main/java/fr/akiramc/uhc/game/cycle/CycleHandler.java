@@ -8,4 +8,8 @@ public interface CycleHandler {
     void onNight();
 
     void onDay();
+
+    CycleState getToEdit();
+
+    void setToEdit(CycleState cycleState);
 }

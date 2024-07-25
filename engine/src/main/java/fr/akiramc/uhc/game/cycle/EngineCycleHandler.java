@@ -1,6 +1,7 @@
 package fr.akiramc.uhc.game.cycle;
 
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.events.game.list.CycleChangeEvent;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.role.Role;
@@ -52,6 +53,12 @@ public class EngineCycleHandler implements CycleHandler {
 
     @Override
     public void onNight() {
+        CycleChangeEvent event = new CycleChangeEvent(CycleState.DAY, CycleState.NIGHT);
+        Bukkit.getPluginManager().callEvent(event);
+        if (event.isCancelled()) {
+            return;
+        }
+
         setCycleState(CycleState.NIGHT);
         Bukkit.broadcastMessage("§9§l┃ §9§lNuit §8» §fLa nuit tombe.");
 
@@ -71,6 +78,12 @@ public class EngineCycleHandler implements CycleHandler {
 
     @Override
     public void onDay() {
+        CycleChangeEvent event = new CycleChangeEvent(CycleState.NIGHT, CycleState.DAY);
+        Bukkit.getPluginManager().callEvent(event);
+        if (event.isCancelled()) {
+            return;
+        }
+
         setCycleState(CycleState.DAY);
         Bukkit.broadcastMessage("§e§l┃ §e§lJour §8» §fLe jour se lève.");
 
