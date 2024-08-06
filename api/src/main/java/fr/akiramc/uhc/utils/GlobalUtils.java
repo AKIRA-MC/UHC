@@ -3,6 +3,7 @@ package fr.akiramc.uhc.utils;
 import com.google.common.base.Strings;
 import fr.akiramc.bukkit.util.particle.ParticleEffect;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import net.minecraft.server.v1_8_R3.*;
 import org.apache.commons.lang.ArrayUtils;
@@ -110,62 +111,38 @@ public class GlobalUtils {
         }
     }
 
-    public static List<Player> getNearbyPlayers(final Location loc, final double radius, Player... exclude) {
+    public static List<Player> getNearbyPlayers(Location loc, final double radius, Player... exclude) {
         List<Player> toExclude = new ArrayList<>(Arrays.asList(exclude));
         List<Player> list = new ArrayList<>();
-        for (Entity entity : loc.getWorld().getNearbyEntities(loc, radius, radius, radius)) {
-            if (entity instanceof Player player) {
 
-                if (GameAPI.getGameHandler().getPlayers().contains(player.getUniqueId()) && !toExclude.contains(player)
-                        && player.getGameMode() == GameMode.SURVIVAL) {
-                    list.add(player);
-                }
+        GameHandler gameHandler = GameAPI.getGameHandler();
+        for (Player player : loc.getWorld().getPlayers()) {
+            if (player.getLocation().distance(loc) > radius) {
+                continue;
             }
+
+            if (gameHandler.getPlayers().contains(player.getUniqueId()) && !toExclude.contains(player) && player.getGameMode() == GameMode.SURVIVAL) {
+                list.add(player);
+            }
+
         }
         return list;
     }
 
-    public static List<Player> getNearbyPlayersUUID(final Location loc, final double radius, UUID... exclude) {
-        List<UUID> toExclude = new ArrayList<>(Arrays.asList(exclude));
-        List<Player> list = new ArrayList<>();
-        for (Entity entity : loc.getWorld().getNearbyEntities(loc, radius, radius, radius)) {
-            if (entity instanceof Player player) {
-
-                if (GameAPI.getGameHandler().getPlayers().contains(player.getUniqueId()) && !toExclude.contains(player.getUniqueId())
-                        && player.getGameMode() == GameMode.SURVIVAL) {
-                    list.add(player);
-                }
-            }
-        }
-        return list;
-    }
-
-    public static List<Player> getNearbyPlayersUUID(final Player p, final double radius, UUID... exclude) {
-        List<UUID> toExclude = new ArrayList<>(Arrays.asList(exclude));
-        List<Player> list = new ArrayList<>();
-        for (Entity entity : p.getNearbyEntities(radius, radius, radius)) {
-            if (entity instanceof Player) {
-                Player player = (Player) entity;
-
-                if (GameAPI.getGameHandler().getPlayers().contains(player.getUniqueId()) && !toExclude.contains(player.getUniqueId())
-                        && player.getGameMode() == GameMode.SURVIVAL) {
-                    list.add(player);
-                }
-            }
-        }
-        return list;
-    }
-
-    public static List<Player> getNearbyPlayers(final Player playerToLook, final double radius, Player... exclude) {
+    public static List<Player> getNearbyPlayers(Player playerToLook, double radius, Player... exclude) {
         List<Player> toExclude = new ArrayList<>(Arrays.asList(exclude));
         List<Player> list = new ArrayList<>();
-        for (Entity entity : playerToLook.getNearbyEntities(radius, radius, radius)) {
-            if (entity instanceof Player player) {
-                if (GameAPI.getGameHandler().getPlayers().contains(player.getUniqueId()) && !toExclude.contains(player)
-                        && player.getGameMode() == GameMode.SURVIVAL) {
-                    list.add(player);
-                }
+
+        GameHandler gameHandler = GameAPI.getGameHandler();
+        for (Player player : playerToLook.getWorld().getPlayers()) {
+            if (player.getLocation().distance(playerToLook.getLocation()) > radius || player.equals(playerToLook)) {
+                continue;
             }
+
+            if (gameHandler.getPlayers().contains(player.getUniqueId()) && !toExclude.contains(player) && player.getGameMode() == GameMode.SURVIVAL) {
+                list.add(player);
+            }
+
         }
         return list;
     }
