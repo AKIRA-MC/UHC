@@ -177,9 +177,11 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
             Player player = event.getPlayer();
             EffectNameTagData data = this.nameTagData.get(player.getUniqueId());
             if (data != null) {
-                for (EntityArmorStand value : data.getPlayers().values()) {
+                Iterator<EntityArmorStand> iterator = data.getPlayers().values().iterator();
+                while (iterator.hasNext()) {
+                    EntityArmorStand value = iterator.next();
                     HologramUtils.deleteHologram(value, player);
-                    data.getPlayers().remove(player.getUniqueId());
+                    iterator.remove();
                 }
             }
         }
