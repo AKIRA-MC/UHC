@@ -5,6 +5,7 @@ import com.github.retrooper.packetevents.manager.player.PlayerManager;
 import com.github.retrooper.packetevents.protocol.player.TextureProperty;
 import com.github.retrooper.packetevents.protocol.player.UserProfile;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerPlayerInfo;
+import com.google.common.collect.Sets;
 import com.lunarclient.apollo.Apollo;
 import com.lunarclient.apollo.module.staffmod.StaffModModule;
 import fr.akiramc.bukkit.scheduler.ActionRunnable;
@@ -106,7 +107,7 @@ public class EngineGameProfile implements GameProfile {
 
     private boolean npc = false;
 
-    private final List<GameProfile> hiddenNametags = new ArrayList<>();
+    private final Set<GameProfile> hiddenNametags = Sets.newConcurrentHashSet();
 
     private boolean obfuscatedDeath = false;
 
