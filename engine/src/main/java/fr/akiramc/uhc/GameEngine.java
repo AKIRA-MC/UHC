@@ -6,6 +6,7 @@ import fr.akiramc.shared.server.ServerHandler;
 import fr.akiramc.uhc.actionbar.EngineActionBarHandler;
 import fr.akiramc.uhc.configuration.EngineConfigurationHandler;
 import fr.akiramc.uhc.game.EngineGameHandler;
+import fr.akiramc.uhc.gloweffect.GlowEffectHandler;
 import fr.akiramc.uhc.help.EngineHelpHandler;
 import fr.akiramc.uhc.item.EngineItemHandler;
 import fr.akiramc.uhc.log.EngineLogHandler;
@@ -43,6 +44,7 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
 
     private MatchHandler matchHandler;
     private GameSidebarHandler gameSidebarHandler;
+    private GlowEffectHandler glowEffectHandler;
 
     @Override
     public void onEnable() {
@@ -63,6 +65,7 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
 
         this.matchHandler = new MatchHandler(this);
         this.gameSidebarHandler = new GameSidebarHandler(this);
+        this.glowEffectHandler = new GlowEffectHandler(this);
 
         BukkitAPI.setTabListOverrider(new GameEngineTabOverrider(this, profileHandler));
         BukkitAPI.setPrivateOverrider(new GameEnginePrivateOverrider(this, gameHandler));
