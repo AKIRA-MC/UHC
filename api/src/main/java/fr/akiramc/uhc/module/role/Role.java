@@ -88,6 +88,26 @@ public abstract class Role implements Listener {
         this.addPermanentEffect(new PermanentEffect(type, 0));
     }
 
+    public void removePermanentEffect(PotionEffectType type) {
+        Iterator<PermanentEffect> iterator = this.permanentEffects.iterator();
+        while (iterator.hasNext()) {
+            PermanentEffect effect = iterator.next();
+            if (effect.getType().equals(type)) {
+                iterator.remove();
+
+                Player player = this.getPlayer();
+                if (player == null) {
+                    continue;
+                }
+                PotionEffect currentEffect = player.getActivePotionEffects().stream().filter(potionEffect -> potionEffect.getType().equals(type))
+                        .findFirst().orElse(null);
+                if (currentEffect != null && currentEffect.getAmplifier() == effect.getAmplifier()) {
+                    player.removePotionEffect(type);
+                }
+            }
+        }
+    }
+
     public void addNightPermanentEffect(PotionEffectType type, int amplifier) {
         this.addPermanentEffect(new PermanentEffect(type, amplifier, false, true));
     }
@@ -102,6 +122,18 @@ public abstract class Role implements Listener {
 
     public void addDayPermanentEffect(PotionEffectType type) {
         this.addPermanentEffect(new PermanentEffect(type, 0, true, false));
+    }
+
+    public PermanentEffect getPermanentEffect(PotionEffectType type) {
+        return this.permanentEffects.stream().filter(effect -> effect.getType().equals(type)).findFirst().orElse(null);
+    }
+
+    public Collection<PermanentEffect> getPermanentEffects() {
+        return Collections.unmodifiableCollection(this.permanentEffects);
+    }
+
+    public boolean hasPermanentEffect(PotionEffectType type) {
+        return getPermanentEffect(type) != null;
     }
 
     public String getName() {
@@ -124,10 +156,6 @@ public abstract class Role implements Listener {
         this.powers.remove(power);
     }
 
-    public List<PermanentEffect> getPermanentEffects() {
-        return permanentEffects;
-    }
-
     public void updatePermanentEffects(Player player) {
         for (PermanentEffect effect : this.permanentEffects) {
             PotionEffect currentEffect = null;
@@ -146,7 +174,7 @@ public abstract class Role implements Listener {
             }
 
             if (currentEffect != null) {
-                if (currentEffect.getDuration() < 3 * 20 || currentEffect.getAmplifier() < effect.getAmplifier()) {
+                if (currentEffect.getAmplifier() < effect.getAmplifier()) {
                     player.addPotionEffect(effect.toPotionEffect(), true);
                 }
             } else {

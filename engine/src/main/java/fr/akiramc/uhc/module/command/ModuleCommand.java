@@ -218,6 +218,7 @@ public class ModuleCommand {
             }
         }
         profile.setRole(null);
+        player.getActivePotionEffects().forEach(potionEffect -> player.removePotionEffect(potionEffect.getType()));
 
         Role role = quickRoleInfo.getRoleClass().getDeclaredConstructor(module.getPlugin().getClass(), GameProfile.class)
                 .newInstance(module.getPlugin(), profile);

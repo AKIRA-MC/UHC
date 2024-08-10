@@ -44,7 +44,7 @@ public class PermanentEffect {
     }
 
     public PotionEffect toPotionEffect() {
-        return new PotionEffect(type, 7 * 20, amplifier, false, false);
+        return new PotionEffect(type, Integer.MAX_VALUE, amplifier, false, false);
     }
 
     @Override
