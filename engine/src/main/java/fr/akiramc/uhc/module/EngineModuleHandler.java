@@ -19,6 +19,7 @@ import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.module.timer.ModuleTimer;
 import lombok.Getter;
 import net.md_5.bungee.api.chat.*;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
 
@@ -56,26 +57,28 @@ public class EngineModuleHandler implements ModuleHandler {
         ProtocolHandler protocolHandler = API.getProtocolHandler();
         protocolHandler.registerTypeAdapter(QuickRoleInfo.class, new RoleTypeAdapter(gameEngine));
 
-        EngineCommandHandler commandHandler = BukkitEngine.getInstance().getCommandHandler();
-        commandHandler.registerSubCommandOverrider(new GameCommandOverrider(gameEngine));
-
-        String commandPrefix = module.getCommandPrefix();
-        commandHandler.getNonFixedCommands().put("module", commandPrefix);
-        commandHandler.getNonFixedMainCommand().put("module", module.getName());
-        commandHandler.registerType(new CampTypeAdapter(gameEngine, module), Camp.class);
-
-        if (otherCommands != null) {
-            commandHandler.getNonFixedObjects().put("module", otherCommands);
-            commandHandler.registerCommands(otherCommands);
-        }
-
-        ModuleCommand moduleCommand = new ModuleCommand(gameEngine);
-        commandHandler.registerCommandWithSubCommands(moduleCommand);
-        commandHandler.registerCommands(moduleCommand);
-
         // update saved configurations
         gameEngine.getGameHandler().getGameConfiguration().getEnabledRoles().addAll(module.getRoles());
         gameEngine.getConfigurationHandler().loadSavedConfigurations();
+
+        Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
+            EngineCommandHandler commandHandler = BukkitEngine.getInstance().getCommandHandler();
+            commandHandler.registerSubCommandOverrider(new GameCommandOverrider(gameEngine));
+
+            String commandPrefix = module.getCommandPrefix();
+            commandHandler.getNonFixedCommands().put("module", commandPrefix);
+            commandHandler.getNonFixedMainCommand().put("module", module.getName());
+            commandHandler.registerType(new CampTypeAdapter(gameEngine, module), Camp.class);
+
+            if (otherCommands != null) {
+                commandHandler.getNonFixedObjects().put("module", otherCommands);
+                commandHandler.registerCommands(otherCommands);
+            }
+
+            ModuleCommand moduleCommand = new ModuleCommand(gameEngine);
+            commandHandler.registerCommandWithSubCommands(moduleCommand);
+            commandHandler.registerCommands(moduleCommand);
+        }, 3 * 20);
     }
 
     @Override
