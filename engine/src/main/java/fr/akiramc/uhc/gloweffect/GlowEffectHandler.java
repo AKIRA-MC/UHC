@@ -10,6 +10,7 @@ import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.module.power.defaults.ClickPlayerPower;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.utils.GlobalUtils;
+import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -60,12 +61,11 @@ public class GlowEffectHandler implements Listener {
     private void tick() {
         ApolloPlayerManager playerManager = Apollo.getPlayerManager();
         GlowModule glowModule = Apollo.getModuleManager().getModule(GlowModule.class);
-        for (UUID id : gameEngine.getGameHandler().getPlayers()) {
-            GameProfile profile = gameEngine.getProfileHandler().getProfile(id);
-            Player player = profile.getPlayer();
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
             Optional<ApolloPlayer> apolloPlayerOptional = player == null ? Optional.empty() : playerManager.getPlayer(player.getUniqueId());
 
-            if (apolloPlayerOptional.isEmpty() || profile.getRole() == null) {
+            if (apolloPlayerOptional.isEmpty() || profile.getRole() == null || !profile.isAlive()) {
                 glowTargets.remove(profile);
                 continue;
             }
