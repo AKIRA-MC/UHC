@@ -91,8 +91,7 @@ public class EngineGameHandler implements GameHandler {
         this.lobbyWorld = Bukkit.getWorld("world");
         this.lobbyLocation = new Location(lobbyWorld, 0.5, 180, 0.5, 90, 0);
 
-        this.privateServer = API.getServerHandler().isPrivateServer(Bukkit.getPort());
-        API.getServerHandler().removeFromPrivateServers(Bukkit.getPort());
+        this.privateServer = System.getProperty("fr.akiramc.shared.private-server", "false").equalsIgnoreCase("true");
 
         PluginManager pluginManager = Bukkit.getPluginManager();
         pluginManager.registerEvents(new GameListener(gameEngine, this), gameEngine);
