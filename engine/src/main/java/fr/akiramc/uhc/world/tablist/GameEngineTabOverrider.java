@@ -31,19 +31,19 @@ public class GameEngineTabOverrider implements TabListAddon {
         Collection<PotionEffect> activePotionEffects = player.getActivePotionEffects();
         PotionEffect speedEffect = activePotionEffects.stream().filter(potionEffect -> potionEffect.getType().equals(PotionEffectType.SPEED))
                 .findFirst().orElse(null);
-        int speedPercent = (int) ((role.getSpeedAmplifier() - 1) * 100) + (speedEffect == null ? 0 : (speedEffect.getAmplifier() + 1) * 20);
+        int speedPercent = (int) Math.ceil(((role.getSpeedAmplifier() - 1) * 100.0) + (speedEffect == null ? 0 : (speedEffect.getAmplifier() + 1) * 20));
 
         PotionEffect strengthEffect = activePotionEffects.stream().filter(potionEffect -> potionEffect.getType().equals(PotionEffectType.INCREASE_DAMAGE))
                 .findFirst().orElse(null);
-        int strengthEffectModifier = (int) (PaperSpigotConfig.strengthEffectModifier * 100);
-        int strengthPercent = (int) ((role.getStrengthAmplifier() - 1) * 100) + (strengthEffect == null ? 0 :
-                (strengthEffect.getAmplifier() + 1) * strengthEffectModifier);
+        int strengthEffectModifier = (int) (PaperSpigotConfig.strengthEffectModifier * 100.0);
+        int strengthPercent = (int) Math.ceil(((role.getStrengthAmplifier() - 1) * 100.0) + (strengthEffect == null ? 0 :
+                (strengthEffect.getAmplifier() + 1) * strengthEffectModifier));
 
         PotionEffect resistanceEffect = activePotionEffects.stream()
                 .filter(potionEffect -> potionEffect.getType().equals(PotionEffectType.DAMAGE_RESISTANCE))
                 .findFirst().orElse(null);
-        int resistancePercent = (int) ((1 - role.getResistanceAmplifier()) * 100) + (resistanceEffect == null ? 0 :
-                (resistanceEffect.getAmplifier() + 1) * 20);
+        int resistancePercent = (int) Math.ceil(((1.0 - role.getResistanceAmplifier()) * 100.0) + (resistanceEffect == null ? 0 :
+                (resistanceEffect.getAmplifier() + 1) * 20));
 
         return String.join("\n", List.of(
                 " ",
