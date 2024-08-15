@@ -1,19 +1,26 @@
 package fr.akiramc.uhc.game.scenario.list;
 
+import com.github.retrooper.packetevents.PacketEvents;
+import com.github.retrooper.packetevents.util.Vector3i;
+import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEffect;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.scenario.ScenarioType;
 import fr.akiramc.uhc.game.scenario.WrappedScenario;
 import fr.akiramc.uhc.game.timer.Timers;
 import fr.akiramc.uhc.utils.Random;
 import net.minecraft.server.v1_8_R3.BlockPosition;
+import net.minecraft.server.v1_8_R3.PacketEncoder;
 import net.minecraft.server.v1_8_R3.PacketPlayOutWorldEvent;
+import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
 import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -62,112 +69,41 @@ public class TimberScenario extends WrappedScenario {
         return new ItemStack(Material.GOLD_AXE);
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGHEST)
     public void onBlockBreak(BlockBreakEvent event) {
-        if (event.isCancelled() && !event.getPlayer().getGameMode().equals(GameMode.SURVIVAL))
+        if (!Timers.PVP.isLoading() || !(event.getBlock().getType().name().contains("LOG"))) {
             return;
-
-        if (!Timers.PVP.isLoading())
-            return;
-        if (!(event.getBlock().getType().name().contains("LOG")))
-            return;
+        }
 
         limitTimber.put(event.getBlock().getLocation(), 0);
         breakBlock(event.getBlock(), event.getBlock().getLocation(), event.getPlayer());
     }
 
-    public void breakBlock(Block b, Location model, Player player) {
-        JavaPlugin main = gameEngine;
-
+    public void breakBlock(Block block, Location model, Player player) {
         if (limitTimber.containsKey(model)) {
             if (limitTimber.get(model) >= MAX_TIMER) {
                 limitTimber.remove(model);
                 return;
-
-            } else limitTimber.put(model, limitTimber.get(model) + 1);
+            } else {
+                limitTimber.put(model, limitTimber.get(model) + 1);
+            }
         } else {
             return;
         }
 
-        PacketPlayOutWorldEvent packet = new PacketPlayOutWorldEvent(2001, new BlockPosition(b.getX(), b.getY(), b.getZ()),
-                b.getTypeId(), false);
-        ((CraftPlayer) player).getHandle().playerConnection.sendPacket(packet);
-        b.breakNaturally();
+        Vector3i vector3i = new Vector3i(block.getX(), block.getY(), block.getZ());
+        int combinedId = block.getTypeId() + (block.getData() << 12);
+        WrapperPlayServerEffect effect = new WrapperPlayServerEffect(2001, vector3i, combinedId, false);
+        PacketEvents.getAPI().getPlayerManager().sendPacket(player, effect);
+        block.breakNaturally();
 
-        if (percentChance(5))
-            b.getWorld().dropItem(b.getLocation(), new ItemStack(Material.APPLE, 1));
-
-        new BukkitRunnable() {
-            public void run() {
-                Block above = blockNext(b, 0, 1, 0);
-                if (isWoodOrLeaves(above)) {
-                    breakBlock(above, model, player);
+        for (BlockFace blockFace : new BlockFace[] {BlockFace.NORTH, BlockFace.EAST, BlockFace.SOUTH, BlockFace.WEST, BlockFace.UP, BlockFace.DOWN}) {
+            Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
+                Block relative = block.getRelative(blockFace);
+                if (relative.getType() == Material.LOG || (relative.getType() == Material.LOG_2 && relative.getData() != 1)) {
+                    breakBlock(relative, model, player);
                 }
-            }
-        }.runTaskLater(main, 1);
-
-        new BukkitRunnable() {
-            public void run() {
-                Block behind = blockNext(b, 1, 0, 0);
-                if (isWoodOrLeaves(behind)) {
-                    breakBlock(behind, model, player);
-                }
-            }
-        }.runTaskLater(main, 2);
-
-        new BukkitRunnable() {
-            public void run() {
-                Block ahead = blockNext(b, -1, 0, 0);
-                if (isWoodOrLeaves(ahead)) {
-                    breakBlock(ahead, model, player);
-                }
-            }
-        }.runTaskLater(main, 3);
-
-        new BukkitRunnable() {
-            public void run() {
-                Block left = blockNext(b, 0, 0, 1);
-                if (isWoodOrLeaves(left)) {
-                    breakBlock(left, model, player);
-                }
-            }
-        }.runTaskLater(main, 4);
-
-        new BukkitRunnable() {
-            public void run() {
-                Block right = blockNext(b, 0, 0, -1);
-                if (isWoodOrLeaves(right)) {
-                    breakBlock(right, model, player);
-                }
-            }
-        }.runTaskLater(main, 5);
-
-        new BukkitRunnable() {
-            public void run() {
-                Block below = blockNext(b, 0, -1, 0);
-                if (isWoodOrLeaves(below)) {
-                    breakBlock(below, model, player);
-                }
-            }
-        }.runTaskLater(main, 6);
-    }
-
-    public boolean isWoodOrLeaves(Block b) {
-        Material m = b.getType();
-        return m.name().contains("LOG");
-    }
-
-    public Block blockNext(Block b, int x, int y, int z) {
-        Location loc = b.getLocation();
-        Location above = new Location(b.getWorld(), loc.getBlockX() + x, loc.getBlockY() + y, loc.getBlockZ() + z);
-        return above.getBlock();
-    }
-
-    private int getRandom() {
-        return Random.RANDOM.nextInt(100) + 1;
-    }
-
-    public boolean percentChance(int zeroAcent) {
-        return getRandom() <= zeroAcent;
+            }, 1);
+        }
     }
 }
