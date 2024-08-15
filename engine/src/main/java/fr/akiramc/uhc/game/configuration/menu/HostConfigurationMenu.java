@@ -209,7 +209,8 @@ public class HostConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            BukkitAPI.getMenuHandler().openMenu(player, new WorldManagementMenu(gameEngine, HostConfigurationMenu.this));
+            player.sendMessage(" !!!");
+            //BukkitAPI.getMenuHandler().openMenu(player, new WorldManagementMenu(gameEngine, HostConfigurationMenu.this));
         }
     }
 
