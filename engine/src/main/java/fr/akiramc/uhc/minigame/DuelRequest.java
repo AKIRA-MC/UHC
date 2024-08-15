@@ -1,6 +1,7 @@
 package fr.akiramc.uhc.minigame;
 
 import fr.akiramc.bukkit.util.chat.CC;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.minigame.match.Match;
 import fr.akiramc.uhc.minigame.match.MatchType;
 import fr.akiramc.uhc.profile.info.GameProfile;
@@ -11,12 +12,14 @@ import org.bukkit.entity.Player;
 @Getter
 @Setter
 public class DuelRequest {
+    private final GameEngine gameEngine;
     private final GameProfile sender;
     private final GameProfile receiver;
     private final MatchType matchType;
     private boolean expired = false;
 
-    public DuelRequest(GameProfile sender, GameProfile receiver, MatchType matchType) {
+    public DuelRequest(GameEngine gameEngine, GameProfile sender, GameProfile receiver, MatchType matchType) {
+        this.gameEngine = gameEngine;
         this.sender = sender;
         this.receiver = receiver;
         this.matchType = matchType;
@@ -30,7 +33,7 @@ public class DuelRequest {
             return;
         }
 
-        Match match = matchType.createMatch(player, target);
+        Match match = matchType.createMatch(gameEngine, player, target);
         if (match == null) {
             player.sendMessage(CC.error("Une erreur est survenue lors de la création du match."));
             target.sendMessage(CC.error("Une erreur est survenue lors de la création du match."));

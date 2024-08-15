@@ -1,6 +1,7 @@
 package fr.akiramc.uhc.minigame.match;
 
 import fr.akiramc.bukkit.util.item.Heads;
+import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.minigame.match.impl.connect4.Connect4Match;
 import fr.akiramc.uhc.minigame.match.impl.rockpaperscissors.RockPaperScissorsMatch;
 import fr.akiramc.uhc.minigame.match.impl.tictactoe.TicTacToeMatch;
@@ -30,9 +31,9 @@ public enum MatchType {
         return null;
     }
 
-    public Match createMatch(Player player, Player target) {
+    public Match createMatch(GameEngine gameEngine, Player player, Player target) {
         try {
-            return clazz.getConstructor(Player.class, Player.class).newInstance(player, target);
+            return clazz.getConstructor(GameEngine.class, Player.class, Player.class).newInstance(gameEngine, player, target);
         } catch (Exception e) {
             e.printStackTrace();
         }

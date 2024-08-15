@@ -77,7 +77,7 @@ public class DuelRequestMenu extends GlassMenu {
                 return;
             }
 
-            DuelRequest duelRequest = new DuelRequest(senderProfile, targetProfile, matchType);
+            DuelRequest duelRequest = new DuelRequest(gameEngine, senderProfile, targetProfile, matchType);
             targetProfile.getDuelRequests().add(duelRequest);
 
             ComponentBuilder componentBuilder = new ComponentBuilder(CC.prefix("§a" + player.getName() + " §fvous a envoyé une demande de " +
