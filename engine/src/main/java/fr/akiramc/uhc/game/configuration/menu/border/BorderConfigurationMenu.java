@@ -11,7 +11,6 @@ import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.configuration.menu.border.list.BlocksPerSecondBorderMenu;
 import fr.akiramc.uhc.game.configuration.menu.border.list.FinalBorderMenu;
 import fr.akiramc.uhc.game.configuration.menu.border.list.InitialBorderMenu;
-import fr.akiramc.uhc.world.WorldConfigurationStatus;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -59,10 +58,6 @@ public class BorderConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            if (gameEngine.getWorldHandler().getCurrentStatus() == WorldConfigurationStatus.GENERATED) {
-                player.sendMessage(CC.error("Vous ne pouvez pas modifier la configuration de la bordure car la map est déjà générée."));
-                return;
-            }
             BukkitAPI.getMenuHandler().openMenu(player, new InitialBorderMenu(gameEngine, BorderConfigurationMenu.this));
         }
     }

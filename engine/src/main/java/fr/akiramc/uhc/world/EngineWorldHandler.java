@@ -11,11 +11,13 @@ import fr.akiramc.bukkit.util.Cuboid;
 import fr.akiramc.bukkit.util.block.BlockLocation;
 import fr.akiramc.bukkit.util.block.BlockUtils;
 import fr.akiramc.bukkit.util.chat.CC;
+import fr.akiramc.bukkit.util.nms.Reflection;
 import fr.akiramc.bukkit.util.schematics.Schematic;
 import fr.akiramc.shared.API;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.task.PlayersCheckTask;
 import fr.akiramc.uhc.nametag.impl.BundledWaitingAdapter;
+import fr.akiramc.uhc.util.VoidGenerator;
 import fr.akiramc.uhc.world.command.WorldCommand;
 import fr.akiramc.uhc.world.listener.CancelListener;
 import fr.akiramc.uhc.world.listener.GlobalListener;
@@ -23,17 +25,19 @@ import fr.akiramc.uhc.world.task.SecondTask;
 import fr.akiramc.uhc.world.updater.GameServerUpdater;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.SneakyThrows;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.*;
 import org.bukkit.block.Block;
-import org.bukkit.block.BlockFace;
 import org.bukkit.craftbukkit.v1_8_R3.CraftChunk;
-import org.bukkit.entity.Entity;
+import org.bukkit.craftbukkit.v1_8_R3.CraftWorld;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
 
 import java.io.File;
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
 import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.List;
@@ -47,8 +51,6 @@ public class EngineWorldHandler implements WorldHandler {
     private final World gameWorld;
     private final List<Location> pastedLocations = new ArrayList<>();
     private Hologram waitingHologram;
-
-    private WorldConfigurationStatus currentStatus = WorldConfigurationStatus.NOT_GENERATED;
 
     public EngineWorldHandler(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
@@ -92,6 +94,7 @@ public class EngineWorldHandler implements WorldHandler {
     }
 
     @Override
+    @SneakyThrows
     public void loadWorld() {
         this.gameWorld.setPVP(false);
         this.gameWorld.setDifficulty(Difficulty.NORMAL);
@@ -101,9 +104,15 @@ public class EngineWorldHandler implements WorldHandler {
         this.gameWorld.setGameRuleValue("doMobSpawning", "false");
         this.gameWorld.setSpawnLocation(0, 100, 0);
 
-        this.gameWorld.getEntities().stream()
-                .filter(entity -> !(entity instanceof Player))
-                .forEach(Entity::remove);
+        CraftWorld craftWorld = (CraftWorld) this.gameWorld;
+        Field generatorField = craftWorld.getClass().getDeclaredField("generator");
+        generatorField.setAccessible(true);
+
+        Field modifiers = Reflection.getModifiersField();
+        modifiers.setAccessible(true);
+        modifiers.setInt(generatorField, generatorField.getModifiers() & ~Modifier.FINAL);
+
+        generatorField.set(craftWorld, new VoidGenerator());
     }
 
     @Override
@@ -120,98 +129,8 @@ public class EngineWorldHandler implements WorldHandler {
     }
 
     @Override
-    public void generateWorld(Player player) {
-        if (currentStatus == WorldConfigurationStatus.GENERATED) {
-            player.sendMessage(CC.error("Le monde a déjà été généré."));
-            return;
-        }
-
-        currentStatus = WorldConfigurationStatus.GENERATED;
-
-        int borderSize = gameEngine.getGameHandler().getGameConfiguration().getBorder().getInitialBorder();
-        WorldGeneration generation = new WorldGeneration(gameEngine, gameWorld, borderSize + 100);
-
-        generation.load();
-    }
-
-    @Override
     public void updateBorder() {
         gameWorld.getWorldBorder().setSize(2 * gameEngine.getGameHandler().getGameConfiguration().getBorder().getInitialBorder());
-    }
-
-    @Override
-    public void cleanCenter(Player player) {
-        if (this.getCurrentStatus() != WorldConfigurationStatus.GENERATED) {
-            player.sendMessage(CC.error("Le monde n'a pas encore été généré."));
-            return;
-        }
-
-        player.closeInventory();
-        Bukkit.broadcastMessage(CC.prefix("§fNettoyage du centre du monde en §ecours§f..."));
-
-        List<Location> placedTrees = new ArrayList<>();
-        List<Location> birchTrees = new ArrayList<>();
-        for (int x = -400; x < 400; x++) {
-            for (int y = 58; y < 70; y++) {
-                for (int z = -400; z < 400; z++) {
-                    Location location = new Location(gameWorld, x, y, z);
-                    Block block = location.getBlock();
-
-                    if ((block.getType() == Material.SAND || block.getType() == Material.GRAVEL) ||
-                            ((block.getType() == Material.WATER || block.getType() == Material.STATIONARY_WATER) && block.getData() == 0)) {
-                        block.setType(Material.GRASS);
-
-                        Location location1 = block.getLocation().clone().add(0, 1, 0);
-                        if (block.getRelative(BlockFace.UP).getType() == Material.AIR) {
-                            boolean near = false;
-                            for (Location placedTree : placedTrees) {
-                                if (placedTree.distance(location1) <= 7) {
-                                    near = true;
-                                    break;
-                                }
-                            }
-
-                            if (!near) {
-                                block.getWorld().generateTree(location1, TreeType.DARK_OAK);
-                                placedTrees.add(location1);
-                            }
-
-                            int i = RANDOM.nextInt(100);
-                            if (i <= 14) {
-                                block.getRelative(BlockFace.UP).setTypeIdAndData(Material.LONG_GRASS.getId(), (byte) 1, false);
-                            } else if (i == 32) {
-                                block.getRelative(BlockFace.UP).setType(Material.YELLOW_FLOWER);
-                            } else if (i == 33) {
-                                block.getWorld().generateTree(location1, TreeType.BROWN_MUSHROOM);
-                            } else if (i == 34) {
-                                block.getWorld().generateTree(location1, TreeType.RED_MUSHROOM);
-                            } else if (i >= 35 && i <= 38) {
-                                boolean birchNear = false;
-                                for (Location birchTree : birchTrees) {
-                                    if (birchTree.distance(location1) <= 6) {
-                                        birchNear = true;
-                                        break;
-                                    }
-                                }
-                                for (Location placedTree : placedTrees) {
-                                    if (placedTree.distance(location1) <= 3) {
-                                        birchNear = true;
-                                        break;
-                                    }
-                                }
-
-                                if (!birchNear) {
-                                    block.getWorld().generateTree(location1, TreeType.BIRCH);
-                                    birchTrees.add(location1);
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        Bukkit.broadcastMessage(CC.prefix("§fNettoyage du centre du monde §aterminé§f."));
     }
 
     @Override
@@ -269,18 +188,5 @@ public class EngineWorldHandler implements WorldHandler {
                 BlockUtils.setBlockInNativeDataPalette(blockLocation.getLocation(), Material.BARRIER);
             }
         }, 15 * 20L);
-    }
-
-    @Override
-    public float getDistance(Location location) {
-        int x = location.getBlockX();
-        int z = location.getBlockZ();
-
-        if (x < 0)
-            x *= -1;
-        if (z < 0)
-            z *= -1;
-
-        return Math.max(x, z);
     }
 }
