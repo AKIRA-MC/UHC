@@ -349,7 +349,7 @@ public class GameListener implements Listener {
 
                 profile.setMinedDiamonds(profile.getMinedDiamonds() + 1);
                 if (limits.getDiamondLimit() > 0) {
-                    if (profile.getMinedDiamonds() >= limits.getDiamondLimit()) {
+                    if (profile.getMinedDiamonds() > limits.getDiamondLimit()) {
                         event.setCancelled(true);
                         block.setType(Material.AIR);
 
@@ -367,7 +367,7 @@ public class GameListener implements Listener {
 
                 profile.setMinedGold(profile.getMinedGold() + 1);
                 if (limits.getGoldLimit() > 0) {
-                    if (profile.getMinedGold() >= limits.getGoldLimit()) {
+                    if (profile.getMinedGold() > limits.getGoldLimit()) {
                         event.setCancelled(true);
                         block.setType(Material.AIR);
                         player.giveExp(2 * 4);
@@ -377,7 +377,7 @@ public class GameListener implements Listener {
             case IRON_ORE -> {
                 profile.setMinedIron(profile.getMinedIron() + 1);
                 if (limits.getIronLimit() > 0) {
-                    if (profile.getMinedIron() >= limits.getIronLimit()) {
+                    if (profile.getMinedIron() > limits.getIronLimit()) {
                         event.setCancelled(true);
                         block.setType(Material.AIR);
                         player.giveExp(2 * 4);
