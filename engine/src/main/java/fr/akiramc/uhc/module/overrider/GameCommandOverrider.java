@@ -3,8 +3,6 @@ package fr.akiramc.uhc.module.overrider;
 import fr.akiramc.bukkit.command.SubCommandOverrider;
 import fr.akiramc.bukkit.command.annotations.MainCommand;
 import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.log.LogProfile;
-import fr.akiramc.uhc.log.impl.PowerGameProfileLog;
 import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.module.power.defaults.CommandPower;
 import fr.akiramc.uhc.module.role.Role;
@@ -32,9 +30,6 @@ public class GameCommandOverrider implements SubCommandOverrider {
             if (commandPower.getArgument().equalsIgnoreCase(commandName)) {
                 commandPower.setArgs(args);
                 commandPower.usePower(player);
-
-                LogProfile profile = gameEngine.getLogHandler().getLogProfile(player);
-                profile.addLog(new PowerGameProfileLog(gameEngine.getGameHandler().getDuration(), commandPower));
                 return true;
             }
         }

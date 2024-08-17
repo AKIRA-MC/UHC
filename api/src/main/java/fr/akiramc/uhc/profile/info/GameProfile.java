@@ -5,9 +5,9 @@ import fr.akiramc.shared.statistics.defaults.RoleStatisticData;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.module.role.Role;
+import fr.akiramc.uhc.profile.info.alert.ProfileAlert;
 import fr.akiramc.uhc.profile.info.color.ProfileColor;
 import fr.akiramc.uhc.profile.info.death.ProfileDeath;
-import fr.akiramc.uhc.profile.info.fight.ProfileFight;
 import fr.akiramc.uhc.profile.info.plate.ProfilePlate;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
@@ -182,9 +182,11 @@ public interface GameProfile {
 
     Collection<GameProfile> getHiddenNametags();
 
-    ProfileFight getFight();
-
     ProfileColor getColor();
+
+    ProfileAlert getAlert();
+
+    ProfileFight getFight();
 
     <T> T getData();
 

@@ -8,9 +8,9 @@ import fr.akiramc.bukkit.util.block.BlockLocation;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.rank.RankWeight;
 import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.game.configuration.menu.staff.LogMenu;
 import fr.akiramc.uhc.game.configuration.menu.staff.TopLuckMenu;
 import fr.akiramc.uhc.profile.info.GameProfile;
+import fr.akiramc.uhc.profile.menu.PlayerAlertsMenu;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -35,7 +35,7 @@ public class StaffCommand {
         for (BlockLocation blockLocation : cuboid.getBlockList()) {
             Block block = blockLocation.getBlock();
             block.setType(Material.DIAMOND_ORE);
-            block.setMetadata("fake_ore", new FixedMetadataValue(gameEngine, player.getUniqueId().toString()));
+            block.setMetadata("fake_ore", new FixedMetadataValue(gameEngine, true));
         }
 
         player.sendMessage(CC.prefix("Vous avez généré des §adiamants §fautour de vous."));
@@ -78,8 +78,7 @@ public class StaffCommand {
     }
 
     @Command(names = "logs", weight = RankWeight.MOD_TEST)
-    public void logs(Player sender, @Param(name = "player") String playerName) {
-
+    public void log(Player sender, @Param(name = "player") String playerName) {
         GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(playerName);
 
         if (gameProfile == null) {
@@ -87,6 +86,7 @@ public class StaffCommand {
             return;
         }
 
-        BukkitAPI.getMenuHandler().openMenu(sender, new LogMenu(gameEngine, gameProfile));
+        BukkitAPI.getMenuHandler().openMenu(sender, new PlayerAlertsMenu(gameProfile));
     }
+
 }

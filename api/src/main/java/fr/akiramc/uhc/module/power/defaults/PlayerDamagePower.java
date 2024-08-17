@@ -22,6 +22,10 @@ public abstract class PlayerDamagePower extends ItemPower {
         this.target = target;
     }
 
+    public Player getTarget() {
+        return target;
+    }
+
     public boolean isCancelled() {
         return cancelled;
     }

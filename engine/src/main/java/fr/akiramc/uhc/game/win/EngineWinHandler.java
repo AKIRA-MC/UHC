@@ -132,7 +132,7 @@ public class EngineWinHandler implements WinHandler {
 
         //Bukkit.broadcastMessage(CC.prefix("Votre partie est §aterminée§f, votre serveur se fermera dans §a3 minutes§f."));
 
-        API.getExecutorService().execute(StopCommand::uploadLogs);
+        StopCommand.uploadLogs();
 
         if (ClientAPI.DEV) {
             Bukkit.getScheduler().runTaskLater(gameEngine, () -> {

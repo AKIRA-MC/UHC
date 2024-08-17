@@ -5,7 +5,6 @@ import fr.akiramc.uhc.configuration.ConfigurationHandler;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.help.HelpHandler;
 import fr.akiramc.uhc.item.ItemHandler;
-import fr.akiramc.uhc.log.LogHandler;
 import fr.akiramc.uhc.module.ModuleHandler;
 import fr.akiramc.uhc.nametag.EffectNameTagHandler;
 import fr.akiramc.uhc.npc.AttackNPCHandler;
@@ -65,10 +64,6 @@ public class GameAPI {
         return implementation.getEffectNameTagHandler();
     }
 
-    public static LogHandler getLogHandler() {
-        return implementation.getLogHandler();
-    }
-
     public static PollHandler getPollHandler() {
         return implementation.getPollHandler();
     }
@@ -99,8 +94,6 @@ public class GameAPI {
         HelpHandler getHelpHandler();
 
         EffectNameTagHandler getEffectNameTagHandler();
-
-        LogHandler getLogHandler();
 
         PollHandler getPollHandler();
 

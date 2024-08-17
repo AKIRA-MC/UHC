@@ -17,7 +17,7 @@ public class RoleTypeAdapter implements JsonSerializer<QuickRoleInfo>, JsonDeser
         String roleName = json.getAsString();
 
         return gameEngine.getModuleHandler().getCurrentModule().getRoles().stream()
-                .filter(role -> role.name().equals(roleName))
+                .filter(role -> role.name().equalsIgnoreCase(roleName))
                 .findFirst().orElse(null);
     }
 

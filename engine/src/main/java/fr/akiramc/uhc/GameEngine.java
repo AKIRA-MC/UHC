@@ -9,7 +9,6 @@ import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.gloweffect.GlowEffectHandler;
 import fr.akiramc.uhc.help.EngineHelpHandler;
 import fr.akiramc.uhc.item.EngineItemHandler;
-import fr.akiramc.uhc.log.EngineLogHandler;
 import fr.akiramc.uhc.minigame.MatchHandler;
 import fr.akiramc.uhc.module.EngineModuleHandler;
 import fr.akiramc.uhc.nametag.EngineEffectNameTagHandler;
@@ -39,7 +38,6 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
     private EngineHelpHandler helpHandler;
     private EngineNPCHandler attackNPCHandler;
     private EngineEffectNameTagHandler effectNameTagHandler;
-    private EngineLogHandler logHandler;
     private EnginePollHandler pollHandler;
 
     private MatchHandler matchHandler;
@@ -60,7 +58,6 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
         this.helpHandler = new EngineHelpHandler(this);
         this.attackNPCHandler = new EngineNPCHandler(this);
         this.effectNameTagHandler = new EngineEffectNameTagHandler(this);
-        this.logHandler = new EngineLogHandler(this);
         this.pollHandler = new EnginePollHandler(this);
 
         this.matchHandler = new MatchHandler(this);

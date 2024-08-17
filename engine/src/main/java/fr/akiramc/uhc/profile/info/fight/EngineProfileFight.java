@@ -1,74 +1,42 @@
 package fr.akiramc.uhc.profile.info.fight;
 
-import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.profile.info.GameProfile;
+import fr.akiramc.uhc.profile.info.ProfileFight;
+import fr.akiramc.uhc.profile.info.alert.ProfileAlert;
+import fr.akiramc.uhc.profile.info.alert.impl.PlayerFightAlert;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.Setter;
-import org.bukkit.entity.Player;
-
-import java.util.*;
 
 @Getter
 @Setter
+@RequiredArgsConstructor
 public class EngineProfileFight implements ProfileFight {
-    private final GameEngine gameEngine;
+    private final static long FIGHT_DURATION = 20000;
+
     private final GameProfile gameProfile;
 
-    private final List<UUID> fighters = new ArrayList<>();
-    private long time = -1;
-
-    public EngineProfileFight(GameEngine gameEngine, GameProfile gameProfile) {
-        this.gameEngine = gameEngine;
-        this.gameProfile = gameProfile;
-    }
-
-    @Override
-    public Collection<UUID> getFighters() {
-        return Collections.unmodifiableCollection(fighters);
-    }
-
-    @Override
-    public void addFighter(UUID uuid) {
-        if (this.fighters.contains(uuid)) {
-            return;
-        }
-
-        fighters.add(uuid);
-    }
-
-    @Override
-    public void removeFighter(UUID uuid) {
-        if (!this.fighters.contains(uuid)) {
-            return;
-        }
-
-        fighters.remove(uuid);
-    }
-
-    @Override
-    public void startFight(Player player, Player fighter, long time) {
-        this.time = time;
-        this.fighters.add(fighter.getUniqueId());
-    }
-
-    @Override
-    public void startFight(Player player, Player fighter) {
-        startFight(player, fighter, 15);
-    }
-
-    @Override
-    public void onFight(Player player, Player fighter) {
-        this.time = 15;
-    }
-
-    @Override
-    public void endFight() {
-        this.time = -1;
-        this.fighters.clear();
-    }
+    private long lastFight = -1;
 
     @Override
     public boolean isFighting() {
-        return this.time > 0;
+        if (lastFight == -1) {
+            return false;
+        }
+
+        return System.currentTimeMillis() - lastFight < FIGHT_DURATION;
+    }
+
+    @Override
+    public void handleFight(GameProfile targetProfile) {
+        ProfileFight targetFight = targetProfile.getFight();
+
+        if (!isFighting() && !targetFight.isFighting()) {
+            gameProfile.getAlert().handleAlert(PlayerFightAlert.class, false, targetProfile);
+            targetProfile.getAlert().handleAlert(PlayerFightAlert.class, true, gameProfile);
+        }
+
+        lastFight = System.currentTimeMillis();
+        targetFight.setLastFight(System.currentTimeMillis());
     }
 }

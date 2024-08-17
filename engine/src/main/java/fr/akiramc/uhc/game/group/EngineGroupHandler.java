@@ -4,12 +4,12 @@ import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.command.CommandHandler;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
-import fr.akiramc.shared.API;
-import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.group.command.GroupCommand;
 import fr.akiramc.uhc.profile.info.GameProfile;
+import fr.akiramc.uhc.profile.info.alert.ProfileAlert;
+import fr.akiramc.uhc.profile.info.alert.impl.GroupSizeAlert;
 import lombok.Getter;
 import lombok.Setter;
 import org.bukkit.Bukkit;
@@ -52,19 +52,25 @@ public class EngineGroupHandler implements GroupHandler {
 
                 for (UUID uuid : players) {
                     Player player = Bukkit.getPlayer(uuid);
+                    GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
 
                     if (player == null || getGroup(uuid) != null)
                         continue;
 
                     EngineGroup group = new EngineGroup();
-                    group.getPlayersList().add(uuid);
+
+                    if (!gameProfile.getRecentlyDamagedPlayers().isEmpty()) {
+                        group.getPlayersList().add(uuid);
+                    }
 
                     for (UUID uuid2 : players) {
-                        Player player2 = Bukkit.getPlayer(uuid2);
+                        GameProfile gameProfile2 = gameEngine.getProfileHandler().getProfile(uuid2);
+                        Player player2 = gameProfile2.getPlayer();
                         if (group.getPlayersList().contains(uuid2) || player2 == null)
                             continue;
 
-                        if (player.getUniqueId().equals(player2.getUniqueId()) || !player.getWorld().getName().equals(player2.getWorld().getName()))
+                        if (player.getUniqueId().equals(player2.getUniqueId()) || !player.getWorld().getName().equals(player2.getWorld().getName())
+                                || !gameProfile2.getRecentlyDamagedPlayers().isEmpty())
                             continue;
 
                         if (player.getLocation().distance(player2.getLocation()) <= groupDistance) {
@@ -75,6 +81,7 @@ public class EngineGroupHandler implements GroupHandler {
                 }
 
                 if (++i % 1200 == 0) {
+                    i = 0;
                     alertSpectators();
                 }
             }
@@ -134,25 +141,18 @@ public class EngineGroupHandler implements GroupHandler {
 
     @Override
     public void alertSpectators() {
-        for (Player player : Bukkit.getOnlinePlayers()) {
-            Profile profile = API.getProfileHandler().getProfile(player.getUniqueId());
-            if (!profile.getStaff().isStaff()) {
+        for (EngineGroup group : groupsList) {
+            if (groupSize >= group.getPlayersList().size()) {
                 continue;
             }
 
-            for (Group group : groupsList) {
-                if (groupSize >= group.getPlayers().size()) {
-                    continue;
-                }
+            for (int i = 0; i < group.getPlayersList().size(); i++) {
+                UUID uniqueId = group.getPlayersList().get(i);
 
-                List<String> players = new ArrayList<>();
-                for (UUID uuid2 : group.getPlayers()) {
-                    GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(uuid2);
-                    players.add(gameProfile.getName());
-                }
+                GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(uniqueId);
+                ProfileAlert alert = gameProfile.getAlert();
 
-                player.sendMessage(CC.prefix("§6" + group.getPlayers().size() + "§f joueurs dans le groupe §8(§a" +
-                        String.join("§7,§a ", players) + "§8)"));
+                alert.handleAlert(GroupSizeAlert.class, i != 0, group);
             }
         }
     }

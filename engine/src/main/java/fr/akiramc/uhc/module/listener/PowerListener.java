@@ -9,6 +9,7 @@ import fr.akiramc.uhc.module.power.defaults.*;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.GameProfileHandler;
 import fr.akiramc.uhc.profile.info.GameProfile;
+import fr.akiramc.uhc.profile.info.alert.impl.PowerUseAlert;
 import fr.akiramc.uhc.utils.PlayerUtils;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
@@ -56,7 +57,10 @@ public class PowerListener implements Listener {
                         event.setCancelled(true);
                     }
 
-                    rightClickPower.usePower(event.getPlayer());
+                    boolean usePower = rightClickPower.usePower(event.getPlayer());
+                    if (usePower) {
+                        profile.getAlert().handleAlert(PowerUseAlert.class, true, rightClickPower);
+                    }
                 }
             }
         }
@@ -72,7 +76,10 @@ public class PowerListener implements Listener {
                         event.setCancelled(true);
                     }
 
-                    leftClickPower.usePower(event.getPlayer());
+                    boolean usePower = leftClickPower.usePower(event.getPlayer());
+                    if (usePower) {
+                        profile.getAlert().handleAlert(PowerUseAlert.class, true, leftClickPower);
+                    }
                 }
             }
         }
@@ -96,7 +103,13 @@ public class PowerListener implements Listener {
             if (blockPlacePower.isSimilar(player.getItemInHand())) {
                 blockPlacePower.setBlock(event.getBlock());
 
-                if (!blockPlacePower.usePower(event.getPlayer()) || blockPlacePower.isCancelInteraction(player)) {
+                boolean usePower = blockPlacePower.usePower(event.getPlayer());
+
+                if (usePower) {
+                    profile.getAlert().handleAlert(PowerUseAlert.class, true, blockPlacePower);
+                }
+
+                if (!usePower || blockPlacePower.isCancelInteraction(player)) {
                     event.setCancelled(true);
                 }
             }
@@ -130,7 +143,10 @@ public class PowerListener implements Listener {
                         playerDamagePower.setCancelled(true);
                     }
                     playerDamagePower.setTarget(damaged);
-                    playerDamagePower.usePower(player);
+                    boolean usePower = playerDamagePower.usePower(player);
+                    if (usePower) {
+                        profile.getAlert().handleAlert(PowerUseAlert.class, true, playerDamagePower);
+                    }
                 }
             }
 
@@ -140,7 +156,10 @@ public class PowerListener implements Listener {
                         event.setCancelled(true);
                     }
 
-                    leftClickPower.usePower(player);
+                    boolean usePower = leftClickPower.usePower(player);
+                    if (usePower) {
+                        profile.getAlert().handleAlert(PowerUseAlert.class, true, leftClickPower);
+                    }
                 }
             }
 
@@ -151,7 +170,10 @@ public class PowerListener implements Listener {
                     }
 
                     leftClickPlayerPower.setTarget((Player) event.getEntity());
-                    leftClickPlayerPower.usePower(player);
+                    boolean usePower = leftClickPlayerPower.usePower(player);
+                    if (usePower) {
+                        profile.getAlert().handleAlert(PowerUseAlert.class, true, leftClickPlayerPower);
+                    }
                 }
             }
         }
@@ -198,7 +220,10 @@ public class PowerListener implements Listener {
                         rightClickPlayerPower.setCancelled(true);
                     }
                     rightClickPlayerPower.setTarget(target);
-                    rightClickPlayerPower.usePower(event.getPlayer());
+                    boolean usePower = rightClickPlayerPower.usePower(event.getPlayer());
+                    if (usePower) {
+                        profile.getAlert().handleAlert(PowerUseAlert.class, true, rightClickPlayerPower);
+                    }
                     break;
                 }
 
@@ -238,7 +263,10 @@ public class PowerListener implements Listener {
                         leftClickPlayerPower.setCancelled(true);
                     }
                     leftClickPlayerPower.setTarget(target);
-                    leftClickPlayerPower.usePower(event.getPlayer());
+                    boolean usePower = leftClickPlayerPower.usePower(event.getPlayer());
+                    if (usePower) {
+                        profile.getAlert().handleAlert(PowerUseAlert.class, true, leftClickPlayerPower);
+                    }
                     break;
                 }
 
@@ -269,8 +297,11 @@ public class PowerListener implements Listener {
                     continue;
                 }
 
-                if (projectilePlayerHitPower.usePower(player)) {
+                boolean usePower = projectilePlayerHitPower.usePower(player);
+
+                if (usePower) {
                     projectile.setMetadata("power_" + projectilePlayerHitPower.getClass().getSimpleName(), new FixedMetadataValue(gameEngine, true));
+                    profile.getAlert().handleAlert(PowerUseAlert.class, true, projectilePlayerHitPower);
                 } else {
                     event.setCancelled(true);
                 }

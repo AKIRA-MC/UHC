@@ -26,12 +26,13 @@ import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.module.role.Role;
+import fr.akiramc.uhc.profile.info.alert.EngineProfileAlert;
+import fr.akiramc.uhc.profile.info.alert.ProfileAlert;
 import fr.akiramc.uhc.profile.info.color.EngineProfileColor;
 import fr.akiramc.uhc.profile.info.color.ProfileColor;
 import fr.akiramc.uhc.profile.info.death.EngineProfileDeath;
 import fr.akiramc.uhc.profile.info.death.ProfileDeath;
 import fr.akiramc.uhc.profile.info.fight.EngineProfileFight;
-import fr.akiramc.uhc.profile.info.fight.ProfileFight;
 import fr.akiramc.uhc.profile.info.plate.ProfilePlate;
 import fr.akiramc.uhc.utils.GlobalUtils;
 import lombok.Getter;
@@ -68,8 +69,9 @@ public class EngineGameProfile implements GameProfile {
     private final List<DuelRequest> duelRequests = new ArrayList<>();
     private final Map<EntityDamageEvent.DamageCause, Integer> invulnerability = new HashMap<>();
 
-    private final ProfileFight fight;
     private final ProfileColor color;
+    private final ProfileAlert alert;
+    private final ProfileFight fight;
 
     private Role role;
     private Camp camp;
@@ -106,6 +108,7 @@ public class EngineGameProfile implements GameProfile {
     private Object data;
 
     private boolean npc = false;
+    private boolean online = false;
 
     private final Set<GameProfile> hiddenNametags = Sets.newConcurrentHashSet();
 
@@ -116,8 +119,9 @@ public class EngineGameProfile implements GameProfile {
         this.name = name;
         this.uniqueId = uniqueId;
 
-        this.fight = new EngineProfileFight(gameEngine, this);
         this.color = new EngineProfileColor(gameEngine, this);
+        this.alert = new EngineProfileAlert(gameEngine, this);
+        this.fight = new EngineProfileFight(this);
     }
 
     public EngineGameProfile(GameEngine gameEngine, Player player) {

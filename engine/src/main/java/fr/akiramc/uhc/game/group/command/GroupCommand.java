@@ -104,7 +104,9 @@ public class GroupCommand {
             }
 
             randomTeleportation(player);
-            player.sendMessage(CC.prefix("Vous avez été §adispersé§f sur un emplacement §daléatoire§f sur la carte."));
+            player.sendMessage(" ");
+            player.sendMessage(CC.prefix("§4⚠ §cVous avez été §4dispersé§c à un emplacement §4aléatoire§c."));
+            player.sendMessage(" ");
         }
 
         sender.sendMessage(CC.prefix("Vous avez dispersé §a" + target.getName() + "§f et son §dgroupe§f sur la carte."));

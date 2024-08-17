@@ -5,6 +5,7 @@ import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.profile.modules.staff.ProfileStaff;
 import fr.akiramc.shared.util.TimeUtil;
+import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.events.game.list.player.list.GameJoinPlayerEvent;
 import fr.akiramc.uhc.events.game.list.player.list.GameLeavePlayerEvent;
@@ -26,15 +27,14 @@ import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.npc.EngineNPC;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
+import fr.akiramc.uhc.profile.info.alert.ProfileAlert;
+import fr.akiramc.uhc.profile.info.alert.impl.*;
 import fr.akiramc.uhc.profile.info.death.EngineProfileDeath;
 import fr.akiramc.uhc.utils.Random;
 import lombok.RequiredArgsConstructor;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Arrow;
@@ -56,8 +56,6 @@ import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.event.player.*;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.metadata.FixedMetadataValue;
-
-import java.util.UUID;
 
 @RequiredArgsConstructor
 public class GameListener implements Listener {
@@ -159,6 +157,14 @@ public class GameListener implements Listener {
             killerProfile.getKilledPlayers().add(profile);
 
             profile.setKiller(killerProfile);
+
+            long duration = gameEngine.getGameHandler().getDuration();
+            if (duration <= 50 * 60) {
+                killerProfile.getAlert().handleAlert(WildboarAlert.class, false, profile);
+            }
+            if (profile.getCamp() != null && killerProfile.getCamp() != null && profile.getCamp().equals(killerProfile.getCamp())) {
+                killerProfile.getAlert().handleAlert(FreeKillAlert.class, false, profile);
+            }
         }
 
         for (GameProfile targetProfile : gameEngine.getProfileHandler().getProfiles()) {
@@ -307,6 +313,7 @@ public class GameListener implements Listener {
         Block block = event.getBlock();
         Material material = block.getType();
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
+        ProfileAlert alert = profile.getAlert();
         ConfigurationLimits limits = gameHandler.getGameConfiguration().getLimits();
 
         if (gameEngine.getProfileHandler().getProfile(event.getPlayer()).getDeathProcess() != null) {
@@ -334,19 +341,11 @@ public class GameListener implements Listener {
             case DIAMOND_ORE -> {
                 if (block.hasMetadata("fake_ore")) {
                     block.setType(Material.AIR);
-                    UUID uniqueId = UUID.fromString(block.getMetadata("fake_ore").get(0).asString());
-
-                    Player target = Bukkit.getPlayer(uniqueId);
-                    if (target != null) {
-                        TextComponent component = new TextComponent(CC.prefix("§fUn §adiamant §fque vous avez posé a été §cminé §fpar §a" +
-                                player.getName() + "§f."));
-                        component.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/tp " + player.getName()));
-                        component.addExtra("§8 (§e« §7Clique§8)");
-                        target.spigot().sendMessage(component);
-                        target.playSound(target.getLocation(), Sound.LEVEL_UP, 2L, 2L);
-                    }
+                    alert.handleAlert(FakeDiamondOreAlert.class, false);
                     return;
                 }
+
+                alert.handleAlert(DiamondOreAlert.class, false);
 
                 profile.setMinedDiamonds(profile.getMinedDiamonds() + 1);
                 if (limits.getDiamondLimit() > 0) {
@@ -364,6 +363,8 @@ public class GameListener implements Listener {
                 }
             }
             case GOLD_ORE -> {
+                alert.handleAlert(GoldOreAlert.class, false);
+
                 profile.setMinedGold(profile.getMinedGold() + 1);
                 if (limits.getGoldLimit() > 0) {
                     if (profile.getMinedGold() >= limits.getGoldLimit()) {
@@ -696,6 +697,13 @@ public class GameListener implements Listener {
             if (damagerInfo.getRole() != null && damagerInfo.getRole().getStrengthAmplifier() != 1D) {
                 event.getEntityEvent().setDamage(event.getEntityEvent().getDamage() * (damagerInfo.getRole().getStrengthAmplifier()));
             }
+        }
+
+        ItemStack itemInHand = damager.getItemInHand();
+        if (damager.getItemInHand() == null || !itemInHand.getType().name().contains("SWORD")) {
+            damagerInfo.getAlert().handleAlert(FreePunchAlert.class, false);
+        } else if (itemInHand.getType().name().contains("SWORD")) {
+            damagerInfo.getFight().handleFight(GameAPI.getProfileHandler().getProfile(player));
         }
 
         // todo redo lol
