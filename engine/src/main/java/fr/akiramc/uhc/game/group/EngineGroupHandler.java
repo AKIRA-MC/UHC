@@ -43,7 +43,7 @@ public class EngineGroupHandler implements GroupHandler {
     @Override
     public void startGroupTask() {
         new BukkitRunnable() {
-            private int i = 0;
+            private int tickCount = 0;
 
             @Override
             public void run() {
@@ -52,36 +52,37 @@ public class EngineGroupHandler implements GroupHandler {
 
                 for (UUID uuid : players) {
                     Player player = Bukkit.getPlayer(uuid);
-                    GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
-
-                    if (player == null || getGroup(uuid) != null)
+                    if (player == null || getGroup(uuid) != null) {
                         continue;
+                    }
+
+                    GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
+                    if (gameProfile.getRecentlyDamagedPlayers().isEmpty()) {
+                        continue;
+                    }
 
                     EngineGroup group = new EngineGroup();
+                    group.getPlayersList().add(uuid);
+                    String playerWorldName = player.getWorld().getName();
 
-                    if (!gameProfile.getRecentlyDamagedPlayers().isEmpty()) {
-                        group.getPlayersList().add(uuid);
-                    }
+                    players.stream()
+                            .filter(uuid2 -> !uuid.equals(uuid2))
+                            .filter(uuid2 -> {
+                                Player player2 = Bukkit.getPlayer(uuid2);
+                                if (player2 == null || group.getPlayersList().contains(uuid2)) return false;
 
-                    for (UUID uuid2 : players) {
-                        GameProfile gameProfile2 = gameEngine.getProfileHandler().getProfile(uuid2);
-                        Player player2 = gameProfile2.getPlayer();
-                        if (group.getPlayersList().contains(uuid2) || player2 == null)
-                            continue;
+                                GameProfile gameProfile2 = gameEngine.getProfileHandler().getProfile(player2);
+                                return playerWorldName.equals(player2.getWorld().getName()) &&
+                                        gameProfile2.getRecentlyDamagedPlayers().isEmpty() &&
+                                        player.getLocation().distance(player2.getLocation()) <= groupDistance;
+                            })
+                            .forEach(group.getPlayersList()::add);
 
-                        if (player.getUniqueId().equals(player2.getUniqueId()) || !player.getWorld().getName().equals(player2.getWorld().getName())
-                                || !gameProfile2.getRecentlyDamagedPlayers().isEmpty())
-                            continue;
-
-                        if (player.getLocation().distance(player2.getLocation()) <= groupDistance) {
-                            group.getPlayersList().add(uuid2);
-                        }
-                    }
                     groupsList.add(group);
                 }
 
-                if (++i % 1200 == 0) {
-                    i = 0;
+                if (++tickCount % 1200 == 0) {
+                    tickCount = 0;
                     alertSpectators();
                 }
             }
