@@ -1,6 +1,7 @@
 package fr.akiramc.uhc.module;
 
 import fr.akiramc.uhc.module.event.ModuleEvent;
+import fr.akiramc.uhc.module.pack.ModulePack;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.module.timer.ModuleTimer;
 import org.bukkit.entity.Player;
@@ -29,4 +30,8 @@ public interface ModuleHandler {
     <T extends ModuleEvent> T getEvent(Class<T> event);
 
     void sendRoleDescription(Player player, Role role);
+
+    void registerPack(ModulePack pack);
+
+    ModulePack getPack();
 }

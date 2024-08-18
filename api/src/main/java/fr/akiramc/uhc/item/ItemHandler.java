@@ -10,6 +10,8 @@ public interface ItemHandler {
 
     void loadItems();
 
+    void registerItem(Item item);
+
     void handleInteraction(ItemStack itemStack, Player player, Player target, boolean spectator);
 
     void handleInteraction(ItemStack itemStack, Player player, boolean spectator);

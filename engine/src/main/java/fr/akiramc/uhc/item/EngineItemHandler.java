@@ -53,6 +53,11 @@ public class EngineItemHandler implements ItemHandler {
     }
 
     @Override
+    public void registerItem(Item item) {
+        this.items.add(item);
+    }
+
+    @Override
     public void handleInteraction(ItemStack itemStack, Player player, Player target, boolean spectator) {
         if (player.hasMetadata("frozen")) {
             return;

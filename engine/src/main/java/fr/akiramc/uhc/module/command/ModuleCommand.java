@@ -12,6 +12,7 @@ import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.camp.Camp;
+import fr.akiramc.uhc.module.menu.pack.PackMenu;
 import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.module.role.Role;
@@ -256,5 +257,15 @@ public class ModuleCommand {
 
         GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(target);
         BukkitAPI.getMenuHandler().openMenu(player, new ColorChangeMenu(gameEngine, gameProfile, null));
+    }
+
+    @SubCommand(names = "pack", description = "Appliquer le pack de texture", priority = 7)
+    public void applyPack(Player player) {
+        if (gameEngine.getModuleHandler().getPack() == null) {
+            player.sendMessage(CC.error("Il semblerait que le pack de ressource n'est pas été configuré."));
+            return;
+        }
+
+        BukkitAPI.getMenuHandler().openMenu(player, new PackMenu(gameEngine));
     }
 }

@@ -11,6 +11,7 @@ import fr.akiramc.uhc.help.EngineHelpHandler;
 import fr.akiramc.uhc.item.EngineItemHandler;
 import fr.akiramc.uhc.minigame.MatchHandler;
 import fr.akiramc.uhc.module.EngineModuleHandler;
+import fr.akiramc.uhc.module.pack.ModulePack;
 import fr.akiramc.uhc.nametag.EngineEffectNameTagHandler;
 import fr.akiramc.uhc.npc.EngineNPCHandler;
 import fr.akiramc.uhc.poll.EnginePollHandler;

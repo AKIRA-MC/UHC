@@ -6,12 +6,14 @@ import fr.akiramc.shared.API;
 import fr.akiramc.shared.protocol.ProtocolHandler;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.configuration.mongo.adapters.RoleTypeAdapter;
+import fr.akiramc.uhc.item.list.lobby.PackItem;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.command.ModuleCommand;
 import fr.akiramc.uhc.module.command.type.CampTypeAdapter;
 import fr.akiramc.uhc.module.event.ModuleEvent;
 import fr.akiramc.uhc.module.listener.PowerListener;
 import fr.akiramc.uhc.module.overrider.GameCommandOverrider;
+import fr.akiramc.uhc.module.pack.ModulePack;
 import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.module.power.defaults.CommandPower;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
@@ -35,6 +37,8 @@ public class EngineModuleHandler implements ModuleHandler {
 
     private final List<ModuleTimer> timers = new ArrayList<>();
     private final List<ModuleEvent> events = new ArrayList<>();
+
+    private ModulePack pack;
 
     private Object otherCommands;
     private Module currentModule;
@@ -235,6 +239,14 @@ public class EngineModuleHandler implements ModuleHandler {
 
         player.sendMessage(" ");
         player.sendMessage("§f§m+-------" + secondaryColor + "§m-------" + mainColor + "§m--------------" + secondaryColor + "§m-------§f§m-------+");
+    }
+
+    @Override
+    public void registerPack(ModulePack pack) {
+        if (this.pack == null) {
+            gameEngine.getItemHandler().registerItem(new PackItem(gameEngine));
+        }
+        this.pack = pack;
     }
 
     public TextComponent getPowerHoverComponent(Power power) {
