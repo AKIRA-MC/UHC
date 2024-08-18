@@ -6,6 +6,7 @@ import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.module.camp.Camp;
+import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
@@ -29,10 +30,13 @@ public class ColorMenu extends PaginatedMenu {
     public Map<Integer, Button> getAllPagesButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
-        for (UUID uuid : gameEngine.getGameHandler().getPlayers()) {
-            GameProfile profile = gameEngine.getProfileHandler().getProfile(uuid);
+        List<EngineGameProfile> profiles = gameEngine.getGameHandler().getPlayers().stream()
+                .map(gameEngine.getProfileHandler()::getProfile)
+                .sorted(Comparator.comparing(GameProfile::getName))
+                .toList();
 
-            if (!uuid.equals(player.getUniqueId())) {
+        for (EngineGameProfile profile : profiles) {
+            if (!profile.getUniqueId().equals(player.getUniqueId())) {
                 buttons.put(buttons.size(), new ColorButton(profile));
             }
         }

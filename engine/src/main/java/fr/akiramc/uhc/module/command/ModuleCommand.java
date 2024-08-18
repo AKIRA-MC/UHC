@@ -95,6 +95,14 @@ public class ModuleCommand {
             sender.sendMessage(" ");
             sender.sendMessage(" §8▪ " + camp.getColor() + "§l" + camp.getName() + " §8(" + camp.getColor() + aliveProfiles + "§7/" +
                     camp.getColor() + profiles.size() + "§8)");
+
+            profiles.sort((profile1, profile2) -> {
+                if (profile1.getRole() == null || profile2.getRole() == null) {
+                    return 0;
+                }
+                return profile1.getRole().getName().compareTo(profile2.getRole().getName());
+            });
+
             for (EngineGameProfile profile : profiles) {
                 boolean alive = alivePlayers.contains(profile);
                 if (profile.getRole() == null) {
@@ -104,7 +112,10 @@ public class ModuleCommand {
                 if (!alive && profile.isObfuscatedDeath()) {
                     alive = true;
                 }
-                sender.sendMessage("  §8» " + (alive ? "§f" : "§7§m") + profile.getRole().getName());
+
+                if (alive) {
+                    sender.sendMessage("  §8» §f" + profile.getRole().getName());
+                }
             }
         }
         sender.sendMessage(" ");
