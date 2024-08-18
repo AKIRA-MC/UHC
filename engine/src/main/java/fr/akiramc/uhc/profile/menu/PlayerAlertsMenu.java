@@ -31,13 +31,13 @@ public class PlayerAlertsMenu extends PaginatedMenu {
 
         ProfileAlert profileAlert = gameProfile.getAlert();
 
-        if (profileAlert.getAlerts().isEmpty()){
+        if (profileAlert.getAlerts().isEmpty()) {
             return new HashMap<>();
         }
 
         Map<Integer, Button> buttons = new HashMap<>();
 
-        for (Alert alert : profileAlert.getAlerts()){
+        for (Alert alert : profileAlert.getAlerts()) {
             buttons.put(buttons.size(), new AlertButton(alert));
         }
 
@@ -48,7 +48,7 @@ public class PlayerAlertsMenu extends PaginatedMenu {
     public Map<Integer, Button> getGlobalButtons(Player player) {
         ProfileAlert profileAlert = gameProfile.getAlert();
 
-        if (!profileAlert.getAlerts().isEmpty()){
+        if (!profileAlert.getAlerts().isEmpty()) {
             return null;
         }
 
@@ -86,7 +86,7 @@ public class PlayerAlertsMenu extends PaginatedMenu {
 
             Map<String, String> placeholders = alert.getVariables();
 
-            if (placeholders != null && !placeholders.isEmpty()){
+            if (placeholders != null && !placeholders.isEmpty()) {
                 lore.add("§8┃ Variables:");
                 for (Map.Entry<String, String> entry : placeholders.entrySet()) {
                     String key = entry.getKey();

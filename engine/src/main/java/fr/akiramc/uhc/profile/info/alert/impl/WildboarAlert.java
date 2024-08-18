@@ -10,7 +10,6 @@ import org.bukkit.inventory.ItemStack;
 public class WildboarAlert extends EngineAlert {
     private final String message;
 
-
     public WildboarAlert(GameEngine gameEngine, EngineGameProfile targetProfile) {
         super(gameEngine, "Sanglier", new ItemStack(Material.GOLD_SWORD), gameEngine.getGameHandler().getDuration());
         this.variables.put("Cible", targetProfile.getName());
@@ -21,6 +20,4 @@ public class WildboarAlert extends EngineAlert {
     public String getMessage(GameProfile gameProfile) {
         return message.formatted(gameProfile.getName());
     }
-
-
 }

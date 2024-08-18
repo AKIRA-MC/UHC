@@ -69,7 +69,9 @@ public class EngineGroupHandler implements GroupHandler {
                             .filter(uuid2 -> !uuid.equals(uuid2))
                             .filter(uuid2 -> {
                                 Player player2 = Bukkit.getPlayer(uuid2);
-                                if (player2 == null || group.getPlayersList().contains(uuid2)) return false;
+                                if (player2 == null || group.getPlayersList().contains(uuid2)) {
+                                    return false;
+                                }
 
                                 GameProfile gameProfile2 = gameEngine.getProfileHandler().getProfile(player2);
                                 return playerWorldName.equals(player2.getWorld().getName()) &&

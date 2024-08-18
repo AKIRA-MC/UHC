@@ -12,7 +12,6 @@ import java.util.Map;
 public class PlayerFightAlert extends EngineAlert {
     private final String message;
 
-
     public PlayerFightAlert(GameEngine gameEngine, EngineGameProfile targetProfile) {
         super(gameEngine, "Combat", new ItemStack(Material.IRON_SWORD), gameEngine.getGameHandler().getDuration());
         this.message = "§8[§cS§8] (§4Combat§8) §4%s §8» §c" + targetProfile.getName();

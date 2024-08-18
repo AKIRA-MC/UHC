@@ -30,7 +30,7 @@ public abstract class EngineAlert implements Alert {
 
     public void alert(GameProfile gameProfile) {
         String baseMessage = getMessage(gameProfile);
-        if(baseMessage == null) {
+        if (baseMessage == null) {
             return;
         }
 

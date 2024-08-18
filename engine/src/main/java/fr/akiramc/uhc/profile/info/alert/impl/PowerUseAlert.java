@@ -17,8 +17,11 @@ public class PowerUseAlert extends EngineAlert {
     private final Map<String, String> variables = new HashMap<>();
 
     public PowerUseAlert(GameEngine gameEngine, Power power) {
-        super(gameEngine, "Pouvoir", power instanceof ItemPower ? ((ItemPower) power).getItemStack() : new ItemStack(Material.NETHER_STAR), gameEngine.getGameHandler().getDuration());
-        this.message = "§8[§cS§8] (§bPouvoir§8) §b%s §8» §b" + power.getPowerName();
+        super(gameEngine, "Pouvoir", power instanceof ItemPower ?
+                        ((ItemPower) power).getItemStack() :
+                        new ItemStack(Material.NETHER_STAR),
+                gameEngine.getGameHandler().getDuration());
+        this.message = "§8[§cS§8] (§ePouvoir§8) §e%s §8» §e" + power.getPowerName();
 
         if (power instanceof RightClickPower || power instanceof RightClickPlayerPower) {
             variables.put("Type", "Clic droit");
@@ -28,7 +31,8 @@ public class PowerUseAlert extends EngineAlert {
             variables.put("Cible", clickPlayerPower.getTarget().getName());
             variables.put("Type", "Clic joueur");
         } else if (power instanceof CommandPower commandPower) {
-            variables.put("Commande", "/" + gameEngine.getModuleHandler().getCurrentModule().getCommandPrefix() + " " + commandPower.getArgument() + " " + String.join(" ", commandPower.getArgs()));
+            variables.put("Commande", "/" + gameEngine.getModuleHandler().getCurrentModule().getCommandPrefix()
+                    + " " + commandPower.getArgument() + " " + String.join(" ", commandPower.getArgs()));
             variables.put("Type", "Commande");
         } else if (power instanceof ProjectilePlayerHitPower) {
             variables.put("Type", "Projectile");
