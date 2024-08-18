@@ -15,7 +15,7 @@ public class PlayerFightAlert extends EngineAlert {
 
     public PlayerFightAlert(GameEngine gameEngine, EngineGameProfile targetProfile) {
         super(gameEngine, "Combat", new ItemStack(Material.IRON_SWORD), gameEngine.getGameHandler().getDuration());
-        this.message = "§8[§cS§8] (§4Combat&8) §4%s §8» §c" + targetProfile.getName();
+        this.message = "§8[§cS§8] (§4Combat§8) §4%s §8» §c" + targetProfile.getName();
 
         this.variables.put("Cible", targetProfile.getName());
     }
