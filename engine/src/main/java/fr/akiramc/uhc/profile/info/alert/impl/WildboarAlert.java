@@ -9,10 +9,12 @@ import org.bukkit.inventory.ItemStack;
 
 public class WildboarAlert extends EngineAlert {
     private final String message;
+
+
     public WildboarAlert(GameEngine gameEngine, EngineGameProfile targetProfile) {
         super(gameEngine, "Sanglier", new ItemStack(Material.GOLD_SWORD), gameEngine.getGameHandler().getDuration());
         this.variables.put("Cible", targetProfile.getName());
-        this.message = "§4⚠ §4%s §ca tué §4" + targetProfile.getName() + "§c. §4[Sanglier]";
+        this.message = "§8[§cS§8] (§6Sanglier&8) §6%s §8» §6" + targetProfile.getName();
     }
 
     @Override

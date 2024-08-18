@@ -18,7 +18,7 @@ public class PowerUseAlert extends EngineAlert {
 
     public PowerUseAlert(GameEngine gameEngine, Power power) {
         super(gameEngine, "Pouvoir", power instanceof ItemPower ? ((ItemPower) power).getItemStack() : new ItemStack(Material.NETHER_STAR), gameEngine.getGameHandler().getDuration());
-        this.message = "§4⚠ §4%s §cvient d'utiliser son pouvoir §4" + power.getPowerName() + "§c. §4[Pouvoir]";
+        this.message = "§8[§cS§8] (§bPouvoir&8) §b%s §8» §b" + power.getPowerName();
 
         if (power instanceof RightClickPower || power instanceof RightClickPlayerPower) {
             variables.put("Type", "Clic droit");

@@ -10,9 +10,10 @@ import org.bukkit.inventory.ItemStack;
 public class GroupSizeAlert extends EngineAlert {
     private final String message;
 
+
     public GroupSizeAlert(GameEngine gameEngine, EngineGroup group) {
         super(gameEngine, "Group", new ItemStack(Material.LEASH), gameEngine.getGameHandler().getDuration());
-        this.message = "§4⚠ §4" + group.getPlayersList().size() + " §cjoueurs dans le groupe de §4%s§c. §4[Group]";
+        this.message = "§8[§cS§8] (§bGroup&8) §b%s §8» §b" + group.getPlayersList().size();
 
         this.variables.put("group", group.getPlayersList().size() + "");
     }

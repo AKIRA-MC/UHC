@@ -25,9 +25,10 @@ public class GoldOreAlert extends ScheduledAlert {
         expiredTime = gameEngine.getGameHandler().getDuration() + 3;
     }
 
+
     @Override
     public String getMessage(GameProfile gameProfile) {
-        return "§4⚠ §4" + gameProfile.getName() + " §ca miné §4" + minedGold + "§o§7(" + gameProfile.getMinedGold()  + ") §cOr ! §4[Gold]";
+        return "§8[§cS§8] (§6Gold&8) §6" + gameProfile.getName() + " §8» §6" + minedGold;
     }
 
     @Override

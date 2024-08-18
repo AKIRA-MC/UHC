@@ -12,9 +12,10 @@ import java.util.Map;
 public class PlayerFightAlert extends EngineAlert {
     private final String message;
 
+
     public PlayerFightAlert(GameEngine gameEngine, EngineGameProfile targetProfile) {
         super(gameEngine, "Combat", new ItemStack(Material.IRON_SWORD), gameEngine.getGameHandler().getDuration());
-        this.message = "§4⚠ §4%s §cvient de commencer un combat contre §4" + targetProfile.getName() + "§c. §4[Combat]";
+        this.message = "§8[§cS§8] (§4Combat&8) §4%s §8» §c" + targetProfile.getName();
 
         this.variables.put("Cible", targetProfile.getName());
     }

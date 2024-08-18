@@ -27,7 +27,7 @@ public class FreePunchAlert extends ScheduledAlert {
             return null;
         }
 
-        return "§4⚠ §4" + gameProfile.getName() + " §ca punch §4" + hit + " §cfois §4[FreePunch]";
+        return "§8[§cS§8] (§4FreePunch&8) §4" + gameProfile.getName() + " §8» §c" + hit;
     }
 
     @Override
