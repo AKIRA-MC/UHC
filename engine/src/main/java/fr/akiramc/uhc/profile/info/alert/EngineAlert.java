@@ -42,8 +42,9 @@ public abstract class EngineAlert implements Alert {
         for (Player player : Bukkit.getOnlinePlayers()) {
             Profile profile = API.getProfileHandler().getProfile(player.getUniqueId());
             ProfileStaff profileStaff = profile.getStaff();
+            GameProfile alertedProfile = gameEngine.getProfileHandler().getProfile(player.getUniqueId());
 
-            if (profileStaff.isStaff()) {
+            if (profileStaff.isStaff() && alertedProfile.getAlert().isAlerted()) {
                 player.spigot().sendMessage(component);
             }
         }

@@ -10,6 +10,7 @@ import fr.akiramc.shared.rank.RankWeight;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.configuration.menu.staff.TopLuckMenu;
 import fr.akiramc.uhc.profile.info.GameProfile;
+import fr.akiramc.uhc.profile.info.alert.ProfileAlert;
 import fr.akiramc.uhc.profile.menu.PlayerAlertsMenu;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Location;
@@ -87,6 +88,15 @@ public class StaffCommand {
         }
 
         BukkitAPI.getMenuHandler().openMenu(sender, new PlayerAlertsMenu(gameProfile));
+    }
+
+    @Command(names = "uhcalert", weight = RankWeight.MOD_TEST)
+    public void uhcAlert(Player sender) {
+        GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(sender);
+        ProfileAlert profileAlert = gameProfile.getAlert();
+
+        profileAlert.setAlerted(!profileAlert.isAlerted());
+        sender.sendMessage(CC.prefix("Les alertes sont maintenant " + (profileAlert.isAlerted() ? "§aactivées" : "§cdésactivées") + "§f."));
     }
 
 }

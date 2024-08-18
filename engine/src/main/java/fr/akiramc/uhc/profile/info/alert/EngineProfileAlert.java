@@ -4,7 +4,9 @@ import fr.akiramc.bukkit.scheduler.Scheduler;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.profile.info.GameProfile;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 import lombok.SneakyThrows;
 
 import java.lang.reflect.Constructor;
@@ -14,12 +16,15 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
+@Getter
+@Setter
 @RequiredArgsConstructor
 public class EngineProfileAlert implements ProfileAlert {
     private final GameEngine gameEngine;
     private final GameProfile gameProfile;
 
     private final List<EngineAlert> alerts = new ArrayList<>();
+    private boolean alerted = true;
 
     @Override
     public Collection<Alert> getAlerts() {
