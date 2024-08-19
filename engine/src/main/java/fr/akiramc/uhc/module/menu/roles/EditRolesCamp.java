@@ -77,7 +77,10 @@ public class EditRolesCamp extends PaginatedMenu {
     public Map<Integer, Button> getAllPagesButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
-        for (QuickRoleInfo role : gameEngine.getModuleHandler().getCurrentModule().getRoles()) {
+        List<QuickRoleInfo> roles = gameEngine.getModuleHandler().getCurrentModule().getRoles()
+                .stream().sorted(Comparator.comparing(QuickRoleInfo::getName)).toList();
+
+        for (QuickRoleInfo role : roles) {
             if (camp.contains(role.getCamp())) {
                 buttons.put(buttons.size(), new EditRoleButton(role));
             }
