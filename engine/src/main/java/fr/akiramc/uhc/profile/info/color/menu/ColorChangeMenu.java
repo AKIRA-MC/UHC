@@ -10,11 +10,13 @@ import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @RequiredArgsConstructor
@@ -32,6 +34,8 @@ public class ColorChangeMenu extends GlassMenu {
     public Map<Integer, Button> getAllButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
+        buttons.put(4, new ResetButton());
+
         int i = 11;
         for (Camp camp : gameEngine.getModuleHandler().getCurrentModule().getCamps()) {
             buttons.put(i, new ColorButton(camp));
@@ -48,6 +52,42 @@ public class ColorChangeMenu extends GlassMenu {
     @Override
     public int getSize() {
         return 9 * 3;
+    }
+
+    private class ResetButton extends Button {
+
+        @Override
+        public ItemStack getItem(Player player) {
+            ItemBuilder builder = new ItemBuilder(Material.BARRIER);
+            builder.setName("§c§lRéinitialiser");
+
+            Camp camp = profile.getColor().getColor(profile);
+            String color = camp == null ? "§cAucune" : camp.getColor() + camp.getName();
+
+            List<String> lore = List.of(
+                    "§7Permet de §eréinitialiser",
+                    "§7la couleur attribuée à §b" + profile.getName() + "§7.",
+                    " ",
+                    " §8» §7Couleur: " + color,
+                    " ",
+                    "§f§l» §eCliquez-ici pour réinitialiser"
+            );
+
+            builder.setLore(lore);
+            return builder.toItemStack();
+        }
+
+        @Override
+        public void clicked(Player player, ClickType clickType) {
+            GameProfile playerProfile = gameEngine.getProfileHandler().getProfile(player);
+            playerProfile.getColor().setColor(profile, null);
+
+            if (oldMenu == null) {
+                player.closeInventory();
+            } else {
+                BukkitAPI.getMenuHandler().openMenu(player, oldMenu);
+            }
+        }
     }
 
     @RequiredArgsConstructor
