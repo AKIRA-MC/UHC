@@ -7,10 +7,7 @@ import fr.akiramc.shared.profile.modules.staff.ProfileStaff;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.events.game.list.player.list.GameJoinPlayerEvent;
-import fr.akiramc.uhc.events.game.list.player.list.GameLeavePlayerEvent;
-import fr.akiramc.uhc.events.game.list.player.list.GamePreDeathPlayerEvent;
-import fr.akiramc.uhc.events.game.list.player.list.GameSpectatorJoinPlayerEvent;
+import fr.akiramc.uhc.events.game.list.player.list.*;
 import fr.akiramc.uhc.events.other.PlayerDamageByPlayerEvent;
 import fr.akiramc.uhc.events.other.PlayerShootEvent;
 import fr.akiramc.uhc.game.EngineGameHandler;
@@ -75,6 +72,28 @@ public class GameListener implements Listener {
         }
 
         ItemStack item = event.getItem();
+        for (Power power : role.getPowers()) {
+            if (power instanceof ItemPower itemPower && !(power instanceof BlockPlacePower)) {
+                if (itemPower.isSimilar(item) && itemPower.isCancelInteraction(player)) {
+                    event.setCancelled(true);
+
+                    Bukkit.getScheduler().runTaskLater(gameEngine, player::updateInventory, 1);
+                }
+            }
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onPowerInteract(PlayerInteractAtEntityEvent event) {
+        Player player = event.getPlayer();
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
+        Role role = profile.getRole();
+
+        if (role == null) {
+            return;
+        }
+
+        ItemStack item = player.getItemInHand();
         for (Power power : role.getPowers()) {
             if (power instanceof ItemPower itemPower && !(power instanceof BlockPlacePower)) {
                 if (itemPower.isSimilar(item) && itemPower.isCancelInteraction(player)) {

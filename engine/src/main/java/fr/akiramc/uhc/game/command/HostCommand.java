@@ -8,6 +8,7 @@ import fr.akiramc.bukkit.command.annotations.SubCommand;
 import fr.akiramc.bukkit.server.command.StopCommand;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.API;
+import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.server.ServerHandler;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.events.game.list.player.list.GameHostRevivePlayerEvent;
@@ -68,7 +69,9 @@ public class HostCommand {
 
         if (gameEngine.getGameHandler().getGameState() == GameState.WAITING) {
             GameProfile targetProfile = gameEngine.getProfileHandler().getProfile(target);
-            targetProfile.refreshHotbar();
+            if (targetProfile.isAlive()) {
+                targetProfile.refreshHotbar();
+            }
         }
 
         gameEngine.getGameHandler().getCoHosts().add(target.getUniqueId());
@@ -182,6 +185,12 @@ public class HostCommand {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         if (!profile.hasHostAccess()) {
             player.sendMessage(CC.error("Vous devez être hôte pour effectuer cette commande."));
+            return;
+        }
+
+        Profile apiProfile = API.getProfileHandler().getProfile(target.getUniqueId());
+        if (apiProfile.getStaff().isStaff()) {
+            player.sendMessage(CC.error("Vous ne pouvez pas revive un membre du staff."));
             return;
         }
 
