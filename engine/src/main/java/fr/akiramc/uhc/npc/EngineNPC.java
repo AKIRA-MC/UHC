@@ -56,7 +56,7 @@ public class EngineNPC implements NPC {
         Navigator navigator = this.npc.getNavigator();
         NavigatorParameters parameters = navigator.getDefaultParameters();
         parameters.attackRange(this.reach + 0.5).attackDelayTicks(getDelayTicks()).updatePathRate(40).useNewPathfinder(true)
-                .speedModifier(1.8F);
+                .speedModifier(1.6F);
 
         Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
             EntityTarget targetPlayer = navigator.getEntityTarget();
