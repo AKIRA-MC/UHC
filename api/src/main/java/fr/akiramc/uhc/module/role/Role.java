@@ -365,20 +365,24 @@ public abstract class Role implements Listener {
     }
 
     // Description
-    public List<String> getParticularities() {
-        return new ArrayList<>();
+    public boolean isHoverPowers() {
+        return false;
+    }
+
+    public Map<String, List<String>> getParticularities() {
+        return Maps.newHashMap();
     }
 
     public Map<String, List<String>> getOtherParticularities() {
-        return new HashMap<>();
+        return Maps.newHashMap();
     }
 
     public Map<String, String> getParticularitiesLinks() {
-        return new HashMap<>();
+        return Maps.newHashMap();
     }
 
     public Map<String, String> getAdditionalParticularities() {
-        return new HashMap<>();
+        return Maps.newHashMap();
     }
 
     public String getPassives() {

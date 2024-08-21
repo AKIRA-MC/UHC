@@ -141,70 +141,74 @@ public class EngineModuleHandler implements ModuleHandler {
         String secondaryColor = currentModule.getSecondaryColor().toString();
 
         player.sendMessage("§f§m+-------" + secondaryColor + "§m-------" + mainColor + "§m--------------" + secondaryColor + "§m-------§f§m-------+");
-        player.sendMessage(" ");
-        player.sendMessage(" §7▎ " + mainColor + "Informations");
-        player.sendMessage("  §8» §7Rôle: §fVous êtes " + role.getCamp().getColor() + "§l" + role.getName());
-        String objective = "§fGagner avec le camp des " + role.getCamp().getColor() + "§l" + role.getCamp().getName();
-        player.sendMessage("  §8» §7Objectif: " + formatLine(objective, 40, 34, 6));
-        role.getAdditionalParticularities().forEach((title, content) -> player.sendMessage("  §8» §7" + title + ": §f" + content));
-        if (role.getPassives() != null) {
-            player.sendMessage(" ");
-            player.sendMessage(" §7▎ " + mainColor + "Passifs");
-            player.sendMessage("  §8» §f" + formatLine(role.getPassives(), 40, 40, 5));
+        player.sendMessage();
+        player.sendMessage("§8» §f§lInformations");
+        player.sendMessage();
+        player.sendMessage(" §8▪ §7Votre rôle: " + role.getCamp().getColor() + "§l" + role.getName());
+        String objective;
+        if (role.getCamp().isDisplayAsSolo()) {
+            objective = "§fVous devez gagner en §céliminant§f tous les joueurs de la partie";
+        } else {
+            objective = "§fVous devez gagner avec le camp des " + role.getCamp().getColor() + role.getCamp().getName() + "§f.";
         }
-
-        if (!role.getParticularities().isEmpty() || !role.getOtherParticularities().isEmpty() || !role.getParticularitiesLinks().isEmpty()) {
-            player.sendMessage(" ");
-            player.sendMessage(" §7▎ " + mainColor + "Particularités:");
-            role.getParticularities().forEach(content -> {
-                if (content.isBlank() || content.isEmpty()) {
-                    player.sendMessage(" ");
-                } else {
-                    String formattedLine = formatLine(content, 40, 40, 4);
-                    if (content.startsWith(" ")) {
-                        player.sendMessage(formattedLine);
-                    } else {
-                        player.sendMessage("  §8» §f" + formattedLine);
-                    }
-                }
-            });
-
-            if (!role.getParticularities().isEmpty() && (!role.getOtherParticularities().isEmpty() || !role.getParticularitiesLinks().isEmpty())) {
-                player.sendMessage(" ");
+        player.sendMessage(" §8▪ §7Objectif: " + objective);
+        role.getAdditionalParticularities().forEach((title, content) -> player.sendMessage(" §8▪ §7" + title + ": §f" + content));
+        boolean valid = role.getPassives() != null || !role.getParticularities().isEmpty() || !role.getOtherParticularities().isEmpty()
+                || !role.getParticularitiesLinks().isEmpty();
+        if (valid) {
+            player.sendMessage();
+            player.sendMessage("§8» §f§lParticularités");
+            player.sendMessage();
+            if (role.getPassives() != null) {
+                player.sendMessage(" §8▪ §7Passifs: §f" + role.getPassives());
+                player.sendMessage();
             }
 
-            for (Map.Entry<String, String> entry : role.getParticularitiesLinks().entrySet()) {
-                String name = entry.getKey();
-                String description = entry.getValue();
-                TextComponent textComponent = new TextComponent("  §8» §f" + name + " §8(" + secondaryColor + "➽§7 Lien§8)");
-                textComponent.setClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, description));
-                player.spigot().sendMessage(textComponent);
+            if (!role.getParticularities().isEmpty()) {
+                for (Map.Entry<String, List<String>> entry : role.getParticularities().entrySet()) {
+                    boolean first = true;
+                    for (String value : entry.getValue()) {
+                        String str = first ? " §8▪ §7" + entry.getKey() + ": §f" + value : "   §f" + value;
+                        first = false;
+                        player.sendMessage(str);
+                    }
+                }
+                player.sendMessage();
             }
 
             if (!role.getOtherParticularities().isEmpty()) {
-                player.sendMessage(" ");
+                List<String> sortedNames = new ArrayList<>(role.getOtherParticularities().keySet());
+                sortedNames.sort((o1, o2) -> o1.substring(2).compareToIgnoreCase(o2.substring(2)));
+
+                for (String name : sortedNames) {
+                    List<String> lines = role.getOtherParticularities().get(name);
+                    TextComponent textComponent = new TextComponent(" §8▪ §8[" + secondaryColor + "☰ " + name + "§8]");
+                    StringBuilder description = new StringBuilder();
+                    description.append(name).append("\n\n");
+                    boolean addMargin = false;
+                    for (String s : lines) {
+                        if (addMargin) {
+                            description.append("\n");
+                        } else {
+                            addMargin = true;
+                        }
+
+                        description.append(formatLine(s, 44, 44, 4));
+                    }
+                    textComponent.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new ComponentBuilder(description.toString()).create()));
+                    player.spigot().sendMessage(textComponent);
+                }
             }
 
-            List<String> sortedNames = new ArrayList<>(role.getOtherParticularities().keySet());
-            sortedNames.sort((o1, o2) -> o1.substring(2).compareToIgnoreCase(o2.substring(2)));
-
-            for (String name : sortedNames) {
-                List<String> lines = role.getOtherParticularities().get(name);
-                TextComponent textComponent = new TextComponent("  §8» §f" + name + " §8(" + secondaryColor + "➽§7 Survole§8)");
-                StringBuilder description = new StringBuilder();
-                description.append(name).append("\n\n");
-                boolean addMargin = false;
-                for (String s : lines) {
-                    if (addMargin) {
-                        description.append("\n");
-                    } else {
-                        addMargin = true;
-                    }
-
-                    description.append(formatLine(s, 44, 44, 4));
+            if (!role.getParticularitiesLinks().isEmpty()) {
+                for (Map.Entry<String, String> entry : role.getParticularitiesLinks().entrySet()) {
+                    String name = entry.getKey();
+                    String description = entry.getValue();
+                    TextComponent textComponent = new TextComponent(" §8▪ §8[" + secondaryColor + "☰ " + mainColor + "§l" + name + "§8] " +
+                            "§8(" + secondaryColor + "Lien§8)");
+                    textComponent.setClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, description));
+                    player.spigot().sendMessage(textComponent);
                 }
-                textComponent.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new ComponentBuilder(description.toString()).create()));
-                player.spigot().sendMessage(textComponent);
             }
         }
 
@@ -212,12 +216,11 @@ public class EngineModuleHandler implements ModuleHandler {
                 .filter(power -> power.isRoleDescriptionDisplay() && !power.getDescription().isEmpty())
                 .toList();
         if (!validPowers.isEmpty()) {
-            player.sendMessage(" ");
-            player.sendMessage(" §7▎ " + mainColor + "Capacités");
+            player.sendMessage("§8» §f§lPouvoirs");
+            player.sendMessage();
 
             for (Power power : validPowers) {
-                player.spigot().sendMessage(new TextComponent("  §8» "),
-                        getPowerHoverComponent(power));
+                player.spigot().sendMessage(new TextComponent(" §8▪ "), getPowerHoverComponent(power));
 
                 if (power.getLinkedPowers().isEmpty()) {
                     continue;
@@ -229,7 +232,7 @@ public class EngineModuleHandler implements ModuleHandler {
                         continue;
                     }
 
-                    components.add(new TextComponent("     §7■ "));
+                    components.add(new TextComponent("  §8● "));
                     components.add(getPowerHoverComponent(linkedPower));
                     components.add(new TextComponent("\n"));
                 }
@@ -237,7 +240,7 @@ public class EngineModuleHandler implements ModuleHandler {
             }
         }
 
-        player.sendMessage(" ");
+        player.sendMessage();
         player.sendMessage("§f§m+-------" + secondaryColor + "§m-------" + mainColor + "§m--------------" + secondaryColor + "§m-------§f§m-------+");
     }
 
@@ -253,7 +256,7 @@ public class EngineModuleHandler implements ModuleHandler {
         String secondaryColor = currentModule.getSecondaryColor().toString();
 
         String name = power.getDefaultPowerName();
-        String title = power.getDefaultColor() + name + " §8(" + secondaryColor + "➽§7 Survole§8)";
+        String title = "§8[" + secondaryColor + "☰ " + power.getDefaultColor() + "§l" + name + "§8]";
         TextComponent textComponent = new TextComponent(title);
 
         String moduleCommandPrefix = currentModule.getCommandPrefix();
