@@ -161,18 +161,18 @@ public class ModuleCommand {
         Collection<PotionEffect> activePotionEffects = player.getActivePotionEffects();
         PotionEffect speedEffect = activePotionEffects.stream().filter(potionEffect -> potionEffect.getType().equals(PotionEffectType.SPEED))
                 .findFirst().orElse(null);
-        int speedPercent = (int) Math.ceil(((role.getSpeedAmplifier() - 1) * 100.0) + (speedEffect == null ? 0 : (speedEffect.getAmplifier() + 1) * 20));
+        int speedPercent = (int) Math.round(((role.getSpeedAmplifier() - 1) * 100.0) + (speedEffect == null ? 0 : (speedEffect.getAmplifier() + 1) * 20));
 
         PotionEffect strengthEffect = activePotionEffects.stream().filter(potionEffect -> potionEffect.getType().equals(PotionEffectType.INCREASE_DAMAGE))
                 .findFirst().orElse(null);
         int strengthEffectModifier = (int) (PaperSpigotConfig.strengthEffectModifier * 100.0);
-        int strengthPercent = (int) Math.ceil(((role.getStrengthAmplifier() - 1) * 100.0) + (strengthEffect == null ? 0 :
+        int strengthPercent = (int) Math.round(((role.getStrengthAmplifier() - 1) * 100.0) + (strengthEffect == null ? 0 :
                 (strengthEffect.getAmplifier() + 1) * strengthEffectModifier));
 
         PotionEffect resistanceEffect = activePotionEffects.stream()
                 .filter(potionEffect -> potionEffect.getType().equals(PotionEffectType.DAMAGE_RESISTANCE))
                 .findFirst().orElse(null);
-        int resistancePercent = (int) Math.ceil(((1.0 - role.getResistanceAmplifier()) * 100.0) + (resistanceEffect == null ? 0 :
+        int resistancePercent = (int) Math.round(((1.0 - role.getResistanceAmplifier()) * 100.0) + (resistanceEffect == null ? 0 :
                 (resistanceEffect.getAmplifier() + 1) * 20));
         DecimalFormat decimalFormat = new DecimalFormat("#.##");
 
