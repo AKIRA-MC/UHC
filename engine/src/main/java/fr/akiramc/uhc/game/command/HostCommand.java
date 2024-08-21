@@ -200,13 +200,6 @@ public class HostCommand {
         Bukkit.broadcastMessage(CC.prefix("§fLe joueur §a" + target.getName() + " §fa été revive par §a" + player.getName() + "§f."));
 
         Bukkit.getPluginManager().callEvent(new GameHostRevivePlayerEvent(target, targetProfile));
-        Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
-            for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
-                targetProfile.deleteFakeSpectatorProfileFor(onlinePlayer);
-                onlinePlayer.showPlayer(target);
-            }
-            targetProfile.showRealProfileFor(target);
-        }, 5L);
     }
 
     @Command(names = "heal", description = "Soigner tous les joueurs")

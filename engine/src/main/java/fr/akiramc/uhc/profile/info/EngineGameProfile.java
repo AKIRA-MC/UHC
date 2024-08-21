@@ -207,13 +207,15 @@ public class EngineGameProfile implements GameProfile {
         this.clearInventory();
 
         gameEngine.getGameHandler().getPlayers().remove(this.uniqueId);
-        player.setGameMode(GameMode.ADVENTURE);
-        player.setAllowFlight(true);
-        player.setFlying(true);
+        player.setGameMode(GameMode.SPECTATOR);
 
-        Bukkit.getOnlinePlayers().forEach(target -> target.hidePlayer(player));
-        if (!staff) {
-            Bukkit.getOnlinePlayers().forEach(this::sendFakeSpectatorProfileFor);
+        if (staff) {
+            for (Player target : Bukkit.getOnlinePlayers()) {
+                Profile targetProfile = API.getProfileHandler().getProfile(target.getUniqueId());
+                if (!targetProfile.getStaff().isStaff()) {
+                    target.hidePlayer(player);
+                }
+            }
         }
 
         for (Item item : gameEngine.getItemHandler().getItems()) {
@@ -251,73 +253,6 @@ public class EngineGameProfile implements GameProfile {
     @Override
     public boolean hasHostAccess() {
         return isMainHost() || gameEngine.getGameHandler().getCoHosts().contains(this.uniqueId);
-    }
-
-    @Override
-    public void sendFakeSpectatorProfileFor(Player target) {
-        String name = this.role == null ? "§f§o" + this.name : "§f☠ " + this.name + " §7§o[" + this.role.getName() + "]";
-        Profile profile = API.getProfileHandler().getProfile(this.getUniqueId());
-
-        Component displayName = LegacyComponentSerializer.legacyAmpersand().deserialize(name);
-        WrapperPlayServerPlayerInfo.PlayerData addData = new WrapperPlayServerPlayerInfo.PlayerData(displayName,
-                new UserProfile(target.getUniqueId().equals(this.uniqueId) ? this.randomId : this.getDisplayUniqueId(), this.name, List.of(
-                        new TextureProperty("textures", profile.getDisplayTextureValue(), profile.getDisplayTextureSignature())
-                )), com.github.retrooper.packetevents.protocol.player.GameMode.SPECTATOR, 10);
-
-        WrapperPlayServerPlayerInfo addPacket = new WrapperPlayServerPlayerInfo(WrapperPlayServerPlayerInfo.Action.ADD_PLAYER, addData);
-
-        PlayerManager playerManager = PacketEvents.getAPI().getPlayerManager();
-        deleteFakeSpectatorProfileFor(target);
-        playerManager.sendPacket(target, addPacket);
-    }
-
-    @Override
-    public void deleteFakeSpectatorProfileFor(Player target) {
-        Profile profile = API.getProfileHandler().getProfile(this.getUniqueId());
-
-        WrapperPlayServerPlayerInfo.PlayerData firstData = new WrapperPlayServerPlayerInfo.PlayerData(null,
-                new UserProfile(this.getDisplayUniqueId(), this.name, List.of(
-                        new TextureProperty("textures", profile.getTextureValue(), profile.getTextureSignature())
-                )), com.github.retrooper.packetevents.protocol.player.GameMode.SPECTATOR, 10);
-        WrapperPlayServerPlayerInfo.PlayerData secondData = new WrapperPlayServerPlayerInfo.PlayerData(null,
-                new UserProfile(this.getUniqueId(), this.name, List.of(
-                        new TextureProperty("textures", profile.getTextureValue(), profile.getTextureSignature())
-                )), com.github.retrooper.packetevents.protocol.player.GameMode.SPECTATOR, 10);
-        WrapperPlayServerPlayerInfo.PlayerData thirdData = new WrapperPlayServerPlayerInfo.PlayerData(null,
-                new UserProfile(this.randomId, this.name, List.of(
-                        new TextureProperty("textures", profile.getTextureValue(), profile.getTextureSignature())
-                )), com.github.retrooper.packetevents.protocol.player.GameMode.SPECTATOR, 10);
-
-        WrapperPlayServerPlayerInfo firstRemovePacket = new WrapperPlayServerPlayerInfo(WrapperPlayServerPlayerInfo.Action.REMOVE_PLAYER, firstData);
-        WrapperPlayServerPlayerInfo secondRemovePacket = new WrapperPlayServerPlayerInfo(WrapperPlayServerPlayerInfo.Action.REMOVE_PLAYER, secondData);
-        WrapperPlayServerPlayerInfo thirdRemovePacket = new WrapperPlayServerPlayerInfo(WrapperPlayServerPlayerInfo.Action.REMOVE_PLAYER, thirdData);
-
-        PlayerManager playerManager = PacketEvents.getAPI().getPlayerManager();
-        playerManager.sendPacket(target, firstRemovePacket);
-        playerManager.sendPacket(target, secondRemovePacket);
-
-        if (target.getUniqueId().equals(this.uniqueId)) {
-            playerManager.sendPacket(target, thirdRemovePacket);
-        }
-    }
-
-    @Override
-    public void showRealProfileFor(Player target) {
-        Profile profile = API.getProfileHandler().getProfile(this.getUniqueId());
-        Player player = this.getPlayer();
-        if (player == null) {
-            return;
-        }
-
-        WrapperPlayServerPlayerInfo.PlayerData addData = new WrapperPlayServerPlayerInfo.PlayerData(null,
-                new UserProfile(this.getUniqueId(), this.name, List.of(
-                        new TextureProperty("textures", profile.getDisplayTextureValue(), profile.getDisplayTextureSignature())
-                )), com.github.retrooper.packetevents.protocol.player.GameMode.valueOf(player.getGameMode().name()), 10);
-
-        WrapperPlayServerPlayerInfo addPacket = new WrapperPlayServerPlayerInfo(WrapperPlayServerPlayerInfo.Action.ADD_PLAYER, addData);
-
-        PlayerManager playerManager = PacketEvents.getAPI().getPlayerManager();
-        playerManager.sendPacket(target, addPacket);
     }
 
     @Override

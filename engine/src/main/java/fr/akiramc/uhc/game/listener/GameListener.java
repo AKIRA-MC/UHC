@@ -229,31 +229,16 @@ public class GameListener implements Listener {
         }
 
         boolean alive = gameHandler.getPlayers().contains(player.getUniqueId());
-        for (Player otherPlayer : Bukkit.getOnlinePlayers()) {
-            boolean otherAlive = gameHandler.getPlayers().contains(otherPlayer.getUniqueId());
-            if (!otherAlive) {
-                player.hidePlayer(otherPlayer);
-
-                Profile otherProfile = API.getProfileHandler().getProfile(otherPlayer.getUniqueId());
-                GameProfile otherGameProfile = gameEngine.getProfileHandler().getProfile(otherPlayer);
-                if (otherGameProfile != gameProfile && otherProfile != null && !otherProfile.getStaff().isStaff()) {
-                    otherGameProfile.sendFakeSpectatorProfileFor(player);
-                }
-            }
-
-            if (!alive) {
-                otherPlayer.hidePlayer(player);
+        ProfileStaff staff = profile.getStaff();
+        for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
+            Profile onlineProfile = API.getProfileHandler().getProfile(onlinePlayer.getUniqueId());
+            if (onlineProfile.getStaff().isStaff() && !staff.isStaff()) {
+                player.hidePlayer(onlinePlayer);
             }
         }
 
         if (!alive) {
-            ProfileStaff staff = profile.getStaff();
             gameProfile.setSpectator(staff.isStaff());
-            Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
-                if (gameProfile.getPlayer() != null) {
-                    gameProfile.sendFakeSpectatorProfileFor(player);
-                }
-            }, 20);
 
             GameSpectatorJoinPlayerEvent gameSpectatorJoinEvent = new GameSpectatorJoinPlayerEvent(player, gameProfile);
             Bukkit.getPluginManager().callEvent(gameSpectatorJoinEvent);

@@ -110,7 +110,16 @@ public class WaitingListener implements Listener {
 
         if (staff.isStaff()) {
             gameHandler.getWaitingSpectators().add(player.getUniqueId());
-            Bukkit.getOnlinePlayers().forEach(online -> online.hidePlayer(player));
+            player.setGameMode(GameMode.SPECTATOR);
+            player.sendMessage(" ");
+            player.sendMessage(CC.error("Vous avez rejoint la game en tant que §lstaff§c. Vous n'êtes de ce fait pas compté dans les joueurs."));
+            player.sendMessage(" ");
+            for (Player online : Bukkit.getOnlinePlayers()) {
+                Profile onlineProfile = API.getProfileHandler().getProfile(online.getUniqueId());
+                if (!onlineProfile.getStaff().isStaff()) {
+                    online.hidePlayer(player);
+                }
+            }
         } else {
             gameHandler.getPlayers().add(event.getPlayer().getUniqueId());
             Title.sendActionBar(CC.prefix("§a" + player.getName() + " §fa rejoint la partie §8(§a" + gameHandler.getPlayers().size() + "§8/§a"
@@ -119,7 +128,8 @@ public class WaitingListener implements Listener {
             gameProfile.refreshHotbar();
         }
         for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
-            if (gameHandler.getWaitingSpectators().contains(onlinePlayer.getUniqueId())) {
+            Profile onlineProfile = API.getProfileHandler().getProfile(onlinePlayer.getUniqueId());
+            if (!profile.getStaff().isStaff() && onlineProfile.getStaff().isStaff()) {
                 player.hidePlayer(onlinePlayer);
             }
         }

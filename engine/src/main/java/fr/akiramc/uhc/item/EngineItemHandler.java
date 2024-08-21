@@ -5,8 +5,7 @@ import fr.akiramc.uhc.item.list.lobby.ConfigurationItem;
 import fr.akiramc.uhc.item.list.lobby.ReturnToLobbyItem;
 import fr.akiramc.uhc.item.list.lobby.ScenarioItem;
 import fr.akiramc.uhc.item.list.spectator.*;
-import fr.akiramc.uhc.item.list.staff.InventoryItem;
-import fr.akiramc.uhc.item.list.staff.LogItem;
+import fr.akiramc.uhc.item.list.staff.RandomTeleportationItem;
 import fr.akiramc.uhc.item.list.staff.TopLuckItem;
 import fr.akiramc.uhc.item.listener.ItemListener;
 import lombok.Getter;
@@ -40,12 +39,8 @@ public class EngineItemHandler implements ItemHandler {
         this.items.add(new RandomTeleportationItem(gameEngine));
         this.items.add(new SpectatorNavigationItem(gameEngine));
         this.items.add(new SpectatorReturnToLobbyItem(gameEngine));
-        this.items.add(new TeleportToCenterItem(gameEngine));
-        this.items.add(new ToggleSpectatorItem(gameEngine));
 
         //this.items.add(new KillCheckerItem());
-        this.items.add(new LogItem(gameEngine));
-        this.items.add(new InventoryItem(gameEngine));
         this.items.add(new TopLuckItem(gameEngine));
 
         PluginManager pluginManager = gameEngine.getServer().getPluginManager();

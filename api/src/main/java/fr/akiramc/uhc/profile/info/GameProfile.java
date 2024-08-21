@@ -84,12 +84,6 @@ public interface GameProfile {
 
     boolean hasHostAccess();
 
-    void sendFakeSpectatorProfileFor(Player player);
-
-    void deleteFakeSpectatorProfileFor(Player player);
-
-    void showRealProfileFor(Player target);
-
     void handleDeath(Player killer, boolean disconnect);
 
     void handleDeath(Player killer);

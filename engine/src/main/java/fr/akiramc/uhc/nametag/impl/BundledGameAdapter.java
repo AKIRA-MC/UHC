@@ -6,10 +6,10 @@ import fr.akiramc.bukkit.nametag.NametagAdapter;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.module.role.health.HealthType;
 import fr.akiramc.uhc.profile.info.GameProfile;
+import fr.akiramc.uhc.profile.info.color.WrappedColor;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffectType;
@@ -29,18 +29,50 @@ public class BundledGameAdapter implements NametagAdapter {
     @Override
     public List<BufferedNametag> getPlate(Player player) {
         List<BufferedNametag> nametags = new ArrayList<>();
+
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
+        Profile apiProfile = API.getProfileHandler().getProfile(player.getUniqueId());
         Role role = profile.getRole();
+
         Map<GameProfile, String> suffixes = role == null ? new HashMap<>() : role.getSuffixes();
         Map<GameProfile, String> prefixes = role == null ? new HashMap<>() : role.getPrefixes();
+
         for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
             GameProfile onlineGameProfile = gameEngine.getProfileHandler().getProfile(onlinePlayer);
-            if (onlineGameProfile == null || player.equals(onlinePlayer)) {
+            if (onlineGameProfile == null) {
                 continue;
             }
 
             Profile onlineProfile = API.getProfileHandler().getProfile(onlinePlayer.getUniqueId());
             if (onlineProfile == null) {
+                continue;
+            }
+
+            Role onlineRole = onlineGameProfile.getRole();
+            if (apiProfile.getStaff().isStaff()) {
+                if (onlineGameProfile.isAlive()) {
+                    String roleName = onlineRole == null ? null : onlineRole.getCamp().getColor() + onlineRole.getName();
+                    String suffix = onlineRole == null ? "" : " §8» " + roleName;
+                    if (suffix.length() > 16) {
+                        suffix = suffix.substring(0, 16);
+                    }
+                    nametags.add(new BufferedNametag(onlineProfile.getDisplayName(), "", suffix, true, true,
+                            onlineProfile.getDisplayName()));
+                    continue;
+                }
+
+                if (onlineProfile.getStaff().isStaff()) {
+                    nametags.add(new BufferedNametag(onlineProfile.getDisplayName(), "§8[§cS§8] §7§o", "", true, true,
+                            onlineProfile.getDisplayName()));
+                    continue;
+                }
+            }
+
+            if (!onlineGameProfile.isAlive()) {
+                String realName = onlineProfile.getDisplayName();
+                String prefix = onlineRole == null ? "§f§o" : "§f☠ ";
+                String suffix = onlineRole == null ? "" : " §7§o[" + onlineRole.getName() + "]";
+                nametags.add(new BufferedNametag(onlineProfile.getDisplayName(), prefix, suffix, true, true, realName));
                 continue;
             }
 
@@ -51,14 +83,14 @@ public class BundledGameAdapter implements NametagAdapter {
 
             String suffix = suffixes.getOrDefault(onlineGameProfile, "");
             String prefix = prefixes.getOrDefault(onlineGameProfile, "");
-            Camp camp = profile.getColor().getColor(onlineGameProfile);
+            WrappedColor color = profile.getColor().getColor(onlineGameProfile);
 
-            if (camp == null) {
+            if (color == null) {
                 nametags.add(new BufferedNametag(onlineProfile.getDisplayName(), prefix, suffix, false, visibility, onlineProfile.getDisplayName()));
                 continue;
             }
 
-            nametags.add(new BufferedNametag(onlineProfile.getDisplayName(), prefix + camp.getColor().toString(), suffix, false, visibility,
+            nametags.add(new BufferedNametag(onlineProfile.getDisplayName(), prefix + color.getChatColor(), suffix, false, visibility,
                     onlineProfile.getDisplayName()));
         }
 
