@@ -5,7 +5,6 @@ import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.button.AnvilButton;
 import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.chat.CC;
-import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameEngine;
@@ -26,6 +25,13 @@ import java.util.*;
 
 @RequiredArgsConstructor
 public class HostConfigurationMenu extends GlassMenu {
+    public static final String STEVE_HEAD_SKULL = "ewogICJ0aW1lc3RhbXAiIDogMTcyNDE4MTk4MDAyNSwKICAicHJvZmlsZUlkIiA6ICI3ZDBjYjBkNjE4NzY0Y" +
+            "jNiYmIzMzI4Y2RlMjY2NTMwOCIsCiAgInByb2ZpbGVOYW1lIiA6ICJNckZyZWFreXkiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJl" +
+            "cyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGYzOGI3NWVlMGExMmUxMTl" +
+            "mZjE4YjRkM2QwM2JkMjljODhhYmU1MTEyNzE4NWI4YTlhNjAxZWIwNDg2YmM2NyIKICAgIH0sCiAgICAiQ0FQRSIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly" +
+            "90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2Q5ZDgyYWIxN2ZkOTIwMjJkYmQ0YTg2Y2RlNGMzODJhNzU0MGUxMTdmYWU3YjlhMjg1MzY1ODUwNWE4M" +
+            "DYyNSIKICAgIH0KICB9Cn0=";
+
     private final GameEngine gameEngine;
 
     @Override
@@ -34,9 +40,9 @@ public class HostConfigurationMenu extends GlassMenu {
 
         buttons.put(13, new ChangeSlotsButton(gameEngine, this));
 
-        buttons.put(20, new ModuleButton());
+        buttons.put(24, new ModuleButton());
         buttons.put(22, new GameRulesButton());
-        buttons.put(24, new WorldManagementButton());
+        buttons.put(20, new TeamsManagementButton());
 
         buttons.put(37, new ConfigurationButton());
         buttons.put(38, new ScenarioButton());
@@ -50,11 +56,6 @@ public class HostConfigurationMenu extends GlassMenu {
         }
 
         return buttons;
-    }
-
-    @Override
-    public int getGlassColor() {
-        return 5;
     }
 
     @Override
@@ -75,7 +76,7 @@ public class HostConfigurationMenu extends GlassMenu {
 
         @Override
         public ItemStack getItem(Player player) {
-            return new ItemBuilder(Material.SKULL_ITEM).setDurability(3).setName("§6§lSlots").setLore(
+            return new ItemBuilder(Material.SKULL_ITEM).setDurability(3).setTexture(STEVE_HEAD_SKULL).setName("§6§lSlots").setLore(
                     "§7Permet de changer le nombre",
                     "§7de slots de la partie.",
                     "",
@@ -196,21 +197,21 @@ public class HostConfigurationMenu extends GlassMenu {
         }
     }
 
-    private class WorldManagementButton extends Button {
+    private static class TeamsManagementButton extends Button {
         @Override
         public ItemStack getItem(Player player) {
-            return new ItemBuilder(Heads.WORLD_2.createItemStack(player)).setName("§6§lGestion du monde").setLore(
-                    "§7Permet de §bconfigurer§7 le monde",
-                    "§7de la partie.",
+            return new ItemBuilder(Material.BANNER).setDurability(1).setName("§6§lGestions des Équipes").setLore(
+                    "§7Permet de §bconfigurer§7 la",
+                    "§7taille des équipes ainsi que",
+                    "§7leurs §aparamètres§7.",
                     "",
-                    CC.CLICK_ME
+                    "§4§l» §c§mCliquez-ici pour y accéder"
             ).toItemStack();
         }
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            player.sendMessage(" !!!");
-            //BukkitAPI.getMenuHandler().openMenu(player, new WorldManagementMenu(gameEngine, HostConfigurationMenu.this));
+            player.sendMessage(CC.error("La gestion des équipes est désactivée pour ce mode de jeu."));
         }
     }
 
