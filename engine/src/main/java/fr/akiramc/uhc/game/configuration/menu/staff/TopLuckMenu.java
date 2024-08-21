@@ -98,7 +98,7 @@ public class TopLuckMenu extends PaginatedMenu {
         public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.SKULL_ITEM).setDurability(SkullType.PLAYER.ordinal()).setSkullOwner(gameProfile.getName()).setLore(
                     "§7Permet de voir le nombre de",
-                    "§bdiamants§f et d'§eor §7miné par",
+                    "§bdiamants§7 et d'§eor §7miné par",
                     "§7ce joueur.",
                     " ",
                     " §8» §7Diamants minés: §b" + gameProfile.getMinedDiamonds(),
