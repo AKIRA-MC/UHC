@@ -101,7 +101,7 @@ public class ActionBarTask extends BukkitRunnable {
         } else if (power.hasRestriction(RestrictionType.COOLDOWN) && power.getCooldown().getCooldown() > 0) {
             value = color + TimeUtil.compactedDuration(power.getCooldown().getCooldown() * 1000L);
         } else {
-            return null;
+            value = "§aUtilisable";
         }
 
         if (power.hasRestriction(RestrictionType.USES) && power.getUses() < power.getMaxUses()) {
