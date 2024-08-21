@@ -138,6 +138,22 @@ public class GameListener implements Listener {
     }
 
     @EventHandler
+    public void onDeath(GameDeathPlayerEvent event) {
+        EngineGameProfile profile = (EngineGameProfile) event.getProfile();
+        Player killer = event.getKiller();
+
+        if (killer == null) {
+            return;
+        }
+
+        EngineGameProfile killerProfile = gameEngine.getProfileHandler().getProfile(killer);
+        killerProfile.setKills(killerProfile.getKills() + 1);
+        killerProfile.getKilledPlayers().add(profile);
+
+        profile.setKiller(killerProfile);
+    }
+
+    @EventHandler
     public void onDeath(PlayerDeathEvent event) {
         Player player = event.getEntity();
         EngineGameProfile profile = gameEngine.getProfileHandler().getProfile(player);
@@ -152,11 +168,6 @@ public class GameListener implements Listener {
 
         if (player.getKiller() != null) {
             EngineGameProfile killerProfile = gameEngine.getProfileHandler().getProfile(player.getKiller());
-
-            killerProfile.setKills(killerProfile.getKills() + 1);
-            killerProfile.getKilledPlayers().add(profile);
-
-            profile.setKiller(killerProfile);
 
             long duration = gameEngine.getGameHandler().getDuration();
             if (duration <= 50 * 60) {
