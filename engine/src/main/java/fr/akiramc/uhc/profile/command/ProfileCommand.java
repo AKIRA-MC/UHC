@@ -31,7 +31,7 @@ public class ProfileCommand {
         player.teleport(gameEngine.getGameHandler().getLobbyLocation());
     }
 
-    @Command(names = "claim", description = "Permet de récupérer des items de votre rôle")
+    @Command(names = {"claim", "full"}, description = "Permet de récupérer des items de votre rôle")
     public void claimItems(Player player) {
         if (gameEngine.getGameHandler().getGameState() == GameState.WAITING) {
             player.sendMessage(CC.error("Vous ne pouvez pas exécuter cette commande en attente de la partie."));
