@@ -1,8 +1,10 @@
 package fr.akiramc.uhc.module.role;
 
+import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.game.cycle.CycleHandler;
 import fr.akiramc.uhc.game.cycle.CycleState;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.power.Power;
@@ -29,8 +31,8 @@ public abstract class Role implements Listener {
     protected final GameProfile profile;
 
     private final Queue<Power> powers = new ConcurrentLinkedQueue<>();
-    private final List<PermanentEffect> permanentEffects = new ArrayList<>();
-    private final List<QuickRoleInfo> knownRoles = new ArrayList<>();
+    private final List<PermanentEffect> permanentEffects = Lists.newArrayList();
+    private final List<QuickRoleInfo> knownRoles = Lists.newArrayList();
 
     private final QuickRoleInfo roleInfo;
 
@@ -274,7 +276,7 @@ public abstract class Role implements Listener {
         }
 
         if (list) {
-            List<GameProfile> players = new ArrayList<>();
+            List<GameProfile> players = Lists.newArrayList();;
             for (QuickRoleInfo quickRoleInfo : info) {
                 players.addAll(findPlayers(quickRoleInfo));
             }
@@ -298,7 +300,7 @@ public abstract class Role implements Listener {
             return;
         }
 
-        List<String> foundPlayers = new ArrayList<>();
+        List<String> foundPlayers = Lists.newArrayList();
         for (GameProfile gameProfile : findPlayers(info)) {
             foundPlayers.add(gameProfile.getName());
         }
