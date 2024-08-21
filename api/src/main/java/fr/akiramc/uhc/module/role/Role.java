@@ -160,9 +160,15 @@ public abstract class Role implements Listener {
         for (PermanentEffect effect : this.permanentEffects) {
             PotionEffect currentEffect = null;
 
-            boolean day = GameAPI.getGameHandler().getCycleHandler().getCycleState() == CycleState.DAY;
-            boolean night = GameAPI.getGameHandler().getCycleHandler().getCycleState() == CycleState.NIGHT;
+            CycleHandler cycleHandler = GameAPI.getGameHandler().getCycleHandler();
+            boolean day = cycleHandler.getCycleState() == CycleState.DAY;
+            boolean night = cycleHandler.getCycleState() == CycleState.NIGHT;
             if ((effect.isOnlyDay() && !day) || (effect.isOnlyNight() && !night)) {
+                PotionEffect first = player.getActivePotionEffects().stream().filter(potionEffect -> potionEffect.getType().equals(effect.getType()))
+                        .findFirst().orElse(null);
+                if (first != null && first.getAmplifier() == effect.getAmplifier()) {
+                    player.removePotionEffect(effect.getType());
+                }
                 continue;
             }
 
