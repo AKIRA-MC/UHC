@@ -26,11 +26,6 @@ public class ChangeSlotsMenu extends GlassMenu {
     private final Menu oldMenu;
 
     @Override
-    public int getGlassColor() {
-        return 15;
-    }
-
-    @Override
     public Map<Integer, Button> getAllButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 

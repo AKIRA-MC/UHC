@@ -36,11 +36,6 @@ public class PlayerGameRulesMenu extends GlassMenu {
     }
 
     @Override
-    public int getGlassColor() {
-        return 15;
-    }
-
-    @Override
     public Map<Integer, Button> getAllButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
