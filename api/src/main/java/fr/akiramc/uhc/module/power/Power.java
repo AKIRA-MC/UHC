@@ -4,6 +4,7 @@ import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.events.game.list.player.list.GamePowerPreUsePlayerEvent;
 import fr.akiramc.uhc.events.game.list.player.list.GamePowerUsePlayerEvent;
+import fr.akiramc.uhc.module.power.defaults.BlockPlacePower;
 import fr.akiramc.uhc.module.power.defaults.CommandPower;
 import fr.akiramc.uhc.module.power.defaults.ItemPower;
 import fr.akiramc.uhc.profile.info.GameProfile;
@@ -159,7 +160,7 @@ public abstract class Power implements Listener {
             return false;
         }
 
-        if (lastUse != -1L && System.currentTimeMillis() - lastUse < 200L) {
+        if (lastUse != -1L && System.currentTimeMillis() - lastUse < 200L && !(this instanceof BlockPlacePower)) {
             return false;
         }
         lastUse = System.currentTimeMillis();
