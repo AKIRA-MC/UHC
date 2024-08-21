@@ -18,7 +18,7 @@ public class GlobalListener implements Listener {
     private final GameEngine gameEngine;
     private final GameHandler gameHandler;
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @EventHandler(priority = EventPriority.LOW)
     public void onChat(AsyncPlayerChatEvent event) {
         Player player = event.getPlayer();
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
@@ -42,11 +42,6 @@ public class GlobalListener implements Listener {
         if (!gameHandler.isChat()) {
             event.setCancelled(true);
             player.sendMessage(CC.error("Le chat est actuellement désactivé"));
-            return;
         }
-
-        String prefix = profile.hasHostAccess() ? "§e§lSTAFF §e" : "§7";
-        ChatColor chatColor = profile.hasHostAccess() ? ChatColor.WHITE : ChatColor.GRAY;
-        event.setFormat(prefix + "%1$s §8» " + chatColor + "%2$s");
     }
 }
