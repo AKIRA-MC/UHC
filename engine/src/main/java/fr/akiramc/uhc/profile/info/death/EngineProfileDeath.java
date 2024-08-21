@@ -59,7 +59,7 @@ public class EngineProfileDeath implements ProfileDeath {
                 if (!(power instanceof ItemPower itemPower))
                     continue;
 
-                stack.removeIf(itemStack -> itemStack != null && itemStack.isSimilar(itemPower.getItemStack()));
+                stack.removeIf(itemStack -> itemStack != null && itemPower.isSimilar(itemStack));
             }
         }
         return stack;
