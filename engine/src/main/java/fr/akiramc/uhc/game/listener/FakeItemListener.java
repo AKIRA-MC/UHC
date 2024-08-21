@@ -10,6 +10,7 @@ import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEn
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerPlayerInfo;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.module.power.defaults.ItemPower;
+import fr.akiramc.uhc.profile.info.GameProfile;
 import io.github.retrooper.packetevents.util.SpigotConversionUtil;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
@@ -58,7 +59,8 @@ public class FakeItemListener extends PacketListenerAbstract {
             Player player = (Player) event.getPlayer();
             if (player != null && packet.getAction() == WrapperPlayServerPlayerInfo.Action.UPDATE_GAME_MODE) {
                 packet.getPlayerDataList().removeIf(playerData -> {
-                    if (player.getUniqueId().equals(playerData.getUserProfile().getUUID())) {
+                    GameProfile profile = gameEngine.getProfileHandler().getProfile(playerData.getUserProfile().getUUID());
+                    if (player.getUniqueId().equals(playerData.getUserProfile().getUUID()) || profile == null || !profile.isAlive()) {
                         return false;
                     }
 
