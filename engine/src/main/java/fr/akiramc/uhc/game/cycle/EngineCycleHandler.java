@@ -37,7 +37,7 @@ public class EngineCycleHandler implements CycleHandler {
                     onDay();
                 }
             }
-        }.runTaskTimer(gameEngine, cycleTimer * 40L, cycleTimer * 40L);
+        }.runTaskTimer(gameEngine, 0L, cycleTimer * 40L);
 
         new BukkitRunnable() {
             @Override
