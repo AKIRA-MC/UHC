@@ -250,18 +250,10 @@ public class ModuleCommand {
         role.onDescription(target);
     }
 
-    @SubCommand(names = "add", description = "Ajouter une couleur", priority = 6)
-    public void addRole(Player player, @Param(name = "joueur") Player target, @Param(name = "camp") Camp camp) {
-        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
-        GameProfile targetProfile = gameEngine.getProfileHandler().getProfile(target);
-
-        profile.getColor().setColor(targetProfile, camp);
-        player.sendMessage(CC.prefix("Vous avez ajouté le joueur " + camp.getColor() + target.getName() + " §fà votre liste personnelle."));
-    }
-
     @SubCommand(names = {"color"}, description = "Ajouter une couleur", priority = 5)
-    public void addColor(Player player, @Param(name = "joueur", baseValue = "self") Player target) {
-        if (target.equals(player)) {
+    public void addColor(Player player, @Param(name = "joueur", baseValue = "self", completePlayers = true) String targetName) {
+        Player target = Bukkit.getPlayer(targetName);
+        if (target == null) {
             BukkitAPI.getMenuHandler().openMenu(player, new ColorMenu(gameEngine));
             return;
         }

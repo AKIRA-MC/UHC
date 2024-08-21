@@ -5,10 +5,11 @@ import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
+import fr.akiramc.uhc.profile.info.color.WrappedColor;
 import lombok.RequiredArgsConstructor;
+import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.SkullType;
 import org.bukkit.entity.Player;
@@ -36,9 +37,7 @@ public class ColorMenu extends PaginatedMenu {
                 .toList();
 
         for (EngineGameProfile profile : profiles) {
-            if (!profile.getUniqueId().equals(player.getUniqueId())) {
-                buttons.put(buttons.size(), new ColorButton(profile));
-            }
+            buttons.put(buttons.size(), new ColorButton(profile));
         }
 
         return buttons;
@@ -48,10 +47,7 @@ public class ColorMenu extends PaginatedMenu {
     public Map<Integer, Button> getGlobalButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
-        int validPlayers = (int) gameEngine.getGameHandler().getPlayers().stream()
-                .filter(uuid -> !uuid.equals(player.getUniqueId()))
-                .count();
-        if (validPlayers == 0) {
+        if (gameEngine.getGameHandler().getPlayers().isEmpty()) {
             buttons.put(22, new EmptyButton());
         }
 
@@ -75,25 +71,32 @@ public class ColorMenu extends PaginatedMenu {
         @Override
         public ItemStack getItem(Player player) {
             GameProfile playerProfile = gameEngine.getProfileHandler().getProfile(player);
-            Camp camp = playerProfile.getColor().getColor(profile);
+            WrappedColor color = playerProfile.getColor().getColor(profile);
             List<String> lore = new ArrayList<>();
-            if (camp == null) {
-                lore.add("§cVous n'avez attribué aucune");
-                lore.add("§ccouleur à ce joueur.");
-            } else {
-                lore.add(" ");
-                lore.add(" §8» §7Couleur: " + camp.getColor() + camp.getName());
-            }
+            lore.add("§7Permet d'attribuer une couleure");
+            lore.add("§7à ce joueur.");
             lore.add(" ");
-            lore.add("§f§l» §eCliquez-ici pour changer");
+            lore.add("§f§l» §eClic-droit: §fChanger");
+            lore.add("§f§l» §eTouche-drop: §cRéinitialiser");
 
             return new ItemBuilder(Material.SKULL_ITEM).setDurability(SkullType.PLAYER.ordinal()).setSkullOwner(profile.getName()).setLore(lore)
-                    .setName((camp == null ? "§6§l" : camp.getColor().toString()) + profile.getName()).toItemStack();
+                    .setName((color == null ? ChatColor.WHITE : color.getChatColor()) + "§l" + profile.getName()).toItemStack();
         }
 
         @Override
         public void clicked(Player player, ClickType clickType) {
+            if (clickType == ClickType.DROP) {
+                GameProfile playerProfile = gameEngine.getProfileHandler().getProfile(player);
+                playerProfile.getColor().setColor(profile, null);
+                return;
+            }
+
             BukkitAPI.getMenuHandler().openMenu(player, new ColorChangeMenu(gameEngine, profile, ColorMenu.this));
+        }
+
+        @Override
+        public boolean shouldUpdate(Player player, ClickType clickType) {
+            return clickType == ClickType.DROP;
         }
     }
 }
