@@ -1,13 +1,6 @@
 package fr.akiramc.uhc.profile.info;
 
-import com.github.retrooper.packetevents.PacketEvents;
-import com.github.retrooper.packetevents.manager.player.PlayerManager;
-import com.github.retrooper.packetevents.protocol.player.TextureProperty;
-import com.github.retrooper.packetevents.protocol.player.UserProfile;
-import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerPlayerInfo;
 import com.google.common.collect.Sets;
-import com.lunarclient.apollo.Apollo;
-import com.lunarclient.apollo.module.staffmod.StaffModModule;
 import fr.akiramc.bukkit.scheduler.ActionRunnable;
 import fr.akiramc.bukkit.scheduler.Scheduler;
 import fr.akiramc.bukkit.util.SitUtil;
@@ -38,8 +31,6 @@ import fr.akiramc.uhc.utils.GlobalUtils;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.SneakyThrows;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import net.minecraft.server.v1_8_R3.EntityPlayer;
 import org.bukkit.*;
 import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
@@ -109,7 +100,6 @@ public class EngineGameProfile implements GameProfile {
     private Object data;
 
     private boolean npc = false;
-    private boolean online = false;
 
     private final Set<GameProfile> hiddenNametags = Sets.newConcurrentHashSet();
 
@@ -144,8 +134,9 @@ public class EngineGameProfile implements GameProfile {
         Location lobby = gameEngine.getGameHandler().getLobbyLocation();
         Player player = getPlayer();
 
-        if (player == null)
+        if (player == null) {
             return;
+        }
 
         player.teleport(lobby);
     }
@@ -153,8 +144,9 @@ public class EngineGameProfile implements GameProfile {
     public void clearInventory() {
         Player player = getPlayer();
 
-        if (player == null)
+        if (player == null) {
             return;
+        }
 
         player.getInventory().clear();
         player.getInventory().setArmorContents(null);
@@ -176,8 +168,9 @@ public class EngineGameProfile implements GameProfile {
     public void refreshHotbar(boolean staff, GameMode gameMode) {
         Player player = getPlayer();
 
-        if (player == null)
+        if (player == null) {
             return;
+        }
         UUID inventoryEditor = gameEngine.getGameHandler().getGameConfiguration().getInventories().getInventoryEditor();
         if (inventoryEditor != null && inventoryEditor.equals(this.uniqueId)) {
             gameEngine.getGameHandler().getGameConfiguration().getInventories().setInventoryEditor(null);
@@ -226,13 +219,6 @@ public class EngineGameProfile implements GameProfile {
             if ((item.isStaff() && staff) || item.isSpectator()) {
                 player.getInventory().setItem(item.getSlot(), item.getItemStack());
             }
-        }
-
-        if (staff) {
-            Apollo.getPlayerManager().getPlayer(player.getUniqueId()).ifPresent(apolloPlayer -> {
-                StaffModModule staffModule = Apollo.getModuleManager().getModule(StaffModModule.class);
-                staffModule.enableAllStaffMods(apolloPlayer);
-            });
         }
 
         player.teleport(new Location(gameEngine.getWorldHandler().getGameWorld(), 0, 100, 0));
@@ -658,9 +644,7 @@ public class EngineGameProfile implements GameProfile {
     @Override
     public void setHideNametags(GameProfile target, boolean hideNametags) {
         if (hideNametags) {
-            if (!this.hiddenNametags.contains(target)) {
-                this.hiddenNametags.add(target);
-            }
+            this.hiddenNametags.add(target);
         } else {
             this.hiddenNametags.remove(target);
         }
