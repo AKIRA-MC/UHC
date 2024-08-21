@@ -77,11 +77,9 @@ public class PackMenu extends GlassMenu {
             player.setResourcePack(modulePack.getUrl());
 
             if (modulePack.getItemStack() != null) {
-                Module module = GameAPI.getModuleHandler().getCurrentModule();
-                player.sendMessage(CC.error("Vous pouvez afficher l'aperçu du pack de textures avec la commande /" + module.getCommandPrefix() +
-                        " pack. Si l'aperçu ne s'affiche pas, cela signifie que vous n'autorisez pas" +
-                        " les ressources externes dans vos paramètres de serveur. Pour y remédier, sélectionnez le serveur," +
-                        " cliquez sur 'Modifier', puis réglez l'option 'Pack de Ressources' sur 'Activé' ou 'Demander'."));
+                player.sendMessage(CC.prefix("Si le pack de texture ne s'applique §cpas§f, veuillez §aautoriser§f les ressources externes dans vos " +
+                        "paramètres de serveur."));
+                player.sendMessage(CC.prefix("Le pack est également disponible à l'adresse suivante: §6" + modulePack.getCleanUrl()));
             }
         }
     }
@@ -103,8 +101,10 @@ public class PackMenu extends GlassMenu {
 
             if (previewItem != null) {
                 lore.add("§4⚠ §cSi l'aperçu ne s'affiche pas,");
-                lore.add("  §ccela peut être dû à une mauvaise");
-                lore.add("  §cversion du pack de textures.");
+                lore.add("  §ccela peut être dû à au fait que");
+                lore.add("  §cvous n'autorisez pas les ressources");
+                lore.add("  §cexternes dans vos paramètres de");
+                lore.add("  §cserveur.");
                 lore.add(" ");
             }
 
