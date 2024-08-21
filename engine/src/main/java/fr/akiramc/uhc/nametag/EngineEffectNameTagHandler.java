@@ -165,7 +165,7 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
             return true;
         }
 
-        if (player.isSneaking()) {
+        if (target.isSneaking()) {
             return !ignoreSneaking;
         }
         return false;
