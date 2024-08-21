@@ -139,9 +139,7 @@ public class PowerListener implements Listener {
                             profileHandler.getProfile(damaged), damaged);
                     Bukkit.getPluginManager().callEvent(gamePowerOnTargetEvent);
 
-                    if (gamePowerOnTargetEvent.isCancelled()) {
-                        playerDamagePower.setCancelled(true);
-                    }
+                    playerDamagePower.setCancelled(gamePowerOnTargetEvent.isCancelled());
                     playerDamagePower.setTarget(damaged);
                     boolean usePower = playerDamagePower.usePower(player);
                     if (usePower) {
@@ -216,9 +214,7 @@ public class PowerListener implements Listener {
                             profileHandler.getProfile(target), target);
                     Bukkit.getPluginManager().callEvent(gamePowerOnTargetEvent);
 
-                    if (gamePowerOnTargetEvent.isCancelled()) {
-                        rightClickPlayerPower.setCancelled(true);
-                    }
+                    rightClickPlayerPower.setCancelled(gamePowerOnTargetEvent.isCancelled());
                     rightClickPlayerPower.setTarget(target);
                     boolean usePower = rightClickPlayerPower.usePower(event.getPlayer());
                     if (usePower) {
@@ -259,9 +255,7 @@ public class PowerListener implements Listener {
                             profileHandler.getProfile(target), target);
                     Bukkit.getPluginManager().callEvent(gamePowerOnTargetEvent);
 
-                    if (gamePowerOnTargetEvent.isCancelled()) {
-                        leftClickPlayerPower.setCancelled(true);
-                    }
+                    leftClickPlayerPower.setCancelled(gamePowerOnTargetEvent.isCancelled());
                     leftClickPlayerPower.setTarget(target);
                     boolean usePower = leftClickPlayerPower.usePower(event.getPlayer());
                     if (usePower) {
