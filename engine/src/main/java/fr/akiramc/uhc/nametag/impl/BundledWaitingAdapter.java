@@ -43,8 +43,9 @@ public class BundledWaitingAdapter implements NametagAdapter {
             Rank rank = profile.getDisplayRank();
 
             String prefixFormatted = rank.getPrefix() + (rank.isSpaceAfterPrefix() ? " " : "");
-            nametags.add(new BufferedNametag(alphabetRank.get(rank) + onlinePlayer.getUniqueId().toString().substring(0, 6), "§" +
-                    alphabetRank.get(rank) + prefixFormatted, "", false, true, onlinePlayer.getName()));
+            nametags.add(new BufferedNametag(alphabetRank.get(rank) + onlinePlayer.getUniqueId().toString().substring(0, 6),
+                    "§" + alphabetRank.get(rank) + prefixFormatted, profile.getStaff().isStaff() ? " §8[§cS§8]" : "",
+                    false, true, onlinePlayer.getName()));
         }
 
         return nametags;
