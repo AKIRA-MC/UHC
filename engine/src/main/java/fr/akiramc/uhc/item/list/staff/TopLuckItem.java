@@ -17,7 +17,7 @@ public class TopLuckItem extends Item {
     private final ItemStack itemStack = format(Material.GOLD_INGOT, "Top Luck", ChatColor.WHITE, false);
 
     public TopLuckItem(GameEngine gameEngine) {
-        super(8, false, false, true);
+        super(1, false, false, true);
         this.gameEngine = gameEngine;
     }
 

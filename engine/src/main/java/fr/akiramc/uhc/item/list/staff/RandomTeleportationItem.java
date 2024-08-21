@@ -1,4 +1,4 @@
-package fr.akiramc.uhc.item.list.spectator;
+package fr.akiramc.uhc.item.list.staff;
 
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameEngine;
@@ -20,7 +20,7 @@ public class RandomTeleportationItem extends Item {
     private final ItemStack itemStack = format(Material.WATCH, "Joueur Aléatoire", ChatColor.DARK_AQUA, false);
 
     public RandomTeleportationItem(GameEngine gameEngine) {
-        super(1, false, true, false);
+        super(0, false, false, true);
         this.gameEngine = gameEngine;
     }
 

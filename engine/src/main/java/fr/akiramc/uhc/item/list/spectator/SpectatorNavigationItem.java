@@ -14,10 +14,10 @@ import org.bukkit.inventory.ItemStack;
 public class SpectatorNavigationItem extends Item {
     private final GameEngine gameEngine;
 
-    private final ItemStack itemStack = format(Material.COMPASS, "Spectateur", ChatColor.GOLD, false);
+    private final ItemStack itemStack = format(Material.COMPASS, "Spectateur", ChatColor.GOLD, true);
 
     public SpectatorNavigationItem(GameEngine gameEngine) {
-        super(0, false, true, false);
+        super(4, false, true, false);
         this.gameEngine = gameEngine;
     }
 
