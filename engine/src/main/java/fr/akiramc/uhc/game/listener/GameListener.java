@@ -287,20 +287,17 @@ public class GameListener implements Listener {
             return;
         }
 
-        if (!profile.isAlive()) {
-            Bukkit.getOnlinePlayers().forEach(profile::deleteFakeSpectatorProfileFor);
-            return;
+        if (profile.isAlive()) {
+            Bukkit.broadcastMessage(CC.prefix("§c" + player.getName() + " §fs'est déconnecté. Il a un total de §6" +
+                    TimeUtil.niceTimeOM(profile.getOfflineRemainingTime()) + " minutes §fpour se reconnecter."));
+
+            profile.setDeathArmor(player.getInventory().getArmorContents());
+            profile.setDeathInventory(player.getInventory().getContents());
+            profile.setDeathLocation(player.getLocation());
+
+            GameLeavePlayerEvent gameLeavePlayerEvent = new GameLeavePlayerEvent(player, profile, profile.getOfflineRemainingTime());
+            Bukkit.getPluginManager().callEvent(gameLeavePlayerEvent);
         }
-
-        Bukkit.broadcastMessage(CC.prefix("§c" + player.getName() + " §fs'est déconnecté. Il a un total de §6" +
-                TimeUtil.niceTimeOM(profile.getOfflineRemainingTime()) + " minutes §fpour se reconnecter."));
-
-        profile.setDeathArmor(player.getInventory().getArmorContents());
-        profile.setDeathInventory(player.getInventory().getContents());
-        profile.setDeathLocation(player.getLocation());
-
-        GameLeavePlayerEvent gameLeavePlayerEvent = new GameLeavePlayerEvent(player, profile, profile.getOfflineRemainingTime());
-        Bukkit.getPluginManager().callEvent(gameLeavePlayerEvent);
     }
 
     @EventHandler
