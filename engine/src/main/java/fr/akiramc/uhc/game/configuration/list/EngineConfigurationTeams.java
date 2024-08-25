@@ -9,7 +9,7 @@ import lombok.Setter;
 @NoArgsConstructor
 public class EngineConfigurationTeams implements ConfigurationTeams, Cloneable {
 
-    private int teamSize = 2;
+    private int teamSize = 1;
     private boolean friendlyFire = false;
 
     public EngineConfigurationTeams(EngineConfigurationTeams other) {
