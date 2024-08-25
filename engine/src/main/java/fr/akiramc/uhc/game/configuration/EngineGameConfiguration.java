@@ -31,6 +31,7 @@ public class EngineGameConfiguration implements GameConfiguration, Cloneable {
     private EngineConfigurationTimers timers = new EngineConfigurationTimers();
     private EngineConfigurationRules rules = new EngineConfigurationRules();
     private EngineConfigurationInventories inventories = new EngineConfigurationInventories();
+    private EngineConfigurationTeams teams = new EngineConfigurationTeams();
 
     private String name = "UHC";
     private int slots = 30;
@@ -48,7 +49,7 @@ public class EngineGameConfiguration implements GameConfiguration, Cloneable {
     public EngineGameConfiguration(UUID uniqueId, List<QuickRoleInfo> enabledRoles, List<Scenario> enabledScenarios, EngineConfigurationBorder border,
                                    EngineConfigurationEnchantments enchantments, EngineConfigurationRates rates, EngineConfigurationLimits limits,
                                    EngineConfigurationTimers timers, EngineConfigurationRules rules, EngineConfigurationInventories inventories,
-                                   String name, int slots, boolean spectator, boolean hiddenComposition, boolean automaticGroup) {
+                                   EngineConfigurationTeams teams, String name, int slots, boolean spectator, boolean hiddenComposition, boolean automaticGroup) {
         this.gameEngine = GameEngine.getInstance();
         this.gameHandler = this.gameEngine.getGameHandler();
         this.uniqueId = uniqueId;
@@ -61,6 +62,7 @@ public class EngineGameConfiguration implements GameConfiguration, Cloneable {
         this.timers = timers;
         this.rules = rules;
         this.inventories = inventories;
+        this.teams = teams;
         this.name = name;
         this.slots = slots;
         this.spectator = spectator;
@@ -70,6 +72,10 @@ public class EngineGameConfiguration implements GameConfiguration, Cloneable {
 
     @Override
     public int getSlots() {
+        if (teams.getTeamSize() > 1) {
+            return slots;
+        }
+
         return enabledRoles.size();
     }
 
@@ -139,6 +145,7 @@ public class EngineGameConfiguration implements GameConfiguration, Cloneable {
                 timers.clone(),
                 rules.clone(),
                 inventories.clone(),
+                teams.clone(),
                 name,
                 slots,
                 spectator,

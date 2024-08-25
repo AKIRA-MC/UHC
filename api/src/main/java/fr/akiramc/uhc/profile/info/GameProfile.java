@@ -9,6 +9,7 @@ import fr.akiramc.uhc.profile.info.alert.ProfileAlert;
 import fr.akiramc.uhc.profile.info.color.ProfileColor;
 import fr.akiramc.uhc.profile.info.death.ProfileDeath;
 import fr.akiramc.uhc.profile.info.plate.ProfilePlate;
+import fr.akiramc.uhc.team.Team;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -87,6 +88,10 @@ public interface GameProfile {
     void handleDeath(Player killer, boolean disconnect);
 
     void handleDeath(Player killer);
+
+    Team getTeam();
+
+    void setTeam(@Nullable Team team);
 
     Camp getCamp();
 

@@ -13,6 +13,7 @@ import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.scenario.menu.EditScenariosMenu;
 import fr.akiramc.uhc.game.start.task.StartTask;
 import fr.akiramc.uhc.game.state.GameState;
+import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.menu.ModuleMenu;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
@@ -91,9 +92,9 @@ public class HostConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-//            if (menu != null) {
-//                BukkitAPI.getMenuHandler().openMenu(player, new ChangeSlotsMenu(gameEngine, menu));
-//            }
+            if (menu != null && gameEngine.getGameHandler().getTeamHandler().hasTeams()) {
+                BukkitAPI.getMenuHandler().openMenu(player, new ChangeSlotsMenu(gameEngine, menu));
+            }
         }
     }
 
@@ -197,7 +198,7 @@ public class HostConfigurationMenu extends GlassMenu {
         }
     }
 
-    private static class TeamsManagementButton extends Button {
+    private class TeamsManagementButton extends Button {
         @Override
         public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.BANNER).setDurability(1).setName("§6§lGestions des Équipes").setLore(
@@ -211,7 +212,13 @@ public class HostConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            player.sendMessage(CC.error("La gestion des équipes est désactivée pour ce mode de jeu."));
+            Module module = gameEngine.getModuleHandler().getCurrentModule();
+            if (!module.hasTeam()) {
+                player.sendMessage(CC.error("La gestion des équipes est désactivée pour ce mode de jeu."));
+                return;
+            }
+
+            //BukkitAPI.getMenuHandler().openMenu(player, new TeamManageMenu(gameEngine));
         }
     }
 

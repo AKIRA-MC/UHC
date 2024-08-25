@@ -27,6 +27,7 @@ import fr.akiramc.uhc.profile.info.death.EngineProfileDeath;
 import fr.akiramc.uhc.profile.info.death.ProfileDeath;
 import fr.akiramc.uhc.profile.info.fight.EngineProfileFight;
 import fr.akiramc.uhc.profile.info.plate.ProfilePlate;
+import fr.akiramc.uhc.team.Team;
 import fr.akiramc.uhc.utils.GlobalUtils;
 import lombok.Getter;
 import lombok.Setter;
@@ -63,6 +64,8 @@ public class EngineGameProfile implements GameProfile {
     private final ProfileColor color;
     private final ProfileAlert alert;
     private final ProfileFight fight;
+
+    private Team team;
 
     private Role role;
     private Camp camp;

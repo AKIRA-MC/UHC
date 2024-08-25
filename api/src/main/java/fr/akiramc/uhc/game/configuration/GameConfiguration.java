@@ -59,6 +59,8 @@ public interface GameConfiguration {
 
     ConfigurationInventories getInventories();
 
+    ConfigurationTeams getTeams();
+
     Collection<Scenario> getEnabledScenarios();
 
     void addEnabledScenario(Scenario scenario);

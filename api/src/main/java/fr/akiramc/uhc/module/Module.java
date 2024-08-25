@@ -80,6 +80,10 @@ public abstract class Module {
         return true;
     }
 
+    public boolean hasTeam() {
+        return false;
+    }
+
     public String getName() {
         return name;
     }

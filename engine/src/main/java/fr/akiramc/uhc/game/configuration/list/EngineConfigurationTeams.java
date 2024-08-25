@@ -1,0 +1,24 @@
+package fr.akiramc.uhc.game.configuration.list;
+
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Getter
+@Setter
+@NoArgsConstructor
+public class EngineConfigurationTeams implements ConfigurationTeams, Cloneable {
+
+    private int teamSize = 2;
+    private boolean friendlyFire = false;
+
+    public EngineConfigurationTeams(EngineConfigurationTeams other) {
+        this.teamSize = other.teamSize;
+        this.friendlyFire = other.friendlyFire;
+    }
+
+    @Override
+    public EngineConfigurationTeams clone() {
+        return new EngineConfigurationTeams(this);
+    }
+}

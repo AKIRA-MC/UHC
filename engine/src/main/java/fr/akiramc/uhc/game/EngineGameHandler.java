@@ -26,6 +26,7 @@ import fr.akiramc.uhc.game.start.task.StartTask;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.game.win.EngineWinHandler;
 import fr.akiramc.uhc.profile.info.GameProfile;
+import fr.akiramc.uhc.team.EngineTeamHandler;
 import lombok.Getter;
 import lombok.Setter;
 import org.bukkit.Bukkit;
@@ -49,6 +50,7 @@ public class EngineGameHandler implements GameHandler {
     private final EngineWinHandler winHandler;
     private final EngineGroupHandler groupHandler;
     private final EngineBlacklistHandler blacklistHandler;
+    private final EngineTeamHandler teamHandler;
 
     private final List<UUID> whitelistSetup = new ArrayList<>();
     private final List<String> whitelistedPlayers = new ArrayList<>();
@@ -87,6 +89,7 @@ public class EngineGameHandler implements GameHandler {
         this.groupHandler = new EngineGroupHandler(gameEngine, this);
         this.blacklistHandler = new EngineBlacklistHandler(gameEngine, this);
         this.gameConfiguration = new EngineGameConfiguration(gameEngine, this);
+        this.teamHandler = new EngineTeamHandler(gameEngine, this);
 
         this.lobbyWorld = Bukkit.getWorld("world");
         this.lobbyLocation = new Location(lobbyWorld, 0.5, 180, 0.5, 90, 0);
