@@ -1,0 +1,4 @@
+dependencies {
+    compileOnly "fr.akiramc:shared-api:2.0.0"
+    compileOnly "fr.akiramc:bukkit-api:2.0.0"
+}
