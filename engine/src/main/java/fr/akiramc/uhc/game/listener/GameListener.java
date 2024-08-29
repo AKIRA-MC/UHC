@@ -4,6 +4,7 @@ import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.profile.modules.staff.ProfileStaff;
+import fr.akiramc.shared.server.ServerData;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
@@ -21,6 +22,7 @@ import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.module.power.defaults.BlockPlacePower;
 import fr.akiramc.uhc.module.power.defaults.ItemPower;
 import fr.akiramc.uhc.module.role.Role;
+import fr.akiramc.uhc.module.win.WinHandler;
 import fr.akiramc.uhc.npc.EngineNPC;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
@@ -286,6 +288,11 @@ public class GameListener implements Listener {
         gameProfile.setDeathArmor(null);
         gameProfile.setDeathInventory(null);
 
+        if (profile.getLastGameServer() != null) {
+            profile.setLastGameServer(null);
+            API.getProfileHandler().saveProfile(profile);
+        }
+
         GameJoinPlayerEvent gameJoinPlayerEvent = new GameJoinPlayerEvent(player, gameProfile);
         Bukkit.getPluginManager().callEvent(gameJoinPlayerEvent);
     }
@@ -301,6 +308,7 @@ public class GameListener implements Listener {
     public void onQuit(PlayerQuitEvent event) {
         Player player = event.getPlayer();
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
+        Profile apiProfile = API.getProfileHandler().getProfile(player.getUniqueId());
 
         if (gameHandler.getGameState() != GameState.PLAYING) {
             return;
@@ -313,6 +321,18 @@ public class GameListener implements Listener {
             profile.setDeathArmor(player.getInventory().getArmorContents());
             profile.setDeathInventory(player.getInventory().getContents());
             profile.setDeathLocation(player.getLocation());
+
+            /**
+             * TODO : set the game state to ending for change this code
+             */
+            WinHandler winHandler = gameEngine.getGameHandler().getWinHandler();
+            if (!winHandler.isWon()) {
+                ServerData serverData = API.getServerHandler().getServer(Bukkit.getPort());
+                if (serverData != null) {
+                    apiProfile.setLastGameServer(serverData.getServerId());
+                    API.getProfileHandler().saveProfile(apiProfile);
+                }
+            }
 
             GameLeavePlayerEvent gameLeavePlayerEvent = new GameLeavePlayerEvent(player, profile, profile.getOfflineRemainingTime());
             Bukkit.getPluginManager().callEvent(gameLeavePlayerEvent);
