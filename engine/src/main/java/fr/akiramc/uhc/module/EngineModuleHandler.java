@@ -198,6 +198,7 @@ public class EngineModuleHandler implements ModuleHandler {
                     textComponent.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new ComponentBuilder(description.toString()).create()));
                     player.spigot().sendMessage(textComponent);
                 }
+                player.sendMessage();
             }
 
             if (!role.getParticularitiesLinks().isEmpty()) {
@@ -210,6 +211,7 @@ public class EngineModuleHandler implements ModuleHandler {
                     player.spigot().sendMessage(textComponent);
                 }
             }
+            player.sendMessage();
         }
 
         List<Power> validPowers = role.getPowers().stream()
