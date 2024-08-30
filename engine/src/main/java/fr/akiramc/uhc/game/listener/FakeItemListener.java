@@ -58,17 +58,15 @@ public class FakeItemListener extends PacketListenerAbstract {
             WrapperPlayServerPlayerInfo packet = new WrapperPlayServerPlayerInfo(event);
             Player player = (Player) event.getPlayer();
             if (player != null && packet.getAction() == WrapperPlayServerPlayerInfo.Action.UPDATE_GAME_MODE) {
-                packet.getPlayerDataList().removeIf(playerData -> {
+                for (WrapperPlayServerPlayerInfo.PlayerData playerData : packet.getPlayerDataList()) {
                     GameProfile profile = gameEngine.getProfileHandler().getProfile(playerData.getUserProfile().getUUID());
                     if (player.getUniqueId().equals(playerData.getUserProfile().getUUID()) || profile == null || !profile.isAlive()) {
-                        return false;
+                        continue;
                     }
 
-                    return playerData.getGameMode() == GameMode.SPECTATOR;
-                });
-
-                if (packet.getPlayerDataList().isEmpty()) {
-                    event.setCancelled(true);
+                    if (playerData.getGameMode() == GameMode.SPECTATOR) {
+                        playerData.setGameMode(GameMode.SURVIVAL);
+                    }
                 }
             }
         }
