@@ -175,7 +175,6 @@ public class EngineWorldHandler implements WorldHandler {
             }
 
             for (Chunk chunk : chunks) {
-                chunk.getWorld().refreshChunk(chunk.getX(), chunk.getZ());
                 ((CraftChunk) chunk).getHandle().initLighting();
             }
         });
