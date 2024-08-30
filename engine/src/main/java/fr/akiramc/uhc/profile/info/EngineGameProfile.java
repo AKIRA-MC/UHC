@@ -80,7 +80,7 @@ public class EngineGameProfile implements GameProfile {
     private boolean showWoolsInColor = false;
     private boolean ignoreResistance = true;
 
-    private int offlineRemainingTime = 15 * 60;
+    private int offlineRemainingTime = 20 * 60;
     private long deathTime = -1L;
 
     private int kills = 0;
@@ -288,11 +288,13 @@ public class EngineGameProfile implements GameProfile {
         String disconnectDeath = disconnect ? " §c§ode déconnexion..." : "";
         List<String> messages = new ArrayList<>();
 
-        String campDisplay = this.camp == null ? "§6" : this.camp.getColor().toString();
+        String campDisplay = this.originalCamp == null ? "§6" : this.originalCamp.getColor().toString();
         messages.add("§8§m+----------------------------------------+");
         messages.add(" §8» §f§l" + this.name + " §7est mort." + disconnectDeath);
         if (this.role != null) {
-            messages.add(" §8» §7Il était: " + campDisplay + this.role.getName() + "§7.");
+            String roleDeathInformation = role.getDeathInformation();
+            String additionalDisplay = roleDeathInformation != null ? " §8(§f" + roleDeathInformation + "§8)" : "";
+            messages.add(" §8» §7Son rôle était: " + campDisplay + this.role.getName() + "§7." + additionalDisplay);
         }
         messages.add("§8§m+----------------------------------------+");
 

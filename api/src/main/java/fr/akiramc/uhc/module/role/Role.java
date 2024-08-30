@@ -78,6 +78,10 @@ public abstract class Role implements Listener {
         return Maps.newHashMap();
     }
 
+    public String getDeathInformation() {
+        return null;
+    }
+
     public void addPermanentEffect(PermanentEffect effect) {
         this.permanentEffects.add(effect);
     }
