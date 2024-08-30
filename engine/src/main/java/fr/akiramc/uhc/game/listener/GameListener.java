@@ -164,12 +164,16 @@ public class GameListener implements Listener {
         Player killer = event.getKiller();
 
         if (killer == null) {
+            profile.getAlert().handleAlert(PlayerPVEAlert.class, false);
             return;
         }
 
         EngineGameProfile killerProfile = gameEngine.getProfileHandler().getProfile(killer);
         killerProfile.setKills(killerProfile.getKills() + 1);
         killerProfile.getKilledPlayers().add(profile);
+
+        profile.getAlert().handleAlert(PlayerDeathAlert.class, false, killerProfile);
+        killerProfile.getAlert().handleAlert(PlayerKillAlert.class, false, profile);
 
         profile.setKiller(killerProfile);
     }
@@ -716,6 +720,17 @@ public class GameListener implements Listener {
                 Bukkit.getPluginManager().callEvent(new PlayerShootEvent(event, (Player) event.getEntity(), (Player) arrow.getShooter(), arrow));
             }
         }
+    }
+
+
+    @EventHandler
+    public void onDamage(PlayerShootEvent event) {
+        Player player = event.getPlayer();
+        Player shooter = event.getShooter();
+
+        GameProfile shooterInfo = gameEngine.getProfileHandler().getProfile(shooter);
+
+        shooterInfo.getFight().handleFight(gameEngine.getProfileHandler().getProfile(player));
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
