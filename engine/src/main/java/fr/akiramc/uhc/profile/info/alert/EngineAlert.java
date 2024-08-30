@@ -39,10 +39,21 @@ public abstract class EngineAlert implements Alert {
         TextComponent component = new TextComponent(message);
         component.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/tp " + gameProfile.getName()));
 
+        boolean privateServer = gameEngine.getGameHandler().isPrivateServer();
+
         for (Player player : Bukkit.getOnlinePlayers()) {
             Profile profile = API.getProfileHandler().getProfile(player.getUniqueId());
             ProfileStaff profileStaff = profile.getStaff();
             GameProfile alertedProfile = gameEngine.getProfileHandler().getProfile(player.getUniqueId());
+
+            if (alertedProfile.isAlive()) {
+                continue;
+            }
+
+            if ((alertedProfile.hasHostAccess() || profileStaff.isStaff()) && privateServer && alertedProfile.getAlert().isAlerted()) {
+                player.spigot().sendMessage(component);
+                continue;
+            }
 
             if (profileStaff.isStaff() && alertedProfile.getAlert().isAlerted()) {
                 player.spigot().sendMessage(component);
