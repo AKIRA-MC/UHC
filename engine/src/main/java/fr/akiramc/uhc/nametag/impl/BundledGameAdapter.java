@@ -68,7 +68,7 @@ public class BundledGameAdapter implements NametagAdapter {
                 }
             }
 
-            if (!onlineGameProfile.isAlive()) {
+            if (!onlineGameProfile.isAlive() && player.canSee(onlinePlayer)) {
                 String realName = onlineProfile.getDisplayName();
                 String prefix = onlineRole == null ? "§f§o" : "§f☠ ";
                 String suffix = onlineRole == null ? "" : " §7§o[" + onlineRole.getName() + "]";
@@ -103,6 +103,11 @@ public class BundledGameAdapter implements NametagAdapter {
         Role role = profile.getRole();
         if (role == null) {
             return null;
+        }
+
+        Profile apiProfile = API.getProfileHandler().getProfile(player.getUniqueId());
+        if (apiProfile.getStaff().isStaff()) {
+            return HealthView.HEALTH;
         }
 
         HealthType healthType = role.getShowHealthType();
