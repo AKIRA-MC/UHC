@@ -90,7 +90,7 @@ public class StaffCommand {
         BukkitAPI.getMenuHandler().openMenu(sender, new PlayerAlertsMenu(gameProfile));
     }
 
-    @Command(names = "uhcalert", weight = RankWeight.MOD_TEST)
+    @Command(names = "uhcalert", weight = RankWeight.MOD_TEST, privateUnlock = true)
     public void uhcAlert(Player sender) {
         GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(sender);
         ProfileAlert profileAlert = gameProfile.getAlert();
