@@ -292,11 +292,6 @@ public class GameListener implements Listener {
         gameProfile.setDeathArmor(null);
         gameProfile.setDeathInventory(null);
 
-        if (profile.getLastGameServer() != null) {
-            profile.setLastGameServer(null);
-            API.getProfileHandler().saveProfile(profile);
-        }
-
         GameJoinPlayerEvent gameJoinPlayerEvent = new GameJoinPlayerEvent(player, gameProfile);
         Bukkit.getPluginManager().callEvent(gameJoinPlayerEvent);
     }
@@ -325,18 +320,6 @@ public class GameListener implements Listener {
             profile.setDeathArmor(player.getInventory().getArmorContents());
             profile.setDeathInventory(player.getInventory().getContents());
             profile.setDeathLocation(player.getLocation());
-
-            /**
-             * TODO : set the game state to ending for change this code
-             */
-            WinHandler winHandler = gameEngine.getGameHandler().getWinHandler();
-            if (!winHandler.isWon()) {
-                ServerData serverData = API.getServerHandler().getServer(Bukkit.getPort());
-                if (serverData != null) {
-                    apiProfile.setLastGameServer(serverData.getServerId());
-                    API.getProfileHandler().saveProfile(apiProfile);
-                }
-            }
 
             GameLeavePlayerEvent gameLeavePlayerEvent = new GameLeavePlayerEvent(player, profile, profile.getOfflineRemainingTime());
             Bukkit.getPluginManager().callEvent(gameLeavePlayerEvent);
