@@ -172,8 +172,7 @@ public class GameListener implements Listener {
         killerProfile.setKills(killerProfile.getKills() + 1);
         killerProfile.getKilledPlayers().add(profile);
 
-        profile.getAlert().handleAlert(PlayerDeathAlert.class, false, killerProfile);
-        killerProfile.getAlert().handleAlert(PlayerKillAlert.class, false, profile);
+        Bukkit.getScheduler().runTaskLater(gameEngine, () -> profile.getAlert().handleAlert(PlayerDeathAlert.class, false, killerProfile), 1);
 
         profile.setKiller(killerProfile);
     }
