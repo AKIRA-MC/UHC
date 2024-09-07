@@ -3,9 +3,13 @@ package fr.akiramc.uhc.sidebar.addons;
 import fr.akiramc.bukkit.scoreboard.sidebar.Sidebar;
 import fr.akiramc.bukkit.scoreboard.sidebar.SidebarAddon;
 import fr.akiramc.bukkit.scoreboard.sidebar.entries.KeyValueSidebarEntry;
+import fr.akiramc.bukkit.scoreboard.sidebar.entries.RegularSidebarEntry;
 import fr.akiramc.bukkit.scoreboard.sidebar.entries.SidebarEntry;
+import fr.akiramc.bukkit.scoreboard.sidebar.entries.SimpleSidebarEntry;
+import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.GameHandler;
+import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
@@ -24,18 +28,28 @@ public class LobbyInfoAddon extends SidebarAddon {
     @Override
     public Iterable<? extends SidebarEntry> registerEntries(Sidebar sidebar, List<SidebarEntry> list) {
         return Arrays.asList(
+                new SimpleSidebarEntry(sidebar, "Durée") {
+                    @Override
+                    public String getLine(Player player, List<String> slots, int position, int remainingSize) {
+                        return "§6┃ §f§lInformations";
+                    }
+                },
                 new KeyValueSidebarEntry(sidebar, "Host") {
                     @Override
                     public String getValue() {
                         GameHandler gameHandler = gameEngine.getGameHandler();
 
-                        if (gameHandler.getHost() == null)
+                        if (gameHandler.getHost() == null) {
                             return ChatColor.RED + "Aucun";
-                        GameProfile host = gameEngine.getProfileHandler().getProfile(gameHandler.getHost());
-                        if (host == null)
-                            return ChatColor.RED + "Aucun";
+                        }
 
-                        return ChatColor.GOLD + host.getName();
+                        GameProfile host = gameEngine.getProfileHandler().getProfile(gameHandler.getHost());
+                        if (host == null) {
+                            return ChatColor.RED + "Aucun";
+                        }
+
+                        Module module = gameEngine.getModuleHandler().getCurrentModule();
+                        return module.getSecondaryColor() + host.getName();
                     }
                 },
                 new KeyValueSidebarEntry(sidebar, "Joueurs") {
@@ -43,14 +57,16 @@ public class LobbyInfoAddon extends SidebarAddon {
                     public String getValueFor(Player player) {
                         GameHandler gameHandler = gameEngine.getGameHandler();
 
-                        return ChatColor.YELLOW.toString() + gameHandler.getPlayers().size() + ChatColor.DARK_GRAY +
-                                "/" + ChatColor.YELLOW + gameHandler.getGameConfiguration().getSlots();
+                        Module module = gameEngine.getModuleHandler().getCurrentModule();
+                        return module.getSecondaryColor().toString() + gameHandler.getPlayers().size() + ChatColor.DARK_GRAY +
+                                "/" + module.getSecondaryColor() + gameHandler.getGameConfiguration().getSlots();
                     }
                 },
                 new KeyValueSidebarEntry(sidebar, "Jeu") {
                     @Override
                     public String getValueFor(Player player) {
-                        return ChatColor.GREEN + gameEngine.getModuleHandler().getCurrentModule().getName();
+                        Module module = gameEngine.getModuleHandler().getCurrentModule();
+                        return module.getSecondaryColor() + gameEngine.getModuleHandler().getCurrentModule().getName();
                     }
                 }
         );
