@@ -8,9 +8,9 @@ import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.module.role.health.HealthType;
+import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.profile.info.color.WrappedColor;
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffectType;
 
@@ -37,61 +37,53 @@ public class BundledGameAdapter implements NametagAdapter {
         Map<GameProfile, String> suffixes = role == null ? new HashMap<>() : role.getSuffixes();
         Map<GameProfile, String> prefixes = role == null ? new HashMap<>() : role.getPrefixes();
 
-        for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
-            GameProfile onlineGameProfile = gameEngine.getProfileHandler().getProfile(onlinePlayer);
-            if (onlineGameProfile == null) {
-                continue;
-            }
-
-            Profile onlineProfile = API.getProfileHandler().getProfile(onlinePlayer.getUniqueId());
-            if (onlineProfile == null) {
-                continue;
-            }
-
-            Role onlineRole = onlineGameProfile.getRole();
-            if (apiProfile.getStaff().isStaff()) {
-                if (onlineGameProfile.isAlive()) {
-                    String roleName = onlineRole == null ? null : onlineRole.getCamp().getColor() + onlineRole.getName();
+        for (EngineGameProfile otherGameProfile : gameEngine.getProfileHandler().getProfiles()) {
+            Profile otherApiProfile = API.getProfileHandler().getProfile(otherGameProfile.getUniqueId());
+            Role onlineRole = otherGameProfile.getRole();
+            if (apiProfile.getStaff().isStaff() || (!profile.isAlive() && profile.hasHostAccess())) {
+                if (otherGameProfile.isAlive()) {
+                    String roleName = onlineRole == null ? null : otherGameProfile.getCamp().getColor() + onlineRole.getName();
                     String suffix = onlineRole == null ? "" : " §8» " + roleName;
                     if (suffix.length() > 16) {
                         suffix = suffix.substring(0, 16);
                     }
-                    nametags.add(new BufferedNametag(onlineProfile.getDisplayName(), "", suffix, true, true,
-                            onlineProfile.getDisplayName()));
+                    nametags.add(new BufferedNametag(otherGameProfile.getName(), "", suffix, true, true,
+                            otherGameProfile.getName()));
                     continue;
                 }
 
-                if (onlineProfile.getStaff().isStaff()) {
-                    nametags.add(new BufferedNametag(onlineProfile.getDisplayName(), "§8[§cS§8] §7§o", "", true, true,
-                            onlineProfile.getDisplayName()));
+                if (otherApiProfile != null && otherApiProfile.getStaff().isStaff()) {
+                    nametags.add(new BufferedNametag(otherGameProfile.getName(), "§8[§cS§8] §7§o", "", true, true,
+                            otherGameProfile.getName()));
                     continue;
                 }
             }
 
-            if (!onlineGameProfile.isAlive() && player.canSee(onlinePlayer)) {
-                String realName = onlineProfile.getDisplayName();
+            Player otherPlayer = otherGameProfile.getPlayer();
+            if (!otherGameProfile.isAlive() && !otherGameProfile.isObfuscatedDeath()) {
+                String realName = otherGameProfile.getName();
                 String prefix = onlineRole == null ? "§f§o" : "§f☠ ";
                 String suffix = onlineRole == null ? "" : " §7§o[" + onlineRole.getName() + "]";
-                nametags.add(new BufferedNametag(onlineProfile.getDisplayName(), prefix, suffix, true, true, realName));
+                nametags.add(new BufferedNametag(otherGameProfile.getName(), prefix, suffix, true, true, realName));
                 continue;
             }
 
-            boolean visibility = !onlinePlayer.hasPotionEffect(PotionEffectType.INVISIBILITY);
-            if (profile.isNametagsHidden(onlineGameProfile)) {
+            boolean visibility = otherPlayer == null || !otherPlayer.hasPotionEffect(PotionEffectType.INVISIBILITY);
+            if (profile.isNametagsHidden(otherGameProfile)) {
                 visibility = false;
             }
 
-            String suffix = suffixes.getOrDefault(onlineGameProfile, "");
-            String prefix = prefixes.getOrDefault(onlineGameProfile, "");
-            WrappedColor color = profile.getColor().getColor(onlineGameProfile);
+            String suffix = suffixes.getOrDefault(otherGameProfile, "");
+            String prefix = prefixes.getOrDefault(otherGameProfile, "");
+            WrappedColor color = profile.getColor().getColor(otherGameProfile);
 
             if (color == null) {
-                nametags.add(new BufferedNametag(onlineProfile.getDisplayName(), prefix, suffix, false, visibility, onlineProfile.getDisplayName()));
+                nametags.add(new BufferedNametag(otherGameProfile.getName(), prefix, suffix, false, visibility, otherGameProfile.getName()));
                 continue;
             }
 
-            nametags.add(new BufferedNametag(onlineProfile.getDisplayName(), prefix + color.getChatColor(), suffix, false, visibility,
-                    onlineProfile.getDisplayName()));
+            nametags.add(new BufferedNametag(otherGameProfile.getName(), prefix + color.getChatColor(), suffix, false, visibility,
+                    otherGameProfile.getName()));
         }
 
         return nametags;
@@ -100,14 +92,14 @@ public class BundledGameAdapter implements NametagAdapter {
     @Override
     public HealthView showHealthBelowName(Player player) {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
+        Profile apiProfile = API.getProfileHandler().getProfile(player.getUniqueId());
+        if (apiProfile.getStaff().isStaff() || (!profile.isAlive() && profile.hasHostAccess())) {
+            return HealthView.HEALTH;
+        }
+
         Role role = profile.getRole();
         if (role == null) {
             return null;
-        }
-
-        Profile apiProfile = API.getProfileHandler().getProfile(player.getUniqueId());
-        if (apiProfile.getStaff().isStaff()) {
-            return HealthView.HEALTH;
         }
 
         HealthType healthType = role.getShowHealthType();
