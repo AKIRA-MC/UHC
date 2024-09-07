@@ -21,13 +21,13 @@ import org.bukkit.inventory.ItemStack;
 import java.util.*;
 
 @RequiredArgsConstructor
-public class SpectatorViewPlayersCommand extends PaginatedMenu {
+public class SpectatorViewMenu extends PaginatedMenu {
     private final GameEngine gameEngine;
 
     private boolean onlyAlivePlayers;
     private Camp onlyCamp = null;
 
-    public SpectatorViewPlayersCommand(GameEngine gameEngine, boolean onlyAlivePlayers) {
+    public SpectatorViewMenu(GameEngine gameEngine, boolean onlyAlivePlayers) {
         this.gameEngine = gameEngine;
         this.onlyAlivePlayers = onlyAlivePlayers;
     }
@@ -118,7 +118,7 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
 
                 player.playSound(player.getLocation(), Sound.WOOD_CLICK, 1f, 1f);
                 onlyAlivePlayers = !onlyAlivePlayers;
-                BukkitAPI.getMenuHandler().openMenu(player, SpectatorViewPlayersCommand.this);
+                BukkitAPI.getMenuHandler().openMenu(player, SpectatorViewMenu.this);
             }
         });
 
@@ -219,7 +219,7 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
             Player playerProfile = profile.getPlayer();
 
             if (clickType.isRightClick()) {
-                BukkitAPI.getMenuHandler().openMenu(player, new ViewInventoryMenu(playerProfile));
+                BukkitAPI.getMenuHandler().openMenu(player, new ViewInventoryMenu(playerProfile, SpectatorViewMenu.this));
             } else if (clickType.isLeftClick()) {
                 player.closeInventory();
                 player.teleport(playerProfile);
