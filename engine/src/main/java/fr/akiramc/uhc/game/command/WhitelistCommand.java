@@ -23,7 +23,7 @@ public class WhitelistCommand {
     private final GameEngine gameEngine;
 
     @SubCommand(names = "add", description = "Ajouter un joueur", priority = 1)
-    public void addToWhitelist(Player player, @Param(name = "joueurs...", wildcard = true) String target) {
+    public void addToWhitelist(Player player, @Param(name = "joueurs...", completePlayers = true, wildcard = true) String target) {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         if (!profile.hasHostAccess()) {
             player.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
