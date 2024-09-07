@@ -6,7 +6,6 @@ import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.profile.modules.staff.ProfileStaff;
-import fr.akiramc.shared.server.ServerData;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
@@ -24,7 +23,6 @@ import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.module.power.defaults.BlockPlacePower;
 import fr.akiramc.uhc.module.power.defaults.ItemPower;
 import fr.akiramc.uhc.module.role.Role;
-import fr.akiramc.uhc.module.win.WinHandler;
 import fr.akiramc.uhc.npc.EngineNPC;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
@@ -57,6 +55,7 @@ import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.event.player.*;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.metadata.FixedMetadataValue;
+import org.bukkit.scheduler.BukkitTask;
 
 @RequiredArgsConstructor
 public class GameListener implements Listener {
@@ -735,7 +734,7 @@ public class GameListener implements Listener {
         Player player = event.getPlayer();
         Player damager = event.getDamager();
 
-        GameProfile damagerInfo = gameEngine.getProfileHandler().getProfile(damager);
+        EngineGameProfile damagerInfo = gameEngine.getProfileHandler().getProfile(damager);
 
         if (event.getEntityEvent().getDamage() > 0) {
             if (damagerInfo.getRole() != null && damagerInfo.getRole().getStrengthAmplifier() != 1D) {
@@ -750,9 +749,17 @@ public class GameListener implements Listener {
             damagerInfo.getFight().handleFight(GameAPI.getProfileHandler().getProfile(player));
         }
 
-        // todo redo lol
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
+        if (damagerInfo.getRecentlyDamagedTask().containsKey(profile)) {
+            Bukkit.getScheduler().cancelTask(damagerInfo.getRecentlyDamagedTask().get(profile));
+        }
+
         damagerInfo.addRecentlyDamagedPlayer(player.getUniqueId());
-        Bukkit.getScheduler().runTaskLater(gameEngine, () -> damagerInfo.removeRecentlyDamagedPlayer(player.getUniqueId()), 25 * 20);
+        BukkitTask task = Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
+            damagerInfo.removeRecentlyDamagedPlayer(player.getUniqueId());
+            damagerInfo.getRecentlyDamagedTask().remove(profile);
+        }, 25 * 20);
+        damagerInfo.getRecentlyDamagedTask().put(profile, task.getTaskId());
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
