@@ -39,7 +39,7 @@ public class EngineNPC implements NPC {
         this.gameEngine = gameEngine;
         this.npcHandler = npcHandler;
 
-        this.npc = CitizensAPI.getNPCRegistry().createNPC(EntityType.PLAYER, name);
+        this.npc = CitizensAPI.getNPCRegistry().createNPC(EntityType.PLAYER, "§f" + name);
         this.npc.getTrait(SkinTrait.class).setTexture(skin.getValue(), skin.getSignature());
 
         this.id = this.npc.getUniqueId();
