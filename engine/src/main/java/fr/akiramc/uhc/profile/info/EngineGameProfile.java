@@ -73,6 +73,7 @@ public class EngineGameProfile implements GameProfile {
 
     private boolean soloButInCamp = false;
     private int stunTask = -1;
+    private Map<GameProfile, Integer> recentlyDamagedTask = new HashMap<>();
 
     private boolean cantHit = false;
     private boolean powerDisabled = false;
@@ -625,7 +626,7 @@ public class EngineGameProfile implements GameProfile {
             arrow = GlobalUtils.getArrow(player.getLocation().clone(), location);
         }
         if (showDistance) {
-            return distance + "m " + arrow;
+            return arrow + " (" + distance + "m)";
         }
 
         return arrow;
