@@ -5,6 +5,8 @@ import fr.akiramc.uhc.module.camp.Camp;
 public interface QuickRoleInfo {
     String name();
 
+    String getDefaultName();
+
     String getName();
 
     void setName(String name);
