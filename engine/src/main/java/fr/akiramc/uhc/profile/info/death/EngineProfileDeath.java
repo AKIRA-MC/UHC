@@ -10,7 +10,6 @@ import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.module.power.defaults.ItemPower;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.GameProfile;
-import fr.akiramc.uhc.utils.GlobalUtils;
 import fr.akiramc.uhc.utils.Random;
 import lombok.Getter;
 import lombok.Setter;
@@ -76,6 +75,8 @@ public class EngineProfileDeath implements ProfileDeath {
                 continue;
             location.getWorld().dropItemNaturally(location, content);
         }
+
+        location.getWorld().dropItemNaturally(location, new ItemStack(Material.GOLDEN_APPLE));
     }
 
     public void start() {
