@@ -66,6 +66,8 @@ public abstract class Role implements Listener {
 
     public abstract void onTick(Player player);
 
+    public abstract String getDocURL();
+
     public Collection<BufferedEffectNameTag> getPlate(Player player) {
         return Collections.emptyList();
     }
