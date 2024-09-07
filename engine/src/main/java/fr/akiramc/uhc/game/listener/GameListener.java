@@ -300,7 +300,7 @@ public class GameListener implements Listener {
             return;
         }
 
-        Bukkit.broadcastMessage(CC.prefix("§a" + player.getName() + " §fs'est reconnecté."));
+        Bukkit.broadcastMessage(CC.prefix("§7[§a+§7] §a" + player.getName() + " §fs'est reconnecté."));
         player.sendMessage("§4⚠ §8» §fIl vous reste un total de §4" + TimeUtil.niceTimeOM(gameProfile.getOfflineRemainingTime()) +
                 " §fminutes de déconnexion.");
         gameProfile.setDeathLocation(null);
@@ -322,14 +322,13 @@ public class GameListener implements Listener {
     public void onQuit(PlayerQuitEvent event) {
         Player player = event.getPlayer();
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
-        Profile apiProfile = API.getProfileHandler().getProfile(player.getUniqueId());
 
         if (gameHandler.getGameState() != GameState.PLAYING) {
             return;
         }
 
         if (profile.isAlive()) {
-            Bukkit.broadcastMessage(CC.prefix("§c" + player.getName() + " §fs'est déconnecté. Il a un total de §6" +
+            Bukkit.broadcastMessage(CC.prefix("§7[§c-§7] §c" + player.getName() + " §fs'est déconnecté. Il a §6" +
                     TimeUtil.niceTimeOM(profile.getOfflineRemainingTime()) + " minutes §fpour se reconnecter."));
 
             profile.setDeathArmor(player.getInventory().getArmorContents());
