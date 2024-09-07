@@ -91,7 +91,7 @@ public class ColorMenu extends PaginatedMenu {
                 return;
             }
 
-            BukkitAPI.getMenuHandler().openMenu(player, new ColorChangeMenu(gameEngine, profile, ColorMenu.this));
+            BukkitAPI.getMenuHandler().openMenu(player, new ColorChangeMenu(gameEngine, Collections.singletonList(profile), ColorMenu.this));
         }
 
         @Override

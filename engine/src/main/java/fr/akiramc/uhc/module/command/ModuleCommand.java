@@ -251,15 +251,25 @@ public class ModuleCommand {
     }
 
     @SubCommand(names = {"color"}, description = "Ajouter une couleur", priority = 5)
-    public void addColor(Player player, @Param(name = "joueur", baseValue = "self", completePlayers = true) String targetName) {
-        Player target = Bukkit.getPlayer(targetName);
-        if (target == null) {
+    public void addColor(Player player, @Param(name = "joueur", baseValue = "self", completePlayers = true, wildcard = true) String targetName) {
+        List<Player> targets = new ArrayList<>();
+        for (String str : targetName.split(" ")) {
+            Player target = Bukkit.getPlayer(str);
+            if (target != null) {
+                targets.add(target);
+            }
+        }
+        if (targets.isEmpty()) {
             BukkitAPI.getMenuHandler().openMenu(player, new ColorMenu(gameEngine));
             return;
         }
 
-        GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(target);
-        BukkitAPI.getMenuHandler().openMenu(player, new ColorChangeMenu(gameEngine, gameProfile, null));
+        List<GameProfile> profiles = new ArrayList<>();
+        for (Player target : targets) {
+            GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(target);
+            profiles.add(gameProfile);
+        }
+        BukkitAPI.getMenuHandler().openMenu(player, new ColorChangeMenu(gameEngine, profiles, null));
     }
 
     @SubCommand(names = "pack", description = "Appliquer le pack de texture", priority = 7)
