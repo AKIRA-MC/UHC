@@ -5,7 +5,7 @@ import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.item.Item;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
-import fr.akiramc.uhc.profile.menu.SpectatorViewPlayersCommand;
+import fr.akiramc.uhc.profile.menu.SpectatorViewMenu;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -29,7 +29,7 @@ public class SpectatorNavigationItem extends Item {
             return;
         }
 
-        BukkitAPI.getMenuHandler().openMenu(player, new SpectatorViewPlayersCommand(gameEngine, profile.isHideDeadPlayers()));
+        BukkitAPI.getMenuHandler().openMenu(player, new SpectatorViewMenu(gameEngine, profile.isHideDeadPlayers()));
     }
 
     @Override
