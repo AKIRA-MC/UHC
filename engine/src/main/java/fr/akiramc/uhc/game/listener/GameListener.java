@@ -1,5 +1,7 @@
 package fr.akiramc.uhc.game.listener;
 
+import fr.akiramc.bukkit.BukkitAPI;
+import fr.akiramc.bukkit.player.menu.staff.ViewInventoryMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
@@ -247,6 +249,20 @@ public class GameListener implements Listener {
     public void onPreLogin(AsyncPlayerPreLoginEvent event) {
         if (gameHandler.getStartHandler().isStarting()) {
             event.disallow(AsyncPlayerPreLoginEvent.Result.KICK_OTHER, "Le jeu est en train de démarrer.");
+        }
+    }
+
+    @EventHandler
+    public void onInteract(PlayerInteractAtEntityEvent event) {
+        Player player = event.getPlayer();
+        if (!(event.getRightClicked() instanceof Player target)) {
+            return;
+        }
+
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
+        GameProfile targetProfile = gameEngine.getProfileHandler().getProfile(target);
+        if (!profile.isAlive() && targetProfile.isAlive()) {
+            BukkitAPI.getMenuHandler().openMenu(player, new ViewInventoryMenu(target, null));
         }
     }
 
