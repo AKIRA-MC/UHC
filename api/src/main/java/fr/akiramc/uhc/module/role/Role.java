@@ -174,7 +174,7 @@ public abstract class Role implements Listener {
             if ((effect.isOnlyDay() && !day) || (effect.isOnlyNight() && !night)) {
                 PotionEffect first = player.getActivePotionEffects().stream().filter(potionEffect -> potionEffect.getType().equals(effect.getType()))
                         .findFirst().orElse(null);
-                if (first != null && first.getAmplifier() == effect.getAmplifier()) {
+                if (first != null && first.getAmplifier() == effect.getAmplifier() && first.getDuration() > 60 * 60 * 20) {
                     player.removePotionEffect(effect.getType());
                 }
                 continue;
