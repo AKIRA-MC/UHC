@@ -15,6 +15,7 @@ import fr.akiramc.uhc.game.start.task.StartTask;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.menu.ModuleMenu;
+import fr.akiramc.uhc.game.configuration.menu.team.TeamManageMenu;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
@@ -201,12 +202,13 @@ public class HostConfigurationMenu extends GlassMenu {
     private class TeamsManagementButton extends Button {
         @Override
         public ItemStack getItem(Player player) {
+            Module module = gameEngine.getModuleHandler().getCurrentModule();
             return new ItemBuilder(Material.BANNER).setDurability(1).setName("§6§lGestions des Équipes").setLore(
                     "§7Permet de §bconfigurer§7 la",
                     "§7taille des équipes ainsi que",
                     "§7leurs §aparamètres§7.",
                     "",
-                    "§4§l» §c§mCliquez-ici pour y accéder"
+                    module.hasTeam() ? CC.CLICK_ME : "§4§l» §c§mCliquez-ici pour y accéder"
             ).toItemStack();
         }
 
@@ -218,7 +220,7 @@ public class HostConfigurationMenu extends GlassMenu {
                 return;
             }
 
-            //BukkitAPI.getMenuHandler().openMenu(player, new TeamManageMenu(gameEngine));
+            BukkitAPI.getMenuHandler().openMenu(player, new TeamManageMenu(gameEngine, HostConfigurationMenu.this));
         }
     }
 

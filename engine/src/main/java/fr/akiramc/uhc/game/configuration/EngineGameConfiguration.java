@@ -49,7 +49,8 @@ public class EngineGameConfiguration implements GameConfiguration, Cloneable {
     public EngineGameConfiguration(UUID uniqueId, List<QuickRoleInfo> enabledRoles, List<Scenario> enabledScenarios, EngineConfigurationBorder border,
                                    EngineConfigurationEnchantments enchantments, EngineConfigurationRates rates, EngineConfigurationLimits limits,
                                    EngineConfigurationTimers timers, EngineConfigurationRules rules, EngineConfigurationInventories inventories,
-                                   EngineConfigurationTeams teams, String name, int slots, boolean spectator, boolean hiddenComposition, boolean automaticGroup) {
+                                   EngineConfigurationTeams teams, String name, int slots, boolean spectator, boolean hiddenComposition,
+                                   boolean automaticGroup) {
         this.gameEngine = GameEngine.getInstance();
         this.gameHandler = this.gameEngine.getGameHandler();
         this.uniqueId = uniqueId;
