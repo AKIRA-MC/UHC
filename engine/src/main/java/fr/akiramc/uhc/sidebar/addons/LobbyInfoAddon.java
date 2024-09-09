@@ -10,6 +10,8 @@ import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.module.Module;
+import fr.akiramc.uhc.game.configuration.GameConfiguration;
+import fr.akiramc.uhc.game.configuration.list.ConfigurationTeams;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
@@ -60,6 +62,20 @@ public class LobbyInfoAddon extends SidebarAddon {
                         Module module = gameEngine.getModuleHandler().getCurrentModule();
                         return module.getSecondaryColor().toString() + gameHandler.getPlayers().size() + ChatColor.DARK_GRAY +
                                 "/" + module.getSecondaryColor() + gameHandler.getGameConfiguration().getSlots();
+                    }
+                },
+                new KeyValueSidebarEntry(sidebar, "Équipe") {
+                    @Override
+                    public String getValueFor(Player player) {
+                        GameHandler gameHandler = gameEngine.getGameHandler();
+                        GameConfiguration configuration = gameHandler.getGameConfiguration();
+                        ConfigurationTeams teams = configuration.getTeams();
+
+                        if (teams.getTeamSize() <= 1) {
+                            return null;
+                        }
+
+                        return ChatColor.RED + "To" + teams.getTeamSize();
                     }
                 },
                 new KeyValueSidebarEntry(sidebar, "Jeu") {
