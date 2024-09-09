@@ -211,21 +211,38 @@ public class HostCommand {
         Bukkit.getPluginManager().callEvent(new GameHostRevivePlayerEvent(target, targetProfile));
     }
 
-    @Command(names = "heal", description = "Soigner tous les joueurs")
-    @SubCommand(names = "heal", description = "Soigner tous les joueurs", priority = 8)
-    public void heal(Player player) {
+    @Command(names = "heal", description = "Soigner un joueur ou tous les joueurs")
+    @SubCommand(names = "heal", description = "Soigner un joueur ou tous les joueurs", priority = 8)
+    public void heal(Player player, @Param(name = "joueur", baseValue = "--all") String pseudo) {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         if (!profile.hasHostAccess()) {
             player.sendMessage(CC.error("Vous devez être hôte pour effectuer cette commande."));
             return;
         }
 
-        Bukkit.getOnlinePlayers().forEach(p -> {
-            p.setSaturation(20);
-            p.setFoodLevel(20);
-            p.setHealth(p.getMaxHealth());
-        });
-        Bukkit.broadcastMessage(CC.prefix("§fTous les joueurs ont été §asoignés §fpar §e" + player.getName() + "§f."));
+        if (pseudo.equalsIgnoreCase("--all")) {
+
+            Bukkit.getOnlinePlayers().forEach(p -> {
+                p.setSaturation(20);
+                p.setFoodLevel(20);
+                p.setHealth(p.getMaxHealth());
+            });
+            Bukkit.broadcastMessage(CC.prefix("§fTous les joueurs ont été §asoignés §fpar §e" + player.getName() + "§f."));
+
+        } else {
+            Player target = Bukkit.getPlayer(pseudo);
+
+            if (target == null) {
+                player.sendMessage(CC.error("Ce joueur n'est pas connecté."));
+                return;
+            }
+
+            target.setSaturation(20);
+            target.setFoodLevel(20);
+            target.setHealth(target.getMaxHealth());
+            target.sendMessage(CC.prefix("§fVous avez été §dsoigné §fpar §e" + player.getName() + "§f."));
+            player.sendMessage(CC.prefix("§fVous avez §dsoigné §f" + target.getName() + "§f."));
+        }
     }
 
     @SubCommand(names = "give", description = "Donner un item", priority = 9)
