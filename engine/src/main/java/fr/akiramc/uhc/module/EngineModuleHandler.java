@@ -63,7 +63,7 @@ public class EngineModuleHandler implements ModuleHandler {
 
         // update saved configurations
         gameEngine.getGameHandler().getGameConfiguration().getEnabledRoles().addAll(module.getRoles());
-        gameEngine.getConfigurationHandler().loadSavedConfigurations();
+        gameEngine.getConfigurationHandler().loadSavedConfigurations(module);
 
         Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
             EngineCommandHandler commandHandler = BukkitEngine.getInstance().getCommandHandler();
