@@ -36,10 +36,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.enchantments.Enchantment;
-import org.bukkit.entity.Arrow;
-import org.bukkit.entity.Enderman;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.Player;
+import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -53,9 +50,9 @@ import org.bukkit.event.inventory.CraftItemEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.event.player.*;
+import org.bukkit.event.vehicle.VehicleEnterEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.metadata.FixedMetadataValue;
-import org.bukkit.scheduler.BukkitTask;
 
 @RequiredArgsConstructor
 public class GameListener implements Listener {
@@ -653,6 +650,19 @@ public class GameListener implements Listener {
 
             event.setCancelled(true);
             player.sendMessage(CC.error("Vous ne pouvez pas utiliser cet item pendant la partie"));
+        }
+    }
+
+    @EventHandler
+    public void onHorseMount(VehicleEnterEvent event) {
+        if (!(event.getEntered() instanceof Player player)) {
+            return;
+        }
+
+        ConfigurationRules rules = gameHandler.getGameConfiguration().getRules();
+        if (event.getVehicle() instanceof Horse horse && !horse.hasMetadata("BYPASS") && !rules.isHorses()) {
+            event.setCancelled(true);
+            player.sendMessage(CC.error("Vous ne pouvez pas monter sur un cheval."));
         }
     }
 
