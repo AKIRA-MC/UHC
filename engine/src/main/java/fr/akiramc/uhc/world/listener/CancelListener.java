@@ -170,13 +170,6 @@ public class CancelListener implements Listener {
     }
 
     @EventHandler
-    public void onSpawn(EntitySpawnEvent event) {
-        if (!(event.getEntity() instanceof ArmorStand) && gameHandler.getGameState() == GameState.WAITING) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler
     public void onWeatherChange(WeatherChangeEvent event) {
         event.setCancelled(true);
     }
