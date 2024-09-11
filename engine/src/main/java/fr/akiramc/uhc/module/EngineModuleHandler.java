@@ -25,9 +25,8 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+import java.util.stream.Collectors;
 
 import static fr.akiramc.uhc.utils.GlobalUtils.formatLine;
 
@@ -171,15 +170,17 @@ public class EngineModuleHandler implements ModuleHandler {
             }
 
             if (!role.getParticularities().isEmpty()) {
-                for (Map.Entry<String, List<String>> entry : role.getParticularities().entrySet()) {
+                Set<Map.Entry<String, List<String>>> sortedEntry = role.getParticularities().entrySet().stream()
+                        .sorted(Map.Entry.comparingByKey()).collect(Collectors.toCollection(LinkedHashSet::new));
+                for (Map.Entry<String, List<String>> entry : sortedEntry) {
                     boolean first = true;
                     for (String value : entry.getValue()) {
                         String str = first ? "  §8▪ §7" + entry.getKey() + ": §f" + value : "   §f" + value;
                         first = false;
                         player.sendMessage(str);
                     }
+                    player.sendMessage();
                 }
-                player.sendMessage();
             }
 
             if (!role.getOtherParticularities().isEmpty()) {
