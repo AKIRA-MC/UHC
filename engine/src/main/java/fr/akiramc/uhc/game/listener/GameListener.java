@@ -757,17 +757,7 @@ public class GameListener implements Listener {
             damagerInfo.getFight().handleFight(GameAPI.getProfileHandler().getProfile(player));
         }
 
-        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
-        if (damagerInfo.getRecentlyDamagedTask().containsKey(profile)) {
-            Bukkit.getScheduler().cancelTask(damagerInfo.getRecentlyDamagedTask().get(profile));
-        }
-
         damagerInfo.addRecentlyDamagedPlayer(player.getUniqueId());
-        BukkitTask task = Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
-            damagerInfo.removeRecentlyDamagedPlayer(player.getUniqueId());
-            damagerInfo.getRecentlyDamagedTask().remove(profile);
-        }, 25 * 20);
-        damagerInfo.getRecentlyDamagedTask().put(profile, task.getTaskId());
     }
 
     @EventHandler(priority = EventPriority.MONITOR)

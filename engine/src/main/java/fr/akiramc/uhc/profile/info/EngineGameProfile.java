@@ -61,7 +61,7 @@ public class EngineGameProfile implements GameProfile {
 
     private final UUID randomId = UUID.randomUUID();
 
-    private final List<UUID> recentlyDamagedPlayers = new ArrayList<>();
+    private final Map<UUID, Long> recentlyDamagedPlayers = new HashMap<>();
     private final List<GameProfile> killedPlayers = new ArrayList<>();
     private final List<DuelRequest> duelRequests = new ArrayList<>();
     private final Map<EntityDamageEvent.DamageCause, Integer> invulnerability = new HashMap<>();
@@ -680,12 +680,13 @@ public class EngineGameProfile implements GameProfile {
 
     @Override
     public Collection<UUID> getRecentlyDamagedPlayers() {
-        return Collections.unmodifiableCollection(recentlyDamagedPlayers);
+        recentlyDamagedPlayers.entrySet().removeIf(entry -> System.currentTimeMillis() - entry.getValue() > 25_000);
+        return Collections.unmodifiableCollection(recentlyDamagedPlayers.keySet());
     }
 
     @Override
     public void addRecentlyDamagedPlayer(UUID uuid) {
-        this.recentlyDamagedPlayers.add(uuid);
+        this.recentlyDamagedPlayers.put(uuid, System.currentTimeMillis());
     }
 
     @Override
