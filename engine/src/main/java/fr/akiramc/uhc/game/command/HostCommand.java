@@ -214,20 +214,20 @@ public class HostCommand {
 
     @Command(names = "heal", description = "Soigner un joueur ou tous les joueurs")
     @SubCommand(names = "heal", description = "Soigner un joueur ou tous les joueurs", priority = 8)
-    public void heal(Player player, @Param(name = "joueur", baseValue = "--all") String pseudo) {
+    public void heal(Player player, @Param(name = "joueur", completePlayers = true, baseValue = "all") String pseudo) {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         if (!profile.hasHostAccess()) {
             player.sendMessage(CC.error("Vous devez être hôte pour effectuer cette commande."));
             return;
         }
 
-        if (pseudo.equalsIgnoreCase("--all")) {
+        if (pseudo.equalsIgnoreCase("all")) {
+            for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
+                onlinePlayer.setSaturation(20);
+                onlinePlayer.setFoodLevel(20);
+                onlinePlayer.setHealth(onlinePlayer.getMaxHealth());
+            }
 
-            Bukkit.getOnlinePlayers().forEach(p -> {
-                p.setSaturation(20);
-                p.setFoodLevel(20);
-                p.setHealth(p.getMaxHealth());
-            });
             Bukkit.broadcastMessage(CC.prefix("§fTous les joueurs ont été §asoignés §fpar §e" + player.getName() + "§f."));
 
         } else {
