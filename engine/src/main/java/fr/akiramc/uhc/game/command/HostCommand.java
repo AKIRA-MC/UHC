@@ -241,7 +241,7 @@ public class HostCommand {
             target.setFoodLevel(20);
             target.setHealth(target.getMaxHealth());
             target.sendMessage(CC.prefix("§fVous avez été §dsoigné §fpar §e" + player.getName() + "§f."));
-            player.sendMessage(CC.prefix("§fVous avez §dsoigné §f" + target.getName() + "§f."));
+            player.sendMessage(CC.prefix("§fVous avez §dsoigné §e" + target.getName() + "§f."));
         }
     }
 
