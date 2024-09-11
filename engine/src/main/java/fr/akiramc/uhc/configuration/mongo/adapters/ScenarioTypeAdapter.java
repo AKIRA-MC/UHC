@@ -13,21 +13,17 @@ public class ScenarioTypeAdapter implements JsonSerializer<Scenario>, JsonDeseri
     private final GameEngine gameEngine;
 
     @Override
-    public Scenario deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
-        JsonObject jsonObject = json.getAsJsonObject();
-
-        String scenarioName = jsonObject.get("name").getAsString();
-
+    public Scenario deserialize(JsonElement jsonElement, Type type, JsonDeserializationContext jsonDeserializationContext) throws JsonParseException {
+        String scenarioName = jsonElement.getAsJsonObject().get("name").getAsString();
         return gameEngine.getGameHandler().getScenarioHandler().getScenarios().stream()
-                .filter(scenario -> scenario.getName().equals(scenarioName))
+                .filter(scenario -> scenario.getName().equalsIgnoreCase(scenarioName))
                 .findFirst().orElse(null);
     }
 
     @Override
-    public JsonElement serialize(Scenario src, Type typeOfSrc, JsonSerializationContext context) {
+    public JsonElement serialize(Scenario scenario, Type type, JsonSerializationContext jsonSerializationContext) {
         JsonBuilder builder = new JsonBuilder();
-        builder.append("name", src.getName());
-
+        builder.append("name", scenario.getName());
         return builder.get();
     }
 }
