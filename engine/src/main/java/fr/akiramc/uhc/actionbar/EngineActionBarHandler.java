@@ -53,13 +53,15 @@ public class EngineActionBarHandler implements ActionBarHandler {
             return "";
         }
 
-        List<ActionBarValue> actionBar = new ArrayList<>(this.actionBarValues.get(player.getUniqueId()));
+        List<ActionBarValue> actionBarSorted = new ArrayList<>(this.actionBarValues.get(player.getUniqueId()));
+        actionBarSorted.sort(Comparator.comparing(ActionBarValue::getName).reversed());
 
-        if (actionBar.isEmpty()) {
+        if (actionBarSorted.isEmpty()) {
             return "";
         }
+
         StringBuilder stringBuilder = new StringBuilder("§8» ");
-        for (ActionBarValue actionBarValue : actionBar) {
+        for (ActionBarValue actionBarValue : actionBarSorted) {
             if (!actionBarValue.isPermanent() && System.currentTimeMillis() - actionBarValue.getTime() > 3 * 1000) {
                 removeActionBarValue(player, actionBarValue.getId());
                 continue;
