@@ -363,7 +363,7 @@ public class HostCommand {
 
         GameProfile targetProfile = gameEngine.getProfileHandler().getProfile(target);
 
-        if (profile.isAlive() || !gameHandler.getSpectators().contains(target.getUniqueId())) {
+        if (targetProfile.isAlive() || !gameHandler.getSpectators().contains(target.getUniqueId())) {
             sender.sendMessage(CC.error("Ce joueur est déjà dans la partie."));
             return;
         }
