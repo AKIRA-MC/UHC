@@ -7,7 +7,7 @@ import org.bukkit.DyeColor;
 public enum WrappedColor {
     WHITE("Blanc", ChatColor.WHITE, Color.WHITE, DyeColor.WHITE),
     ORANGE("Orange", ChatColor.GOLD, Color.ORANGE, DyeColor.ORANGE),
-    MAGENTA("Violet", ChatColor.LIGHT_PURPLE, Color.FUCHSIA, DyeColor.MAGENTA),
+    MAGENTA("Violet", ChatColor.DARK_PURPLE, Color.FUCHSIA, DyeColor.MAGENTA),
     AQUA("Bleu", ChatColor.AQUA, Color.AQUA, DyeColor.LIGHT_BLUE),
     YELLOW("Jaune", ChatColor.YELLOW, Color.YELLOW, DyeColor.YELLOW),
     LIME("Vert", ChatColor.GREEN, Color.LIME, DyeColor.LIME),
