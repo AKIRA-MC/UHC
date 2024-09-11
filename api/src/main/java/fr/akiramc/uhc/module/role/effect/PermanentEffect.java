@@ -9,6 +9,8 @@ public class PermanentEffect {
     private final boolean onlyDay;
     private final boolean onlyNight;
 
+    private boolean temporary = false;
+
     public PermanentEffect(PotionEffectType type, int amplifier) {
         this.type = type;
         this.amplifier = amplifier;
@@ -21,6 +23,22 @@ public class PermanentEffect {
         this.amplifier = amplifier;
         this.onlyDay = onlyDay;
         this.onlyNight = onlyNight;
+    }
+
+    public PermanentEffect(PotionEffectType type, int amplifier, boolean temporary) {
+        this.type = type;
+        this.amplifier = amplifier;
+        this.onlyDay = false;
+        this.onlyNight = false;
+        this.temporary = temporary;
+    }
+
+    public PermanentEffect(PotionEffectType type, int amplifier, boolean onlyDay, boolean onlyNight, boolean temporary) {
+        this.type = type;
+        this.amplifier = amplifier;
+        this.onlyDay = onlyDay;
+        this.onlyNight = onlyNight;
+        this.temporary = temporary;
     }
 
     public PermanentEffect(PotionEffectType type) {
@@ -45,6 +63,10 @@ public class PermanentEffect {
 
     public PotionEffect toPotionEffect() {
         return new PotionEffect(type, Integer.MAX_VALUE, amplifier, false, false);
+    }
+
+    public boolean isTemporary() {
+        return temporary;
     }
 
     @Override

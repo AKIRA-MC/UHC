@@ -96,6 +96,14 @@ public abstract class Role implements Listener {
         this.addPermanentEffect(new PermanentEffect(type, 0));
     }
 
+    public void addPermanentEffect(PotionEffectType type, int amplifier, boolean temporary) {
+        this.addPermanentEffect(new PermanentEffect(type, amplifier, temporary));
+    }
+
+    public void addPermanentEffect(PotionEffectType type, boolean temporary) {
+        this.addPermanentEffect(new PermanentEffect(type, 0, temporary));
+    }
+
     public void removePermanentEffect(PotionEffectType type) {
         Iterator<PermanentEffect> iterator = this.permanentEffects.iterator();
         while (iterator.hasNext()) {
