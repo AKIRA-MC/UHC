@@ -12,6 +12,7 @@ import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.server.ServerHandler;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.events.game.list.player.list.GameHostRevivePlayerEvent;
+import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.configuration.menu.CoHostsPlayersMenu;
 import fr.akiramc.uhc.game.configuration.menu.HostConfigurationMenu;
 import fr.akiramc.uhc.game.configuration.menu.enchant.EnchantmentMenu;
@@ -343,7 +344,34 @@ public class HostCommand {
         BukkitAPI.getMenuHandler().openMenu(player, new HostConfigurationMenu(gameEngine));
     }
 
-    @SubCommand(names = "stop", description = "Fermer la partie", priority = 13)
+    @SubCommand(names = "scatter", description = "Ajouter un joueur à la partie", priority = 13)
+    public void scatter(Player sender, @Param(name = "joueur") Player target) {
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(sender);
+        if (!profile.hasHostAccess()) {
+            sender.sendMessage(CC.error("Vous devez être hôte pour effectuer cette commande."));
+            return;
+        }
+
+        EngineGameHandler gameHandler = gameEngine.getGameHandler();
+        GameState gameState = gameHandler.getGameState();
+
+        if (gameState != GameState.PLAYING) {
+            sender.sendMessage(CC.error("Vous ne pouvez pas faire cette commande en dehors de la partie."));
+            return;
+        }
+
+        GameProfile targetProfile = gameEngine.getProfileHandler().getProfile(target);
+
+        if (profile.isAlive() || !gameHandler.getSpectators().contains(target.getUniqueId())) {
+            sender.sendMessage(CC.error("Ce joueur est déjà dans la partie."));
+            return;
+        }
+
+        targetProfile.handleScatter();
+        Bukkit.broadcastMessage(CC.prefix("§fLe joueur §a" + target.getName() + " §fa été ajouté à la partie par §e" + sender.getName() + "§f."));
+    }
+
+    @SubCommand(names = "stop", description = "Fermer la partie", priority = 14)
     public void stopGame(Player player) {
         GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
         if (!gameProfile.isMainHost()) {

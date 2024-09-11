@@ -85,6 +85,10 @@ public interface GameProfile {
 
     boolean hasHostAccess();
 
+    void handleRandomTeleport();
+
+    void handleScatter();
+
     void handleDeath(Player killer, boolean disconnect);
 
     void handleDeath(Player killer);

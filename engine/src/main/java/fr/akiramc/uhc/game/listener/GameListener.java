@@ -290,6 +290,10 @@ public class GameListener implements Listener {
         if (!alive) {
             gameProfile.setSpectator(staff.isStaff());
 
+            if (!gameHandler.getPlayingPlayers().contains(player.getUniqueId())) {
+                gameHandler.getSpectators().add(player.getUniqueId());
+            }
+
             GameSpectatorJoinPlayerEvent gameSpectatorJoinEvent = new GameSpectatorJoinPlayerEvent(player, gameProfile);
             Bukkit.getPluginManager().callEvent(gameSpectatorJoinEvent);
 
@@ -336,6 +340,10 @@ public class GameListener implements Listener {
 
             GameLeavePlayerEvent gameLeavePlayerEvent = new GameLeavePlayerEvent(player, profile, profile.getOfflineRemainingTime());
             Bukkit.getPluginManager().callEvent(gameLeavePlayerEvent);
+        }
+
+        if (!gameHandler.getPlayingPlayers().contains(player.getUniqueId())) {
+            gameHandler.getSpectators().contains(player.getUniqueId());
         }
     }
 

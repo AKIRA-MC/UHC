@@ -56,6 +56,8 @@ public class EngineGameHandler implements GameHandler {
     private final List<String> whitelistedPlayers = new ArrayList<>();
     private final List<UUID> coHosts = new ArrayList<>();
     private final List<UUID> players = new ArrayList<>();
+    private final List<UUID> playingPlayers = new ArrayList<>();
+    private final List<UUID> spectators = new ArrayList<>();
     private final List<UUID> waitingSpectators = new ArrayList<>();
 
     private final World lobbyWorld;

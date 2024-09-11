@@ -4,6 +4,7 @@ import com.google.common.collect.Sets;
 import fr.akiramc.bukkit.scheduler.ActionRunnable;
 import fr.akiramc.bukkit.scheduler.Scheduler;
 import fr.akiramc.bukkit.util.SitUtil;
+import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
@@ -13,6 +14,8 @@ import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.events.game.list.player.list.GameAddHealthPlayerEvent;
 import fr.akiramc.uhc.events.game.list.player.list.GameFireTicksPlayerEvent;
 import fr.akiramc.uhc.events.game.list.player.list.GameStunPlayerEvent;
+import fr.akiramc.uhc.game.EngineGameHandler;
+import fr.akiramc.uhc.game.configuration.list.ConfigurationInventories;
 import fr.akiramc.uhc.item.Item;
 import fr.akiramc.uhc.minigame.DuelRequest;
 import fr.akiramc.uhc.module.Module;
@@ -49,6 +52,8 @@ import java.util.*;
 @Getter
 @Setter
 public class EngineGameProfile implements GameProfile {
+    private static final Random RANDOM = new Random();
+
     private final GameEngine gameEngine;
 
     private final UUID uniqueId;
@@ -243,6 +248,47 @@ public class EngineGameProfile implements GameProfile {
     @Override
     public boolean hasHostAccess() {
         return isMainHost() || gameEngine.getGameHandler().getCoHosts().contains(this.uniqueId);
+    }
+
+    @Override
+    public void handleRandomTeleport() {
+        Player player = this.getPlayer();
+        if (player == null) {
+            return;
+        }
+
+        World gameWorld = gameEngine.getWorldHandler().getGameWorld();
+        WorldBorder border = gameWorld.getWorldBorder();
+
+        double x = RANDOM.nextInt((int) (border.getSize() / 2)) * (RANDOM.nextBoolean() ? 1 : -1);
+        double z = RANDOM.nextInt((int) (border.getSize() / 2)) * (RANDOM.nextBoolean() ? 1 : -1);
+        double y = gameWorld.getHighestBlockYAt((int) x, (int) z);
+
+        Location randomLocation = new Location(gameWorld, x, y, z);
+        player.teleport(randomLocation);
+    }
+
+    @Override
+    public void handleScatter() {
+        Player player = this.getPlayer();
+        if (player == null) {
+            return;
+        }
+
+        EngineGameHandler gameHandler = gameEngine.getGameHandler();
+        if (isAlive() || !gameHandler.getSpectators().contains(this.uniqueId)) {
+            return;
+        }
+
+        gameHandler.getSpectators().remove(this.uniqueId);
+        gameHandler.getPlayers().add(this.uniqueId);
+        this.handleRandomTeleport();
+        player.setGameMode(GameMode.SURVIVAL);
+
+        clearInventory();
+        ConfigurationInventories inventories = gameHandler.getGameConfiguration().getInventories();
+        player.getInventory().setContents(inventories.getStartInventory());
+        player.getInventory().setArmorContents(inventories.getStartArmor());
     }
 
     @Override
