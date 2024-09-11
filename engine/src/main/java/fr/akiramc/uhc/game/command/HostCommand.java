@@ -344,7 +344,8 @@ public class HostCommand {
         BukkitAPI.getMenuHandler().openMenu(player, new HostConfigurationMenu(gameEngine));
     }
 
-    @SubCommand(names = "scatter", description = "Ajouter un joueur à la partie", priority = 13)
+    @Command(names = "latescatter", description = "Ajouter un joueur à la partie")
+    @SubCommand(names = {"scatter", "latescatter"}, description = "Ajouter un joueur à la partie", priority = 13)
     public void scatter(Player sender, @Param(name = "joueur") Player target) {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(sender);
         if (!profile.hasHostAccess()) {
