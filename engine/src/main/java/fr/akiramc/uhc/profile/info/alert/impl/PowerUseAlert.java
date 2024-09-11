@@ -25,23 +25,32 @@ public class PowerUseAlert extends EngineAlert {
 
         if (power instanceof RightClickPower || power instanceof RightClickPlayerPower) {
             variables.put("Type", "Clic droit");
-        } else if (power instanceof LeftClickPower || power instanceof LeftClickPlayerPower) {
+        }
+
+        if (power instanceof LeftClickPower || power instanceof LeftClickPlayerPower) {
             variables.put("Type", "Clic gauche");
-        } else if (power instanceof ClickPlayerPower clickPlayerPower) {
+        }
+
+        if (power instanceof ClickPlayerPower clickPlayerPower) {
             variables.put("Cible", clickPlayerPower.getTarget().getName());
-            variables.put("Type", "Clic joueur");
-        } else if (power instanceof CommandPower commandPower) {
+        }
+
+        if (power instanceof CommandPower commandPower) {
             variables.put("Commande", "/" + gameEngine.getModuleHandler().getCurrentModule().getCommandPrefix()
                     + " " + commandPower.getArgument() + " " + String.join(" ", commandPower.getArgs()));
             variables.put("Type", "Commande");
-        } else if (power instanceof ProjectilePlayerHitPower) {
+        }
+
+        if (power instanceof ProjectilePlayerHitPower) {
             variables.put("Type", "Projectile");
-        } else if (power instanceof PlayerDamagePower damagePower) {
+        }
+
+        if (power instanceof PlayerDamagePower damagePower) {
             variables.put("Cible", damagePower.getTarget().getName());
             variables.put("Type", "Dégâts");
-        } else {
-            variables.put("Type", "Inconnu");
         }
+
+
 
         variables.put("Max", String.valueOf(power.getMaxUses()));
         variables.put("Utilisation", String.valueOf(power.getUses()));

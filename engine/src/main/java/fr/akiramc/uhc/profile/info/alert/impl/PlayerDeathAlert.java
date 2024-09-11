@@ -13,6 +13,8 @@ public class PlayerDeathAlert extends EngineAlert {
     public PlayerDeathAlert(GameEngine gameEngine, EngineGameProfile killerProfile) {
         super(gameEngine, "Mort", new ItemStack(Material.IRON_BARDING), gameEngine.getGameHandler().getDuration());
         this.message = "§8[§cS§8] (§4Mort§8) §4%s §8» §c" + killerProfile.getName();
+
+        variables.put("Tueur", killerProfile.getName());
     }
 
     @Override
