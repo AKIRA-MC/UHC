@@ -33,7 +33,7 @@ public class WhitelistCommand {
         for (String s : target.split(" ")) {
             if (gameEngine.getGameHandler().isWhitelisted(s)) {
                 player.sendMessage(CC.error("Le joueur §4" + s + " §cest déjà whitelisté."));
-                return;
+                continue;
             }
 
             gameEngine.getGameHandler().getWhitelistedPlayers().add(s);
@@ -156,3 +156,4 @@ public class WhitelistCommand {
         player.sendMessage(CC.prefix("§fLa §awhitelist §fa été §aactivée."));
     }
 }
+
