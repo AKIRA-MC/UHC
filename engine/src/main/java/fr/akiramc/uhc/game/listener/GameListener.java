@@ -288,7 +288,9 @@ public class GameListener implements Listener {
             gameProfile.setSpectator(staff.isStaff());
 
             if (!gameHandler.getPlayingPlayers().contains(player.getUniqueId())) {
-                gameHandler.getSpectators().add(player.getUniqueId());
+                if (!staff.isStaff()) {
+                    gameHandler.getSpectators().add(player.getUniqueId());
+                }
             }
 
             GameSpectatorJoinPlayerEvent gameSpectatorJoinEvent = new GameSpectatorJoinPlayerEvent(player, gameProfile);
@@ -340,7 +342,7 @@ public class GameListener implements Listener {
         }
 
         if (!gameHandler.getPlayingPlayers().contains(player.getUniqueId())) {
-            gameHandler.getSpectators().contains(player.getUniqueId());
+            gameHandler.getSpectators().remove(player.getUniqueId());
         }
     }
 
