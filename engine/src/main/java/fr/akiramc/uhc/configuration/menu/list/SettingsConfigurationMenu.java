@@ -12,6 +12,7 @@ import fr.akiramc.uhc.configuration.EngineConfiguration;
 import fr.akiramc.uhc.configuration.menu.ConfigurationFilter;
 import fr.akiramc.uhc.configuration.menu.EditConfigurationMenu;
 import fr.akiramc.uhc.configuration.menu.ShowConfigurationsMenu;
+import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.configuration.EngineGameConfiguration;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
@@ -109,8 +110,15 @@ public class SettingsConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, ClickType clickType) {
+            GameHandler gameHandler = gameEngine.getGameHandler();
+
+            int configurations = (int) gameEngine.getConfigurationHandler().getSavedConfigurations().stream()
+                    .filter(savedConfiguration -> savedConfiguration.getAuthorId().equals(gameHandler.getHost()))
+                    .count();
+
+            ConfigurationFilter filter = configurations > 0 ? ConfigurationFilter.MINE : ConfigurationFilter.PUBLIC;
             BukkitAPI.getMenuHandler().openMenu(player, new ShowConfigurationsMenu(gameEngine, SettingsConfigurationMenu.this,
-                    ConfigurationFilter.PUBLIC));
+                    filter));
         }
     }
 }
