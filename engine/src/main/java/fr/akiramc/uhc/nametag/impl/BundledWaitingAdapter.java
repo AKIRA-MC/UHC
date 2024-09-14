@@ -50,9 +50,15 @@ public class BundledWaitingAdapter implements NametagAdapter {
                 Rank rank = profile.getDisplayRank();
 
                 String prefixFormatted = rank.getPrefix() + (rank.isSpaceAfterPrefix() ? " " : "");
-                nametags.add(new BufferedNametag(alphabetRank.get(rank) + onlinePlayer.getUniqueId().toString().substring(0, 6),
+                String groupName = alphabetRank.get(rank) + profile.getDisplayName();
+
+                if (groupName.length() > 16) {
+                    groupName = groupName.substring(0, 16);
+                }
+
+                nametags.add(new BufferedNametag(groupName,
                         "§" + alphabetRank.get(rank) + prefixFormatted, profile.getStaff().isStaff() ? " §8[§cS§8]" : "",
-                        false, true, onlinePlayer.getName()));
+                        false, true, profile.getDisplayName()));
             } else {
                 Team team = gameProfile.getTeam();
 
