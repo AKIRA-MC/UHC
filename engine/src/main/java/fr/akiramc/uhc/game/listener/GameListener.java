@@ -170,7 +170,18 @@ public class GameListener implements Listener {
         killerProfile.setKills(killerProfile.getKills() + 1);
         killerProfile.getKilledPlayers().add(profile);
 
-        Bukkit.getScheduler().runTaskLater(gameEngine, () -> profile.getAlert().handleAlert(PlayerDeathAlert.class, false, killerProfile), 1);
+        Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
+            long duration = gameEngine.getGameHandler().getDuration();
+            if (duration <= 50 * 60) {
+                killerProfile.getAlert().handleAlert(WildboarAlert.class, false, profile);
+            }
+
+            if (profile.getCamp() != null && killerProfile.getCamp() != null && profile.getCamp().equals(killerProfile.getCamp())) {
+                killerProfile.getAlert().handleAlert(FreeKillAlert.class, false, profile);
+            }
+
+            profile.getAlert().handleAlert(PlayerDeathAlert.class, false, killerProfile);
+        }, 1);
 
         profile.setKiller(killerProfile);
     }
@@ -197,18 +208,6 @@ public class GameListener implements Listener {
 
         if (profile.isNPC()) {
             return;
-        }
-
-        if (player.getKiller() != null) {
-            EngineGameProfile killerProfile = gameEngine.getProfileHandler().getProfile(player.getKiller());
-
-            long duration = gameEngine.getGameHandler().getDuration();
-            if (duration <= 50 * 60) {
-                killerProfile.getAlert().handleAlert(WildboarAlert.class, false, profile);
-            }
-            if (profile.getCamp() != null && killerProfile.getCamp() != null && profile.getCamp().equals(killerProfile.getCamp())) {
-                killerProfile.getAlert().handleAlert(FreeKillAlert.class, false, profile);
-            }
         }
 
         for (GameProfile targetProfile : gameEngine.getProfileHandler().getProfiles()) {
