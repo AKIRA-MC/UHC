@@ -206,6 +206,11 @@ public class HostCommand {
         target.teleport(targetProfile.getDeathLocation());
         target.getInventory().setContents(targetProfile.getDeathInventory());
         target.getInventory().setArmorContents(targetProfile.getDeathArmor());
+
+        target.setLevel(targetProfile.getLevel());
+        target.setExp(targetProfile.getExp());
+        target.setTotalExperience(targetProfile.getTotalExperience());
+
         gameEngine.getGameHandler().getPlayers().add(target.getUniqueId());
         Bukkit.broadcastMessage(CC.prefix("§fLe joueur §a" + target.getName() + " §fa été revive par §a" + player.getName() + "§f."));
 
