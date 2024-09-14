@@ -7,7 +7,11 @@ import org.bukkit.inventory.ItemStack;
 public interface ProfileDeath {
     Player getKiller();
 
+    void setKiller(Player killer);
+
     Location getDeathLocation();
+
+    void setDeathLocation(Location deathLocation);
 
     void start();
 
