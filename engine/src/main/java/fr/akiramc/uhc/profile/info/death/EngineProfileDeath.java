@@ -33,7 +33,7 @@ public class EngineProfileDeath implements ProfileDeath {
     private final GameEngine gameEngine;
 
     private final GameProfile profile;
-    private final Player killer;
+    private Player killer;
 
     private Location deathLocation;
     private ItemStack[] inventory;
