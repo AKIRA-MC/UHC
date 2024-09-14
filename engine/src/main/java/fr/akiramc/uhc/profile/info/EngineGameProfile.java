@@ -99,6 +99,9 @@ public class EngineGameProfile implements GameProfile {
 
     private GameProfile killer = null;
 
+    private int totalExperience = 0;
+    private int level = 0;
+    private float exp = 0;
     private ItemStack[] deathInventory = null;
     private ItemStack[] deathArmor = null;
     private Location deathLocation = null;
@@ -317,7 +320,7 @@ public class EngineGameProfile implements GameProfile {
                             new ArrayList<>(Arrays.asList(deathArmor)));
 
                     EngineProfileDeath.dropStuff(handledInventory.toArray(new ItemStack[0]),
-                            handledArmor.toArray(new ItemStack[0]), deathLocation);
+                            handledArmor.toArray(new ItemStack[0]), deathLocation, totalExperience);
                 }
             }
         }

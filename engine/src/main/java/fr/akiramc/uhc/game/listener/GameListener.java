@@ -176,6 +176,17 @@ public class GameListener implements Listener {
     }
 
     @EventHandler
+    public void onPickup(PlayerPickupItemEvent event) {
+        Player player = event.getPlayer();
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
+        Item item = event.getItem();
+
+        if (!profile.isAlive() && item.getType() == EntityType.EXPERIENCE_ORB) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
     public void onDeath(PlayerDeathEvent event) {
         Player player = event.getEntity();
         EngineGameProfile profile = gameEngine.getProfileHandler().getProfile(player);
@@ -213,6 +224,10 @@ public class GameListener implements Listener {
         if (!gameHandler.getPlayers().contains(player.getUniqueId()) || profile.getDeathProcess() != null) {
             return;
         }
+
+        profile.setLevel(player.getLevel());
+        profile.setExp(player.getExp());
+        profile.setTotalExperience(player.getTotalExperience());
 
         profile.setDeathLocation(player.getLocation());
         profile.setDeathArmor(player.getInventory().getArmorContents());

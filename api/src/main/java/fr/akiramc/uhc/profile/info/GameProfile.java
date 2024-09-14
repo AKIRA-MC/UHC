@@ -35,6 +35,18 @@ public interface GameProfile {
 
     void setPlate(@Nullable ProfilePlate plate);
 
+    int getTotalExperience();
+
+    void setTotalExperience(int totalExperience);
+
+    int getLevel();
+
+    void setLevel(int level);
+
+    float getExp();
+
+    void setExp(float exp);
+
     Location getDeathLocation();
 
     void setDeathLocation(Location deathLocation);
