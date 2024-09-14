@@ -3,7 +3,6 @@ package fr.akiramc.uhc.profile.menu;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
-import fr.akiramc.bukkit.player.menu.staff.ViewInventoryMenu;
 import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.GameEngine;
@@ -200,8 +199,7 @@ public class SpectatorViewMenu extends PaginatedMenu {
                 if (profile.getPlayer() == null) {
                     lore.add("§4§l» §cCe joueur est hors-ligne");
                 } else {
-                    lore.add("§f§l» §eClic-gauche:§f Se téléporter");
-                    lore.add("§f§l» §eClic-droit:§f Ouvrir l'inventaire");
+                    lore.add("§f§l» §eCliquez-ici pour vous téléporter");
                 }
             } else {
                 lore.add("§4§l» §cCe joueur est mort");
@@ -216,14 +214,10 @@ public class SpectatorViewMenu extends PaginatedMenu {
             if (!profile.isAlive() || profile.getPlayer() == null) {
                 return;
             }
-            Player playerProfile = profile.getPlayer();
 
-            if (clickType.isRightClick()) {
-                BukkitAPI.getMenuHandler().openMenu(player, new ViewInventoryMenu(playerProfile, SpectatorViewMenu.this));
-            } else if (clickType.isLeftClick()) {
-                player.closeInventory();
-                player.teleport(playerProfile);
-            }
+            Player playerProfile = profile.getPlayer();
+            player.closeInventory();
+            player.teleport(playerProfile);
         }
     }
 }
