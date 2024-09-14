@@ -49,7 +49,7 @@ public class CoHostsPlayersMenu extends PaginatedMenu {
         return oldMenu;
     }
 
-    private class AddButton extends Button {
+    private static class AddButton extends Button {
         @Override
         public ItemStack getItem(Player player) {
             return new ItemBuilder(Heads.LIME_PLUS.createItemStack(player)).setName("§6§lAjouter un joueur").setLore(
@@ -63,7 +63,7 @@ public class CoHostsPlayersMenu extends PaginatedMenu {
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
             player.closeInventory();
-            player.sendMessage(CC.prefix("§fUtilisez la commande §e/h add <joueur>§f."));
+            player.sendMessage(CC.prefix("§fUtilisez la commande §6/§eh add <joueur>§f."));
         }
     }
 
@@ -74,16 +74,18 @@ public class CoHostsPlayersMenu extends PaginatedMenu {
         @Override
         public ItemStack getItem(Player player) {
             return new ItemBuilder(Material.SKULL_ITEM).setDurability(3).setSkullOwner(coHost.getName()).setLore(
-                    "§fLe joueur §a" + coHost.getName() + "§f fait",
-                    "§fpartie des §aco-hosts§f.",
+                    "§7Le joueur §a" + coHost.getName() + "§7 fait",
+                    "§7partie des §aco-hosts§f.",
                     "",
-                    "§f§l» §eCliquez-ici pour le retirer"
-            ).setName("§e§l" + coHost.getName()).toItemStack();
+                    "§f§l» §cTouche-drop: §fRetirer"
+            ).setName("§6§l" + coHost.getName()).toItemStack();
         }
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            gameEngine.getGameHandler().getCoHosts().remove(coHost.getUniqueId());
+            if (clickType == ClickType.DROP) {
+                gameEngine.getGameHandler().getCoHosts().remove(coHost.getUniqueId());
+            }
         }
 
         @Override

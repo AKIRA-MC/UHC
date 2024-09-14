@@ -236,8 +236,12 @@ public class HostCommand {
             Bukkit.broadcastMessage(CC.prefix("§fTous les joueurs ont été §asoignés §fpar §e" + player.getName() + "§f."));
 
         } else {
-            Player target = Bukkit.getPlayer(pseudo);
+            if (!gameEngine.getGameHandler().isPrivateServer()) {
+                player.sendMessage(CC.error("Vous ne pouvez pas heal un joueur en dehors d'une partie privée."));
+                return;
+            }
 
+            Player target = Bukkit.getPlayer(pseudo);
             if (target == null) {
                 player.sendMessage(CC.error("Ce joueur n'est pas connecté."));
                 return;

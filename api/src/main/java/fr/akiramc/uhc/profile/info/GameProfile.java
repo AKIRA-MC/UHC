@@ -117,10 +117,6 @@ public interface GameProfile {
 
     void setOriginalCamp(Camp camp);
 
-    boolean isSoloButInCamp();
-
-    void setSoloButInCamp(boolean soloButInCamp);
-
     <T extends Role> T getRole();
 
     void setRole(@Nullable Role role);

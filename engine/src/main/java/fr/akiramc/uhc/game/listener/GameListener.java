@@ -3,6 +3,7 @@ package fr.akiramc.uhc.game.listener;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.player.menu.staff.ViewInventoryMenu;
 import fr.akiramc.bukkit.util.chat.CC;
+import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.profile.modules.staff.ProfileStaff;
@@ -19,6 +20,7 @@ import fr.akiramc.uhc.game.configuration.list.ConfigurationRules;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.game.timer.Timers;
 import fr.akiramc.uhc.module.Module;
+import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.module.power.defaults.BlockPlacePower;
 import fr.akiramc.uhc.module.power.defaults.ItemPower;
@@ -161,6 +163,16 @@ public class GameListener implements Listener {
         EngineGameProfile profile = (EngineGameProfile) event.getProfile();
         Player killer = event.getKiller();
 
+        for (GameProfile targetProfile : gameEngine.getProfileHandler().getProfiles()) {
+            if (killer != null && killer.getUniqueId().equals(targetProfile.getUniqueId())) {
+                continue;
+            }
+
+            if (targetProfile.getRecentlyDamagedPlayers().contains(profile.getUniqueId())) {
+                targetProfile.setAssists(targetProfile.getAssists() + 1);
+            }
+        }
+
         if (killer == null) {
             profile.getAlert().handleAlert(PlayerPVEAlert.class, false);
             return;
@@ -220,6 +232,20 @@ public class GameListener implements Listener {
             }
         }
 
+        if (player.getKiller() != null) {
+            EngineGameProfile killerProfile = gameEngine.getProfileHandler().getProfile(player.getKiller());
+
+            long duration = gameEngine.getGameHandler().getDuration();
+            if (duration <= 50 * 60) {
+                killerProfile.getAlert().handleAlert(WildboarAlert.class, false, profile);
+            }
+
+            Camp camp = profile.getCamp();
+            if (camp != null && killerProfile.getCamp() != null && camp.equals(killerProfile.getCamp()) && !camp.isSolo()) {
+                killerProfile.getAlert().handleAlert(FreeKillAlert.class, false, profile);
+            }
+        }
+
         if (!gameHandler.getPlayers().contains(player.getUniqueId()) || profile.getDeathProcess() != null) {
             return;
         }
@@ -272,7 +298,43 @@ public class GameListener implements Listener {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         GameProfile targetProfile = gameEngine.getProfileHandler().getProfile(target);
         if (!profile.isAlive() && targetProfile.isAlive()) {
-            BukkitAPI.getMenuHandler().openMenu(player, new ViewInventoryMenu(target, null));
+            BukkitAPI.getMenuHandler().openMenu(player, new ViewInventoryMenu(target, null) {
+                @Override
+                protected boolean isValid(ItemStack itemStack) {
+                    if (gameEngine.getGameHandler().isPrivateServer() || profile.hasHostAccess()) {
+                        return true;
+                    }
+
+                    if (!itemStack.hasItemMeta() || !itemStack.getItemMeta().hasDisplayName()) {
+                        return true;
+                    }
+                    return !ItemPower.isPowerName(itemStack.getItemMeta().getDisplayName());
+                }
+
+                @Override
+                protected ItemStack getOptionalItemStack() {
+                    if (!gameEngine.getGameHandler().isPrivateServer() && !profile.hasHostAccess()) {
+                        return null;
+                    }
+
+                    Role role = targetProfile.getRole();
+                    Camp camp = targetProfile.getCamp();
+                    return new ItemBuilder(Material.NETHER_STAR).setName("§6§lInformations").setLore(
+                            " ",
+                            "§8┃ Informations:",
+                            " §8» §7Joueur: §c" + target.getName(),
+                            " §8» §7Rôle: " + (role == null ? "§cAucun" : role.getCamp().getColor() + role.getName()),
+                            " §8» §7Camp: " + (role == null ? "§cAucun" : camp.getColor() + camp.getName()),
+                            " ",
+                            "§8┃ Statistiques:",
+                            " §8» §7Kills: §c" + targetProfile.getKills(),
+                            " §8» §7Assists: §c" + targetProfile.getAssists(),
+                            " §8» §7Diamants minés: §c" + targetProfile.getMinedDiamonds(),
+                            " §8» §7Or miné: §c" + targetProfile.getMinedGold(),
+                            " "
+                    ).toItemStack();
+                }
+            });
         }
     }
 
@@ -751,7 +813,6 @@ public class GameListener implements Listener {
             }
         }
     }
-
 
     @EventHandler
     public void onDamage(PlayerShootEvent event) {

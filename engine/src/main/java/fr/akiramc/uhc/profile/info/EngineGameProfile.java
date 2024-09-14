@@ -76,7 +76,6 @@ public class EngineGameProfile implements GameProfile {
     private Camp camp;
     private Camp originalCamp;
 
-    private boolean soloButInCamp = false;
     private int stunTask = -1;
     private Map<GameProfile, Integer> recentlyDamagedTask = new HashMap<>();
 
@@ -683,7 +682,7 @@ public class EngineGameProfile implements GameProfile {
 
     @Override
     public Collection<UUID> getRecentlyDamagedPlayers() {
-        recentlyDamagedPlayers.entrySet().removeIf(entry -> System.currentTimeMillis() - entry.getValue() > 25_000);
+        recentlyDamagedPlayers.entrySet().removeIf(entry -> System.currentTimeMillis() - entry.getValue() > 30_000);
         return Collections.unmodifiableCollection(recentlyDamagedPlayers.keySet());
     }
 
