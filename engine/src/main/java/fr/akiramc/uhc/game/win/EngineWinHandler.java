@@ -58,9 +58,6 @@ public class EngineWinHandler implements WinHandler {
             GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
             Camp camp = gameProfile.getCamp();
             Role role = gameProfile.getRole();
-            if (gameProfile.isSoloButInCamp()) {
-                camp = module.getSoloCamp();
-            }
 
             if (role != null && camp != null) {
                 camps.put(camp, camps.getOrDefault(camp, 0) + 1);

@@ -76,7 +76,6 @@ public class EngineGameProfile implements GameProfile {
     private Camp camp;
     private Camp originalCamp;
 
-    private boolean soloButInCamp = false;
     private int stunTask = -1;
     private Map<GameProfile, Integer> recentlyDamagedTask = new HashMap<>();
 
