@@ -361,6 +361,11 @@ public class HostCommand {
             return;
         }
 
+        if (!Timers.PVP.isLoading()) {
+            sender.sendMessage(CC.error("Vous ne pouvez pas §lajouter§c de joueur après l'activation du §lPvP§c."));
+            return;
+        }
+
         GameProfile targetProfile = gameEngine.getProfileHandler().getProfile(target);
 
         if (targetProfile.isAlive() || !gameHandler.getSpectators().contains(target.getUniqueId())) {
