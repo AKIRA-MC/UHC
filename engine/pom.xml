@@ -19,8 +19,8 @@
 
     <repositories>
         <repository>
-            <id>akira-repos-releases</id>
-            <url>http://repo.akiramc.fr/repository/akira-releases/</url>
+            <id>akiramc-client</id>
+            <url>http://repo.akiramc.fr/client/</url>
         </repository>
         <repository>
             <id>mincats-repo-mirrors</id>
@@ -35,8 +35,8 @@
 
     <distributionManagement>
         <repository>
-            <id>akira-repos-releases</id>
-            <url>http://repo.akiramc.fr/repository/akira-releases/</url>
+            <id>akiramc-client</id>
+            <url>http://repo.akiramc.fr/client/</url>
         </repository>
     </distributionManagement>
 
