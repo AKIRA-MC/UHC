@@ -18,17 +18,18 @@ import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @RequiredArgsConstructor
 public class ColorChangeMenu extends ReducedPaginatedMenu {
     private final GameEngine gameEngine;
-    private final GameProfile profile;
+    private final List<GameProfile> profiles;
     private final Menu oldMenu;
 
     @Override
     public String getPrePaginatedTitle(Player player) {
-        return "Couleur " + profile.getName();
+        return "Couleur " + (profiles.size() == 1 ? profiles.get(0).getName() : "de " + profiles.size() + " joueurs");
     }
 
     @Override
@@ -91,7 +92,8 @@ public class ColorChangeMenu extends ReducedPaginatedMenu {
         @Override
         public ItemStack getItem(Player player) {
             EngineGameProfile playerProfile = gameEngine.getProfileHandler().getProfile(player);
-            boolean alreadySelected = playerProfile.getColor().getColor(profile) == color;
+            GameProfile singleProfile = profiles.size() == 1 ? profiles.get(0) : null;
+            boolean alreadySelected = singleProfile != null && playerProfile.getColor().getColor(singleProfile) == color;
 
             ItemStack itemStack = new ItemStack(playerProfile.isShowWoolsInColor() ? Material.WOOL : Material.INK_SACK);
             itemStack.setDurability(playerProfile.isShowWoolsInColor() ? color.getDyeColor().getWoolData() : color.getDyeColor().getDyeData());
@@ -107,7 +109,9 @@ public class ColorChangeMenu extends ReducedPaginatedMenu {
         @Override
         public void clicked(Player player, ClickType clickType) {
             GameProfile playerProfile = gameEngine.getProfileHandler().getProfile(player);
-            playerProfile.getColor().setColor(profile, color);
+            for (GameProfile profile : profiles) {
+                playerProfile.getColor().setColor(profile, color);
+            }
 
             player.playSound(player.getLocation(), Sound.ORB_PICKUP, 1f, 1f);
             if (oldMenu == null) {

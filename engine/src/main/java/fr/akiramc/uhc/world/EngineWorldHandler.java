@@ -1,5 +1,8 @@
 package fr.akiramc.uhc.world;
 
+import com.github.retrooper.packetevents.PacketEvents;
+import com.github.retrooper.packetevents.util.Vector3i;
+import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerMultiBlockChange;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.command.CommandHandler;
 import fr.akiramc.bukkit.hologram.Hologram;
@@ -40,7 +43,11 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.security.SecureRandom;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+
+import static com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerMultiBlockChange.*;
 
 @Getter
 @Setter
@@ -155,7 +162,9 @@ public class EngineWorldHandler implements WorldHandler {
         BukkitAPI.getExecutorService().execute(() -> {
             World world = gameEngine.getGameHandler().getLobbyWorld();
             List<Chunk> chunks = new ArrayList<>();
+            Map<Vector3i, List<EncodedBlock>> encodedBlocks = new HashMap<>();
 
+            Location centerLoc = new Location(world, 0, 200, 0);
             for (Location location : this.pastedLocations) {
                 Block block = location.getBlock();
                 if (block.getType() == Material.AIR) {
@@ -166,6 +175,10 @@ public class EngineWorldHandler implements WorldHandler {
                     Bukkit.getScheduler().runTask(gameEngine, () -> block.setType(Material.AIR));
                 } else {
                     BlockUtils.setBlockInNativeDataPalette(world, location.getBlockX(), location.getBlockY(), location.getBlockZ(), 0, (byte) 0);
+                    Vector3i chunkPos = BlockUtils.getChunkPosition(location);
+                    List<EncodedBlock> chunkBlocks = encodedBlocks.getOrDefault(chunkPos, new ArrayList<>());
+                    chunkBlocks.add(BlockUtils.getEncodedBlock(location, Material.AIR, (byte) 0));
+                    encodedBlocks.put(chunkPos, chunkBlocks);
                 }
 
                 Chunk chunk = block.getChunk();
@@ -174,9 +187,14 @@ public class EngineWorldHandler implements WorldHandler {
                 }
             }
 
-            for (Chunk chunk : chunks) {
-                chunk.getWorld().refreshChunk(chunk.getX(), chunk.getZ());
+            for (Map.Entry<Vector3i, List<EncodedBlock>> entry : encodedBlocks.entrySet()) {
+                Vector3i chunkPosition = entry.getKey();
+                EncodedBlock[] encodedBlockList = entry.getValue().toArray(new EncodedBlock[0]);
+
+                Chunk chunk = world.getChunkAt(chunkPosition.getX(), chunkPosition.getZ());
                 ((CraftChunk) chunk).getHandle().initLighting();
+                WrapperPlayServerMultiBlockChange packet = new WrapperPlayServerMultiBlockChange(chunkPosition, false, encodedBlockList);
+                BlockUtils.getPlayersChunkMap(centerLoc).forEach(player -> PacketEvents.getAPI().getPlayerManager().sendPacket(player, packet));
             }
         });
 

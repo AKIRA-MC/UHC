@@ -42,7 +42,7 @@ public class StaffCommand {
         player.sendMessage(CC.prefix("Vous avez généré des §adiamants §fautour de vous."));
     }
 
-    @Command(names = "killoffline", weight = RankWeight.MOD_TEST)
+    @Command(names = "killoffline", weight = RankWeight.MOD_TEST, privateUnlock = true)
     public void killOffline(Player sender, @Param(name = "player") String playerName) {
         GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(playerName);
 
@@ -56,11 +56,16 @@ public class StaffCommand {
             return;
         }
 
+        if (gameProfile.getPlayer() != null) {
+            sender.sendMessage(CC.error("Vous ne pouvez pas tuer un joueur connecté."));
+            return;
+        }
+
         gameProfile.setOfflineRemainingTime(1);
         sender.sendMessage(CC.prefix("Le joueur §c" + gameProfile.getName() + " §fva être tué dans quelques secondes."));
     }
 
-    @Command(names = "kill", weight = RankWeight.MOD_TEST)
+    @Command(names = "kill", weight = RankWeight.MOD_TEST, privateUnlock = true)
     public void kill(Player sender, @Param(name = "player") Player target) {
         GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(target);
 
@@ -90,7 +95,7 @@ public class StaffCommand {
         BukkitAPI.getMenuHandler().openMenu(sender, new PlayerAlertsMenu(gameProfile));
     }
 
-    @Command(names = "uhcalert", weight = RankWeight.MOD_TEST)
+    @Command(names = "uhcalert", weight = RankWeight.MOD_TEST, privateUnlock = true)
     public void uhcAlert(Player sender) {
         GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(sender);
         ProfileAlert profileAlert = gameProfile.getAlert();

@@ -6,6 +6,7 @@ import fr.akiramc.shared.server.bukkit.impl.uhc.UHCGameMode;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.profile.info.GameProfile;
+import org.apache.commons.lang3.tuple.Pair;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -49,6 +50,10 @@ public abstract class Module {
     public abstract Camp getSoloCamp();
 
     public abstract ItemStack getItemStack();
+
+    public abstract Pair<GameProfile, Integer> getTopKiller();
+
+    public abstract Pair<GameProfile, Integer> getTopDamager();
 
     public void onStart() {
     }

@@ -1,6 +1,9 @@
 package fr.akiramc.uhc.game.listener;
 
+import fr.akiramc.bukkit.BukkitAPI;
+import fr.akiramc.bukkit.player.menu.staff.ViewInventoryMenu;
 import fr.akiramc.bukkit.util.chat.CC;
+import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.profile.modules.staff.ProfileStaff;
@@ -17,6 +20,7 @@ import fr.akiramc.uhc.game.configuration.list.ConfigurationRules;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.game.timer.Timers;
 import fr.akiramc.uhc.module.Module;
+import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.module.power.defaults.BlockPlacePower;
 import fr.akiramc.uhc.module.power.defaults.ItemPower;
@@ -34,10 +38,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.enchantments.Enchantment;
-import org.bukkit.entity.Arrow;
-import org.bukkit.entity.Enderman;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.Player;
+import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -51,6 +52,7 @@ import org.bukkit.event.inventory.CraftItemEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.event.player.*;
+import org.bukkit.event.vehicle.VehicleEnterEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.metadata.FixedMetadataValue;
 
@@ -161,7 +163,18 @@ public class GameListener implements Listener {
         EngineGameProfile profile = (EngineGameProfile) event.getProfile();
         Player killer = event.getKiller();
 
+        for (GameProfile targetProfile : gameEngine.getProfileHandler().getProfiles()) {
+            if (killer != null && killer.getUniqueId().equals(targetProfile.getUniqueId())) {
+                continue;
+            }
+
+            if (targetProfile.getRecentlyDamagedPlayers().contains(profile.getUniqueId())) {
+                targetProfile.setAssists(targetProfile.getAssists() + 1);
+            }
+        }
+
         if (killer == null) {
+            profile.getAlert().handleAlert(PlayerPVEAlert.class, false);
             return;
         }
 
@@ -169,7 +182,31 @@ public class GameListener implements Listener {
         killerProfile.setKills(killerProfile.getKills() + 1);
         killerProfile.getKilledPlayers().add(profile);
 
+        Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
+            long duration = gameEngine.getGameHandler().getDuration();
+            if (duration <= 50 * 60) {
+                killerProfile.getAlert().handleAlert(WildboarAlert.class, false, profile);
+            }
+
+            if (profile.getCamp() != null && killerProfile.getCamp() != null && profile.getCamp().equals(killerProfile.getCamp())) {
+                killerProfile.getAlert().handleAlert(FreeKillAlert.class, false, profile);
+            }
+
+            profile.getAlert().handleAlert(PlayerDeathAlert.class, false, killerProfile);
+        }, 1);
+
         profile.setKiller(killerProfile);
+    }
+
+    @EventHandler
+    public void onPickup(PlayerPickupItemEvent event) {
+        Player player = event.getPlayer();
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
+        Item item = event.getItem();
+
+        if (!profile.isAlive() && item.getType() == EntityType.EXPERIENCE_ORB) {
+            event.setCancelled(true);
+        }
     }
 
     @EventHandler
@@ -185,18 +222,6 @@ public class GameListener implements Listener {
             return;
         }
 
-        if (player.getKiller() != null) {
-            EngineGameProfile killerProfile = gameEngine.getProfileHandler().getProfile(player.getKiller());
-
-            long duration = gameEngine.getGameHandler().getDuration();
-            if (duration <= 50 * 60) {
-                killerProfile.getAlert().handleAlert(WildboarAlert.class, false, profile);
-            }
-            if (profile.getCamp() != null && killerProfile.getCamp() != null && profile.getCamp().equals(killerProfile.getCamp())) {
-                killerProfile.getAlert().handleAlert(FreeKillAlert.class, false, profile);
-            }
-        }
-
         for (GameProfile targetProfile : gameEngine.getProfileHandler().getProfiles()) {
             if (player.getKiller() != null && player.getKiller().getUniqueId().equals(targetProfile.getUniqueId())) {
                 continue;
@@ -207,9 +232,27 @@ public class GameListener implements Listener {
             }
         }
 
+        if (player.getKiller() != null) {
+            EngineGameProfile killerProfile = gameEngine.getProfileHandler().getProfile(player.getKiller());
+
+            long duration = gameEngine.getGameHandler().getDuration();
+            if (duration <= 50 * 60) {
+                killerProfile.getAlert().handleAlert(WildboarAlert.class, false, profile);
+            }
+
+            Camp camp = profile.getCamp();
+            if (camp != null && killerProfile.getCamp() != null && camp.equals(killerProfile.getCamp()) && !camp.isSolo()) {
+                killerProfile.getAlert().handleAlert(FreeKillAlert.class, false, profile);
+            }
+        }
+
         if (!gameHandler.getPlayers().contains(player.getUniqueId()) || profile.getDeathProcess() != null) {
             return;
         }
+
+        profile.setLevel(player.getLevel());
+        profile.setExp(player.getExp());
+        profile.setTotalExperience(player.getTotalExperience());
 
         profile.setDeathLocation(player.getLocation());
         profile.setDeathArmor(player.getInventory().getArmorContents());
@@ -246,6 +289,56 @@ public class GameListener implements Listener {
     }
 
     @EventHandler
+    public void onInteract(PlayerInteractAtEntityEvent event) {
+        Player player = event.getPlayer();
+        if (!(event.getRightClicked() instanceof Player target)) {
+            return;
+        }
+
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
+        GameProfile targetProfile = gameEngine.getProfileHandler().getProfile(target);
+        if (!profile.isAlive() && targetProfile.isAlive()) {
+            BukkitAPI.getMenuHandler().openMenu(player, new ViewInventoryMenu(target, null) {
+                @Override
+                protected boolean isValid(ItemStack itemStack) {
+                    if (gameEngine.getGameHandler().isPrivateServer() || profile.hasHostAccess()) {
+                        return true;
+                    }
+
+                    if (!itemStack.hasItemMeta() || !itemStack.getItemMeta().hasDisplayName()) {
+                        return true;
+                    }
+                    return !ItemPower.isPowerName(itemStack.getItemMeta().getDisplayName());
+                }
+
+                @Override
+                protected ItemStack getOptionalItemStack() {
+                    if (!gameEngine.getGameHandler().isPrivateServer() && !profile.hasHostAccess()) {
+                        return null;
+                    }
+
+                    Role role = targetProfile.getRole();
+                    Camp camp = targetProfile.getCamp();
+                    return new ItemBuilder(Material.NETHER_STAR).setName("§6§lInformations").setLore(
+                            " ",
+                            "§8┃ Informations:",
+                            " §8» §7Joueur: §c" + target.getName(),
+                            " §8» §7Rôle: " + (role == null ? "§cAucun" : role.getCamp().getColor() + role.getName()),
+                            " §8» §7Camp: " + (role == null ? "§cAucun" : camp.getColor() + camp.getName()),
+                            " ",
+                            "§8┃ Statistiques:",
+                            " §8» §7Kills: §c" + targetProfile.getKills(),
+                            " §8» §7Assists: §c" + targetProfile.getAssists(),
+                            " §8» §7Diamants minés: §c" + targetProfile.getMinedDiamonds(),
+                            " §8» §7Or miné: §c" + targetProfile.getMinedGold(),
+                            " "
+                    ).toItemStack();
+                }
+            });
+        }
+    }
+
+    @EventHandler
     public void onJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
         EngineGameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
@@ -270,6 +363,12 @@ public class GameListener implements Listener {
         if (!alive) {
             gameProfile.setSpectator(staff.isStaff());
 
+            if (!gameHandler.getPlayingPlayers().contains(player.getUniqueId())) {
+                if (!staff.isStaff()) {
+                    gameHandler.getSpectators().add(player.getUniqueId());
+                }
+            }
+
             GameSpectatorJoinPlayerEvent gameSpectatorJoinEvent = new GameSpectatorJoinPlayerEvent(player, gameProfile);
             Bukkit.getPluginManager().callEvent(gameSpectatorJoinEvent);
 
@@ -279,7 +378,7 @@ public class GameListener implements Listener {
             return;
         }
 
-        Bukkit.broadcastMessage(CC.prefix("§a" + player.getName() + " §fs'est reconnecté."));
+        Bukkit.broadcastMessage(CC.prefix("§7[§a+§7] §a" + player.getName() + " §fs'est reconnecté."));
         player.sendMessage("§4⚠ §8» §fIl vous reste un total de §4" + TimeUtil.niceTimeOM(gameProfile.getOfflineRemainingTime()) +
                 " §fminutes de déconnexion.");
         gameProfile.setDeathLocation(null);
@@ -307,7 +406,7 @@ public class GameListener implements Listener {
         }
 
         if (profile.isAlive()) {
-            Bukkit.broadcastMessage(CC.prefix("§c" + player.getName() + " §fs'est déconnecté. Il a un total de §6" +
+            Bukkit.broadcastMessage(CC.prefix("§7[§c-§7] §c" + player.getName() + " §fs'est déconnecté. Il a §6" +
                     TimeUtil.niceTimeOM(profile.getOfflineRemainingTime()) + " minutes §fpour se reconnecter."));
 
             profile.setDeathArmor(player.getInventory().getArmorContents());
@@ -316,6 +415,10 @@ public class GameListener implements Listener {
 
             GameLeavePlayerEvent gameLeavePlayerEvent = new GameLeavePlayerEvent(player, profile, profile.getOfflineRemainingTime());
             Bukkit.getPluginManager().callEvent(gameLeavePlayerEvent);
+        }
+
+        if (!gameHandler.getPlayingPlayers().contains(player.getUniqueId())) {
+            gameHandler.getSpectators().remove(player.getUniqueId());
         }
     }
 
@@ -629,6 +732,19 @@ public class GameListener implements Listener {
     }
 
     @EventHandler
+    public void onHorseMount(VehicleEnterEvent event) {
+        if (!(event.getEntered() instanceof Player player)) {
+            return;
+        }
+
+        ConfigurationRules rules = gameHandler.getGameConfiguration().getRules();
+        if (event.getVehicle() instanceof Horse horse && !horse.hasMetadata("BYPASS") && !rules.isHorses()) {
+            event.setCancelled(true);
+            player.sendMessage(CC.error("Vous ne pouvez pas monter sur un cheval."));
+        }
+    }
+
+    @EventHandler
     public void onClick(InventoryClickEvent event) {
         if (gameEngine.getProfileHandler().getProfile((Player) event.getWhoClicked()).getDeathProcess() != null) {
             event.setCancelled(true);
@@ -698,12 +814,22 @@ public class GameListener implements Listener {
         }
     }
 
+    @EventHandler
+    public void onDamage(PlayerShootEvent event) {
+        Player player = event.getPlayer();
+        Player shooter = event.getShooter();
+
+        GameProfile shooterInfo = gameEngine.getProfileHandler().getProfile(shooter);
+
+        shooterInfo.getFight().handleFight(gameEngine.getProfileHandler().getProfile(player));
+    }
+
     @EventHandler(priority = EventPriority.MONITOR)
     public void onDamage(PlayerDamageByPlayerEvent event) {
         Player player = event.getPlayer();
         Player damager = event.getDamager();
 
-        GameProfile damagerInfo = gameEngine.getProfileHandler().getProfile(damager);
+        EngineGameProfile damagerInfo = gameEngine.getProfileHandler().getProfile(damager);
 
         if (event.getEntityEvent().getDamage() > 0) {
             if (damagerInfo.getRole() != null && damagerInfo.getRole().getStrengthAmplifier() != 1D) {
@@ -718,9 +844,7 @@ public class GameListener implements Listener {
             damagerInfo.getFight().handleFight(GameAPI.getProfileHandler().getProfile(player));
         }
 
-        // todo redo lol
         damagerInfo.addRecentlyDamagedPlayer(player.getUniqueId());
-        Bukkit.getScheduler().runTaskLater(gameEngine, () -> damagerInfo.removeRecentlyDamagedPlayer(player.getUniqueId()), 25 * 20);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)

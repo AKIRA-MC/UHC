@@ -4,6 +4,7 @@ import com.google.common.collect.Sets;
 import fr.akiramc.bukkit.scheduler.ActionRunnable;
 import fr.akiramc.bukkit.scheduler.Scheduler;
 import fr.akiramc.bukkit.util.SitUtil;
+import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
@@ -13,6 +14,8 @@ import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.events.game.list.player.list.GameAddHealthPlayerEvent;
 import fr.akiramc.uhc.events.game.list.player.list.GameFireTicksPlayerEvent;
 import fr.akiramc.uhc.events.game.list.player.list.GameStunPlayerEvent;
+import fr.akiramc.uhc.game.EngineGameHandler;
+import fr.akiramc.uhc.game.configuration.list.ConfigurationInventories;
 import fr.akiramc.uhc.item.Item;
 import fr.akiramc.uhc.minigame.DuelRequest;
 import fr.akiramc.uhc.module.Module;
@@ -49,6 +52,8 @@ import java.util.*;
 @Getter
 @Setter
 public class EngineGameProfile implements GameProfile {
+    private static final Random RANDOM = new Random();
+
     private final GameEngine gameEngine;
 
     private final UUID uniqueId;
@@ -56,7 +61,7 @@ public class EngineGameProfile implements GameProfile {
 
     private final UUID randomId = UUID.randomUUID();
 
-    private final List<UUID> recentlyDamagedPlayers = new ArrayList<>();
+    private final Map<UUID, Long> recentlyDamagedPlayers = new HashMap<>();
     private final List<GameProfile> killedPlayers = new ArrayList<>();
     private final List<DuelRequest> duelRequests = new ArrayList<>();
     private final Map<EntityDamageEvent.DamageCause, Integer> invulnerability = new HashMap<>();
@@ -71,8 +76,8 @@ public class EngineGameProfile implements GameProfile {
     private Camp camp;
     private Camp originalCamp;
 
-    private boolean soloButInCamp = false;
     private int stunTask = -1;
+    private Map<GameProfile, Integer> recentlyDamagedTask = new HashMap<>();
 
     private boolean cantHit = false;
     private boolean powerDisabled = false;
@@ -80,7 +85,7 @@ public class EngineGameProfile implements GameProfile {
     private boolean showWoolsInColor = false;
     private boolean ignoreResistance = true;
 
-    private int offlineRemainingTime = 15 * 60;
+    private int offlineRemainingTime = 20 * 60;
     private long deathTime = -1L;
 
     private int kills = 0;
@@ -93,6 +98,9 @@ public class EngineGameProfile implements GameProfile {
 
     private GameProfile killer = null;
 
+    private int totalExperience = 0;
+    private int level = 0;
+    private float exp = 0;
     private ItemStack[] deathInventory = null;
     private ItemStack[] deathArmor = null;
     private Location deathLocation = null;
@@ -245,6 +253,47 @@ public class EngineGameProfile implements GameProfile {
     }
 
     @Override
+    public void handleRandomTeleport() {
+        Player player = this.getPlayer();
+        if (player == null) {
+            return;
+        }
+
+        World gameWorld = gameEngine.getWorldHandler().getGameWorld();
+        WorldBorder border = gameWorld.getWorldBorder();
+
+        double x = RANDOM.nextInt((int) (border.getSize() / 2)) * (RANDOM.nextBoolean() ? 1 : -1);
+        double z = RANDOM.nextInt((int) (border.getSize() / 2)) * (RANDOM.nextBoolean() ? 1 : -1);
+        double y = gameWorld.getHighestBlockYAt((int) x, (int) z);
+
+        Location randomLocation = new Location(gameWorld, x, y, z);
+        player.teleport(randomLocation);
+    }
+
+    @Override
+    public void handleScatter() {
+        Player player = this.getPlayer();
+        if (player == null) {
+            return;
+        }
+
+        EngineGameHandler gameHandler = gameEngine.getGameHandler();
+        if (isAlive() || !gameHandler.getSpectators().contains(this.uniqueId)) {
+            return;
+        }
+
+        gameHandler.getSpectators().remove(this.uniqueId);
+        gameHandler.getPlayers().add(this.uniqueId);
+        this.handleRandomTeleport();
+        player.setGameMode(GameMode.SURVIVAL);
+
+        clearInventory();
+        ConfigurationInventories inventories = gameHandler.getGameConfiguration().getInventories();
+        player.getInventory().setContents(inventories.getStartInventory());
+        player.getInventory().setArmorContents(inventories.getStartArmor());
+    }
+
+    @Override
     public void handleDeath(Player killer, boolean disconnect) {
         Module module = gameEngine.getModuleHandler().getCurrentModule();
 
@@ -270,7 +319,7 @@ public class EngineGameProfile implements GameProfile {
                             new ArrayList<>(Arrays.asList(deathArmor)));
 
                     EngineProfileDeath.dropStuff(handledInventory.toArray(new ItemStack[0]),
-                            handledArmor.toArray(new ItemStack[0]), deathLocation);
+                            handledArmor.toArray(new ItemStack[0]), deathLocation, totalExperience);
                 }
             }
         }
@@ -288,11 +337,13 @@ public class EngineGameProfile implements GameProfile {
         String disconnectDeath = disconnect ? " §c§ode déconnexion..." : "";
         List<String> messages = new ArrayList<>();
 
-        String campDisplay = this.camp == null ? "§6" : this.camp.getColor().toString();
+        String campDisplay = this.originalCamp == null ? "§6" : this.originalCamp.getColor().toString();
         messages.add("§8§m+----------------------------------------+");
         messages.add(" §8» §f§l" + this.name + " §7est mort." + disconnectDeath);
         if (this.role != null) {
-            messages.add(" §8» §7Il était: " + campDisplay + this.role.getName() + "§7.");
+            String roleDeathInformation = role.getDeathInformation();
+            String additionalDisplay = roleDeathInformation != null ? " §8(§f" + roleDeathInformation + "§8)" : "";
+            messages.add(" §8» §7Son rôle était: " + campDisplay + this.role.getName() + "§7." + additionalDisplay);
         }
         messages.add("§8§m+----------------------------------------+");
 
@@ -623,7 +674,7 @@ public class EngineGameProfile implements GameProfile {
             arrow = GlobalUtils.getArrow(player.getLocation().clone(), location);
         }
         if (showDistance) {
-            return distance + "m " + arrow;
+            return arrow + " (" + distance + "m)";
         }
 
         return arrow;
@@ -631,12 +682,13 @@ public class EngineGameProfile implements GameProfile {
 
     @Override
     public Collection<UUID> getRecentlyDamagedPlayers() {
-        return Collections.unmodifiableCollection(recentlyDamagedPlayers);
+        recentlyDamagedPlayers.entrySet().removeIf(entry -> System.currentTimeMillis() - entry.getValue() > 30_000);
+        return Collections.unmodifiableCollection(recentlyDamagedPlayers.keySet());
     }
 
     @Override
     public void addRecentlyDamagedPlayer(UUID uuid) {
-        this.recentlyDamagedPlayers.add(uuid);
+        this.recentlyDamagedPlayers.put(uuid, System.currentTimeMillis());
     }
 
     @Override

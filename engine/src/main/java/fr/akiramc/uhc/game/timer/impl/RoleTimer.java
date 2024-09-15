@@ -97,7 +97,6 @@ public class RoleTimer extends CustomTimer {
             if (role != null) {
                 role.onDistribute(profile, player);
                 role.giveItemsToPlayer();
-                role.onDay(player);
                 player.setHealth(player.getMaxHealth());
 
                 gameEngine.getModuleHandler().sendRoleDescription(player, role);

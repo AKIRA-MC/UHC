@@ -23,6 +23,7 @@ import fr.akiramc.uhc.profile.info.color.menu.ColorMenu;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 import org.bukkit.potion.PotionEffect;
@@ -30,10 +31,7 @@ import org.bukkit.potion.PotionEffectType;
 import org.github.paperspigot.PaperSpigotConfig;
 
 import java.text.DecimalFormat;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @RequiredArgsConstructor
 @MainCommand(displayName = "Module", names = "module", description = "Commandes du mode de jeu", helpCommand = "help")
@@ -62,12 +60,16 @@ public class ModuleCommand {
         }
 
         Module module = gameEngine.getModuleHandler().getCurrentModule();
-        for (EngineGameProfile profile : gameEngine.getProfileHandler().getProfiles()) {
-            if (profile.getRole() != null && profile.getOriginalCamp() != null) {
-                Camp camp = profile.getOriginalCamp().isDisplayAsSolo() ? module.getSoloCamp() : profile.getOriginalCamp();
+        for (EngineGameProfile alivePlayer : gameEngine.getProfileHandler().getProfiles()) {
+            if (!alivePlayer.isAlive()) {
+                continue;
+            }
+
+            if (alivePlayer.getRole() != null && alivePlayer.getOriginalCamp() != null) {
+                Camp camp = alivePlayer.getOriginalCamp().isDisplayAsSolo() ? module.getSoloCamp() : alivePlayer.getOriginalCamp();
 
                 List<EngineGameProfile> profiles = campProfiles.get(camp);
-                profiles.add(profile);
+                profiles.add(alivePlayer);
 
                 campProfiles.put(camp, profiles);
             }
@@ -75,7 +77,7 @@ public class ModuleCommand {
 
         sender.sendMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
         sender.sendMessage(" ");
-        sender.sendMessage(" §8» §6§lComposition de la partie");
+        sender.sendMessage(" §8» §6§lComposition §7▪ §e§l" + module.getName());
         sender.sendMessage(" ");
         List<EngineGameProfile> alivePlayers = gameEngine.getGameHandler().getPlayers().stream()
                 .map(gameEngine.getProfileHandler()::getProfile)
@@ -93,8 +95,8 @@ public class ModuleCommand {
                     .count();
 
             sender.sendMessage(" ");
-            sender.sendMessage(" §8▪ " + camp.getColor() + "§l" + camp.getName() + " §8(" + camp.getColor() + aliveProfiles + "§7/" +
-                    camp.getColor() + profiles.size() + "§8)");
+            ChatColor color = camp.getColor();
+            sender.sendMessage(" " + camp.getDarkColor() + "§l┃ " + color + "§l" + camp.getName() + " §7(" + color + aliveProfiles + "§7)");
 
             profiles.sort((profile1, profile2) -> {
                 if (profile1.getRole() == null || profile2.getRole() == null) {
@@ -114,7 +116,7 @@ public class ModuleCommand {
                 }
 
                 if (alive) {
-                    sender.sendMessage("  §8» §f" + profile.getRole().getName());
+                    sender.sendMessage("  " + color + "▪ §f" + profile.getRole().getName());
                 }
             }
         }
@@ -251,15 +253,25 @@ public class ModuleCommand {
     }
 
     @SubCommand(names = {"color"}, description = "Ajouter une couleur", priority = 5)
-    public void addColor(Player player, @Param(name = "joueur", baseValue = "self", completePlayers = true) String targetName) {
-        Player target = Bukkit.getPlayer(targetName);
-        if (target == null) {
+    public void addColor(Player player, @Param(name = "joueur", baseValue = "self", completePlayers = true, wildcard = true) String targetName) {
+        List<Player> targets = new ArrayList<>();
+        for (String str : targetName.split(" ")) {
+            Player target = Bukkit.getPlayer(str);
+            if (target != null) {
+                targets.add(target);
+            }
+        }
+        if (targets.isEmpty()) {
             BukkitAPI.getMenuHandler().openMenu(player, new ColorMenu(gameEngine));
             return;
         }
 
-        GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(target);
-        BukkitAPI.getMenuHandler().openMenu(player, new ColorChangeMenu(gameEngine, gameProfile, null));
+        List<GameProfile> profiles = new ArrayList<>();
+        for (Player target : targets) {
+            GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(target);
+            profiles.add(gameProfile);
+        }
+        BukkitAPI.getMenuHandler().openMenu(player, new ColorChangeMenu(gameEngine, profiles, null));
     }
 
     @SubCommand(names = "pack", description = "Appliquer le pack de texture", priority = 7)

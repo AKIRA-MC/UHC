@@ -57,9 +57,9 @@ public class ViewScenariosMenu extends PaginatedMenu {
                 lore.add(" §8» §7" + s);
             }
             lore.add(" ");
-            lore.add("§6§l» §fScénario " + (enabledScenario.isEnabledAfterPvP() ? "§aactivé" : "§cdésactivé") + " §faprès le PvP");
+            lore.add("§6§l» §7Scénario " + (enabledScenario.isEnabledAfterPvP() ? "§aactivé" : "§cdésactivé") + " §7après le PvP");
 
-            return new ItemBuilder(enabledScenario.getIcon()).setName("§e§l" + enabledScenario.getName())
+            return new ItemBuilder(enabledScenario.getIcon()).setName("§6§l" + enabledScenario.getName())
                     .setLore(lore).toItemStack();
         }
     }

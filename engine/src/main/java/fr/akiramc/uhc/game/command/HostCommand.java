@@ -12,6 +12,7 @@ import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.server.ServerHandler;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.events.game.list.player.list.GameHostRevivePlayerEvent;
+import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.configuration.menu.CoHostsPlayersMenu;
 import fr.akiramc.uhc.game.configuration.menu.HostConfigurationMenu;
 import fr.akiramc.uhc.game.configuration.menu.enchant.EnchantmentMenu;
@@ -200,32 +201,58 @@ public class HostCommand {
                 .stream()
                 .filter(entity -> entity instanceof Item)
                 .forEach(Entity::remove);
-        targetProfile.setOfflineRemainingTime(15 * 60);
+        targetProfile.setOfflineRemainingTime(20 * 60);
 
         target.teleport(targetProfile.getDeathLocation());
         target.getInventory().setContents(targetProfile.getDeathInventory());
         target.getInventory().setArmorContents(targetProfile.getDeathArmor());
+
+        target.setLevel(targetProfile.getLevel());
+        target.setExp(targetProfile.getExp());
+        target.setTotalExperience(targetProfile.getTotalExperience());
+
         gameEngine.getGameHandler().getPlayers().add(target.getUniqueId());
         Bukkit.broadcastMessage(CC.prefix("§fLe joueur §a" + target.getName() + " §fa été revive par §a" + player.getName() + "§f."));
 
         Bukkit.getPluginManager().callEvent(new GameHostRevivePlayerEvent(target, targetProfile));
     }
 
-    @Command(names = "heal", description = "Soigner tous les joueurs")
-    @SubCommand(names = "heal", description = "Soigner tous les joueurs", priority = 8)
-    public void heal(Player player) {
+    @Command(names = "heal", description = "Soigner un joueur ou tous les joueurs")
+    @SubCommand(names = "heal", description = "Soigner un joueur ou tous les joueurs", priority = 8)
+    public void heal(Player player, @Param(name = "joueur", completePlayers = true, baseValue = "all") String pseudo) {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         if (!profile.hasHostAccess()) {
             player.sendMessage(CC.error("Vous devez être hôte pour effectuer cette commande."));
             return;
         }
 
-        Bukkit.getOnlinePlayers().forEach(p -> {
-            p.setSaturation(20);
-            p.setFoodLevel(20);
-            p.setHealth(p.getMaxHealth());
-        });
-        Bukkit.broadcastMessage(CC.prefix("§fTous les joueurs ont été §asoignés §fpar §e" + player.getName() + "§f."));
+        if (pseudo.equalsIgnoreCase("all")) {
+            for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
+                onlinePlayer.setSaturation(20);
+                onlinePlayer.setFoodLevel(20);
+                onlinePlayer.setHealth(onlinePlayer.getMaxHealth());
+            }
+
+            Bukkit.broadcastMessage(CC.prefix("§fTous les joueurs ont été §asoignés §fpar §e" + player.getName() + "§f."));
+
+        } else {
+            if (!gameEngine.getGameHandler().isPrivateServer()) {
+                player.sendMessage(CC.error("Vous ne pouvez pas heal un joueur en dehors d'une partie privée."));
+                return;
+            }
+
+            Player target = Bukkit.getPlayer(pseudo);
+            if (target == null) {
+                player.sendMessage(CC.error("Ce joueur n'est pas connecté."));
+                return;
+            }
+
+            target.setSaturation(20);
+            target.setFoodLevel(20);
+            target.setHealth(target.getMaxHealth());
+            target.sendMessage(CC.prefix("§fVous avez été §dsoigné §fpar §e" + player.getName() + "§f."));
+            player.sendMessage(CC.prefix("§fVous avez §dsoigné §e" + target.getName() + "§f."));
+        }
     }
 
     @SubCommand(names = "give", description = "Donner un item", priority = 9)
@@ -326,7 +353,40 @@ public class HostCommand {
         BukkitAPI.getMenuHandler().openMenu(player, new HostConfigurationMenu(gameEngine));
     }
 
-    @SubCommand(names = "stop", description = "Fermer la partie", priority = 13)
+    @Command(names = "latescatter", description = "Ajouter un joueur à la partie")
+    @SubCommand(names = {"scatter", "latescatter"}, description = "Ajouter un joueur à la partie", priority = 13)
+    public void scatter(Player sender, @Param(name = "joueur") Player target) {
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(sender);
+        if (!profile.hasHostAccess()) {
+            sender.sendMessage(CC.error("Vous devez être hôte pour effectuer cette commande."));
+            return;
+        }
+
+        EngineGameHandler gameHandler = gameEngine.getGameHandler();
+        GameState gameState = gameHandler.getGameState();
+
+        if (gameState != GameState.PLAYING) {
+            sender.sendMessage(CC.error("Vous ne pouvez pas faire cette commande en dehors de la partie."));
+            return;
+        }
+
+        if (!Timers.PVP.isLoading()) {
+            sender.sendMessage(CC.error("Vous ne pouvez pas §lajouter§c de joueur après l'activation du §lPvP§c."));
+            return;
+        }
+
+        GameProfile targetProfile = gameEngine.getProfileHandler().getProfile(target);
+
+        if (targetProfile.isAlive() || !gameHandler.getSpectators().contains(target.getUniqueId())) {
+            sender.sendMessage(CC.error("Ce joueur est déjà dans la partie."));
+            return;
+        }
+
+        targetProfile.handleScatter();
+        Bukkit.broadcastMessage(CC.prefix("§fLe joueur §a" + target.getName() + " §fa été ajouté à la partie par §e" + sender.getName() + "§f."));
+    }
+
+    @SubCommand(names = "stop", description = "Fermer la partie", priority = 14)
     public void stopGame(Player player) {
         GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
         if (!gameProfile.isMainHost()) {

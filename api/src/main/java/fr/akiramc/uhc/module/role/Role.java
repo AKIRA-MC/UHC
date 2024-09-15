@@ -66,6 +66,8 @@ public abstract class Role implements Listener {
 
     public abstract void onTick(Player player);
 
+    public abstract String getDocURL();
+
     public Collection<BufferedEffectNameTag> getPlate(Player player) {
         return Collections.emptyList();
     }
@@ -78,6 +80,10 @@ public abstract class Role implements Listener {
         return Maps.newHashMap();
     }
 
+    public String getDeathInformation() {
+        return null;
+    }
+
     public void addPermanentEffect(PermanentEffect effect) {
         this.permanentEffects.add(effect);
     }
@@ -88,6 +94,14 @@ public abstract class Role implements Listener {
 
     public void addPermanentEffect(PotionEffectType type) {
         this.addPermanentEffect(new PermanentEffect(type, 0));
+    }
+
+    public void addPermanentEffect(PotionEffectType type, int amplifier, boolean temporary) {
+        this.addPermanentEffect(new PermanentEffect(type, amplifier, temporary));
+    }
+
+    public void addPermanentEffect(PotionEffectType type, boolean temporary) {
+        this.addPermanentEffect(new PermanentEffect(type, 0, temporary));
     }
 
     public void removePermanentEffect(PotionEffectType type) {
@@ -168,7 +182,7 @@ public abstract class Role implements Listener {
             if ((effect.isOnlyDay() && !day) || (effect.isOnlyNight() && !night)) {
                 PotionEffect first = player.getActivePotionEffects().stream().filter(potionEffect -> potionEffect.getType().equals(effect.getType()))
                         .findFirst().orElse(null);
-                if (first != null && first.getAmplifier() == effect.getAmplifier()) {
+                if (first != null && first.getAmplifier() == effect.getAmplifier() && first.getDuration() > 60 * 60 * 20) {
                     player.removePotionEffect(effect.getType());
                 }
                 continue;

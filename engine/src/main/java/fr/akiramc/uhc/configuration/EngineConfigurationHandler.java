@@ -16,6 +16,7 @@ import fr.akiramc.uhc.configuration.protocol.packet.DeleteConfigurationPacket;
 import fr.akiramc.uhc.configuration.protocol.packet.UpdateConfigurationPacket;
 import fr.akiramc.uhc.game.configuration.EngineGameConfiguration;
 import fr.akiramc.uhc.game.scenario.Scenario;
+import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import lombok.Getter;
 import lombok.SneakyThrows;
@@ -47,8 +48,9 @@ public class EngineConfigurationHandler implements ConfigurationHandler {
         protocolHandler.registerAdapter(DeleteConfigurationPacket.class, new DeleteConfigurationListener(gameEngine));
     }
 
-    public void loadSavedConfigurations() {
-        configurationsCollection.findAll(EngineConfiguration.class).doOnError(Throwable::printStackTrace).subscribe(savedConfigurations::add);
+    public void loadSavedConfigurations(Module module) {
+        this.savedConfigurations.clear();
+        configurationsCollection.findConfigurations(module).doOnError(Throwable::printStackTrace).subscribe(this.savedConfigurations::add);
     }
 
     @Override

@@ -4,10 +4,11 @@ import fr.akiramc.bukkit.scoreboard.sidebar.Sidebar;
 import fr.akiramc.bukkit.scoreboard.sidebar.SidebarAddon;
 import fr.akiramc.bukkit.scoreboard.sidebar.entries.KeyValueSidebarEntry;
 import fr.akiramc.bukkit.scoreboard.sidebar.entries.SidebarEntry;
+import fr.akiramc.bukkit.scoreboard.sidebar.entries.SimpleSidebarEntry;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.profile.info.GameProfile;
-import org.bukkit.ChatColor;
+import fr.akiramc.uhc.game.timer.Timers;
+import fr.akiramc.uhc.module.Module;
 import org.bukkit.entity.Player;
 
 import java.util.Arrays;
@@ -24,22 +25,34 @@ public class PlayerStatsAddon extends SidebarAddon {
     @Override
     public Iterable<? extends SidebarEntry> registerEntries(Sidebar sidebar, List<SidebarEntry> list) {
         return Arrays.asList(
-                new KeyValueSidebarEntry(sidebar, "Durée") {
+                new SimpleSidebarEntry(sidebar, "Durée") {
                     @Override
-                    public String getValue() {
-                        return ChatColor.GOLD + TimeUtil.niceTimeOM(gameEngine.getGameHandler().getDuration());
+                    public String getLine(Player player, List<String> slots, int position, int remainingSize) {
+                        return "§6┃ §f§lDurée §f(§6" + TimeUtil.niceTimeOM(gameEngine.getGameHandler().getDuration()) + "§f)";
                     }
                 },
-                new KeyValueSidebarEntry(sidebar, "Kills") {
+                new KeyValueSidebarEntry(sidebar, "PvP") {
                     @Override
                     public String getValueFor(Player player) {
-                        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
-                        if (profile.getKills() == 0) {
+                        int pvpTimer = Timers.PVP.getCustomTimer().getTimer();
+                        if (pvpTimer <= 0) {
                             return null;
                         }
 
-                        return ChatColor.YELLOW.toString() + profile.getKills() + " " + ChatColor.DARK_GRAY + "(" + ChatColor.YELLOW +
-                                profile.getAssists() + ChatColor.DARK_GRAY + ")" + ChatColor.YELLOW;
+                        Module module = gameEngine.getModuleHandler().getCurrentModule();
+                        return module.getSecondaryColor().toString() + TimeUtil.niceTimeOM(pvpTimer);
+                    }
+                },
+                new KeyValueSidebarEntry(sidebar, "Bordure") {
+                    @Override
+                    public String getValueFor(Player player) {
+                        int borderTimer = Timers.BORDER.getCustomTimer().getTimer();
+                        if (borderTimer <= 0) {
+                            return null;
+                        }
+
+                        Module module = gameEngine.getModuleHandler().getCurrentModule();
+                        return module.getSecondaryColor().toString() + TimeUtil.niceTimeOM(borderTimer);
                     }
                 }
         );

@@ -4,6 +4,7 @@ import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
+import fr.akiramc.shared.profile.modules.staff.ProfileStaff;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.events.game.list.GameStartEvent;
 import fr.akiramc.uhc.game.EngineGameHandler;
@@ -51,7 +52,11 @@ public class EngineStartHandler implements StartHandler {
             }
 
             Profile profile = API.getProfileHandler().getProfile(gameProfile.getUniqueId());
-            gameProfile.setSpectator(profile.getStaff().isStaff());
+            ProfileStaff staff = profile.getStaff();
+            gameProfile.setSpectator(staff.isStaff());
+            if (!staff.isStaff()) {
+                gameHandler.getSpectators().add(waitingSpectator);
+            }
         }
         gameHandler.getWaitingSpectators().clear();
 
@@ -70,6 +75,10 @@ public class EngineStartHandler implements StartHandler {
 
         // Handles all the different start methods of the game
         Timers.handleStart(gameEngine, gameHandler);
+
+        gameHandler.getPlayingPlayers().clear();
+        gameHandler.getPlayingPlayers().addAll(gameHandler.getPlayers());
+
         gameHandler.getEpisodeHandler().startEpisodeTask();
         gameHandler.getCycleHandler().startCycleTask();
         gameHandler.getGroupHandler().startGroupTask();

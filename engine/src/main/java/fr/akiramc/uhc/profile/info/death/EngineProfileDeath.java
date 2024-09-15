@@ -10,7 +10,6 @@ import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.module.power.defaults.ItemPower;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.GameProfile;
-import fr.akiramc.uhc.utils.GlobalUtils;
 import fr.akiramc.uhc.utils.Random;
 import lombok.Getter;
 import lombok.Setter;
@@ -19,6 +18,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
+import org.bukkit.entity.ExperienceOrb;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -34,7 +34,7 @@ public class EngineProfileDeath implements ProfileDeath {
     private final GameEngine gameEngine;
 
     private final GameProfile profile;
-    private final Player killer;
+    private Player killer;
 
     private Location deathLocation;
     private ItemStack[] inventory;
@@ -65,7 +65,7 @@ public class EngineProfileDeath implements ProfileDeath {
         return stack;
     }
 
-    public static void dropStuff(ItemStack[] inventory, ItemStack[] armor, Location location) {
+    public static void dropStuff(ItemStack[] inventory, ItemStack[] armor, Location location, int experience) {
         for (ItemStack content : inventory) {
             if (content == null || content.getType() == Material.AIR)
                 continue;
@@ -76,6 +76,11 @@ public class EngineProfileDeath implements ProfileDeath {
                 continue;
             location.getWorld().dropItemNaturally(location, content);
         }
+        if (experience > 0) {
+            location.getWorld().spawn(location, ExperienceOrb.class).setExperience(experience);
+        }
+
+        location.getWorld().dropItemNaturally(location, new ItemStack(Material.GOLDEN_APPLE));
     }
 
     public void start() {
@@ -128,6 +133,11 @@ public class EngineProfileDeath implements ProfileDeath {
         this.respawned = true;
         player.setHealth(player.getMaxHealth());
         player.teleport(finalToRespawn);
+
+        player.setLevel(profile.getLevel());
+        player.setExp(profile.getExp());
+        player.setTotalExperience(profile.getTotalExperience());
+
         profile.setDeathProcess(null);
 
         Bukkit.getPluginManager().callEvent(new GameRespawnPlayerEvent(this.profile.getPlayer(), this.profile, finalToRespawn));
@@ -148,7 +158,7 @@ public class EngineProfileDeath implements ProfileDeath {
 
         inventory = removePowers(profile.getRole(), new ArrayList<>(Arrays.asList(this.inventory))).toArray(new ItemStack[0]);
         if (module.isDropStuff()) {
-            dropStuff(inventory, armor, deathLocation);
+            dropStuff(inventory, armor, deathLocation, profile.getTotalExperience());
         }
 
         this.profile.clearInventory();

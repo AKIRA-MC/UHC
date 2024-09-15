@@ -122,7 +122,7 @@ public class EnchantmentMenu extends PaginatedMenu {
             } else {
                 unbreakable = false;
             }
-            return new ItemBuilder(Material.DIAMOND_AXE).setName("§e§lUnbreakable").setLore(
+            return new ItemBuilder(Material.DIAMOND_AXE).setName("§6§lUnbreakable").setLore(
                     "§7Permet de mettre l'item",
                     "§7unbreakable (incassable)",
                     "",

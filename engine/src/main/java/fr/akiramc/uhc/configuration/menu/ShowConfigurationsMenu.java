@@ -7,7 +7,10 @@ import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
+import fr.akiramc.shared.API;
 import fr.akiramc.shared.ClientAPI;
+import fr.akiramc.shared.profile.Profile;
+import fr.akiramc.shared.rank.RankWeight;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.configuration.Configuration;
@@ -61,7 +64,6 @@ public class ShowConfigurationsMenu extends PaginatedMenu {
                 continue;
             }
 
-            configuration.isPublicConfiguration();
             configurations.add(configuration);
         }
 
@@ -86,8 +88,11 @@ public class ShowConfigurationsMenu extends PaginatedMenu {
 
         @Override
         public ItemStack getItem(Player player) {
+            Profile profile = API.getProfileHandler().getProfile(player.getUniqueId());
             GameConfiguration gameConfiguration = configuration.getGameConfiguration();
-            boolean canEdit = configuration.getAuthorId().equals(player.getUniqueId());
+
+            boolean canEdit = configuration.getAuthorId().equals(player.getUniqueId()) ||
+                    profile.getRanks().hasPermission(RankWeight.RESP);
 
             List<String> lore = new ArrayList<>(Arrays.asList(
                     "",
@@ -123,7 +128,9 @@ public class ShowConfigurationsMenu extends PaginatedMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            boolean canEdit = configuration.getAuthorId().equals(player.getUniqueId());
+            Profile profile = API.getProfileHandler().getProfile(player.getUniqueId());
+            boolean canEdit = configuration.getAuthorId().equals(player.getUniqueId()) ||
+                    profile.getRanks().hasPermission(RankWeight.RESP);
 
             if (clickType == ClickType.DROP) {
                 if (!canEdit) {

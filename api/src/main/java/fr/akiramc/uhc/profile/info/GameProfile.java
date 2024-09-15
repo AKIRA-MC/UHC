@@ -35,6 +35,18 @@ public interface GameProfile {
 
     void setPlate(@Nullable ProfilePlate plate);
 
+    int getTotalExperience();
+
+    void setTotalExperience(int totalExperience);
+
+    int getLevel();
+
+    void setLevel(int level);
+
+    float getExp();
+
+    void setExp(float exp);
+
     Location getDeathLocation();
 
     void setDeathLocation(Location deathLocation);
@@ -85,6 +97,10 @@ public interface GameProfile {
 
     boolean hasHostAccess();
 
+    void handleRandomTeleport();
+
+    void handleScatter();
+
     void handleDeath(Player killer, boolean disconnect);
 
     void handleDeath(Player killer);
@@ -100,10 +116,6 @@ public interface GameProfile {
     Camp getOriginalCamp();
 
     void setOriginalCamp(Camp camp);
-
-    boolean isSoloButInCamp();
-
-    void setSoloButInCamp(boolean soloButInCamp);
 
     <T extends Role> T getRole();
 

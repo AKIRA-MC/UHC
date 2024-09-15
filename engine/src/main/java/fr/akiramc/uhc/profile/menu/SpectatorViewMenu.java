@@ -3,7 +3,6 @@ package fr.akiramc.uhc.profile.menu;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
-import fr.akiramc.bukkit.player.menu.staff.ViewInventoryMenu;
 import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.GameEngine;
@@ -21,13 +20,13 @@ import org.bukkit.inventory.ItemStack;
 import java.util.*;
 
 @RequiredArgsConstructor
-public class SpectatorViewPlayersCommand extends PaginatedMenu {
+public class SpectatorViewMenu extends PaginatedMenu {
     private final GameEngine gameEngine;
 
     private boolean onlyAlivePlayers;
     private Camp onlyCamp = null;
 
-    public SpectatorViewPlayersCommand(GameEngine gameEngine, boolean onlyAlivePlayers) {
+    public SpectatorViewMenu(GameEngine gameEngine, boolean onlyAlivePlayers) {
         this.gameEngine = gameEngine;
         this.onlyAlivePlayers = onlyAlivePlayers;
     }
@@ -118,7 +117,7 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
 
                 player.playSound(player.getLocation(), Sound.WOOD_CLICK, 1f, 1f);
                 onlyAlivePlayers = !onlyAlivePlayers;
-                BukkitAPI.getMenuHandler().openMenu(player, SpectatorViewPlayersCommand.this);
+                BukkitAPI.getMenuHandler().openMenu(player, SpectatorViewMenu.this);
             }
         });
 
@@ -200,8 +199,7 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
                 if (profile.getPlayer() == null) {
                     lore.add("§4§l» §cCe joueur est hors-ligne");
                 } else {
-                    lore.add("§f§l» §eClic-gauche:§f Se téléporter");
-                    lore.add("§f§l» §eClic-droit:§f Ouvrir l'inventaire");
+                    lore.add("§f§l» §eCliquez-ici pour vous téléporter");
                 }
             } else {
                 lore.add("§4§l» §cCe joueur est mort");
@@ -216,14 +214,10 @@ public class SpectatorViewPlayersCommand extends PaginatedMenu {
             if (!profile.isAlive() || profile.getPlayer() == null) {
                 return;
             }
-            Player playerProfile = profile.getPlayer();
 
-            if (clickType.isRightClick()) {
-                BukkitAPI.getMenuHandler().openMenu(player, new ViewInventoryMenu(playerProfile));
-            } else if (clickType.isLeftClick()) {
-                player.closeInventory();
-                player.teleport(playerProfile);
-            }
+            Player playerProfile = profile.getPlayer();
+            player.closeInventory();
+            player.teleport(playerProfile);
         }
     }
 }
