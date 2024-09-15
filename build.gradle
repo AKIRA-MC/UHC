@@ -134,7 +134,7 @@ subprojects {
         exclude '**/*.kotlin_metadata'
         exclude '**/*.kotlin_builtins'
 
-        archiveFileName = "bukkit-${project.name}-${project.version}.jar"
+        archiveFileName = "uhc-${project.name}-${project.version}.jar"
 
         relocate 'com.google.common', 'fr.akiramc.injector.guava'
         relocate 'com.google.gson', 'fr.akiramc.injector.gson'
