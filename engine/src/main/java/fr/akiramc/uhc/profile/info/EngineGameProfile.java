@@ -4,7 +4,6 @@ import com.google.common.collect.Sets;
 import fr.akiramc.bukkit.scheduler.ActionRunnable;
 import fr.akiramc.bukkit.scheduler.Scheduler;
 import fr.akiramc.bukkit.util.SitUtil;
-import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
@@ -100,7 +99,7 @@ public class EngineGameProfile implements GameProfile {
 
     private int totalExperience = 0;
     private int level = 0;
-    private float exp = 0;
+    private float experience = 0;
     private ItemStack[] deathInventory = null;
     private ItemStack[] deathArmor = null;
     private Location deathLocation = null;

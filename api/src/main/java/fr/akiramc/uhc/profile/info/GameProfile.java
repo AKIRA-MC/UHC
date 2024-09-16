@@ -43,9 +43,9 @@ public interface GameProfile {
 
     void setLevel(int level);
 
-    float getExp();
+    float getExperience();
 
-    void setExp(float exp);
+    void setExperience(float experience);
 
     Location getDeathLocation();
 

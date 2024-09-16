@@ -251,7 +251,7 @@ public class GameListener implements Listener {
         }
 
         profile.setLevel(player.getLevel());
-        profile.setExp(player.getExp());
+        profile.setExperience(player.getExp());
         profile.setTotalExperience(player.getTotalExperience());
 
         profile.setDeathLocation(player.getLocation());

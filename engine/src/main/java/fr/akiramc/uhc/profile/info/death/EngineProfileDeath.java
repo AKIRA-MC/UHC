@@ -135,7 +135,7 @@ public class EngineProfileDeath implements ProfileDeath {
         player.teleport(finalToRespawn);
 
         player.setLevel(profile.getLevel());
-        player.setExp(profile.getExp());
+        player.setExp(profile.getExperience());
         player.setTotalExperience(profile.getTotalExperience());
 
         profile.setDeathProcess(null);

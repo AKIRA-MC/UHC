@@ -31,6 +31,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.craftbukkit.v1_8_R3.inventory.CraftItemStack;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.ExperienceOrb;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -199,7 +200,7 @@ public class HostCommand {
 
         targetProfile.getDeathLocation().getWorld().getNearbyEntities(targetProfile.getDeathLocation(), 10, 10, 10)
                 .stream()
-                .filter(entity -> entity instanceof Item)
+                .filter(entity -> entity instanceof Item || entity instanceof ExperienceOrb)
                 .forEach(Entity::remove);
         targetProfile.setOfflineRemainingTime(20 * 60);
 
@@ -208,7 +209,7 @@ public class HostCommand {
         target.getInventory().setArmorContents(targetProfile.getDeathArmor());
 
         target.setLevel(targetProfile.getLevel());
-        target.setExp(targetProfile.getExp());
+        target.setExp(targetProfile.getExperience());
         target.setTotalExperience(targetProfile.getTotalExperience());
 
         gameEngine.getGameHandler().getPlayers().add(target.getUniqueId());
