@@ -62,7 +62,7 @@ public class BundledGameAdapter implements NametagAdapter {
             Player otherPlayer = otherGameProfile.getPlayer();
             if (!otherGameProfile.isAlive() && !otherGameProfile.isObfuscatedDeath()) {
                 String realName = otherGameProfile.getName();
-                String prefix = onlineRole == null ? "§f§o" : "§f☠ ";
+                String prefix = onlineRole == null ? "§7§o" : "§7☠ ";
                 String suffix = onlineRole == null ? "" : " §7§o[" + onlineRole.getName() + "]";
                 nametags.add(new BufferedNametag(otherGameProfile.getName(), prefix, suffix, true, true, realName));
                 continue;
