@@ -198,6 +198,13 @@ public class GameListener implements Listener {
         profile.setKiller(killerProfile);
     }
 
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onSuffocationDamage(EntityDamageEvent event) {
+        if (event.getEntity() instanceof Player && event.getCause() == EntityDamageEvent.DamageCause.SUFFOCATION) {
+            event.setCancelled(true);
+        }
+    }
+
     @EventHandler
     public void onPickup(PlayerPickupItemEvent event) {
         Player player = event.getPlayer();
@@ -471,10 +478,7 @@ public class GameListener implements Listener {
                         ItemStack gold = new ItemStack(Material.GOLD_INGOT, 1);
                         player.getInventory().addItem(gold);
                         player.giveExp(2 * 4);
-                        break;
                     }
-                    player.sendMessage(CC.prefix("§fVous venez de miner un §ediamant§f. §8(§a" + profile.getMinedDiamonds() +
-                            "§8/§a" + limits.getDiamondLimit() + "§8)"));
                 }
             }
             case GOLD_ORE -> {
