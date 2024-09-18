@@ -13,6 +13,7 @@ import fr.akiramc.uhc.module.role.effect.PermanentEffect;
 import fr.akiramc.uhc.module.role.health.HealthType;
 import fr.akiramc.uhc.nametag.BufferedEffectNameTag;
 import fr.akiramc.uhc.profile.info.GameProfile;
+import lombok.With;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Sound;
@@ -350,6 +351,10 @@ public abstract class Role implements Listener {
         return strengthAmplifier;
     }
 
+    public final double getFinalStrengthAmplifier() {
+        return this.strengthAmplifier;
+    }
+
     public void setStrengthAmplifier(double strengthAmplifier) {
         this.strengthAmplifier = strengthAmplifier;
     }
@@ -358,12 +363,20 @@ public abstract class Role implements Listener {
         return resistanceAmplifier;
     }
 
+    public final double getFinalResistanceAmplifier() {
+        return this.resistanceAmplifier;
+    }
+
     public void setResistanceAmplifier(double resistanceAmplifier) {
         this.resistanceAmplifier = resistanceAmplifier;
     }
 
     public float getSpeedAmplifier() {
         return speedAmplifier;
+    }
+
+    public final float getFinalSpeedAmplifier() {
+        return this.speedAmplifier;
     }
 
     public void setSpeedAmplifier(float speedAmplifier) {
