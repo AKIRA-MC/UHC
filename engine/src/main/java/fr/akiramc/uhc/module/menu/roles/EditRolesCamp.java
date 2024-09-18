@@ -6,10 +6,12 @@ import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.configuration.GameConfiguration;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
@@ -58,14 +60,14 @@ public class EditRolesCamp extends PaginatedMenu {
                     int totalRoles = (int) gameEngine.getModuleHandler().getCurrentModule().getRoles().stream()
                             .filter(quickRoleInfo -> quickRoleInfo.getCamp().equals(camp))
                             .count();
-                    lore.add(" §8» " + camp.getColor() + camp.getName() + "§8: §7" + enabledRoles + "§8/§7" + totalRoles);
+                    lore.add(" §8» " + camp.getColor() + camp.getName() + " §f§l" + enabledRoles + "§f/" + totalRoles);
                 }
                 lore.add(" ");
                 lore.add("§8┃ Informations:");
                 int enabledRoles = gameEngine.getGameHandler().getGameConfiguration().getEnabledRoles().size();
                 int allRoles = gameEngine.getModuleHandler().getCurrentModule().getRoles().size();
-                lore.add(" §8» §7Rôles activés: §a§l" + enabledRoles + "§a/§a§l" + allRoles);
-                lore.add(" §8» §7Joueurs: §a§l" + gameEngine.getGameHandler().getPlayers().size() + "§a/§a§l" +
+                lore.add(" §8» §7Rôles activés: §a§l" + enabledRoles + "§a/§a" + allRoles);
+                lore.add(" §8» §7Joueurs: §a§l" + gameEngine.getGameHandler().getPlayers().size() + "§a/§a" +
                         gameEngine.getGameHandler().getGameConfiguration().getSlots());
 
                 return new ItemBuilder(Heads.INFO.createItemStack(player)).setName("§6§lInformations").setLore(lore).toItemStack();
@@ -96,30 +98,48 @@ public class EditRolesCamp extends PaginatedMenu {
         @Override
         public ItemStack getItem(Player player) {
             int count = gameEngine.getGameHandler().getGameConfiguration().getEnabledRolesCount(role);
-            return new ItemBuilder(Material.INK_SACK).setDurability(count > 0 ? 10 : 8).setAmount(count)
-                    .hideItemFlags().setName(role.getCamp().getColor() + role.getName()).setLore(
-                            "§7Permet de définir le nombre",
-                            "§7de joueurs qui auront ce rôle.",
-                            "",
-                            " §8» §7Quantité: §a" + count,
-                            "",
-                            "§f§l» §eClic-gauche: §aAjouter",
-                            "§f§l» §eClick-droit: §cRetirer"
+            return new ItemBuilder(Material.STAINED_CLAY).setDurability(count > 0 ? 5 : 14).hideItemFlags()
+                    .setName((count > 0 ? "§a" : "§c") + "§l" + role.getName()).setLore(
+                            "§7Permet d'activer ou de désactiver",
+                            "§7ce rôle de la composition."
                     ).toItemStack();
         }
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            if (clickType == ClickType.LEFT) {
-                gameEngine.getGameHandler().getGameConfiguration().addEnabledRole(role);
-            } else if (clickType == ClickType.RIGHT) {
-                gameEngine.getGameHandler().getGameConfiguration().removeEnabledRole(role);
+            GameConfiguration gameConfiguration = gameEngine.getGameHandler().getGameConfiguration();
+            if (gameConfiguration.getEnabledRoles().contains(role)) {
+                gameConfiguration.removeEnabledRole(role);
+            } else {
+                gameConfiguration.addEnabledRole(role);
             }
+            player.playSound(player.getLocation(), Sound.ORB_PICKUP, 1f, 1f);
         }
 
         @Override
         public boolean shouldUpdate(Player player, ClickType clickType) {
             return true;
         }
+    }
+
+    @Override
+    public int getGlassColor() {
+        Camp camp = this.camp.get(0);
+        return switch (camp.getColor()) {
+            case BLACK -> 15;
+            case DARK_BLUE, BLUE -> 11;
+            case DARK_GREEN -> 13;
+            case DARK_AQUA -> 9;
+            case DARK_RED, RED -> 14;
+            case DARK_PURPLE -> 10;
+            case GOLD -> 1;
+            case GRAY -> 8;
+            case DARK_GRAY -> 7;
+            case GREEN -> 5;
+            case AQUA -> 3;
+            case LIGHT_PURPLE -> 2;
+            case YELLOW -> 4;
+            default -> 0;
+        };
     }
 }

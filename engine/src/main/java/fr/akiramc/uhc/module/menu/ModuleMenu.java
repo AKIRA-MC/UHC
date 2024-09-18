@@ -169,14 +169,14 @@ public class ModuleMenu extends GlassMenu {
                 int totalRoles = (int) gameEngine.getModuleHandler().getCurrentModule().getRoles().stream()
                         .filter(quickRoleInfo -> quickRoleInfo.getCamp().equals(camp))
                         .count();
-                lore.add(" §8» " + camp.getColor() + camp.getName() + "§8: §7" + enabledRoles + "§8/§7" + totalRoles);
+                lore.add(" §8» " + camp.getColor() + camp.getName() + ": §f§l" + enabledRoles + "§f/" + totalRoles);
             }
             lore.add(" ");
             lore.add("§8┃ Informations:");
             int enabledRoles = gameEngine.getGameHandler().getGameConfiguration().getEnabledRoles().size();
             int allRoles = gameEngine.getModuleHandler().getCurrentModule().getRoles().size();
-            lore.add(" §8» §7Rôles activés: §a§l" + enabledRoles + "§a/§a§l" + allRoles);
-            lore.add(" §8» §7Joueurs: §a§l" + gameEngine.getGameHandler().getPlayers().size() + "§a/§a§l" +
+            lore.add(" §8» §7Rôles activés: §a§l" + enabledRoles + "§a/§a" + allRoles);
+            lore.add(" §8» §7Joueurs: §a§l" + gameEngine.getGameHandler().getPlayers().size() + "§a/§a" +
                     gameEngine.getGameHandler().getGameConfiguration().getSlots());
             lore.add(" ");
             lore.add(CC.CLICK_ME);
