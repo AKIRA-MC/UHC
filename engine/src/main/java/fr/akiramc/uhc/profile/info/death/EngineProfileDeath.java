@@ -21,6 +21,7 @@ import org.bukkit.block.Block;
 import org.bukkit.entity.ExperienceOrb;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffect;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import javax.annotation.Nullable;
@@ -77,7 +78,7 @@ public class EngineProfileDeath implements ProfileDeath {
             location.getWorld().dropItemNaturally(location, content);
         }
         if (experience > 0) {
-            location.getWorld().spawn(location, ExperienceOrb.class).setExperience(experience);
+            location.getWorld().spawn(location, ExperienceOrb.class).setExperience(experience / 2);
         }
 
         location.getWorld().dropItemNaturally(location, new ItemStack(Material.GOLDEN_APPLE));
