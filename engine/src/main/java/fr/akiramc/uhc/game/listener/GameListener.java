@@ -206,17 +206,6 @@ public class GameListener implements Listener {
     }
 
     @EventHandler
-    public void onPickup(PlayerPickupItemEvent event) {
-        Player player = event.getPlayer();
-        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
-        Item item = event.getItem();
-
-        if (!profile.isAlive() && item.getType() == EntityType.EXPERIENCE_ORB) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler
     public void onDeath(PlayerDeathEvent event) {
         Player player = event.getEntity();
         EngineGameProfile profile = gameEngine.getProfileHandler().getProfile(player);
@@ -236,20 +225,6 @@ public class GameListener implements Listener {
 
             if (targetProfile.getRecentlyDamagedPlayers().contains(player.getUniqueId())) {
                 targetProfile.setAssists(targetProfile.getAssists() + 1);
-            }
-        }
-
-        if (player.getKiller() != null) {
-            EngineGameProfile killerProfile = gameEngine.getProfileHandler().getProfile(player.getKiller());
-
-            long duration = gameEngine.getGameHandler().getDuration();
-            if (duration <= 50 * 60) {
-                killerProfile.getAlert().handleAlert(WildboarAlert.class, false, profile);
-            }
-
-            Camp camp = profile.getCamp();
-            if (camp != null && killerProfile.getCamp() != null && camp.equals(killerProfile.getCamp()) && !camp.isSolo()) {
-                killerProfile.getAlert().handleAlert(FreeKillAlert.class, false, profile);
             }
         }
 
