@@ -4,6 +4,7 @@ import com.github.retrooper.packetevents.PacketEvents;
 import com.github.retrooper.packetevents.util.Vector3i;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerMultiBlockChange;
 import fr.akiramc.bukkit.BukkitAPI;
+import fr.akiramc.bukkit.BukkitEngine;
 import fr.akiramc.bukkit.command.CommandHandler;
 import fr.akiramc.bukkit.hologram.Hologram;
 import fr.akiramc.bukkit.hologram.HologramBuilder;
@@ -22,6 +23,7 @@ import fr.akiramc.uhc.game.task.PlayersCheckTask;
 import fr.akiramc.uhc.nametag.impl.BundledWaitingAdapter;
 import fr.akiramc.uhc.util.VoidGenerator;
 import fr.akiramc.uhc.world.command.WorldCommand;
+import fr.akiramc.uhc.world.football.GameFootballWrapper;
 import fr.akiramc.uhc.world.listener.CancelListener;
 import fr.akiramc.uhc.world.listener.GlobalListener;
 import fr.akiramc.uhc.world.task.SecondTask;
@@ -32,6 +34,7 @@ import lombok.SneakyThrows;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.*;
+import org.bukkit.block.Biome;
 import org.bukkit.block.Block;
 import org.bukkit.craftbukkit.v1_8_R3.CraftChunk;
 import org.bukkit.craftbukkit.v1_8_R3.CraftWorld;
@@ -47,7 +50,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerMultiBlockChange.*;
+import static com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerMultiBlockChange.EncodedBlock;
 
 @Getter
 @Setter
@@ -81,6 +84,15 @@ public class EngineWorldHandler implements WorldHandler {
 
         pasteLobby();
         Bukkit.getScheduler().runTaskLater(gameEngine, () -> API.getServerHandler().setServerUpdater(new GameServerUpdater(gameEngine)), 3 * 20);
+
+        Cuboid footballCuboid = new Cuboid(new Location(gameWorld, -36.5, 178, 35.5), new Location(gameWorld, -64.5, 178, -12.5));
+        for (BlockLocation blockLocation : footballCuboid.getBlockList()) {
+            // set biome to plains
+            Block block = blockLocation.getLocation().getBlock();
+            block.setBiome(Biome.PLAINS);
+        }
+
+        BukkitEngine.getInstance().getFootballHandler().setFootballWrapper(new GameFootballWrapper(gameEngine, this));
 
         this.loadWorld();
     }
@@ -143,7 +155,7 @@ public class EngineWorldHandler implements WorldHandler {
     @Override
     public void pasteLobby() {
         Schematic schematic = new Schematic(new File(gameEngine.getDataFolder() + "/lobby.schematic"), false);
-        schematic.paste(new Location(Bukkit.getWorld("world"), -60, 115, -60), true, new Schematic.SchematicEvent() {
+        schematic.paste(new Location(Bukkit.getWorld("world"), -76, 111, -57), true, new Schematic.SchematicEvent() {
             @Override
             public Schematic.BlockInfo onPaste(Location loc, Schematic.BlockInfo info) {
                 pastedLocations.add(loc);
@@ -159,6 +171,7 @@ public class EngineWorldHandler implements WorldHandler {
             this.waitingHologram = null;
         }
 
+        BukkitEngine.getInstance().getFootballHandler().destroyFootballWrapper();
         BukkitAPI.getExecutorService().execute(() -> {
             World world = gameEngine.getGameHandler().getLobbyWorld();
             List<Chunk> chunks = new ArrayList<>();
