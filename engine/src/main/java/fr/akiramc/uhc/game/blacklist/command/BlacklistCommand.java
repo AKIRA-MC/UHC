@@ -12,13 +12,17 @@ import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.profile.ProfileHandler;
 import fr.akiramc.shared.profile.modules.blacklist.ClientProfileBlacklist;
 import fr.akiramc.shared.profile.modules.blacklist.ProfileBlacklist;
+import fr.akiramc.shared.profile.modules.blacklist.ProfileBlacklists;
 import fr.akiramc.shared.server.bukkit.impl.uhc.ClientUHCBlacklist;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.blacklist.BlacklistHandler;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+
+import java.util.UUID;
 
 @RequiredArgsConstructor
 @MainCommand(displayName = "Liste noire", names = {"blacklist"}, description = "Permet de gérer la liste noire", helpCommand = "help")
@@ -43,18 +47,28 @@ public class BlacklistCommand {
         }
 
         Profile profile = profileHandler.getProfile(sender.getUniqueId());
+        ProfileBlacklists blacklists = profile.getBlacklists();
+
+        UUID targetUniqueId = targetProfile.getUniqueId();
+
+        if (blacklists.getBlacklist(targetUniqueId) != null) {
+            sender.sendMessage(CC.error("Ce joueur est déjà dans la liste noire."));
+            return;
+        }
         long executedAt = System.currentTimeMillis();
-        gameEngine.getGameHandler().getBlacklistHandler().addBlacklist(new ClientUHCBlacklist(targetProfile.getUniqueId(), reason, executedAt));
-        profile.getBlacklists().addBlacklist(new ClientProfileBlacklist(targetProfile.getUniqueId(), reason, executedAt));
+
+        BlacklistHandler blacklistHandler = gameEngine.getGameHandler().getBlacklistHandler();
+        blacklistHandler.addBlacklist(new ClientUHCBlacklist(targetUniqueId, reason, executedAt));
+
+        blacklists.addBlacklist(new ClientProfileBlacklist(targetUniqueId, reason, executedAt));
         profileHandler.saveProfile(profile);
 
-        GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(targetProfile.getUniqueId());
-        if (gameProfile != null) {
-            if (gameEngine.getGameHandler().getGameState() != GameState.PLAYING && !gameProfile.isAlive()) {
-                Player targetPlayer = gameProfile.getPlayer();
-                if (targetPlayer != null) {
-                    targetPlayer.kickPlayer("Vous avez été blacklist de ce serveur.");
-                }
+        GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(targetUniqueId);
+        GameState gameState = gameEngine.getGameHandler().getGameState();
+        if (gameProfile != null && gameState != GameState.PLAYING && !gameProfile.isAlive()) {
+            Player targetPlayer = gameProfile.getPlayer();
+            if (targetPlayer != null) {
+                targetPlayer.kickPlayer("Vous avez été blacklist de ce serveur.");
             }
         }
 
@@ -63,7 +77,8 @@ public class BlacklistCommand {
 
     @SubCommand(names = "remove", description = "Un-blacklist un joueur")
     public void remove(Player sender, @Param(name = "joueur") String target) {
-        if (!gameEngine.getProfileHandler().getProfile(sender).isMainHost()) {
+        GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(sender);
+        if (!gameProfile.isMainHost()) {
             sender.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
             return;
         }
@@ -77,15 +92,20 @@ public class BlacklistCommand {
         }
 
         Profile profile = profileHandler.getProfile(sender.getUniqueId());
-        ProfileBlacklist blacklist = profile.getBlacklists().getBlacklist(targetProfile.getUniqueId());
+        ProfileBlacklists blacklists = profile.getBlacklists();
 
+        UUID targetUniqueId = targetProfile.getUniqueId();
+
+        ProfileBlacklist blacklist = blacklists.getBlacklist(targetUniqueId);
         if (blacklist == null) {
             sender.sendMessage(CC.error("Ce joueur n'est pas dans la liste noire."));
             return;
         }
 
-        profile.getBlacklists().deleteBlacklist(blacklist);
-        gameEngine.getGameHandler().getBlacklistHandler().removeBlacklist(blacklist.getUniqueId());
+        BlacklistHandler blacklistHandler = gameEngine.getGameHandler().getBlacklistHandler();
+        blacklistHandler.removeBlacklist(blacklist.getUniqueId());
+
+        blacklists.deleteBlacklist(blacklist);
         profileHandler.saveProfile(profile);
 
         sender.sendMessage(CC.prefix("Vous avez retiré §c" + targetProfile.getDisplayName() + " §fde votre liste noire."));
