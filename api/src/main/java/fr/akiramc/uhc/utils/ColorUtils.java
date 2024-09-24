@@ -24,7 +24,6 @@ public class ColorUtils {
 
     public static DyeColor getDyeByColor(ChatColor color) {
         return switch (color) {
-            case BLACK -> DyeColor.BLACK;
             case DARK_BLUE, BLUE -> DyeColor.BLUE;
             case DARK_GREEN, GREEN -> DyeColor.LIME;
             case DARK_AQUA, AQUA -> DyeColor.LIGHT_BLUE;

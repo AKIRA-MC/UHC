@@ -40,6 +40,8 @@ public class BundledGameAdapter implements NametagAdapter {
         for (EngineGameProfile otherGameProfile : gameEngine.getProfileHandler().getProfiles()) {
             Profile otherApiProfile = API.getProfileHandler().getProfile(otherGameProfile.getUniqueId());
             Role onlineRole = otherGameProfile.getRole();
+            String forcedName = onlineRole == null || onlineRole.getCustomPlayerName() == null ? otherGameProfile.getName() : onlineRole.getCustomPlayerName();
+
             if (apiProfile.getStaff().isStaff() || (!profile.isAlive() && profile.hasHostAccess())) {
                 if (otherGameProfile.isAlive()) {
                     String roleName = onlineRole == null ? null : otherGameProfile.getCamp().getColor() + onlineRole.getName();
@@ -47,14 +49,12 @@ public class BundledGameAdapter implements NametagAdapter {
                     if (suffix.length() > 16) {
                         suffix = suffix.substring(0, 16);
                     }
-                    nametags.add(new BufferedNametag(otherGameProfile.getName(), "", suffix, true, true,
-                            otherGameProfile.getName()));
+                    nametags.add(new BufferedNametag(otherGameProfile.getName(), "", suffix, true, true, forcedName));
                     continue;
                 }
 
                 if (otherApiProfile != null && otherApiProfile.getStaff().isStaff()) {
-                    nametags.add(new BufferedNametag(otherGameProfile.getName(), "§8[§cS§8] §7§o", "", true, true,
-                            otherGameProfile.getName()));
+                    nametags.add(new BufferedNametag(otherGameProfile.getName(), "§8[§cS§8] §7§o", "", true, true, forcedName));
                     continue;
                 }
             }
@@ -78,12 +78,11 @@ public class BundledGameAdapter implements NametagAdapter {
             WrappedColor color = profile.getColor().getColor(otherGameProfile);
 
             if (color == null) {
-                nametags.add(new BufferedNametag(otherGameProfile.getName(), prefix, suffix, false, visibility, otherGameProfile.getName()));
+                nametags.add(new BufferedNametag(otherGameProfile.getName(), prefix, suffix, false, visibility, forcedName));
                 continue;
             }
 
-            nametags.add(new BufferedNametag(otherGameProfile.getName(), prefix + color.getChatColor(), suffix, false, visibility,
-                    otherGameProfile.getName()));
+            nametags.add(new BufferedNametag(otherGameProfile.getName(), prefix + color.getChatColor(), suffix, false, visibility, forcedName));
         }
 
         return nametags;

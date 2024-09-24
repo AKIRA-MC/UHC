@@ -85,6 +85,10 @@ public abstract class Role implements Listener {
         return null;
     }
 
+    public String getCustomPlayerName() {
+        return null;
+    }
+
     public void addPermanentEffect(PermanentEffect effect) {
         this.permanentEffects.add(effect);
     }
