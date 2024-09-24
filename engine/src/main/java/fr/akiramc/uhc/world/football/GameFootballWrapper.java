@@ -36,8 +36,8 @@ public class GameFootballWrapper implements FootballerWrapper {
 
         this.cornerFieldA = new Location(world, -38.5, 178, 31.5);
         this.cornerFieldB = new Location(world, -61.5, 200, -7.5);
-        this.redGoal = new Cuboid(new Location(world, -46.5, 178, 29.5), new Location(world, -54.5, 185, 33.5));
-        this.blueGoal = new Cuboid(new Location(world, -46.5, 178, -6.5), new Location(world, -54.5, 185, -10.5));
+        this.redGoal = new Cuboid(new Location(world, -46.5, 178, 30.5), new Location(world, -54.5, 184, 33.5));
+        this.blueGoal = new Cuboid(new Location(world, -46.5, 178, -6.5), new Location(world, -54.5, 184, -10.5));
     }
 
     @Override
