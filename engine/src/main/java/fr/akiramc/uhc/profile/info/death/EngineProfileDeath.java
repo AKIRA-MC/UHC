@@ -78,7 +78,7 @@ public class EngineProfileDeath implements ProfileDeath {
             location.getWorld().dropItemNaturally(location, content);
         }
         if (experience > 0) {
-            location.getWorld().spawn(location, ExperienceOrb.class).setExperience(experience / 2);
+            location.getWorld().spawn(location, ExperienceOrb.class).setExperience(experience / 6);
         }
 
         location.getWorld().dropItemNaturally(location, new ItemStack(Material.GOLDEN_APPLE));
