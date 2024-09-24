@@ -178,6 +178,14 @@ public abstract class Role implements Listener {
     }
 
     public void updatePermanentEffects(Player player) {
+        for (PotionEffect activePotionEffect : player.getActivePotionEffects()) {
+            boolean match = permanentEffects.stream().anyMatch(effect -> effect.getType().equals(activePotionEffect.getType()));
+
+            if (activePotionEffect.getDuration() >= Integer.MAX_VALUE / 2 && !match) {
+                player.removePotionEffect(activePotionEffect.getType());
+            }
+        }
+
         for (PermanentEffect effect : this.permanentEffects) {
             PotionEffect currentEffect = null;
 
