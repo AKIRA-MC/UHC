@@ -10,6 +10,7 @@ import fr.akiramc.shared.profile.modules.staff.ProfileStaff;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.actionbar.ActionBarValue;
 import fr.akiramc.uhc.events.game.list.player.list.*;
 import fr.akiramc.uhc.events.other.PlayerDamageByPlayerEvent;
 import fr.akiramc.uhc.events.other.PlayerShootEvent;
@@ -453,6 +454,9 @@ public class GameListener implements Listener {
                         ItemStack gold = new ItemStack(Material.GOLD_INGOT, 1);
                         player.getInventory().addItem(gold);
                         player.giveExp(2 * 4);
+                    } else {
+                        GameAPI.getActionBarHandler().addActionBarValue(player, new ActionBarValue("DIAMOND_LIMIT", "Vous venez de miner un §bdiamant " +
+                                "§7(§a§l" + profile.getMinedDiamonds() + "§a/" + limits.getDiamondLimit() + "§7)"));
                     }
                 }
             }
