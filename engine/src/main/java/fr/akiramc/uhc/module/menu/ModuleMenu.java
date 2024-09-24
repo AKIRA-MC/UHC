@@ -67,17 +67,17 @@ public class ModuleMenu extends GlassMenu {
 
         if (!biggestCamps.isEmpty()) {
             Camp camp = biggestCamps.get(0);
-            buttons.put(21, new ViewCampButton(gameEngine, oldMenu, camp));
+            buttons.put(21, new ViewCampButton(gameEngine, camp));
             allCamps.remove(camp);
         }
         if (biggestCamps.size() >= 2) {
             Camp camp = biggestCamps.get(1);
-            buttons.put(23, new ViewCampButton(gameEngine, oldMenu, camp));
+            buttons.put(23, new ViewCampButton(gameEngine, camp));
             allCamps.remove(camp);
         }
         if (biggestCamps.size() >= 3) {
             Camp camp = biggestCamps.get(2);
-            buttons.put(3, new ViewCampButton(gameEngine, oldMenu, camp));
+            buttons.put(3, new ViewCampButton(gameEngine, camp));
             allCamps.remove(camp);
         }
         buttons.put(5, new ViewOtherCampsButton(allCamps));
@@ -153,39 +153,19 @@ public class ModuleMenu extends GlassMenu {
     @RequiredArgsConstructor
     public class ViewCampButton extends Button {
         private final GameEngine gameEngine;
-
-        private final Menu oldMenu;
         private final Camp camp;
 
         @Override
         public ItemStack getItem(Player player) {
-            List<String> lore = new ArrayList<>();
-            lore.add(" ");
-            lore.add("§8┃ Camps:");
-            for (Camp camp : gameEngine.getModuleHandler().getCurrentModule().getCamps()) {
-                int enabledRoles = (int) gameEngine.getGameHandler().getGameConfiguration().getEnabledRoles(camp).stream()
-                        .filter(quickRoleInfo -> quickRoleInfo.getCamp().equals(camp))
-                        .count();
-                int totalRoles = (int) gameEngine.getModuleHandler().getCurrentModule().getRoles().stream()
-                        .filter(quickRoleInfo -> quickRoleInfo.getCamp().equals(camp))
-                        .count();
-                lore.add(" §8» " + camp.getColor() + camp.getName() + ": §f§l" + enabledRoles + "§f/" + totalRoles);
-            }
-            lore.add(" ");
-            lore.add("§8┃ Informations:");
-            int enabledRoles = gameEngine.getGameHandler().getGameConfiguration().getEnabledRoles().size();
-            int allRoles = gameEngine.getModuleHandler().getCurrentModule().getRoles().size();
-            lore.add(" §8» §7Rôles activés: §a§l" + enabledRoles + "§a/§a" + allRoles);
-            lore.add(" §8» §7Joueurs: §a§l" + gameEngine.getGameHandler().getPlayers().size() + "§a/§a" +
-                    gameEngine.getGameHandler().getGameConfiguration().getSlots());
-            lore.add(" ");
-            lore.add(CC.CLICK_ME);
-
             int campEnabledRoles = (int) gameEngine.getGameHandler().getGameConfiguration().getEnabledRoles(camp).stream()
                     .filter(quickRoleInfo -> quickRoleInfo.getCamp().equals(camp))
                     .count();
-            return new ItemBuilder(camp.getDisplay()).setAmount(campEnabledRoles).setName(camp.getColor() + "§l" + camp.getName())
-                    .setLore(lore).toItemStack();
+            return new ItemBuilder(camp.getDisplay()).setAmount(campEnabledRoles).setName(camp.getColor() + "§l" + camp.getName()).setLore(
+                    "§7Permet de voir la liste des rôles",
+                    "§7du camp " + camp.getName() + ".",
+                    " ",
+                    CC.CLICK_ME
+            ).toItemStack();
         }
 
         @Override
@@ -215,24 +195,6 @@ public class ModuleMenu extends GlassMenu {
             List<String> lore = new ArrayList<>();
             lore.add("§7Permet de voir la liste de tous");
             lore.add("§7les autres rôles non listés.");
-            lore.add(" ");
-            lore.add("§8┃ Camps:");
-            for (Camp camp : gameEngine.getModuleHandler().getCurrentModule().getCamps()) {
-                int enabledRoles = (int) gameEngine.getGameHandler().getGameConfiguration().getEnabledRoles(camp).stream()
-                        .filter(quickRoleInfo -> quickRoleInfo.getCamp().equals(camp))
-                        .count();
-                int totalRoles = (int) gameEngine.getModuleHandler().getCurrentModule().getRoles().stream()
-                        .filter(quickRoleInfo -> quickRoleInfo.getCamp().equals(camp))
-                        .count();
-                lore.add(" §8» " + camp.getColor() + camp.getName() + "§8: §7" + enabledRoles + "§8/§7" + totalRoles);
-            }
-            lore.add(" ");
-            lore.add("§8┃ Informations:");
-            int enabledRoles = gameEngine.getGameHandler().getGameConfiguration().getEnabledRoles().size();
-            int allRoles = gameEngine.getModuleHandler().getCurrentModule().getRoles().size();
-            lore.add(" §8» §7Rôles activés: §a§l" + enabledRoles + "§a/§a§l" + allRoles);
-            lore.add(" §8» §7Joueurs: §a§l" + gameEngine.getGameHandler().getPlayers().size() + "§a/§a§l" +
-                    gameEngine.getGameHandler().getGameConfiguration().getSlots());
             lore.add(" ");
             lore.add(CC.CLICK_ME);
 

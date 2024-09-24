@@ -3,13 +3,14 @@ package fr.akiramc.uhc.module.menu.roles;
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
-import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.configuration.GameConfiguration;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
+import fr.akiramc.uhc.utils.ColorUtils;
 import lombok.RequiredArgsConstructor;
+import org.bukkit.DyeColor;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -22,12 +23,12 @@ import java.util.*;
 public class EditRolesCamp extends PaginatedMenu {
     private final GameEngine gameEngine;
 
-    private final List<Camp> camp;
+    private final List<Camp> camps;
     private final Menu oldMenu;
 
-    public EditRolesCamp(GameEngine gameEngine, Camp camp, Menu oldMenu) {
+    public EditRolesCamp(GameEngine gameEngine, Camp camps, Menu oldMenu) {
         this.gameEngine = gameEngine;
-        this.camp = Collections.singletonList(camp);
+        this.camps = Collections.singletonList(camps);
         this.oldMenu = oldMenu;
     }
 
@@ -38,41 +39,11 @@ public class EditRolesCamp extends PaginatedMenu {
 
     @Override
     public String getPrePaginatedTitle(Player player) {
-        if (camp.size() == 1) {
-            return "Rôles " + camp.get(0).getName();
+        if (camps.size() == 1) {
+            return "Rôles " + camps.get(0).getName();
         } else {
             return "Autre Rôles";
         }
-    }
-
-    @Override
-    public Map<Integer, Button> getGlobalButtons(Player player) {
-        return Map.of(4, new Button() {
-            @Override
-            public ItemStack getItem(Player player) {
-                List<String> lore = new ArrayList<>();
-                lore.add(" ");
-                lore.add("§8┃ Camps:");
-                for (Camp camp : gameEngine.getModuleHandler().getCurrentModule().getCamps()) {
-                    int enabledRoles = (int) gameEngine.getGameHandler().getGameConfiguration().getEnabledRoles(camp).stream()
-                            .filter(quickRoleInfo -> quickRoleInfo.getCamp().equals(camp))
-                            .count();
-                    int totalRoles = (int) gameEngine.getModuleHandler().getCurrentModule().getRoles().stream()
-                            .filter(quickRoleInfo -> quickRoleInfo.getCamp().equals(camp))
-                            .count();
-                    lore.add(" §8» " + camp.getColor() + camp.getName() + " §f§l" + enabledRoles + "§f/" + totalRoles);
-                }
-                lore.add(" ");
-                lore.add("§8┃ Informations:");
-                int enabledRoles = gameEngine.getGameHandler().getGameConfiguration().getEnabledRoles().size();
-                int allRoles = gameEngine.getModuleHandler().getCurrentModule().getRoles().size();
-                lore.add(" §8» §7Rôles activés: §a§l" + enabledRoles + "§a/§a" + allRoles);
-                lore.add(" §8» §7Joueurs: §a§l" + gameEngine.getGameHandler().getPlayers().size() + "§a/§a" +
-                        gameEngine.getGameHandler().getGameConfiguration().getSlots());
-
-                return new ItemBuilder(Heads.INFO.createItemStack(player)).setName("§6§lInformations").setLore(lore).toItemStack();
-            }
-        });
     }
 
     @Override
@@ -83,7 +54,7 @@ public class EditRolesCamp extends PaginatedMenu {
                 .stream().sorted(Comparator.comparing(QuickRoleInfo::getName)).toList();
 
         for (QuickRoleInfo role : roles) {
-            if (camp.contains(role.getCamp())) {
+            if (camps.contains(role.getCamp())) {
                 buttons.put(buttons.size(), new EditRoleButton(role));
             }
         }
@@ -98,10 +69,13 @@ public class EditRolesCamp extends PaginatedMenu {
         @Override
         public ItemStack getItem(Player player) {
             int count = gameEngine.getGameHandler().getGameConfiguration().getEnabledRolesCount(role);
-            return new ItemBuilder(Material.STAINED_CLAY).setDurability(count > 0 ? 5 : 14).hideItemFlags()
-                    .setName((count > 0 ? "§a" : "§c") + "§l" + role.getName()).setLore(
+            DyeColor color = ColorUtils.getDyeByColor(role.getCamp().getColor());
+            return new ItemBuilder(Material.INK_SACK).setDurability(count > 0 ? color.getDyeData() : 8).hideItemFlags()
+                    .setName((count > 0 ? role.getCamp().getColor().toString() : "§7") + "§l" + role.getName()).setLore(
                             "§7Permet d'activer ou de désactiver",
-                            "§7ce rôle de la composition."
+                            "§7ce rôle de la composition.",
+                            " ",
+                            "§f§l» §eCliquez-ici pour " + (count > 0 ? "désactiver" : "activer")
                     ).toItemStack();
         }
 
@@ -124,7 +98,7 @@ public class EditRolesCamp extends PaginatedMenu {
 
     @Override
     public int getGlassColor() {
-        Camp camp = this.camp.get(0);
+        Camp camp = this.camps.get(0);
         return switch (camp.getColor()) {
             case BLACK -> 15;
             case DARK_BLUE, BLUE -> 11;
