@@ -28,7 +28,7 @@ public class EngineBlacklistHandler implements BlacklistHandler {
         this.gameHandler = gameHandler;
 
         CommandHandler commandHandler = BukkitAPI.getCommandHandler();
-        commandHandler.registerCommands(new BlacklistCommand(gameEngine));
+        commandHandler.registerCommandWithSubCommands(new BlacklistCommand(gameEngine));
     }
 
     @Override
