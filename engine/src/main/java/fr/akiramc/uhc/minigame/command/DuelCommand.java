@@ -18,7 +18,7 @@ public class DuelCommand {
     @Command(names = "duel", description = "Envoie une demande de duel")
     public void duelPlayer(Player sender, @Param(name = "player") Player target) {
         if (sender.equals(target)) {
-            sender.sendMessage(CC.error("Vous ne pouvez pas vous envoyer une demande de duel."));
+            sender.sendMessage(CC.prefix("§cTu ne peux pas te défier toi-même.", CC.UHC_PREFIX));
             return;
         }
 
@@ -26,7 +26,7 @@ public class DuelCommand {
         EngineGameProfile targetProfile = gameEngine.getProfileHandler().getProfile(target);
         for (DuelRequest duelRequest : targetProfile.getDuelRequests()) {
             if (duelRequest.getSender().equals(senderProfile)) {
-                sender.sendMessage(CC.error("Vous avez déjà envoyé une demande de duel à ce joueur."));
+                sender.sendMessage(CC.prefix("§cTu as déjà envoyé une demande de duel à ce joueur.", CC.UHC_PREFIX));
                 return;
             }
         }
@@ -37,7 +37,7 @@ public class DuelCommand {
     @Command(names = "accept", description = "Accepte une demande de duel")
     public void acceptDuelRequest(Player sender, @Param(name = "player") Player target) {
         if (sender.equals(target)) {
-            sender.sendMessage(CC.error("Vous ne pouvez pas accepter votre propre demande de duel."));
+            sender.sendMessage(CC.prefix("§cTu ne peux pas te défier toi-même.", CC.UHC_PREFIX));
             return;
         }
 
@@ -51,6 +51,6 @@ public class DuelCommand {
             }
         }
 
-        sender.sendMessage(CC.error("Vous n'avez pas reçu de demande de duel de ce joueur."));
+        sender.sendMessage(CC.prefix("§cTu n'as pas reçu de demande de duel de ce joueur.", CC.UHC_PREFIX));
     }
 }

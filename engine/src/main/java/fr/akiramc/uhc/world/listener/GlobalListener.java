@@ -41,7 +41,7 @@ public class GlobalListener implements Listener {
 
         if (!gameHandler.isChat()) {
             event.setCancelled(true);
-            player.sendMessage(CC.error("Le chat est actuellement désactivé"));
+            player.sendMessage(CC.prefix("§cLe chat est actuellement désactivé", CC.UHC_PREFIX));
         }
     }
 }

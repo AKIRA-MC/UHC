@@ -63,7 +63,7 @@ public class CoHostsPlayersMenu extends PaginatedMenu {
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
             player.closeInventory();
-            player.sendMessage(CC.prefix("§fUtilisez la commande §6/§eh add <joueur>§f."));
+            player.performCommand("wl add");
         }
     }
 

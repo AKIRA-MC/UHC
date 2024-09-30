@@ -89,9 +89,9 @@ public class SkyHighScenario extends WrappedScenario {
             @Override
             public void run() {
                 Bukkit.broadcastMessage(" ");
-                Bukkit.broadcastMessage(CC.prefix("Le scenério §cSkyHigh §fa été §aactivé§f."));
-                Bukkit.broadcastMessage(CC.prefix("Rendez-vous à la couche §c" + y + "§f si vous ne voulez pas prendre §c" + damage +
-                        "§4❤ §fde dégâts toutes les 60 secondes."));
+                Bukkit.broadcastMessage(CC.prefix("Le scenério §cSkyHigh §fa été §aactivé§f.", CC.UHC_PREFIX));
+                Bukkit.broadcastMessage(CC.prefix("Rends-toi à la couche §c" + y + "§f si tu ne veux pas prendre §c" + damage +
+                        "§4❤ §fde dégâts toutes les 60 secondes.", CC.UHC_PREFIX));
                 Bukkit.broadcastMessage(" ");
 
                 startDamageTask();
@@ -114,8 +114,8 @@ public class SkyHighScenario extends WrappedScenario {
                     }
 
                     gameEngine.getProfileHandler().getProfile(player).removeHealth(damage * 2);
-                    player.sendMessage(CC.prefix("Vous avez pris §c" + damage + "§4❤ §fde dégâts car vous êtes en dessous " +
-                            "de la couche §c" + y + "§f."));
+                    player.sendMessage(CC.prefix("Tu as pris §c" + damage + "§4❤ §fde dégâts car tu es en dessous " +
+                            "de la couche §c" + y + "§f.", CC.UHC_PREFIX));
                 }
             }
         }.runTaskTimer(gameEngine, 0, 20 * 60);

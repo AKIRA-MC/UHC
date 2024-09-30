@@ -1,6 +1,5 @@
 package fr.akiramc.uhc.game.start.task.teleport;
 
-import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.start.task.FinalStartTask;
@@ -49,10 +48,10 @@ public class TeleportPlayersTask extends BukkitRunnable {
             gameEngine.getGameHandler().getPlayers().remove(uuid);
             return;
         }
+
         Player player = profile.getPlayer();
         player.teleport(profile.getPlate().getCenter());
-        player.sendMessage(CC.prefix("§fVous avez été téléporté avec §asuccès§f."));
 
-        Title.sendActionBar(CC.prefix("§fTéléportation de §a" + player.getName() + " §8(§a" + done + "§8/§a" + initialSize + "§8)"));
+        Title.sendActionBar("§8» §6§lTéléportations §fen cours §7(§e" + done + "§7/§e" + initialSize + "§7) §8«");
     }
 }

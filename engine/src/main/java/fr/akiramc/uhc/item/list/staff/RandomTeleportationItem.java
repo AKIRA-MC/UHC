@@ -32,7 +32,7 @@ public class RandomTeleportationItem extends Item {
                 .filter(Objects::nonNull)
                 .toList());
         if (validPlayers.isEmpty()) {
-            player.sendMessage(CC.error("Il n'y a aucun joueur en vie."));
+            player.sendMessage(CC.prefix("§cIl n'y a aucun joueur en vie.", CC.UHC_PREFIX));
             return;
         }
 
@@ -41,7 +41,7 @@ public class RandomTeleportationItem extends Item {
         Player targetPlayer = validPlayers.get(0);
 
         player.teleport(targetPlayer);
-        player.sendMessage(CC.prefix("Vous vous êtes téléporté à §e" + targetPlayer.getName() + "§7."));
+        player.sendMessage(CC.prefix("Téléportation sur le joueur §b" + targetPlayer.getName() + "§f.", CC.UHC_PREFIX));
     }
 
     @Override

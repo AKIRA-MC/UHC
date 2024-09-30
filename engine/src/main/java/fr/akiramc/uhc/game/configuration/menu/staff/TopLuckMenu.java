@@ -110,7 +110,12 @@ public class TopLuckMenu extends PaginatedMenu {
 
         @Override
         public void clicked(Player player, ClickType clickType) {
-            player.teleport(gameProfile.getPlayer().getLocation());
+            Player target = gameProfile.getPlayer();
+            if (target == null) {
+                return;
+            }
+
+            player.teleport(target.getLocation());
         }
     }
 }

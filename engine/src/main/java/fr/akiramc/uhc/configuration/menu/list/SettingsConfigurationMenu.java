@@ -69,22 +69,17 @@ public class SettingsConfigurationMenu extends GlassMenu {
                     .filter(savedConfiguration -> !savedConfiguration.isPublicConfiguration())
                     .count();
             if (playerConfigs >= 5) {
-                player.sendMessage(CC.error("Vous avez atteint la limite de cinq configurations."));
+                player.sendMessage(CC.prefix("§cTu as atteint la limite de cinq configurations.", CC.UHC_PREFIX));
                 return;
             }
 
             GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
             if (!gameProfile.isMainHost()) {
-                player.sendMessage(CC.error("Vous n'avez pas la permission de sauvegarder la configuration."));
+                player.sendMessage(CC.prefix("§cTu dois être l'hôte de la partie pour sauvegarder une configuration.", CC.UHC_PREFIX));
                 return;
             }
 
             UUID host = gameEngine.getGameHandler().getHost();
-            if (host == null) {
-                player.sendMessage(CC.error("Aucun hôte n'est défini pour la partie."));
-                return;
-            }
-
             EngineGameConfiguration clonedConfiguration = gameEngine.getGameHandler().getGameConfiguration().clone();
             EngineConfiguration savedConfiguration = new EngineConfiguration(gameEngine, host, clonedConfiguration);
             BukkitAPI.getMenuHandler().openMenu(player, new EditConfigurationMenu(gameEngine, savedConfiguration, SettingsConfigurationMenu.this));

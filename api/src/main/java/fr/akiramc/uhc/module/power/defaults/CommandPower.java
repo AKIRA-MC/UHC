@@ -43,16 +43,16 @@ public abstract class CommandPower extends Power {
         Player target = Bukkit.getPlayer(args[index]);
         GameProfile gameProfile = target == null ? null : GameAPI.getProfileHandler().getProfile(target);
         if (gameProfile == null) {
-            player.sendMessage(CC.error("Le joueur §4" + args[index] + "§c n'est pas connecté."));
+            player.sendMessage(CC.prefix("§cLe joueur §4" + args[index] + "§c n'est pas connecté.", CC.GAME_PREFIX));
             return null;
         }
         if (!gameProfile.isAlive()) {
-            player.sendMessage(CC.error("Le joueur §4" + args[index] + "§c est mort."));
+            player.sendMessage(CC.prefix("§cLe joueur §4" + args[index] + "§c est mort.", CC.GAME_PREFIX));
             return null;
 
         }
         if (!canBeSelf && player.equals(target)) {
-            player.sendMessage(CC.error("Vous ne pouvez pas vous cibler."));
+            player.sendMessage(CC.prefix("§cTu ne peux pas te cibler.", CC.GAME_PREFIX));
             return null;
         }
         return target;

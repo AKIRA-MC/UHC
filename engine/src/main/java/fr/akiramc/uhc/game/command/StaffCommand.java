@@ -39,7 +39,7 @@ public class StaffCommand {
             block.setMetadata("fake_ore", new FixedMetadataValue(gameEngine, true));
         }
 
-        player.sendMessage(CC.prefix("Vous avez généré des §adiamants §fautour de vous."));
+        player.sendMessage(CC.prefix("Vous avez généré des §bdiamants §fautour de vous.", CC.UHC_PREFIX));
     }
 
     @Command(names = "killoffline", weight = RankWeight.MOD_TEST, privateUnlock = true)
@@ -47,22 +47,22 @@ public class StaffCommand {
         GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(playerName);
 
         if (gameProfile == null) {
-            sender.sendMessage(CC.error("Ce joueur n'existe pas."));
+            sender.sendMessage(CC.prefix("§cLe joueur §4" + playerName + "§c n'existe pas.", CC.UHC_PREFIX));
             return;
         }
 
         if (!gameProfile.isAlive()) {
-            sender.sendMessage(CC.error("Ce joueur est déjà mort."));
+            sender.sendMessage(CC.prefix("§cCe joueur est déjà mort.", CC.UHC_PREFIX));
             return;
         }
 
         if (gameProfile.getPlayer() != null) {
-            sender.sendMessage(CC.error("Vous ne pouvez pas tuer un joueur connecté."));
+            sender.sendMessage(CC.prefix("§cLe joueur doit être hors-ligne pour être tué.", CC.UHC_PREFIX));
             return;
         }
 
         gameProfile.setOfflineRemainingTime(1);
-        sender.sendMessage(CC.prefix("Le joueur §c" + gameProfile.getName() + " §fva être tué dans quelques secondes."));
+        sender.sendMessage(CC.prefix("Le joueur §6" + gameProfile.getName() + " §fva être §ctué§f dans quelques secondes.", CC.UHC_PREFIX));
     }
 
     @Command(names = "kill", weight = RankWeight.MOD_TEST, privateUnlock = true)
@@ -70,17 +70,17 @@ public class StaffCommand {
         GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(target);
 
         if (gameProfile == null) {
-            sender.sendMessage(CC.error("Ce joueur n'existe pas."));
+            sender.sendMessage(CC.prefix("§cLe joueur §4" + target.getName() + "§c n'existe pas.", CC.UHC_PREFIX));
             return;
         }
 
         if (!gameProfile.isAlive()) {
-            sender.sendMessage(CC.error("Ce joueur est déjà mort."));
+            sender.sendMessage(CC.prefix("§cCe joueur est déjà mort.", CC.UHC_PREFIX));
             return;
         }
 
         target.setHealth(0);
-        sender.sendMessage(CC.prefix("Le joueur §c" + gameProfile.getName() + " §fa été tué."));
+        sender.sendMessage(CC.prefix("Le joueur §c" + gameProfile.getName() + " §fa été tué.", CC.UHC_PREFIX));
     }
 
     @Command(names = "logs", weight = RankWeight.MOD_TEST)
@@ -88,7 +88,7 @@ public class StaffCommand {
         GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(playerName);
 
         if (gameProfile == null) {
-            sender.sendMessage(CC.error("Ce joueur n'existe pas."));
+            sender.sendMessage(CC.prefix("§cLe joueur §4" + playerName + "§c n'existe pas.", CC.UHC_PREFIX));
             return;
         }
 
@@ -101,7 +101,7 @@ public class StaffCommand {
         ProfileAlert profileAlert = gameProfile.getAlert();
 
         profileAlert.setAlerted(!profileAlert.isAlerted());
-        sender.sendMessage(CC.prefix("Les alertes sont maintenant " + (profileAlert.isAlerted() ? "§aactivées" : "§cdésactivées") + "§f."));
+        sender.sendMessage(CC.prefix("Les alertes sont maintenant " + (profileAlert.isAlerted() ? "§aactivées" : "§cdésactivées") + "§f.", CC.STAFF_PREFIX));
     }
 
 }

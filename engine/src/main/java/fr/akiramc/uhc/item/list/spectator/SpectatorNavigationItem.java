@@ -25,7 +25,7 @@ public class SpectatorNavigationItem extends Item {
     public void clicked(Player player, Player target) {
         EngineGameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         if (profile.isAlive()) {
-            player.sendMessage(CC.error("Vous devez être spectateur pour faire cette commande."));
+            player.sendMessage(CC.prefix("§cTu dois être en spectateur pour accéder à ce menu.", CC.UHC_PREFIX));
             return;
         }
 

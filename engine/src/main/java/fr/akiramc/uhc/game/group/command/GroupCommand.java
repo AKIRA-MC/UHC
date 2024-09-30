@@ -32,7 +32,7 @@ public class GroupCommand {
     @SubCommand(names = "set", description = "Permet de définir la limite")
     public void setGroup(Player sender, @Param(name = "nombre") int nombre) {
         if (!gameEngine.getProfileHandler().getProfile(sender).hasHostAccess()) {
-            sender.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
+            sender.sendMessage(CC.prefix("§cTu dois être host pour effectuer cette commande.", CC.UHC_PREFIX));
             return;
         }
 
@@ -40,11 +40,11 @@ public class GroupCommand {
         int max = 10;
 
         if (nombre < min || nombre > max) {
-            sender.sendMessage(CC.error("Vous devez définir un nombre entre " + min + " et " + max + "."));
+            sender.sendMessage(CC.prefix("§cTu dois définir un nombre entre §4" + min + "§c et §4" + max + "§c.", CC.UHC_PREFIX));
             return;
         }
 
-        sender.sendMessage(CC.prefix("§fVous avez défini la limite des groupes à §d" + nombre + "§f."));
+        sender.sendMessage(CC.prefix("§fLa nouvelle limite des groupes est de §d" + nombre + "§f.", CC.UHC_PREFIX));
         gameEngine.getGameHandler().getGroupHandler().setGroupSize(nombre);
         gameEngine.getGameHandler().getGroupHandler().alertGroup();
     }
@@ -52,28 +52,18 @@ public class GroupCommand {
     @SubCommand(names = "alert", description = "Permet d'alerter les joueurs")
     public void alertGroup(Player sender) {
         if (!gameEngine.getProfileHandler().getProfile(sender).hasHostAccess()) {
-            sender.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
+            sender.sendMessage(CC.prefix("§cTu dois être host pour effectuer cette commande.", CC.UHC_PREFIX));
             return;
         }
 
         gameEngine.getGameHandler().getGroupHandler().alertGroup();
     }
 
-    @SubCommand(names = "info", description = "Permet de voir la limite")
-    public void infoGroup(Player sender) {
-        if (!gameEngine.getProfileHandler().getProfile(sender).hasHostAccess()) {
-            sender.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
-            return;
-        }
-
-        sender.sendMessage(CC.prefix("§fLa limite des groupes est de §e" + gameEngine.getGameHandler().getGroupHandler().getGroupSize() + "§f."));
-    }
-
     @Command(names = "disperse", description = "Permet de disperser le groupe")
     @SubCommand(names = "disperse", description = "Permet de disperser le groupe")
     public void disperseGroup(Player sender, @Param(name = "joueur") Player target) {
         if (!gameEngine.getProfileHandler().getProfile(sender).hasHostAccess()) {
-            sender.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
+            sender.sendMessage(CC.prefix("§cTu dois être host pour effectuer cette commande.", CC.UHC_PREFIX));
             return;
         }
 
@@ -84,7 +74,7 @@ public class GroupCommand {
         Group group = groupHandler.getGroup(target);
 
         if (group == null) {
-            sender.sendMessage(CC.error("Ce joueur n'est pas dans un groupe."));
+            sender.sendMessage(CC.prefix("§cCe joueur n'est pas dans un groupe.", CC.UHC_PREFIX));
             return;
         }
 
@@ -92,7 +82,7 @@ public class GroupCommand {
         int groupSizeOfPlayers = players.size();
 
         if (groupSize >= groupSizeOfPlayers) {
-            sender.sendMessage(CC.error("Vous ne pouvez pas disperser ce group."));
+            sender.sendMessage(CC.prefix("§cLe groupe de §4" + target.getName() + "§c est trop petit pour être dispersé.", CC.UHC_PREFIX));
             return;
         }
 
@@ -104,18 +94,16 @@ public class GroupCommand {
             }
 
             randomTeleportation(player);
-            player.sendMessage(" ");
-            player.sendMessage(CC.prefix("§4⚠ §cVous avez été §4dispersé§c à un emplacement §4aléatoire§c."));
-            player.sendMessage(" ");
+            player.sendMessage(CC.prefix("§4⚠ §cVous avez été §4dispersé§c à un emplacement §4aléatoire§c.", CC.UHC_PREFIX));
         }
 
-        sender.sendMessage(CC.prefix("Vous avez dispersé §a" + target.getName() + "§f et son §dgroupe§f sur la carte."));
+        sender.sendMessage(CC.prefix("Vous avez dispersé §a" + target.getName() + "§f et son §dgroupe§f sur la carte.", CC.UHC_PREFIX));
     }
 
     @SubCommand(names = "distance", description = "Permet de changer la distance de détection")
     public void distanceGroup(Player sender, @Param(name = "nombre") int number) {
         if (!gameEngine.getProfileHandler().getProfile(sender).hasHostAccess()) {
-            sender.sendMessage(CC.error("Vous n'avez pas accès à cette commande."));
+            sender.sendMessage(CC.prefix("§cTu dois être host pour effectuer cette commande.", CC.UHC_PREFIX));
             return;
         }
 
@@ -126,12 +114,12 @@ public class GroupCommand {
         int max = 30;
 
         if (number < min || number > max) {
-            sender.sendMessage(CC.error("Vous devez définir un nombre entre " + min + " et " + max + "."));
+            sender.sendMessage(CC.prefix("§cTu dois définir un nombre entre §4" + min + "§c et §4" + max + "§c.", CC.UHC_PREFIX));
             return;
         }
 
         groupHandler.setGroupDistance(number);
-        sender.sendMessage(CC.prefix("§fVous avez défini la distance de détection à §d" + number + "§f."));
+        sender.sendMessage(CC.prefix("§fLa nouvelle distance de détection des groupes est de §d" + number + "§f.", CC.UHC_PREFIX));
     }
 
     private void randomTeleportation(Player player) {

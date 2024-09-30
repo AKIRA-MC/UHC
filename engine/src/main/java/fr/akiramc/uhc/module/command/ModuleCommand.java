@@ -41,14 +41,14 @@ public class ModuleCommand {
     @SubCommand(names = {"compo", "roles"}, description = "Affiche la composition de la partie", priority = 2)
     public void seeRoles(Player sender) {
         if (gameEngine.getGameHandler().getGameState() != GameState.PLAYING) {
-            sender.sendMessage(CC.error("Vous ne pouvez pas faire cela en dehors d'une partie."));
+            sender.sendMessage(CC.prefix("§cTu ne peux pas voir la composition des rôles en dehors de la partie.", CC.GAME_PREFIX));
             return;
         }
 
         boolean hasRoles = gameEngine.getProfileHandler().getProfiles().stream()
                 .anyMatch(profile -> profile.getRole() != null);
         if (!hasRoles) {
-            sender.sendMessage(CC.error("Les rôles n'ont pas encore été distribués."));
+            sender.sendMessage(CC.prefix("§cLes rôles n'ont pas encore été distribués.", CC.GAME_PREFIX));
             return;
         }
 
@@ -128,7 +128,7 @@ public class ModuleCommand {
     public void seeRole(Player sender) {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(sender);
         if (profile.getRole() == null) {
-            sender.sendMessage(CC.error("Vous n'avez pas de rôle"));
+            sender.sendMessage(CC.prefix("§cTu n'as pas de rôle.", CC.GAME_PREFIX));
             return;
         }
 
@@ -148,14 +148,14 @@ public class ModuleCommand {
     public void seeDoc(Player sender) {
         Module module = gameEngine.getModuleHandler().getCurrentModule();
 
-        sender.sendMessage(CC.prefix("§e" + module.getDocumentURL() + " §8(§e« §7Clique§8)"));
+        sender.sendMessage(CC.prefix("§e" + module.getDocumentURL() + " §8(§e« §7Clique§8)", CC.GAME_PREFIX));
     }
 
     @SubCommand(names = {"effect", "effects", "effet", "effets"}, description = "Afficher les effets de votre rôle", priority = 4)
     public void seeEffects(Player player) {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         if (profile.getRole() == null) {
-            player.sendMessage(CC.error("Vous n'avez pas de rôle"));
+            player.sendMessage(CC.prefix("§cTu n'as pas de rôle.", CC.GAME_PREFIX));
             return;
         }
 
@@ -195,14 +195,14 @@ public class ModuleCommand {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(target);
         Role role = profile.getRole();
         if (role == null) {
-            player.sendMessage(CC.error("Ce joueur n'a pas de rôle."));
+            player.sendMessage(CC.prefix("§cLe joueur §4" + target.getName() + " §cn'a pas de rôle.", CC.GAME_PREFIX));
             return;
         }
 
         for (Power power : role.getPowers()) {
             power.getCooldown().setCooldown(0);
         }
-        player.sendMessage(CC.prefix("Vous avez reset les cooldowns de " + target.getName() + "."));
+        player.sendMessage(CC.prefix("Les cooldowns de §6" + target.getName() + "§f ont été reset.", CC.GAME_PREFIX));
     }
 
     @SneakyThrows
@@ -218,7 +218,7 @@ public class ModuleCommand {
         }
 
         if (quickRoleInfo == null) {
-            player.sendMessage(CC.error("Ce rôle n'existe pas."));
+            player.sendMessage(CC.prefix("§cLe rôle §4" + roleName + " §cn'existe pas.", CC.GAME_PREFIX));
             return;
         }
 
@@ -274,10 +274,11 @@ public class ModuleCommand {
         BukkitAPI.getMenuHandler().openMenu(player, new ColorChangeMenu(gameEngine, profiles, null));
     }
 
+    @Command(names = "pack", description = "Appliquer le pack de texture")
     @SubCommand(names = "pack", description = "Appliquer le pack de texture", priority = 7)
     public void applyPack(Player player) {
         if (gameEngine.getModuleHandler().getPack() == null) {
-            player.sendMessage(CC.error("Il semblerait que le pack de ressource n'est pas été configuré."));
+            player.sendMessage(CC.prefix("§cCe mode de jeu n'a pas de ressource pack disponible.", CC.GAME_PREFIX));
             return;
         }
 

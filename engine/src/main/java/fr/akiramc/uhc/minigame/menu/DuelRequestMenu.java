@@ -73,7 +73,7 @@ public class DuelRequestMenu extends GlassMenu {
 
             Player target = targetProfile.getPlayer();
             if (target == null) {
-                player.sendMessage(CC.error("Ce joueur n'est plus en ligne."));
+                player.sendMessage(CC.prefix("§cCe joueur n'est plus en ligne.", CC.UHC_PREFIX));
                 return;
             }
 
@@ -81,14 +81,12 @@ public class DuelRequestMenu extends GlassMenu {
             targetProfile.getDuelRequests().add(duelRequest);
 
             ComponentBuilder componentBuilder = new ComponentBuilder(CC.prefix("§a" + player.getName() + " §fvous a envoyé une demande de " +
-                    "duel avec le kit §e" + matchType.getName() + "§f."));
-            componentBuilder.append("\n");
-            componentBuilder.append(CC.prefix("§fCliquez §aici §fpour accepter la demande."));
-            componentBuilder.event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new ComponentBuilder("§f§l» §eCliquez-ici pour " +
-                    "accepter la demande.").create()));
+                    "duel avec le kit §e" + matchType.getName() + "§f.", CC.UHC_PREFIX));
+            componentBuilder.append(" §7[§2§l✔ §aAccepter§7]");
+            componentBuilder.event(CC.hover("§aCliquer pour accepter le duel."));
             componentBuilder.event(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/accept " + player.getName()));
 
-            player.sendMessage(CC.prefix("§fVous avez envoyé une demande de duel à §a" + target.getName() + "§f."));
+            player.sendMessage(CC.prefix("§fTu as envoyé une demande de duel à §a" + target.getName() + "§f.", CC.UHC_PREFIX));
             target.spigot().sendMessage(componentBuilder.create());
         }
     }

@@ -151,12 +151,12 @@ public abstract class Power implements Listener {
     public boolean usePower(Player player) {
         GameProfile gameProfile = GameAPI.getProfileHandler().getProfile(player);
         if ((!gameProfile.isAlive() || gameProfile.getDeathProcess() != null) && !this.isSpectatorAccessible()) {
-            player.sendMessage(CC.error("Vous ne pouvez pas utiliser de pouvoir en étant mort."));
+            player.sendMessage(CC.prefix("§cTu ne peux pas utiliser de pouvoir en étant mort.", CC.GAME_PREFIX));
             return false;
         }
 
         if (gameProfile.isPowerDisabled() && !isBypassDisabler()) {
-            player.sendMessage(CC.error("Vous ne pouvez pas utiliser de pouvoir."));
+            player.sendMessage(CC.prefix("§cTes pouvoirs sont actuellement désactivés.", CC.GAME_PREFIX));
             return false;
         }
 
@@ -186,7 +186,7 @@ public abstract class Power implements Listener {
         }
 
         if (hasRestriction(RestrictionType.USES) && uses >= maxUses) {
-            player.sendMessage(CC.error("Vous avez déjà utilisé ce pouvoir §8(§4" + maxUses + "§8/§4" + maxUses + "§8)"));
+            player.sendMessage(CC.prefix("§cTu as atteint la limite de §4" + maxUses + "§c utilisations.", CC.GAME_PREFIX));
             return false;
         }
 

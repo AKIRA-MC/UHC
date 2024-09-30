@@ -106,7 +106,7 @@ public class Connect4Menu extends Menu {
             broadcast = true;
 
             connect4Match.broadcast(Sound.EXPLODE);
-            connect4Match.broadcast(CC.prefix("§fLa partie est terminée. Il n'y a §caucun §fgagnant."));
+            connect4Match.broadcast(CC.prefix("§fLa partie est terminée. Il n'y a §caucun §fgagnant.", CC.UHC_PREFIX));
             Bukkit.getScheduler().runTaskLater(gameEngine, connect4Match::closeInventories, 20);
         }
 
@@ -121,7 +121,7 @@ public class Connect4Menu extends Menu {
 
         connect4Match.closeInventories();
         if (connect4Match.getConnect4Win() == null) {
-            connect4Match.broadcast(CC.error("§4" + player.getName() + " §fa quitté la partie mettant fin à celle-ci."));
+            connect4Match.broadcast(CC.prefix("§c§4" + player.getName() + " §fa quitté la partie mettant fin à celle-ci.", CC.UHC_PREFIX));
         }
     }
 

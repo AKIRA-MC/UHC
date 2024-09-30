@@ -260,8 +260,8 @@ public abstract class Role implements Listener {
             itemPower.setGiven(false);
 
             Bukkit.getScheduler().runTaskLater(GameAPI.getPlugin(), () -> {
-                player.sendMessage(CC.error("L'item §4" + itemPower.getDefaultPowerName() + "§c n'a pas pu vous êtes donné car vous êtes plein. " +
-                        "Utilisez /claim pour récupérer vos items."));
+                player.sendMessage(CC.prefix("§cL'item §4" + itemPower.getDefaultPowerName() + "§c n'a pas pu t'être donné. " +
+                        "Utilise /claim pour récupérer vos items.", CC.GAME_PREFIX));
                 player.playSound(player.getLocation(), Sound.VILLAGER_NO, 1f, 1f);
             }, 20L);
         }
@@ -337,10 +337,10 @@ public abstract class Role implements Listener {
         String nameDisplay = String.join("§f, §a", foundPlayers);
         if (foundPlayers.size() == 1) {
             player.sendMessage(CC.prefix("§fLe §c" + info.getCamp().getColor() + info.getName() + " §fde la partie est " +
-                    info.getCamp().getColor() + nameDisplay));
+                    info.getCamp().getColor() + nameDisplay, CC.GAME_PREFIX));
         } else {
             player.sendMessage(CC.prefix("§fLes §c" + info.getCamp().getColor() + info.getName() + "s §fde la partie sont §a" +
-                    info.getCamp().getColor() + nameDisplay));
+                    info.getCamp().getColor() + nameDisplay, CC.GAME_PREFIX));
         }
 
         this.knownRoles.add(info);

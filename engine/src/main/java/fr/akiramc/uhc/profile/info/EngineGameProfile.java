@@ -727,10 +727,8 @@ public class EngineGameProfile implements GameProfile {
     public void incrementDefaultStatistics(StatisticData data) {
         if (!this.isAlive()) {
             data.setDeaths(data.getDeaths() + 1);
-            data.setKillStreak(0);
         } else {
             data.setWins(data.getWins() + 1);
-            data.setKillStreak(data.getKillStreak() + this.getKills());
         }
 
         if (this.kills > data.getHighestKills()) {

@@ -66,7 +66,7 @@ public class Cooldown {
     }
 
     public String getCooldownMessage() {
-        return CC.error("Cette capacité est encore en cooldown§8: §4" + TimeUtil.niceTime(this.getCooldown() * 1000L) + "§c.");
+        return CC.prefix("§cCette capacité est encore en cooldown§8: §4" + TimeUtil.niceTime(this.getCooldown() * 1000L) + "§c.", CC.GAME_PREFIX);
     }
 
     public boolean hasCooldown(Player player) {

@@ -141,8 +141,7 @@ public class EngineWorldHandler implements WorldHandler {
         gameEngine.getProfileHandler().getProfile(player).clearInventory();
         player.setGameMode(GameMode.SPECTATOR);
 
-        TextComponent teleportBack = new TextComponent(CC.prefix("§fCliquez §aici §fpour retourner au spawn ou " +
-                "utilisez la commande §a/spawn§f."));
+        TextComponent teleportBack = new TextComponent(CC.prefix("§fUtilisez la commande §6/§espawn §fpour revenir au spawn.", CC.UHC_PREFIX));
         teleportBack.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/spawn"));
         player.spigot().sendMessage(teleportBack);
     }

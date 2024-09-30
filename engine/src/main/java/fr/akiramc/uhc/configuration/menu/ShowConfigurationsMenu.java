@@ -134,7 +134,7 @@ public class ShowConfigurationsMenu extends PaginatedMenu {
 
             if (clickType == ClickType.DROP) {
                 if (!canEdit) {
-                    player.sendMessage(CC.error("Vous ne pouvez pas supprimer cette configuration."));
+                    player.sendMessage(CC.prefix("§cTu ne peux pas supprimer cette configuration.", CC.UHC_PREFIX));
                     return;
                 }
 
@@ -143,20 +143,20 @@ public class ShowConfigurationsMenu extends PaginatedMenu {
             } else if (clickType.isLeftClick()) {
                 GameHandler gameHandler = gameEngine.getGameHandler();
                 if (gameHandler.getGameState() != GameState.WAITING) {
-                    player.sendMessage(CC.error("Vous ne pouvez pas charger une configuration en jeu."));
+                    player.sendMessage(CC.prefix("§cTu ne peux pas charger une configuration en jeu.", CC.UHC_PREFIX));
                     return;
                 }
 
                 if (gameHandler.getStartHandler().isStarting()) {
-                    player.sendMessage(CC.error("Vous ne pouvez pas charger une configuration en cours de lancement."));
+                    player.sendMessage(CC.prefix("§cTu ne peux pas charger une une configuration en cours de lancement.", CC.UHC_PREFIX));
                     return;
                 }
 
                 gameEngine.getConfigurationHandler().loadConfiguration(configuration);
-                player.sendMessage(CC.prefix("§fConfiguration chargée avec §asuccès§f."));
+                player.sendMessage(CC.prefix("§fConfiguration chargée avec §asuccès§f.", CC.UHC_PREFIX));
             } else if (clickType.isRightClick()) {
                 if (!canEdit) {
-                    player.sendMessage(CC.error("Vous ne pouvez pas modifier cette configuration."));
+                    player.sendMessage(CC.prefix("§cVous n'avez pas la permission de modifier cette configuration.", CC.UHC_PREFIX));
                     return;
                 }
 

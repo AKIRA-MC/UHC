@@ -11,10 +11,11 @@ import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.module.Module;
+import fr.akiramc.uhc.module.pack.ModulePack;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
-import net.md_5.bungee.api.chat.HoverEvent;
+import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
@@ -42,6 +43,9 @@ public class WaitingListener implements Listener {
             return;
         }
 
+        Module module = gameEngine.getModuleHandler().getCurrentModule();
+        ModulePack modulePack = gameEngine.getModuleHandler().getPack();
+
         if (gameHandler.getHost() == null) {
             gameHandler.setHost(player.getUniqueId());
             gameHandler.getBlacklistHandler().initializeBlacklist(player.getUniqueId());
@@ -49,26 +53,33 @@ public class WaitingListener implements Listener {
 
             String serverType = gameEngine.getGameHandler().isPrivateServer() ? "§c§lServeur Privé" : "§6§lServeur Public";
             player.sendMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
-            player.sendMessage(" ");
+            player.sendMessage();
             player.sendMessage(" §8» " + serverType + " §7▪ §e§l" + player.getName());
-            player.sendMessage(" ");
+            player.sendMessage();
             player.sendMessage("  §7■ §eHost: §3" + player.getName());
-            player.sendMessage("  §7■ §eJeu: §c§l" + gameEngine.getModuleHandler().getCurrentModule().getGameMode().getCustomName());
-            player.sendMessage(" ");
-            player.sendMessage("  §7[§6§l!§7] §f§lBesoin d'aide ?");
+            player.sendMessage("  §7■ §eJeu: §c§l" + module.getGameMode().getCustomName());
+            player.sendMessage();
+            player.sendMessage(" §7[§a§l?§7] §f§lBesoin de plus d'informations ?");
 
-            TextComponent textComponent = new TextComponent("  §8[§b§l▪ Commandes - Aide§8]");
-            textComponent.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new TextComponent[]{
-                    new TextComponent("§8┃ §7Commandes utiles & Aide:\n"),
-                    new TextComponent(" §8» §fRègles de la partie: §e/rules\n"),
-                    new TextComponent(" §8» §fConfiguration: §e/host\n"),
-                    new TextComponent(" §8» §fWhitelist: §e/whitelist\n"),
-                    new TextComponent(" §8» §fGroupes: §e/groups\n"),
-                    new TextComponent(" §8» §fAide & Infos: §e/helpop §f& §e/aide"),
-            }));
-            player.spigot().sendMessage(textComponent);
+            TextComponent component = new TextComponent(" §2[§a☰ Document§2]");
+            component.setClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, module.getDocumentURL()));
+            component.setHoverEvent(CC.hover("§eClique pour ouvrir le document"));
 
-            player.sendMessage(" ");
+            if (modulePack != null) {
+                TextComponent packComponent = new TextComponent(" §3[§b✎ Texture Pack§3]");
+                packComponent.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/" + module.getCommandPrefix() + " pack"));
+                packComponent.setHoverEvent(CC.hover("§eClique pour mettre à jour le pack de texture"));
+                component.addExtra(packComponent);
+            }
+
+            TextComponent helpComponent = new TextComponent(" §6[§e▪ Commandes§6]");
+            helpComponent.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/host"));
+            helpComponent.setHoverEvent(CC.hover("§eClique pour voir les commandes utiles"));
+            component.addExtra(helpComponent);
+
+            player.spigot().sendMessage(component);
+
+            player.sendMessage();
             player.sendMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
 
             ClientAPI.getInstance().getProtocolHandler().sendPacket(new QueueCreatePacket(API.getServerHandler().getServerId(Bukkit.getPort())));
@@ -86,18 +97,25 @@ public class WaitingListener implements Listener {
             player.sendMessage("  §7■ §eHost: §3§l" + hostProfile.getName());
             player.sendMessage("  §7■ §eJeu: §c§l" + gameEngine.getModuleHandler().getCurrentModule().getGameMode().getCustomName());
             player.sendMessage(" ");
-            player.sendMessage("  §7[§6§l!§7] §f§lBesoin d'aide ?");
+            player.sendMessage(" §7[§a§l?§7] §f§lBesoin de plus d'informations ?");
 
-            Module module = gameEngine.getModuleHandler().getCurrentModule();
-            String prefix = module.getCommandPrefix();
-            TextComponent textComponent = new TextComponent("  §8[§b§l▪ Commandes - Aide§8]");
-            textComponent.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new TextComponent[]{
-                    new TextComponent("§8┃ §7Commandes utiles & Aide:\n"),
-                    new TextComponent(" §8» §fRègles de la partie: §e/rules\n"),
-                    new TextComponent(" §8» §fComposition: §e/" + prefix + " compo\n"),
-                    new TextComponent(" §8» §fAide & Infos: §e/helpop §f& §e/aide"),
-            }));
-            player.spigot().sendMessage(textComponent);
+            TextComponent component = new TextComponent(" §2[§a☰ Document§2]");
+            component.setClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, module.getDocumentURL()));
+            component.setHoverEvent(CC.hover("§eClique pour ouvrir le document"));
+
+            if (modulePack != null) {
+                TextComponent packComponent = new TextComponent(" §3[§b✎ Texture Pack§3]");
+                packComponent.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/" + module.getCommandPrefix() + " pack"));
+                packComponent.setHoverEvent(CC.hover("§eClique pour mettre à jour le pack de texture"));
+                component.addExtra(packComponent);
+            }
+
+            TextComponent helpComponent = new TextComponent(" §6[§e▪ Aide§6]");
+            helpComponent.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/aide"));
+            helpComponent.setHoverEvent(CC.hover("§eClique pour voir les commandes utiles"));
+            component.addExtra(helpComponent);
+
+            player.spigot().sendMessage(component);
 
             player.sendMessage(" ");
             player.sendMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
@@ -113,7 +131,7 @@ public class WaitingListener implements Listener {
             gameHandler.getWaitingSpectators().add(player.getUniqueId());
             player.setGameMode(GameMode.SPECTATOR);
             player.sendMessage(" ");
-            player.sendMessage(CC.error("Vous avez rejoint la game en tant que §lstaff§c. Vous n'êtes de ce fait pas compté dans les joueurs."));
+            player.sendMessage(CC.prefix("§cTu as rejoint la partie en tant que spectateur.", CC.STAFF_PREFIX));
             player.sendMessage(" ");
             for (Player online : Bukkit.getOnlinePlayers()) {
                 Profile onlineProfile = API.getProfileHandler().getProfile(online.getUniqueId());
@@ -123,8 +141,8 @@ public class WaitingListener implements Listener {
             }
         } else {
             gameHandler.getPlayers().add(event.getPlayer().getUniqueId());
-            Title.sendActionBar(CC.prefix("§a" + player.getName() + " §fa rejoint la partie §8(§a" + gameHandler.getPlayers().size() + "§8/§a"
-                    + gameHandler.getGameConfiguration().getSlots() + "§8)"));
+            Title.sendActionBar("§a" + player.getName() + " §fa rejoint la partie §7(§e" + gameHandler.getPlayers().size() + "§7/§e"
+                    + gameHandler.getGameConfiguration().getSlots() + "§7)");
 
             gameProfile.refreshHotbar();
         }
@@ -195,8 +213,8 @@ public class WaitingListener implements Listener {
 
         if (gameHandler.getPlayers().contains(player.getUniqueId())) {
             gameHandler.getPlayers().remove(player.getUniqueId());
-            Title.sendActionBar(CC.prefix("§c" + player.getName() + " §fa quitté la partie §8(§c" + gameHandler
-                    .getPlayers().size() + "§8/§c" + gameHandler.getGameConfiguration().getSlots() + "§8)"));
+            Title.sendActionBar("§c" + player.getName() + " §fa quitté la partie §7(§e" + gameHandler
+                    .getPlayers().size() + "§7/§e" + gameHandler.getGameConfiguration().getSlots() + "§7)");
         }
     }
 }

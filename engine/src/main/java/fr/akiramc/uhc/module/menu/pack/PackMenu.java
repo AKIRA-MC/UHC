@@ -78,8 +78,8 @@ public class PackMenu extends GlassMenu {
 
             if (modulePack.getItemStack() != null) {
                 player.sendMessage(CC.prefix("Si le pack de texture ne s'applique §cpas§f, veuillez §aautoriser§f les ressources externes dans vos " +
-                        "paramètres de serveur."));
-                player.sendMessage(CC.prefix("Le pack est également disponible à l'adresse suivante: §6" + modulePack.getCleanUrl()));
+                        "paramètres de serveur.", CC.GAME_PREFIX));
+                player.sendMessage(CC.prefix("Le pack est également disponible à l'adresse suivante: §6" + modulePack.getCleanUrl(), CC.GAME_PREFIX));
             }
         }
     }

@@ -27,7 +27,7 @@ public class PollCommand {
     public void create(Player player, @Param(name = "seconds") int duration, @Param(name = "question", wildcard = true) String question) {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         if (!profile.hasHostAccess()) {
-            player.sendMessage(CC.error("Vous devez être hôte pour effectuer cette commande."));
+            player.sendMessage(CC.prefix("§cTu dois être hôte pour effectuer cette commande.", CC.UHC_PREFIX));
             return;
         }
 
@@ -35,7 +35,7 @@ public class PollCommand {
         Poll poll = pollHandler.getActivePoll();
 
         if (poll != null) {
-            player.sendMessage(CC.error("Un sondage est déjà en cours."));
+            player.sendMessage(CC.prefix("§cUn sondage est déjà en cours.", CC.UHC_PREFIX));
             return;
         }
 
@@ -46,7 +46,7 @@ public class PollCommand {
     public void stop(Player player) {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         if (!profile.hasHostAccess()) {
-            player.sendMessage(CC.error("Vous devez être hôte pour effectuer cette commande."));
+            player.sendMessage(CC.prefix("§cTu dois être hôte pour effectuer cette commande.", CC.UHC_PREFIX));
             return;
         }
 
@@ -54,7 +54,7 @@ public class PollCommand {
         Poll poll = pollHandler.getActivePoll();
 
         if (poll == null) {
-            player.sendMessage(CC.error("Aucun sondage n'est actif pour le moment."));
+            player.sendMessage(CC.prefix("§cAucun sondage n'est actif pour le moment.", CC.UHC_PREFIX));
             return;
         }
 
@@ -72,19 +72,19 @@ public class PollCommand {
         Poll poll = pollHandler.getActivePoll();
 
         if (poll == null) {
-            player.sendMessage(CC.error("Aucun sondage n'est actif pour le moment."));
+            player.sendMessage(CC.prefix("§cAucun sondage n'est actif pour le moment.", CC.UHC_PREFIX));
             return;
         }
 
         Map<UUID, Boolean> voters = poll.getVoters();
 
         if (voters.containsKey(player.getUniqueId())) {
-            player.sendMessage(CC.error("Vous avez déjà voté pour ce sondage."));
+            player.sendMessage(CC.prefix("§cTu as déjà voté pour ce sondage.", CC.UHC_PREFIX));
             return;
         }
 
         pollHandler.vote(poll, player.getUniqueId(), vote);
-        player.sendMessage(CC.prefix("Vous avez voté " + (vote ? "§apour" : "§ccontre") + " §fà la question §a" + poll.getQuestion() + "§f."));
+        player.sendMessage(CC.prefix("Tu as voté §7'" + (vote ? "§aoui" : "§cnon") + "§7' §fà la question §b" + poll.getQuestion() + "§f.", CC.UHC_PREFIX));
     }
 
     @SubCommand(names = {"open"}, description = "Permet de voir un sondage")
@@ -93,12 +93,12 @@ public class PollCommand {
         Poll poll = pollHandler.getPoll(id);
 
         if (poll == null || !poll.isActive()) {
-            player.sendMessage(CC.error("Ce sondage n'existe pas."));
+            player.sendMessage(CC.prefix("§cCe sondage n'existe pas.", CC.UHC_PREFIX));
             return;
         }
 
         if (poll.getVoters().containsKey(player.getUniqueId())) {
-            player.sendMessage(CC.error("Vous ayez déjà voté pour ce sondage."));
+            player.sendMessage(CC.prefix("§cTu as déjà voté pour ce sondage.", CC.UHC_PREFIX));
             return;
         }
 

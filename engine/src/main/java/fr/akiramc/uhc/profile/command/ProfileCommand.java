@@ -22,7 +22,7 @@ public class ProfileCommand {
     @Command(names = "spawn", description = "Permet se téléporter au spawn")
     public void teleportToSpawn(Player player) {
         if (gameEngine.getGameHandler().getGameState() != GameState.WAITING) {
-            player.sendMessage(CC.error("Vous ne pouvez pas vous téléporter au spawn en cours de partie."));
+            player.sendMessage(CC.prefix("§cTu ne peux pas utiliser cette commande en jeu.", CC.UHC_PREFIX));
             return;
         }
 
@@ -34,14 +34,14 @@ public class ProfileCommand {
     @Command(names = {"claim", "full"}, description = "Permet de récupérer des items de votre rôle")
     public void claimItems(Player player) {
         if (gameEngine.getGameHandler().getGameState() == GameState.WAITING) {
-            player.sendMessage(CC.error("Vous ne pouvez pas exécuter cette commande en attente de la partie."));
+            player.sendMessage(CC.prefix("§cCette commande n'est pas disponible en attente.", CC.GAME_PREFIX));
             return;
         }
 
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         Role role = profile.getRole();
         if (role == null) {
-            player.sendMessage(CC.error("Vous n'avez pas de rôle"));
+            player.sendMessage(CC.prefix("§cTu n'as aucun rôle.", CC.GAME_PREFIX));
             return;
         }
 
@@ -50,7 +50,7 @@ public class ProfileCommand {
                 .map(power -> (ItemPower) power)
                 .anyMatch(itemPower -> !itemPower.isGiven());
         if (!match) {
-            player.sendMessage(CC.error("Vous n'avez aucun item à claim."));
+            player.sendMessage(CC.prefix("§cTu n'as aucun item à récupérer.", CC.GAME_PREFIX));
             return;
         }
 
@@ -70,7 +70,7 @@ public class ProfileCommand {
     @Command(names = {"scenarios", "scenario"}, description = "Permet de voir les scénarios de la partie")
     public void seeScenarios(Player sender) {
         if (gameEngine.getGameHandler().getScenarioHandler().getEnabledScenarios().isEmpty()) {
-            sender.sendMessage(CC.error("Aucun scénario n'est activé."));
+            sender.sendMessage(CC.prefix("§cAucun scénario n'est activé.", CC.UHC_PREFIX));
             return;
         }
         BukkitAPI.getMenuHandler().openMenu(sender, new ViewScenariosMenu(gameEngine, null));

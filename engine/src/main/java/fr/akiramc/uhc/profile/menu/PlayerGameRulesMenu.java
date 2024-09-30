@@ -120,7 +120,7 @@ public class PlayerGameRulesMenu extends GlassMenu {
             @Override
             public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
                 if (gameEngine.getGameHandler().getScenarioHandler().getEnabledScenarios().isEmpty()) {
-                    player.sendMessage(CC.error("Aucun scénario n'est activé."));
+                    player.sendMessage(CC.prefix("§cAucun scénario n'est activé.", CC.UHC_PREFIX));
                     return;
                 }
                 BukkitAPI.getMenuHandler().openMenu(player, new ViewScenariosMenu(gameEngine, PlayerGameRulesMenu.this));

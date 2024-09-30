@@ -3,7 +3,6 @@ package fr.akiramc.uhc.poll;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.command.CommandHandler;
 import fr.akiramc.bukkit.scheduler.Scheduler;
-import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.poll.command.PollCommand;
 import net.md_5.bungee.api.chat.ClickEvent;
@@ -40,16 +39,20 @@ public class EnginePollHandler implements PollHandler {
                 .asTask(() -> poll.setTimeStamp(poll.getTimeStamp() - 1))
                 .run();
 
-        Bukkit.broadcastMessage("§8§m+---------------------------+");
-        Bukkit.broadcastMessage(CC.prefix("§6§lNOUVEAU SONDAGE"));
+        Bukkit.broadcastMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
         Bukkit.broadcastMessage(" ");
-        Bukkit.broadcastMessage(" §8» §e" + question);
-        TextComponent voteComponent = new TextComponent(" §8» §a[§2✔ §aVoter§a]");
-        TextComponent pollsComponent = new TextComponent(" §e[§6§l✦ §eSondages]");
+        Bukkit.broadcastMessage(" §8» §6§lNouveau sondage !");
+        Bukkit.broadcastMessage(" ");
+        Bukkit.broadcastMessage("  §7■ §6Temps: §e" + seconds + " secondes");
+        Bukkit.broadcastMessage("  §7■ §6Info: §e" + question);
+        Bukkit.broadcastMessage(" ");
+        TextComponent voteComponent = new TextComponent(" §2[§a✔ Voter§2]");
+        TextComponent pollsComponent = new TextComponent(" §3[§b✎ Sondages§3]");
         voteComponent.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/poll open " + id));
         pollsComponent.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/poll list"));
         Bukkit.spigot().broadcast(voteComponent, pollsComponent);
-        Bukkit.broadcastMessage("§8§m+---------------------------+");
+        Bukkit.broadcastMessage(" ");
+        Bukkit.broadcastMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
     }
 
     @Override
@@ -58,8 +61,18 @@ public class EnginePollHandler implements PollHandler {
         poll.setForcedStop(forcedStop);
         poll.setTimeStamp(0);
 
-        Bukkit.broadcastMessage(CC.prefix("Le sondage §a" + poll.getId() + " §fvient actuellement de §efinir§f."));
-        Bukkit.broadcastMessage(CC.prefix("Pour plus §ad'informations§f faites la commande §6/§epoll list"));
+        Bukkit.broadcastMessage("§f§m+-------§a§m-------§2§m--------------§a§m-------§f§m-------+");
+        Bukkit.broadcastMessage(" ");
+        Bukkit.broadcastMessage(" §8» §a§lRésultats du sondage !");
+        Bukkit.broadcastMessage(" ");
+        Bukkit.broadcastMessage("  §7■ §6Question: §e" + poll.getQuestion());
+        Bukkit.broadcastMessage("  §7■ §6Résultats: §a" + poll.getYes() + " oui §epour §c" + poll.getNo() + " non");
+        Bukkit.broadcastMessage(" ");
+        TextComponent pollsComponent = new TextComponent(" §3[§b✎ Liste de sondages§3]");
+        pollsComponent.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/poll list"));
+        Bukkit.spigot().broadcast(pollsComponent);
+        Bukkit.broadcastMessage(" ");
+        Bukkit.broadcastMessage("§f§m+-------§a§m-------§2§m--------------§a§m-------§f§m-------+");
     }
 
     @Override

@@ -99,7 +99,7 @@ public class EditConfigurationMenu extends GlassMenu {
                     configuration.getName(),
                     (player, text) -> {
                         configuration.setName(text);
-                        player.sendMessage(CC.prefix("Le nom de la configuration a été changé en §a" + text + "§f."));
+                        player.sendMessage(CC.prefix("Le nom de la configuration a été changé en §a" + text + "§f.", CC.UHC_PREFIX));
 
                         BukkitAPI.getMenuHandler().openMenu(player, EditConfigurationMenu.this);
                     });
@@ -155,7 +155,7 @@ public class EditConfigurationMenu extends GlassMenu {
             } else {
                 BukkitAPI.getMenuHandler().openMenu(player, oldMenu);
             }
-            player.sendMessage(CC.prefix("§fConfiguration sauvegardée avec §asuccès§f."));
+            player.sendMessage(CC.prefix("§fConfiguration sauvegardée avec §asuccès§f.", CC.UHC_PREFIX));
         }
     }
 }

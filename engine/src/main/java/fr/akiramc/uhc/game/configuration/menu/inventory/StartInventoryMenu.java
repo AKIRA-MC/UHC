@@ -86,13 +86,13 @@ public class StartInventoryMenu extends Menu {
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
             if (gameEngine.getGameHandler().getGameState() != GameState.WAITING) {
-                player.sendMessage(CC.error("Vous ne pouvez pas utiliser cet item pendant la partie"));
+                player.sendMessage(CC.prefix("§cTu peux pas utiliser cet item en jeu.", CC.UHC_PREFIX));
                 return;
             }
 
             ConfigurationInventories inventories = gameEngine.getGameHandler().getGameConfiguration().getInventories();
             if (inventories.getInventoryEditor() != null) {
-                player.sendMessage(CC.error("Un joueur est déjà en train de modifier l'inventaire de départ."));
+                player.sendMessage(CC.prefix("§cUn joueur est déjà en train de modifier l'inventaire de départ.", CC.UHC_PREFIX));
                 return;
             }
 

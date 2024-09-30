@@ -108,7 +108,7 @@ public class TicTacToeMenu extends Menu {
             broadcast = true;
 
             ticTacToeMatch.broadcast(Sound.EXPLODE);
-            ticTacToeMatch.broadcast(CC.prefix("§fLa partie est terminée. Il n'y a §caucun §fgagnant."));
+            ticTacToeMatch.broadcast(CC.prefix("§fLa partie est terminée. Il n'y a §caucun §fgagnant.", CC.UHC_PREFIX));
             Bukkit.getScheduler().runTaskLater(gameEngine.getPlugin(), ticTacToeMatch::closeInventories, 20);
         }
 
@@ -153,7 +153,7 @@ public class TicTacToeMenu extends Menu {
 
         ticTacToeMatch.closeInventories();
         if (ticTacToeMatch.getTicTacToeWin() == null) {
-            ticTacToeMatch.broadcast(CC.error("§4" + player.getName() + " §fa quitté la partie mettant fin à celle-ci."));
+            ticTacToeMatch.broadcast(CC.prefix("§c§4" + player.getName() + " §fa quitté la partie mettant fin à celle-ci.", CC.UHC_PREFIX));
         }
     }
 

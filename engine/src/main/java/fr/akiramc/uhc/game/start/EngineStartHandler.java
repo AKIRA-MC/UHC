@@ -1,6 +1,7 @@
 package fr.akiramc.uhc.game.start;
 
 import fr.akiramc.bukkit.BukkitAPI;
+import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
@@ -20,7 +21,7 @@ import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.profile.task.DisconnectTask;
 import lombok.Getter;
 import lombok.Setter;
-import net.md_5.bungee.api.chat.HoverEvent;
+import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -113,33 +114,21 @@ public class EngineStartHandler implements StartHandler {
         }
         gameHandler.getScenarioHandler().handleStart();
 
-        // start the disconnect timer (10 minutes by default)
         new DisconnectTask(gameHandler.getGameEngine());
 
         Module module = gameEngine.getModuleHandler().getCurrentModule();
-        String prefix = module.getCommandPrefix();
-        GameProfile gameProfile = gameHandler.getHostProfile();
 
-        Bukkit.broadcastMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
-        Bukkit.broadcastMessage(" ");
-        Bukkit.broadcastMessage(" §8» §6§lLa partie commence §7▪ §e§lBonne chance");
-        Bukkit.broadcastMessage(" ");
-        Bukkit.broadcastMessage("  §7■ §eHost: §3§l" + gameHandler.getHostProfile().getName());
-        Bukkit.broadcastMessage("  §7■ §eJeu: §c§l" + module.getGameMode().getCustomName());
-        Bukkit.broadcastMessage(" ");
-        Bukkit.broadcastMessage("  §7[§6§l!§7] §f§lBesoin de plus d'informations ?");
-        TextComponent textComponent = new TextComponent("  §8[§b§l▪ Commandes Utiles - Aide§8]");
-        textComponent.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new TextComponent[]{
-                new TextComponent("§8┃ §7Commandes utiles & Aide:\n"),
-                new TextComponent(" §8» §fRègles de la partie: §e/rules\n"),
-                new TextComponent(" §8» §fComposition: §e/" + prefix + " compo\n"),
-                new TextComponent(" §8» §fCouleurs: §e/" + prefix + " color\n"),
-                new TextComponent(" §8» §fReset: §e/" + prefix + " reset\n"),
-                new TextComponent(" §8» §fAide & Infos: §e/helpop §f& §e/aide"),
-        }));
-        Bukkit.spigot().broadcast(textComponent);
-        Bukkit.broadcastMessage(" ");
-        Bukkit.broadcastMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
+        TextComponent rulesComponent = new TextComponent("§7┃ §eRègles et détails de la partie. §6[§e§lClique§e - ➲§6]");
+        rulesComponent.setHoverEvent(CC.hover("§eCliquez pour voir les règles et détails de la partie."));
+        rulesComponent.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/rules"));
+        Bukkit.spigot().broadcast(rulesComponent);
+
+        TextComponent scenarioComponent = new TextComponent("§7┃ §eDocument du mode de jeu. §3[§b§lClique§b - ➲§3]");
+        scenarioComponent.setHoverEvent(CC.hover("§eCliquez pour voir le document du mode de jeu."));
+        scenarioComponent.setClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, module.getDocumentURL()));
+        Bukkit.spigot().broadcast(scenarioComponent);
+
+        Bukkit.broadcastMessage(CC.prefix("§fVous êtes §ainvincible §fpendant §e30 secondes.", CC.UHC_PREFIX));
 
         for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
             Title.sendTitle(onlinePlayer, 10, 40, 10, "§8» §6§LUHC §8«", "§eBonne chance !");

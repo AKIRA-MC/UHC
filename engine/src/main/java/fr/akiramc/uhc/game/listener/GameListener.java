@@ -356,13 +356,13 @@ public class GameListener implements Listener {
             Bukkit.getPluginManager().callEvent(gameSpectatorJoinEvent);
 
             if (gameSpectatorJoinEvent.getResult() != GameSpectatorJoinPlayerEvent.Result.ALLOW) {
-                player.kickPlayer(CC.prefix(gameSpectatorJoinEvent.getResultMessage()));
+                player.kickPlayer(gameSpectatorJoinEvent.getResultMessage());
             }
             return;
         }
 
-        Bukkit.broadcastMessage(CC.prefix("§7[§a+§7] §a" + player.getName() + " §fs'est reconnecté."));
-        player.sendMessage("§4⚠ §8» §fIl vous reste un total de §4" + TimeUtil.niceTimeOM(gameProfile.getOfflineRemainingTime()) +
+        Bukkit.broadcastMessage("§7▎ §7[§a+§7] §a" + player.getName() + " §fs'est reconnecté.");
+        player.sendMessage("§4⚠ §8» §fIl te reste un total de §4" + TimeUtil.niceTimeOM(gameProfile.getOfflineRemainingTime()) +
                 " §fminutes de déconnexion.");
         gameProfile.setDeathLocation(null);
         gameProfile.setDeathArmor(null);
@@ -389,8 +389,8 @@ public class GameListener implements Listener {
         }
 
         if (profile.isAlive()) {
-            Bukkit.broadcastMessage(CC.prefix("§7[§c-§7] §c" + player.getName() + " §fs'est déconnecté. Il a §6" +
-                    TimeUtil.niceTimeOM(profile.getOfflineRemainingTime()) + " minutes §fpour se reconnecter."));
+            Bukkit.broadcastMessage("§7▎ §7[§c-§7] §c" + player.getName() + " §fs'est déconnecté. Il a §6" +
+                    TimeUtil.niceTimeOM(profile.getOfflineRemainingTime()) + " minutes §fpour se reconnecter.");
 
             profile.setDeathArmor(player.getInventory().getArmorContents());
             profile.setDeathInventory(player.getInventory().getContents());
@@ -502,7 +502,7 @@ public class GameListener implements Listener {
                 }
                 if (event.getEnchantsToAdd().get(Enchantment.ARROW_DAMAGE) > enchantments.getPowerLimit()) {
                     event.setCancelled(true);
-                    player.sendMessage(CC.error("Vous avez atteint la limite d'enchantement pour cet item."));
+                    player.sendMessage(CC.prefix("§cTu as atteint la limite d'enchantement pour cet item.", CC.UHC_PREFIX));
                 }
             }
             case IRON_HELMET, IRON_CHESTPLATE, IRON_LEGGINGS, IRON_BOOTS -> {
@@ -511,7 +511,7 @@ public class GameListener implements Listener {
                 }
                 if (event.getEnchantsToAdd().get(Enchantment.PROTECTION_ENVIRONMENTAL) > enchantments.getIronProtectionLimit()) {
                     event.setCancelled(true);
-                    player.sendMessage(CC.error("Vous avez atteint la limite d'enchantement pour cet item."));
+                    player.sendMessage(CC.prefix("§cTu as atteint la limite d'enchantement pour cet item.", CC.UHC_PREFIX));
                 }
             }
             case DIAMOND_HELMET, DIAMOND_CHESTPLATE, DIAMOND_LEGGINGS, DIAMOND_BOOTS -> {
@@ -520,7 +520,7 @@ public class GameListener implements Listener {
                 }
                 if (event.getEnchantsToAdd().get(Enchantment.PROTECTION_ENVIRONMENTAL) > enchantments.getDiamondProtectionLimit()) {
                     event.setCancelled(true);
-                    player.sendMessage(CC.error("Vous avez atteint la limite d'enchantement pour cet item."));
+                    player.sendMessage(CC.prefix("§cTu as atteint la limite d'enchantement pour cet item.", CC.UHC_PREFIX));
                 }
             }
             case IRON_SWORD -> {
@@ -529,7 +529,7 @@ public class GameListener implements Listener {
                 }
                 if (event.getEnchantsToAdd().get(Enchantment.DAMAGE_ALL) > enchantments.getIronSharpnessLimit()) {
                     event.setCancelled(true);
-                    player.sendMessage(CC.error("Vous avez atteint la limite d'enchantement pour cet item."));
+                    player.sendMessage(CC.prefix("§cTu as atteint la limite d'enchantement pour cet item.", CC.UHC_PREFIX));
                 }
             }
             case DIAMOND_SWORD -> {
@@ -538,7 +538,7 @@ public class GameListener implements Listener {
                 }
                 if (event.getEnchantsToAdd().get(Enchantment.DAMAGE_ALL) > enchantments.getDiamondSharpnessLimit()) {
                     event.setCancelled(true);
-                    player.sendMessage(CC.error("Vous avez atteint la limite d'enchantement pour cet item."));
+                    player.sendMessage(CC.prefix("§cTu as atteint la limite d'enchantement pour cet item.", CC.UHC_PREFIX));
                 }
             }
         }
@@ -546,12 +546,12 @@ public class GameListener implements Listener {
         ConfigurationRules rules = gameHandler.getGameConfiguration().getRules();
         if (item.getEnchantments().containsKey(Enchantment.KNOCKBACK) && !rules.isKnockback()) {
             event.setCancelled(true);
-            player.sendMessage(CC.error("Vous ne pouvez pas utiliser cet enchantement."));
+            player.sendMessage(CC.prefix("§cTu ne peux pas utiliser cet enchantement.", CC.UHC_PREFIX));
         }
 
         if (item.getEnchantments().containsKey(Enchantment.ARROW_KNOCKBACK) && !rules.isPunch()) {
             event.setCancelled(true);
-            player.sendMessage(CC.error("Vous ne pouvez pas utiliser cet enchantement."));
+            player.sendMessage(CC.prefix("§cTu ne peux pas utiliser cet enchantement.", CC.UHC_PREFIX));
         }
 
     }
@@ -571,7 +571,7 @@ public class GameListener implements Listener {
                 if (item.containsEnchantment(Enchantment.ARROW_DAMAGE)) {
                     if (item.getEnchantmentLevel(Enchantment.ARROW_DAMAGE) > enchantments.getPowerLimit()) {
                         event.setCancelled(true);
-                        player.sendMessage(CC.error("Vous avez atteint l'enchantement maximum"));
+                        player.sendMessage(CC.prefix("§cTu as atteint la limite d'enchantement pour cet item.", CC.UHC_PREFIX));
                     }
                 }
             }
@@ -579,7 +579,7 @@ public class GameListener implements Listener {
                 if (item.getEnchantments().containsKey(Enchantment.PROTECTION_ENVIRONMENTAL)) {
                     if (item.getEnchantmentLevel(Enchantment.PROTECTION_ENVIRONMENTAL) > enchantments.getIronProtectionLimit()) {
                         event.setCancelled(true);
-                        player.sendMessage(CC.error("Vous avez atteint l'enchantement maximum"));
+                        player.sendMessage(CC.prefix("§cTu as atteint la limite d'enchantement pour cet item.", CC.UHC_PREFIX));
                     }
                 }
             }
@@ -587,7 +587,7 @@ public class GameListener implements Listener {
                 if (item.getEnchantments().containsKey(Enchantment.PROTECTION_ENVIRONMENTAL)) {
                     if (item.getEnchantmentLevel(Enchantment.PROTECTION_ENVIRONMENTAL) > enchantments.getDiamondProtectionLimit()) {
                         event.setCancelled(true);
-                        player.sendMessage(CC.error("Vous avez atteint l'enchantement maximum"));
+                        player.sendMessage(CC.prefix("§cTu as atteint la limite d'enchantement pour cet item.", CC.UHC_PREFIX));
                     }
                 }
             }
@@ -595,7 +595,7 @@ public class GameListener implements Listener {
                 if (item.getEnchantments().containsKey(Enchantment.DAMAGE_ALL)) {
                     if (item.getEnchantmentLevel(Enchantment.DAMAGE_ALL) > enchantments.getIronSharpnessLimit()) {
                         event.setCancelled(true);
-                        player.sendMessage(CC.error("Vous avez atteint l'enchantement maximum"));
+                        player.sendMessage(CC.prefix("§cTu as atteint la limite d'enchantement pour cet item.", CC.UHC_PREFIX));
                     }
                 }
             }
@@ -603,7 +603,7 @@ public class GameListener implements Listener {
                 if (item.getEnchantments().containsKey(Enchantment.DAMAGE_ALL)) {
                     if (item.getEnchantmentLevel(Enchantment.DAMAGE_ALL) > enchantments.getDiamondSharpnessLimit()) {
                         event.setCancelled(true);
-                        player.sendMessage(CC.error("Vous avez atteint l'enchantement maximum"));
+                        player.sendMessage(CC.prefix("§cTu as atteint la limite d'enchantement pour cet item.", CC.UHC_PREFIX));
                     }
                 }
             }
@@ -612,12 +612,12 @@ public class GameListener implements Listener {
         ConfigurationRules rules = gameHandler.getGameConfiguration().getRules();
         if (item.getEnchantments().containsKey(Enchantment.KNOCKBACK) && !rules.isKnockback()) {
             event.setCancelled(true);
-            player.sendMessage(CC.error("Vous ne pouvez pas utiliser cet enchantement."));
+            player.sendMessage(CC.prefix("§cTu ne peux pas utiliser cet enchantement.", CC.UHC_PREFIX));
         }
 
         if (item.getEnchantments().containsKey(Enchantment.ARROW_KNOCKBACK) && !rules.isPunch()) {
             event.setCancelled(true);
-            player.sendMessage(CC.error("Vous ne pouvez pas utiliser cet enchantement."));
+            player.sendMessage(CC.prefix("§cTu ne peux pas utiliser cet enchantement.", CC.UHC_PREFIX));
         }
 
     }
@@ -632,7 +632,7 @@ public class GameListener implements Listener {
             case GOLDEN_APPLE:
                 if (event.getCurrentItem().getDurability() > 0) {
                     event.setCancelled(true);
-                    player.sendMessage(CC.error("Vous ne pouvez pas craft cet item."));
+                    player.sendMessage(CC.prefix("§cTu ne peux pas craft cet item.", CC.UHC_PREFIX));
                 }
                 break;
             case DIAMOND_HELMET:
@@ -641,14 +641,14 @@ public class GameListener implements Listener {
                 }
 
                 event.setCancelled(true);
-                player.sendMessage(CC.error("Vous ne pouvez pas craft cet item."));
+                player.sendMessage(CC.prefix("§cTu ne peux pas craft cet item.", CC.UHC_PREFIX));
             case DIAMOND_CHESTPLATE:
                 if (rules.isDiamondChestplate()) {
                     return;
                 }
 
                 event.setCancelled(true);
-                player.sendMessage(CC.error("Vous ne pouvez pas craft cet item."));
+                player.sendMessage(CC.prefix("§cTu ne peux pas craft cet item.", CC.UHC_PREFIX));
                 break;
             case DIAMOND_LEGGINGS:
                 if (rules.isDiamondLeggings()) {
@@ -656,7 +656,7 @@ public class GameListener implements Listener {
                 }
 
                 event.setCancelled(true);
-                player.sendMessage(CC.error("Vous ne pouvez pas craft cet item."));
+                player.sendMessage(CC.prefix("§cTu ne peux pas craft cet item.", CC.UHC_PREFIX));
                 break;
             case DIAMOND_BOOTS:
                 if (rules.isDiamondBoots()) {
@@ -664,7 +664,7 @@ public class GameListener implements Listener {
                 }
 
                 event.setCancelled(true);
-                player.sendMessage(CC.error("Vous ne pouvez pas craft cet item."));
+                player.sendMessage(CC.prefix("§cTu ne peux pas craft cet item.", CC.UHC_PREFIX));
                 break;
             case FISHING_ROD:
                 if (rules.isFishingRod()) {
@@ -672,7 +672,7 @@ public class GameListener implements Listener {
                 }
 
                 event.setCancelled(true);
-                player.sendMessage(CC.error("Vous ne pouvez pas craft cet item."));
+                player.sendMessage(CC.prefix("§cTu ne peux pas craft cet item.", CC.UHC_PREFIX));
                 break;
             case LAVA_BUCKET:
                 if (rules.isLavaBucket()) {
@@ -680,7 +680,7 @@ public class GameListener implements Listener {
                 }
 
                 event.setCancelled(true);
-                player.sendMessage(CC.error("Vous ne pouvez pas craft cet item."));
+                player.sendMessage(CC.prefix("§cTu ne peux pas craft cet item.", CC.UHC_PREFIX));
                 break;
             case FLINT_AND_STEEL:
                 if (rules.isFlintAndSteel()) {
@@ -688,7 +688,7 @@ public class GameListener implements Listener {
                 }
 
                 event.setCancelled(true);
-                player.sendMessage(CC.error("Vous ne pouvez pas craft cet item."));
+                player.sendMessage(CC.prefix("§cTu ne peux pas craft cet item.", CC.UHC_PREFIX));
                 break;
         }
     }
@@ -710,7 +710,7 @@ public class GameListener implements Listener {
             }
 
             event.setCancelled(true);
-            player.sendMessage(CC.error("Vous ne pouvez pas utiliser cet item pendant la partie"));
+            player.sendMessage(CC.prefix("§cTu ne peux pas utiliser cet item.", CC.UHC_PREFIX));
         }
     }
 
@@ -723,7 +723,7 @@ public class GameListener implements Listener {
         ConfigurationRules rules = gameHandler.getGameConfiguration().getRules();
         if (event.getVehicle() instanceof Horse horse && !horse.hasMetadata("BYPASS") && !rules.isHorses()) {
             event.setCancelled(true);
-            player.sendMessage(CC.error("Vous ne pouvez pas monter sur un cheval."));
+            player.sendMessage(CC.prefix("§cTu ne peux pas monter sur un cheval.", CC.UHC_PREFIX));
         }
     }
 

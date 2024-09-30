@@ -49,7 +49,7 @@ public abstract class Item {
     }
 
     public ItemStack format(ItemStack itemStack, String name, ChatColor color, boolean glow) {
-        ItemBuilder builder = new ItemBuilder(itemStack).setName(color.toString() + ChatColor.BOLD + name + " §8▪ §fClic-droit");
+        ItemBuilder builder = new ItemBuilder(itemStack).setName(color.toString() + ChatColor.BOLD + name + " §8▪ §7Clic-droit");
         if (glow) {
             builder.addEnchant(Enchantment.DURABILITY, 1);
         }

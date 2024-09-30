@@ -48,15 +48,18 @@ public class PlayersCheckTask extends BukkitRunnable {
             Bukkit.getOnlinePlayers().forEach(player -> {
                 World world = gameEngine.getWorldHandler().getGameWorld();
                 WorldBorder border = world.getWorldBorder();
-                if (gameEngine.getGameHandler().getPlayers().contains(player.getUniqueId()))
-                    return;
+                boolean alive = gameEngine.getGameHandler().getPlayers().contains(player.getUniqueId());
 
                 if (player.getWorld().equals(world) && (player.getLocation().getX() > border.getSize() / 2
                         || player.getLocation().getX() < -border.getSize() / 2
                         || player.getLocation().getZ() > border.getSize() / 2
                         || player.getLocation().getZ() < -border.getSize() / 2
                         || player.getLocation().getY() < 0)) {
-                    player.teleport(world.getSpawnLocation());
+                    if (alive) {
+                        
+                    } else {
+                        player.teleport(world.getSpawnLocation());
+                    }
                 }
             });
         }

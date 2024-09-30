@@ -86,7 +86,7 @@ public class EnchantmentMenu extends PaginatedMenu {
                 int old = itemInHand.getEnchantmentLevel(enchantment);
                 if (old >= enchantment.getMaxLevel()) {
                     playFail(player);
-                    player.sendMessage(CC.error("Vous avez atteint l'enchantement maximum"));
+                    player.sendMessage(CC.prefix("§cTu as atteint le niveau maximum pour cet enchantement.", CC.UHC_PREFIX));
                     return;
                 }
 

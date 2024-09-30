@@ -99,7 +99,7 @@ public class EditScenariosMenu extends PaginatedMenu {
             if (clickType.name().contains("LEFT")) {
                 if (scenarioHandler.getEnabledScenarios().contains(scenario)) {
                     if (gameEngine.getGameHandler().getGameState() == GameState.PLAYING) {
-                        player.sendMessage(CC.error("Vous ne pouvez pas désactiver un scénario en cours de partie."));
+                        player.sendMessage(CC.prefix("§cTu ne peux pas désactiver un scénario en jeu.", CC.UHC_PREFIX));
                         return;
                     }
 
@@ -115,7 +115,7 @@ public class EditScenariosMenu extends PaginatedMenu {
 
             if (clickType.name().contains("RIGHT")) {
                 if (scenario.getConfigurations().isEmpty()) {
-                    player.sendMessage(CC.error("Ce scénario n'est pas configurable."));
+                    player.sendMessage(CC.prefix("§cCe scénario n'est pas configurable.", CC.UHC_PREFIX));
                     return;
                 }
 

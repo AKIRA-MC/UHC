@@ -224,7 +224,7 @@ public class PowerListener implements Listener {
                 }
 
                 if (!foundTarget && rightClickPlayerPower.isSendMissMessage()) {
-                    player.sendMessage(CC.error("Vous ne visez aucun joueur."));
+                    player.sendMessage(CC.prefix("§cTu ne vises aucun joueur.", CC.GAME_PREFIX));
                 }
             }
 
@@ -265,7 +265,7 @@ public class PowerListener implements Listener {
                 }
 
                 if (!foundTarget && leftClickPlayerPower.isSendMissMessage()) {
-                    player.sendMessage(CC.error("Vous ne visez aucun joueur."));
+                    player.sendMessage(CC.prefix("§cTu ne vises aucun joueur.", CC.GAME_PREFIX));
                 }
             }
         }

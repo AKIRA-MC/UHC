@@ -20,7 +20,7 @@ public class BorderTimer extends CustomTimer {
     @Override
     public void onEnable() {
         Bukkit.getOnlinePlayers().forEach(player -> gameEngine.getActionBarHandler().removeActionBarValue(player, "border"));
-        Bukkit.broadcastMessage(CC.prefix("§fLa §ebordure §fcommence à se reduire."));
+        Bukkit.broadcastMessage(CC.prefix("§fLa §6bordure §fcommence à se reduire.", CC.UHC_PREFIX));
         startGameBorder();
     }
 
@@ -28,7 +28,7 @@ public class BorderTimer extends CustomTimer {
     public void onSecond(int timeLeft) {
         if (timeLeft == 60) {
             Bukkit.broadcastMessage(" ");
-            Bukkit.broadcastMessage(CC.prefix("§cRétrécissement de la §lBordure §cdans §l1 minute§c."));
+            Bukkit.broadcastMessage(CC.prefix("§cRétrécissement de la §lBordure §cdans §l1 minute§c.", CC.UHC_PREFIX));
             Bukkit.broadcastMessage(" ");
         }
     }

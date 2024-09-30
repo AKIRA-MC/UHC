@@ -26,7 +26,7 @@ public class CampTypeAdapter implements PType<Camp> {
                 .filter(camp -> formatName(camp.getName()).equalsIgnoreCase(formatName(string)))
                 .findFirst().orElse(null);
         if (toReturn == null) {
-            sender.sendMessage(CC.error("Ce camp n'existe pas."));
+            sender.sendMessage(CC.prefix("§cLe camp §4" + string + "§c n'existe pas.", CC.GAME_PREFIX));
             return null;
         }
 

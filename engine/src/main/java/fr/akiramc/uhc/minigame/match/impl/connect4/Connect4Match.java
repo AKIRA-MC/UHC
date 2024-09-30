@@ -69,7 +69,7 @@ public class Connect4Match extends Match {
         if (matchPlayerWinner != null) {
             this.connect4Win = matchPlayerWinner;
 
-            broadcast(CC.prefix("§a" + matchPlayerWinner.getWinner().getPlayer().getName() + " §fa gagné la partie."));
+            broadcast(CC.prefix("§a" + matchPlayerWinner.getWinner().getPlayer().getName() + " §fa gagné la partie.", CC.UHC_PREFIX));
             Bukkit.getScheduler().runTaskLater(gameEngine, this::closeInventories, 100);
 
             Bukkit.getScheduler().runTaskLater(gameEngine, () -> broadcast(Sound.FIREWORK_LAUNCH), 10);

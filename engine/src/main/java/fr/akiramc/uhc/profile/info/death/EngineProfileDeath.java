@@ -93,7 +93,7 @@ public class EngineProfileDeath implements ProfileDeath {
         }
 
         player.teleport(gameEngine.getGameHandler().getLobbyLocation());
-        player.sendMessage(CC.error("Vous êtes mort. Il reste 10 secondes avant que votre mort soit définitive."));
+        player.sendMessage(CC.prefix("§cTu es mort. Ta mort sera définitive dans 10 secondes, ne te déconnecte pas.", CC.GAME_PREFIX));
 
         new BukkitRunnable() {
             @Override
@@ -104,7 +104,7 @@ public class EngineProfileDeath implements ProfileDeath {
 
                 if (Timers.PVP.isLoading() && profile.getRole() == null) {
                     respawn(null);
-                    Bukkit.broadcastMessage(CC.prefix("§a" + player.getName() + " §fa été ressuscité§e automatiquement§f."));
+                    Bukkit.broadcastMessage(CC.prefix("§a" + player.getName() + " §fa été ressuscité§b automatiquement§f.", CC.GAME_PREFIX));
                     return;
                 }
                 end();

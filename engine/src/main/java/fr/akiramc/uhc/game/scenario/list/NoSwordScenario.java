@@ -49,7 +49,7 @@ public class NoSwordScenario extends WrappedScenario {
     public void onCraft(CraftItemEvent event) {
         if (event.getRecipe().getResult().getType().name().contains("SWORD")) {
             event.setCancelled(true);
-            event.getWhoClicked().sendMessage(CC.error("Vous ne pouvez pas craft d'épée."));
+            event.getWhoClicked().sendMessage(CC.prefix("§cTu peux pas craft d'épée !", CC.UHC_PREFIX));
         }
     }
 }

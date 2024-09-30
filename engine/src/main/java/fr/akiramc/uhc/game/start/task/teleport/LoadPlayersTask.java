@@ -55,7 +55,7 @@ public class LoadPlayersTask extends BukkitRunnable {
         profile.setPlate(plate);
         plate.create();
 
-        Title.sendActionBar(CC.prefix("§aCréations§f des points de spawn §8(§a" + this.done + "§8/§a" + this.initialSize + "§8)"));
+        Title.sendActionBar("§8» §6§lPréparation§f en cours §7(§e" + done + "§7/§e" + initialSize + "§7) §8«");
 
     }
 }

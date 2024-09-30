@@ -60,7 +60,7 @@ public class EngineCycleHandler implements CycleHandler {
         }
 
         setCycleState(CycleState.NIGHT);
-        Bukkit.broadcastMessage("§9§l┃ §9§lNuit §8» §fLa nuit tombe.");
+        Bukkit.broadcastMessage("§9§l☾ LA NUIT TOMBE ☾");
 
         Module module = gameEngine.getModuleHandler().getCurrentModule();
         module.onNight();
@@ -85,7 +85,7 @@ public class EngineCycleHandler implements CycleHandler {
         }
 
         setCycleState(CycleState.DAY);
-        Bukkit.broadcastMessage("§e§l┃ §e§lJour §8» §fLe jour se lève.");
+        Bukkit.broadcastMessage("§e§l✹ LE JOUR SE LEVE ✹");
 
         Module module = gameEngine.getModuleHandler().getCurrentModule();
         module.onDay();

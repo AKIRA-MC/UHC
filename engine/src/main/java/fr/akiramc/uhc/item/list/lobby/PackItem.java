@@ -28,7 +28,7 @@ public class PackItem extends Item {
     @Override
     public void clicked(Player player, Player target) {
         if (gameEngine.getModuleHandler().getPack() == null) {
-            player.sendMessage(CC.error("Il semblerait que le pack de ressource n'est pas été configuré."));
+            player.sendMessage(CC.prefix("§cIl n'y a pas de ressource pack disponible pour le moment.", CC.GAME_PREFIX));
             return;
         }
 

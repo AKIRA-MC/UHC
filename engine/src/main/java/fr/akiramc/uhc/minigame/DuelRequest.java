@@ -35,8 +35,8 @@ public class DuelRequest {
 
         Match match = matchType.createMatch(gameEngine, player, target);
         if (match == null) {
-            player.sendMessage(CC.error("Une erreur est survenue lors de la création du match."));
-            target.sendMessage(CC.error("Une erreur est survenue lors de la création du match."));
+            player.sendMessage(CC.prefix("§cUne erreur est survenue lors de la création du match.", CC.UHC_PREFIX));
+            target.sendMessage(CC.prefix("§cUne erreur est survenue lors de la création du match.", CC.UHC_PREFIX));
             return;
         }
 

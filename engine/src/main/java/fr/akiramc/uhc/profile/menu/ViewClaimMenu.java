@@ -66,7 +66,7 @@ public class ViewClaimMenu extends PaginatedMenu {
 
                 BukkitAPI.getMenuHandler().openMenu(player, new ViewClaimMenu(gameEngine, role));
             } else {
-                player.sendMessage(CC.error("Vous n'avez pas assez de place dans votre inventaire."));
+                player.sendMessage(CC.prefix("§cTu n'a pas assez de place dans ton inventaire pour récupérer cet item.", CC.GAME_PREFIX));
                 Button.playFail(player);
             }
         }

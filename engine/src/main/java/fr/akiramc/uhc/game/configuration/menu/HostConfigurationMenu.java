@@ -18,6 +18,7 @@ import fr.akiramc.uhc.module.menu.ModuleMenu;
 import fr.akiramc.uhc.game.configuration.menu.team.TeamManageMenu;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
@@ -153,7 +154,7 @@ public class HostConfigurationMenu extends GlassMenu {
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
             if (gameEngine.getGameHandler().isPrivateServer()) {
-                player.sendMessage(CC.error("Votre partie est privée, vous ne pouvez pas l'ouvrir."));
+                player.sendMessage(CC.prefix("§cTu ne peux pas ouvrir une partie qui est privée.", CC.UHC_PREFIX));
                 Button.playFail(player);
                 return;
             }
@@ -184,7 +185,7 @@ public class HostConfigurationMenu extends GlassMenu {
         @Override
         public void clicked(Player player, ClickType clickType) {
             if (gameEngine.getGameHandler().isPrivateServer()) {
-                player.sendMessage(CC.error("Votre partie est privée, vous ne pouvez pas l'annoncer."));
+                player.sendMessage(CC.prefix("§cTu ne peux pas annoncer une partie qui est privée.", CC.UHC_PREFIX));
                 Button.playFail(player);
                 return;
             }
@@ -194,7 +195,8 @@ public class HostConfigurationMenu extends GlassMenu {
                 return;
             }
 
-            player.sendMessage(CC.prefix("§fVotre partie a été annoncée sur tous les §alobbies§f."));
+            player.playSound(player.getLocation(), Sound.ORB_PICKUP, 1f, 1f);
+            player.sendMessage(CC.prefix("§fTa partie a été annoncée sur tous les §alobbies§f.", CC.UHC_PREFIX));
             gameEngine.getGameHandler().announceHost();
         }
     }
@@ -216,7 +218,7 @@ public class HostConfigurationMenu extends GlassMenu {
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
             Module module = gameEngine.getModuleHandler().getCurrentModule();
             if (!module.hasTeam()) {
-                player.sendMessage(CC.error("La gestion des équipes est désactivée pour ce mode de jeu."));
+                player.sendMessage(CC.prefix("§cLa gestion des équipes est désactivée pour ce mode de jeu.", CC.UHC_PREFIX));
                 return;
             }
 
@@ -235,7 +237,7 @@ public class HostConfigurationMenu extends GlassMenu {
                     CC.CLICK_ME
             ).toItemStack(), "Renommer la partie", gameEngine.getGameHandler().getGameConfiguration().getName(), (player, s) -> {
                 gameEngine.getGameHandler().getGameConfiguration().setName(s);
-                player.sendMessage(CC.prefix("§fVous avez changé le nom de la partie en §e" + s + "§f."));
+                player.sendMessage(CC.prefix("§fTu as changé le nom de ta partie en §6" + s + "§f.", CC.UHC_PREFIX));
                 Button.playSuccess(player);
                 BukkitAPI.getMenuHandler().openMenu(player, HostConfigurationMenu.this);
             });

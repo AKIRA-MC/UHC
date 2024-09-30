@@ -34,7 +34,7 @@ public abstract class EngineAlert implements Alert {
             return;
         }
 
-        String message = CC.prefix(baseMessage);
+        String message = "§7┃ " + baseMessage;
 
         TextComponent component = new TextComponent(message);
         component.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/tp " + gameProfile.getName()));

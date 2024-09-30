@@ -25,13 +25,13 @@ public class AskHelpCommand {
 
         GameProfile profile = gameEngine.getProfileHandler().getProfile(sender);
         if (!helpHandler.canReport(sender)) {
-            sender.sendMessage(CC.error("Veuillez attendre 30 secondes entre chaque demande d'aide."));
+            sender.sendMessage(CC.prefix("§cTu dois attendre 30 secondes entre chaque demande d'aide.", CC.UHC_PREFIX));
             return;
         }
 
         Help help = new EngineHelp(profile, message);
         String helpId = helpHandler.addHelp(help);
-        sender.sendMessage(CC.prefix("Votre demande d'§aaide §fa été envoyé avec §asuccès§f."));
+        sender.sendMessage(CC.prefix("Ta demande d'§aaide §fa été envoyée avec §asuccès§f.", CC.UHC_PREFIX));
 
         for (Player player : Bukkit.getOnlinePlayers()) {
             GameProfile playerProfile = gameEngine.getProfileHandler().getProfile(player);
@@ -46,8 +46,8 @@ public class AskHelpCommand {
                 }
 
                 String senderName = sender.getName();
-                TextComponent mainText = new TextComponent(CC.prefix("§a" + senderName + " §fa demandé de l'aide. §7\"§e" +
-                        newMessageWithAllColors + "§7\""));
+                TextComponent mainText = new TextComponent("§7▎ §a" + senderName + " §fa demandé de l'aide. §7\"§e" +
+                        newMessageWithAllColors + "§7\"");
                 TextComponent click = new TextComponent(" §a[§a✔ §a§lRépondre§a]");
                 click.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, "/answer " + helpId + " "));
                 mainText.addExtra(click);
@@ -63,21 +63,21 @@ public class AskHelpCommand {
 
         GameProfile profile = gameEngine.getProfileHandler().getProfile(sender);
         if (!profile.hasHostAccess()) {
-            sender.sendMessage(CC.error("Vous n'avez pas la permission de répondre à une demande d'aide."));
+            sender.sendMessage(CC.prefix("§cTu n'as pas la permission de répondre aux demandes d'aide.", CC.UHC_PREFIX));
             return;
         }
 
         Help help = helpHandler.getHelp(helpId);
         if (help == null) {
-            sender.sendMessage(CC.error("Cette demande d'aide n'existe pas."));
+            sender.sendMessage(CC.prefix("§cCette demande d'aide n'existe pas.", CC.UHC_PREFIX));
             return;
         }
 
-        sender.sendMessage(CC.prefix("Vous avez §arépondu §fà la demande d'aide."));
+        sender.sendMessage(CC.prefix("Tu as §abien répondu§f à la §bdemande d'aide§f.", CC.UHC_PREFIX));
         GameProfile helpProfile = help.getProfile();
         Player helpPlayer = helpProfile.getPlayer();
         if (helpPlayer != null) {
-            helpPlayer.sendMessage(CC.prefix("§e" + sender.getName() + " §fvous a répondu §8» §f" + message + "§f"));
+            helpPlayer.sendMessage("§7▎ §6" + sender.getName() + " §fvous a répondu §8» §f" + message + "§f");
         }
     }
 }
