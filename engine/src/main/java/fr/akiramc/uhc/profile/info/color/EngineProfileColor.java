@@ -3,8 +3,7 @@ package fr.akiramc.uhc.profile.info.color;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.profile.info.GameProfile;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 public class EngineProfileColor implements ProfileColor {
     private final GameEngine gameEngine;
@@ -25,5 +24,10 @@ public class EngineProfileColor implements ProfileColor {
     @Override
     public void setColor(GameProfile targetProfile, WrappedColor color) {
         this.profiles.put(targetProfile, color);
+    }
+
+    @Override
+    public Map<GameProfile, WrappedColor> getColors() {
+        return Collections.unmodifiableMap(this.profiles);
     }
 }
