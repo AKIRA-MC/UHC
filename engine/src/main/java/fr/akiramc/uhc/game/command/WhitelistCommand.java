@@ -30,27 +30,15 @@ public class WhitelistCommand {
             return;
         }
 
-        boolean multipleNames = target.contains(" ");
-        if (multipleNames) {
-            player.sendMessage(CC.prefix("§fAjout de joueurs à la §6whitelist§f:", CC.UHC_PREFIX));
-        }
-
+        player.sendMessage(CC.prefix("§fAjout de joueurs à la §6whitelist§f:", CC.UHC_PREFIX));
         for (String s : target.split(" ")) {
             if (gameEngine.getGameHandler().isWhitelisted(s)) {
-                if (multipleNames) {
-                    player.sendMessage(" §7- §7(§6-§7) §e" + s);
-                } else {
-                    player.sendMessage(CC.prefix("§cLe joueur §4" + s + " §cest déjà whitelisté.", CC.UHC_PREFIX));
-                }
+                player.sendMessage(" §7- §7(§6=§7) §e" + s);
                 continue;
             }
 
             gameEngine.getGameHandler().getWhitelistedPlayers().add(s);
-            if (multipleNames) {
-                player.sendMessage(" §7- §7(§a+§7) §e" + s);
-            } else {
-                player.sendMessage(CC.prefix("§cLe joueur §a" + s + " §fa été ajouté à la whitelist.", CC.UHC_PREFIX));
-            }
+            player.sendMessage(" §7- §7(§a+§7) §e" + s);
         }
     }
 
