@@ -815,7 +815,7 @@ public class GameListener implements Listener {
         EngineGameProfile damagerInfo = gameEngine.getProfileHandler().getProfile(damager);
 
         if (event.getEntityEvent().getDamage() > 0) {
-            if (damagerInfo.getRole() != null && damagerInfo.getRole().getStrengthAmplifier() != 1D) {
+            if (damagerInfo.getRole() != null && !damagerInfo.getRole().isPassivesDisabled() && damagerInfo.getRole().getStrengthAmplifier() != 1D) {
                 event.getEntityEvent().setDamage(event.getEntityEvent().getDamage() * (damagerInfo.getRole().getStrengthAmplifier()));
             }
         }
@@ -844,7 +844,7 @@ public class GameListener implements Listener {
             return;
         }
 
-        if (role.getResistanceAmplifier() != 1D && event.getDamage() > 0) {
+        if (!role.isPassivesDisabled() && role.getResistanceAmplifier() != 1D && event.getDamage() > 0) {
             event.setDamage(event.getDamage() * (role.getResistanceAmplifier()));
         }
     }
