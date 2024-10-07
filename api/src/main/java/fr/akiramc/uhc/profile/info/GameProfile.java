@@ -125,6 +125,8 @@ public interface GameProfile {
 
     boolean isAlive();
 
+    boolean hasPlayed();
+
     void removeHealth(float health);
 
     void removeHealth(float health, EntityDamageEvent.DamageCause cause);

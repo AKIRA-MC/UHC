@@ -19,6 +19,7 @@ import fr.akiramc.uhc.module.power.defaults.CommandPower;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.module.timer.ModuleTimer;
+import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.Getter;
 import net.md_5.bungee.api.chat.*;
 import org.bukkit.Bukkit;
@@ -136,25 +137,28 @@ public class EngineModuleHandler implements ModuleHandler {
     }
 
     public void sendRoleDescription(Player player, Role role) {
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         String mainColor = currentModule.getMainColor().toString();
         String secondaryColor = currentModule.getSecondaryColor().toString();
+
+        Camp camp = profile.getCamp();
 
         player.sendMessage("§f§m+-------" + secondaryColor + "§m-------" + mainColor + "§m--------------" + secondaryColor + "§m-------§f§m-------+");
         player.sendMessage();
         player.sendMessage(" " + mainColor + "§l┃ §f§lInformations");
         player.sendMessage();
 
-        TextComponent roleComponent = new TextComponent("  §8▪ §7Votre rôle: " + role.getCamp().getColor() + "§l" + role.getName());
+        TextComponent roleComponent = new TextComponent("  §8▪ §7Votre rôle: " + camp.getColor() + "§l" + role.getName());
         TextComponent linkComponent = new TextComponent(" §8[" + secondaryColor + "☰ §7Lien§8]");
         linkComponent.setClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, role.getDocURL()));
         roleComponent.addExtra(linkComponent);
         player.spigot().sendMessage(roleComponent);
 
         String objective;
-        if (role.getCamp().isDisplayAsSolo()) {
+        if (camp.isDisplayAsSolo()) {
             objective = "§fVous devez gagner en §céliminant§f tous les joueurs de la partie";
         } else {
-            objective = "§fVous devez gagner avec le camp des " + role.getCamp().getColor() + role.getCamp().getName() + "§f.";
+            objective = "§fVous devez gagner avec le camp des " + camp.getColor() + camp.getName() + "§f.";
         }
         player.sendMessage("  §8▪ §7Objectif: " + objective);
         role.getAdditionalParticularities().forEach((title, content) -> player.sendMessage("  §8▪ §7" + title + ": §f" + content));

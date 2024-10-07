@@ -360,6 +360,11 @@ public class EngineGameProfile implements GameProfile {
     }
 
     @Override
+    public boolean hasPlayed() {
+        return npc || gameEngine.getGameHandler().getPlayingPlayers().contains(this.uniqueId);
+    }
+
+    @Override
     public void removeHealth(float health) {
         removeHealth(health, EntityDamageEvent.DamageCause.CUSTOM);
     }
