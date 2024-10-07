@@ -3,6 +3,7 @@ package fr.akiramc.uhc.profile;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.command.CommandHandler;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.npc.EngineNPC;
 import fr.akiramc.uhc.profile.command.ProfileCommand;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
@@ -25,7 +26,7 @@ public class EngineProfileHandler implements GameProfileHandler {
 
     public EngineProfileHandler(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
-        this.defaultNPCProfile = new EngineGameProfile(gameEngine, "NPC", UUID.randomUUID());
+        this.defaultNPCProfile = new EngineGameProfile(gameEngine, null, "NPC", UUID.randomUUID());
         this.defaultNPCProfile.setNpc(true);
 
         CommandHandler commandHandler = BukkitAPI.getCommandHandler();
@@ -47,8 +48,9 @@ public class EngineProfileHandler implements GameProfileHandler {
             return this.defaultNPCProfile;
         }
 
+        Module module = gameEngine.getModuleHandler().getCurrentModule();
         if (!profiles.containsKey(player.getUniqueId())) {
-            this.profiles.put(player.getUniqueId(), new EngineGameProfile(gameEngine, player));
+            this.profiles.put(player.getUniqueId(), new EngineGameProfile(gameEngine, module, player));
         }
 
         return this.profiles.get(player.getUniqueId());

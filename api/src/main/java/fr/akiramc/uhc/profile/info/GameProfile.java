@@ -1,5 +1,6 @@
 package fr.akiramc.uhc.profile.info;
 
+import fr.akiramc.shared.match.profile.defaults.MatchUHCProfile;
 import fr.akiramc.shared.statistics.StatisticData;
 import fr.akiramc.shared.statistics.defaults.RoleStatisticData;
 import fr.akiramc.uhc.module.camp.Camp;
@@ -78,6 +79,26 @@ public interface GameProfile {
     int getMinedIron();
 
     void setMinedIron(int minedIron);
+
+    int getGoldenApplesEaten();
+
+    void setGoldenApplesEaten(int goldenApplesEaten);
+
+    int getArrowsShot();
+
+    void setArrowsShot(int arrowsShot);
+
+    int getArrowsHit();
+
+    void setArrowsHit(int arrowsHit);
+
+    double getDamageTaken();
+
+    void setDamageTaken(double damageTaken);
+
+    double getDamageDealt();
+
+    void setDamageDealt(double damageDealt);
 
     void teleportToLobby();
 
@@ -171,6 +192,8 @@ public interface GameProfile {
 
     void shuffleHotbar();
 
+    void incrementMatchStatistics();
+
     void incrementRoleStatistics(RoleStatisticData data);
 
     void incrementDefaultStatistics(StatisticData data);
@@ -200,6 +223,9 @@ public interface GameProfile {
     ProfileAlert getAlert();
 
     ProfileFight getFight();
+
+    @Nullable
+    MatchUHCProfile getMatchProfile();
 
     <T> T getData();
 

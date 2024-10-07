@@ -2,7 +2,12 @@ package fr.akiramc.uhc.module;
 
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.scoreboard.sidebar.SidebarAddon;
+import fr.akiramc.shared.API;
+import fr.akiramc.shared.match.data.MatchData;
+import fr.akiramc.shared.match.defaults.MatchUHC;
+import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.server.bukkit.impl.uhc.UHCGameMode;
+import fr.akiramc.shared.statistics.model.StatisticModel;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.profile.info.GameProfile;
@@ -21,11 +26,20 @@ public abstract class Module {
     private final String documentURL;
     private final String version;
 
-    public Module(String name, String documentURL, String version) {
+    private final MatchData<? extends MatchUHC> matchData;
+
+    public Module(String name, String documentURL, String version, Class<? extends MatchUHC> matchClass) {
         this.name = name;
         this.documentURL = documentURL;
         this.version = version;
+
+        this.matchData = matchClass == null ? null : API.getMatchHandler().createMatch(matchClass);
     }
+
+    public Module(String name, String documentURL, String version) {
+        this(name, documentURL, version, null);
+    }
+
 
     public abstract UHCGameMode getGameMode();
 
@@ -89,6 +103,10 @@ public abstract class Module {
         return false;
     }
 
+    public boolean mustSaveMatch() {
+        return false;
+    }
+
     public String getName() {
         return name;
     }
@@ -115,5 +133,15 @@ public abstract class Module {
 
     public Map<Integer, Button> getCustomButtons() {
         return new HashMap<>();
+    }
+
+    public final MatchData<? extends MatchUHC> getMatchData() {
+        return matchData;
+    }
+
+    public void incrementStatistics(GameProfile gameProfile, StatisticModel statisticModel) {
+    }
+
+    public void onSave(GameProfile gameProfile, Profile profile) {
     }
 }

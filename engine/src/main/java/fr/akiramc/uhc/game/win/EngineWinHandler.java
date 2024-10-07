@@ -1,8 +1,15 @@
 package fr.akiramc.uhc.game.win;
 
 import fr.akiramc.bukkit.util.nms.Title;
+import fr.akiramc.shared.API;
+import fr.akiramc.shared.match.data.MatchData;
+import fr.akiramc.shared.match.defaults.MatchUHC;
+import fr.akiramc.shared.match.profile.defaults.MatchUHCProfile;
+import fr.akiramc.shared.match.win.MatchWinData;
+import fr.akiramc.shared.match.win.defaults.MatchRoleWinData;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.camp.Camp;
@@ -22,21 +29,18 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.meta.FireworkMeta;
 import org.bukkit.util.Vector;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Getter
 @Setter
 public class EngineWinHandler implements WinHandler {
     private final GameEngine gameEngine;
-    private final GameHandler gameHandler;
+    private final EngineGameHandler gameHandler;
 
     private boolean won = false;
 
-    public EngineWinHandler(GameEngine gameEngine, GameHandler gameHandler) {
+    public EngineWinHandler(GameEngine gameEngine, EngineGameHandler gameHandler) {
         this.gameEngine = gameEngine;
         this.gameHandler = gameHandler;
     }
@@ -154,7 +158,63 @@ public class EngineWinHandler implements WinHandler {
                     " §7(§a§l" + gameHandler.getPlayers().size() + "§7/§a" + validProfiles.size() + "§7)");
         }
 
-        module.onEnd(System.currentTimeMillis() - gameHandler.getStartTime());
+        long endTime = System.currentTimeMillis() - gameHandler.getStartTime();
+        module.onEnd(endTime);
+
+        if (!module.mustSaveMatch()) {
+            return;
+        }
+
+        MatchData<? extends MatchUHC> matchData = module.getMatchData();
+
+        if (matchData == null) {
+            return;
+        }
+
+        MatchUHC matchUHC = matchData.getMatch();
+        matchUHC.setStartTime(gameHandler.getStartTime());
+        matchUHC.setEndTime(endTime);
+        matchUHC.setGameName(gameHandler.getGameConfiguration().getName());
+        matchUHC.setHostUniqueId(gameHandler.getHost());
+
+        MatchWinData winData = matchUHC.getWinData();
+        winData.addAllWinners(new HashSet<>(gameHandler.getPlayers()));
+
+        if (winData instanceof MatchRoleWinData roleWinData) {
+            roleWinData.setCampName(winners.getColor().toString() + winners.getName());
+        }
+
+        for (UUID uuid : gameHandler.getPlayingPlayers()) {
+            GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(uuid);
+
+            if (gameProfile.isNPC()) {
+                continue;
+            }
+
+            MatchUHCProfile matchProfile = gameProfile.getMatchProfile();
+            if (!gameProfile.hasPlayed() || matchProfile == null) {
+                continue;
+            }
+
+            gameProfile.incrementMatchStatistics();
+            matchUHC.addProfile(matchProfile);
+
+            API.getStatisticsHandler().loadModel(uuid, statisticModel -> {
+                module.incrementStatistics(gameProfile, statisticModel);
+                API.getStatisticsHandler().updateModel(uuid, statisticModel);
+            });
+
+            API.getProfileHandler().loadProfile(uuid, loadedProfile -> {
+                if (loadedProfile == null) {
+                    return;
+                }
+
+                module.onSave(gameProfile, loadedProfile);
+
+                loadedProfile.getMatch().addMatchId(matchData.getId());
+                API.getProfileHandler().saveProfile(loadedProfile);
+            });
+        }
     }
 
     @Override

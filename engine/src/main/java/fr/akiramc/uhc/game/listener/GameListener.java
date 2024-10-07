@@ -34,6 +34,7 @@ import fr.akiramc.uhc.profile.info.alert.impl.*;
 import fr.akiramc.uhc.profile.info.death.EngineProfileDeath;
 import fr.akiramc.uhc.utils.Random;
 import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang3.tuple.Pair;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -181,7 +182,9 @@ public class GameListener implements Listener {
 
         EngineGameProfile killerProfile = gameEngine.getProfileHandler().getProfile(killer);
         killerProfile.setKills(killerProfile.getKills() + 1);
-        killerProfile.getKilledPlayers().add(profile);
+        long timeAlive = System.currentTimeMillis() - gameHandler.getStartTime();
+
+        killerProfile.getKilledPlayers().put(profile, timeAlive);
 
         Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
             long duration = gameEngine.getGameHandler().getDuration();
@@ -196,7 +199,7 @@ public class GameListener implements Listener {
             profile.getAlert().handleAlert(PlayerDeathAlert.class, false, killerProfile);
         }, 1);
 
-        profile.setKiller(killerProfile);
+        profile.setKillerPair(Pair.of(killerProfile, timeAlive));
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)

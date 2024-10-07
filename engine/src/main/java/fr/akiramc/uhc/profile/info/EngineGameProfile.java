@@ -6,6 +6,10 @@ import fr.akiramc.bukkit.scheduler.Scheduler;
 import fr.akiramc.bukkit.util.SitUtil;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.API;
+import fr.akiramc.shared.match.data.MatchData;
+import fr.akiramc.shared.match.defaults.MatchUHC;
+import fr.akiramc.shared.match.profile.defaults.MatchRoleProfile;
+import fr.akiramc.shared.match.profile.defaults.MatchUHCProfile;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.statistics.StatisticData;
 import fr.akiramc.shared.statistics.defaults.RoleStatisticData;
@@ -35,6 +39,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.SneakyThrows;
 import net.minecraft.server.v1_8_R3.EntityPlayer;
+import org.apache.commons.lang3.tuple.Pair;
 import org.bukkit.*;
 import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
 import org.bukkit.entity.Player;
@@ -61,13 +66,15 @@ public class EngineGameProfile implements GameProfile {
     private final UUID randomId = UUID.randomUUID();
 
     private final Map<UUID, Long> recentlyDamagedPlayers = new HashMap<>();
-    private final List<GameProfile> killedPlayers = new ArrayList<>();
+    private final Map<GameProfile, Long> killedPlayers = new HashMap<>();
     private final List<DuelRequest> duelRequests = new ArrayList<>();
     private final Map<EntityDamageEvent.DamageCause, Integer> invulnerability = new HashMap<>();
 
     private final ProfileColor color;
     private final ProfileAlert alert;
     private final ProfileFight fight;
+
+    private final MatchUHCProfile matchProfile;
 
     private Team team;
 
@@ -92,10 +99,15 @@ public class EngineGameProfile implements GameProfile {
     private int minedDiamonds = 0;
     private int minedGold = 0;
     private int minedIron = 0;
+    private int goldenApplesEaten = 0;
+    private int arrowsShot = 0;
+    private int arrowsHit = 0;
+    private double damageTaken = 0;
+    private double damageDealt = 0;
 
     private QuickRoleInfo forcedRole = null;
 
-    private GameProfile killer = null;
+    private Pair<GameProfile, Long> killerPair = Pair.of(null, -1L);
 
     private int totalExperience = 0;
     private int level = 0;
@@ -115,7 +127,7 @@ public class EngineGameProfile implements GameProfile {
 
     private boolean obfuscatedDeath = false;
 
-    public EngineGameProfile(GameEngine gameEngine, String name, UUID uniqueId) {
+    public EngineGameProfile(GameEngine gameEngine, Module module, String name, UUID uniqueId) {
         this.gameEngine = gameEngine;
         this.name = name;
         this.uniqueId = uniqueId;
@@ -123,10 +135,18 @@ public class EngineGameProfile implements GameProfile {
         this.color = new EngineProfileColor(gameEngine, this);
         this.alert = new EngineProfileAlert(gameEngine, this);
         this.fight = new EngineProfileFight(this);
+
+        if (module == null) {
+            this.matchProfile = null;
+            return;
+        }
+
+        MatchData<? extends MatchUHC> matchData = module.getMatchData();
+        this.matchProfile = matchData != null ? matchData.getMatch().createProfile(uniqueId) : null;
     }
 
-    public EngineGameProfile(GameEngine gameEngine, Player player) {
-        this(gameEngine, player.getName(), player.getUniqueId());
+    public EngineGameProfile(GameEngine gameEngine, Module module, Player player) {
+        this(gameEngine, module, player.getName(), player.getUniqueId());
     }
 
     @Override
@@ -283,6 +303,7 @@ public class EngineGameProfile implements GameProfile {
 
         gameHandler.getSpectators().remove(this.uniqueId);
         gameHandler.getPlayers().add(this.uniqueId);
+        gameHandler.getPlayingPlayers().add(this.uniqueId);
         this.handleRandomTeleport();
         player.setGameMode(GameMode.SURVIVAL);
 
@@ -720,6 +741,42 @@ public class EngineGameProfile implements GameProfile {
     }
 
     @Override
+    public void incrementMatchStatistics() {
+        if (this.matchProfile == null) {
+            return;
+        }
+
+        matchProfile.setMinedDiamonds(minedDiamonds);
+        matchProfile.setMinedGold(minedGold);
+        matchProfile.setKills(kills);
+        matchProfile.setAssists(assists);
+
+        matchProfile.setGoldenAppleEaten(goldenApplesEaten);
+        matchProfile.setArrowShot(arrowsShot);
+        matchProfile.setArrowHit(arrowsHit);
+        matchProfile.setDamageTaken(damageTaken);
+        matchProfile.setDamageDealt(damageDealt);
+
+        GameProfile killerProfile = this.killerPair.getLeft();
+        long timeAlive = this.killerPair.getRight();
+
+        UUID killerUniqueId = killerProfile == null ? new UUID(0, 0) : killerProfile.getUniqueId();
+
+        matchProfile.setDeathData(killerUniqueId, timeAlive);
+
+        for (Map.Entry<GameProfile, Long> killData : this.killedPlayers.entrySet()) {
+            matchProfile.addKillData(killData.getKey().getUniqueId(), killData.getValue());
+        }
+
+        if (matchProfile instanceof MatchRoleProfile roleProfile && role != null && camp != null) {
+            ChatColor campColor = camp.getColor();
+
+            roleProfile.setRoleName(campColor + role.getName());
+            roleProfile.setCampName(campColor + camp.getName());
+        }
+    }
+
+    @Override
     public void incrementRoleStatistics(RoleStatisticData data) {
         this.incrementDefaultStatistics(data);
 
@@ -740,13 +797,15 @@ public class EngineGameProfile implements GameProfile {
             data.setHighestKills(this.kills);
         }
 
+        data.setDamageDealt((float) (data.getDamageDealt() + this.damageDealt));
+        data.setDamageTaken((float) (data.getDamageTaken() + this.damageTaken));
+
         long startTime = gameEngine.getGameHandler().getStartTime();
         long timeMatch = this.deathTime == -1L ? System.currentTimeMillis() - startTime : this.deathTime - startTime;
         if (data.getLongestMatch() == -1L || timeMatch > data.getLongestMatch()) {
             data.setLongestMatch(timeMatch);
         }
 
-        // shortest match
         if (data.getFastestMatch() == -1L || timeMatch < data.getFastestMatch()) {
             data.setFastestMatch(timeMatch);
         }
@@ -754,11 +813,13 @@ public class EngineGameProfile implements GameProfile {
         data.setPlayTime(data.getPlayTime() + timeMatch);
         data.setMatches(data.getMatches() + 1);
 
-        if (this.killer != null) {
-            data.addPlayerDeath(this.killer.getName());
+        GameProfile killerProfile = killerPair.getLeft();
+
+        if (killerProfile != null) {
+            data.addPlayerDeath(killerProfile.getName());
         }
 
-        this.killedPlayers.forEach(gameProfile -> data.addPlayerKill(gameProfile.getName()));
+        this.killedPlayers.keySet().forEach(profile -> data.addPlayerKill(profile.getName()));
     }
 
     @Override

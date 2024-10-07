@@ -4,6 +4,8 @@ import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.API;
+import fr.akiramc.shared.match.data.MatchData;
+import fr.akiramc.shared.match.defaults.MatchUHC;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.profile.modules.staff.ProfileStaff;
 import fr.akiramc.uhc.GameEngine;

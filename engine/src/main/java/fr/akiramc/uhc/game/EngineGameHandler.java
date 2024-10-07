@@ -19,6 +19,7 @@ import fr.akiramc.uhc.game.episode.EngineEpisodeHandler;
 import fr.akiramc.uhc.game.group.EngineGroupHandler;
 import fr.akiramc.uhc.game.listener.FakeItemListener;
 import fr.akiramc.uhc.game.listener.GameListener;
+import fr.akiramc.uhc.game.listener.MatchListener;
 import fr.akiramc.uhc.game.listener.WaitingListener;
 import fr.akiramc.uhc.game.scenario.EngineScenarioHandler;
 import fr.akiramc.uhc.game.start.EngineStartHandler;
@@ -99,6 +100,7 @@ public class EngineGameHandler implements GameHandler {
         this.privateServer = System.getProperty("fr.akiramc.shared.private-server", "false").equalsIgnoreCase("true");
 
         PluginManager pluginManager = Bukkit.getPluginManager();
+        pluginManager.registerEvents(new MatchListener(gameEngine), gameEngine);
         pluginManager.registerEvents(new GameListener(gameEngine, this), gameEngine);
         pluginManager.registerEvents(new WaitingListener(gameEngine, this), gameEngine);
 
