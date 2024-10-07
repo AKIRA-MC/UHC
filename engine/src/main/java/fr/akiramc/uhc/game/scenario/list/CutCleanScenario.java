@@ -60,40 +60,40 @@ public class CutCleanScenario extends WrappedScenario {
 
         if (block.getType() == Material.IRON_ORE) {
             block.setType(Material.AIR);
-            this.drop(player, loc, Material.IRON_INGOT, 3 * 2);
+            this.drop(player, loc, Material.IRON_INGOT, 5);
         }
 
         if (block.getType() == Material.COAL_ORE) {
             block.setType(Material.AIR);
-            this.drop(player, loc, Material.COAL, 3);
+            this.drop(player, loc, Material.COAL, 2);
         }
 
         if (block.getType() == Material.GOLD_ORE) {
             block.setType(Material.AIR);
-            this.drop(player, loc, Material.GOLD_INGOT, 3 * 3);
+            this.drop(player, loc, Material.GOLD_INGOT, 9);
         }
 
         if (block.getType() == Material.REDSTONE_ORE) {
             block.setType(Material.AIR);
-            this.drop(player, loc, Material.REDSTONE, 3 * 3, true);
-            this.drop(player, loc, Material.REDSTONE, 0, true);
-            this.drop(player, loc, Material.REDSTONE, 0, true);
-            this.drop(player, loc, Material.REDSTONE, 0, true);
+            this.drop(player, loc, Material.REDSTONE, 4, true);
+            this.drop(player, loc, Material.REDSTONE, 3, true);
+            this.drop(player, loc, Material.REDSTONE, 3, true);
+            this.drop(player, loc, Material.REDSTONE, 3, true);
         }
 
         if (block.getType() == Material.DIAMOND_ORE) {
             block.setType(Material.AIR);
-            this.drop(player, loc, Material.DIAMOND, 3 * 4);
+            this.drop(player, loc, Material.DIAMOND, 13);
         }
 
         if (block.getType() == Material.QUARTZ_ORE) {
             block.setType(Material.AIR);
-            this.drop(player, loc, Material.QUARTZ, 3 * 6);
+            this.drop(player, loc, Material.QUARTZ, 12);
         }
 
         if (block.getType() == Material.EMERALD_ORE) {
             block.setType(Material.AIR);
-            this.drop(player, loc, Material.EMERALD, 3 * 10);
+            this.drop(player, loc, Material.EMERALD, 15);
         }
     }
 

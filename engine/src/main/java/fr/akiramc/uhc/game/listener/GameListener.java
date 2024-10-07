@@ -451,12 +451,7 @@ public class GameListener implements Listener {
                 profile.setMinedDiamonds(profile.getMinedDiamonds() + 1);
                 if (limits.getDiamondLimit() > 0) {
                     if (profile.getMinedDiamonds() > limits.getDiamondLimit()) {
-                        event.setCancelled(true);
-                        block.setType(Material.AIR);
-
-                        ItemStack gold = new ItemStack(Material.GOLD_INGOT, 1);
-                        player.getInventory().addItem(gold);
-                        player.giveExp(2 * 4);
+                        block.setType(Material.GOLD_ORE);
                     } else {
                         GameAPI.getActionBarHandler().addActionBarValue(player, new ActionBarValue("DIAMOND_LIMIT", "Vous venez de miner un §bdiamant " +
                                 "§7(§a§l" + profile.getMinedDiamonds() + "§a/" + limits.getDiamondLimit() + "§7)"));
