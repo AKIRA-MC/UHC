@@ -13,9 +13,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public abstract class ItemPower extends Power {
-    public static final String RIGHT_CLICK = "§8┃ §7Clic-droit";
-    public static final String LEFT_CLICK = "§8┃ §7Clic-gauche";
-    public static final String IN_HAND = "§8┃ §7Item en main";
+    public static final String RIGHT_CLICK = "§8▎ §7Clic-droit";
+    public static final String LEFT_CLICK = "§8▎ §7Clic-gauche";
+    public static final String IN_HAND = "§8▎ §7Item en main";
 
     private boolean given = true;
 
