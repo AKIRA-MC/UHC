@@ -103,7 +103,7 @@ public abstract class Module {
         return false;
     }
 
-    public boolean mustSaveMatch() {
+    public boolean mustSaveMatch(long gameDuration) {
         return false;
     }
 

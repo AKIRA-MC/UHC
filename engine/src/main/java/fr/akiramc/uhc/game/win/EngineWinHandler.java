@@ -1,5 +1,6 @@
 package fr.akiramc.uhc.game.win;
 
+import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.match.data.MatchData;
@@ -160,8 +161,7 @@ public class EngineWinHandler implements WinHandler {
 
         long endTime = System.currentTimeMillis() - gameHandler.getStartTime();
         module.onEnd(endTime);
-
-        if (!module.mustSaveMatch()) {
+        if (!module.mustSaveMatch(endTime)) {
             return;
         }
 
@@ -215,6 +215,11 @@ public class EngineWinHandler implements WinHandler {
                 API.getProfileHandler().saveProfile(loadedProfile);
             });
         }
+
+        API.getMatchHandler().saveMatch(matchData);
+        TextComponent textComponent = new TextComponent(CC.prefix("Un §erésumé§f de la partie est disponible. §e[§6≡ §eRésumé]", CC.GAME_PREFIX));
+        textComponent.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/match " + matchData.getId().toString()));
+        Bukkit.spigot().broadcast(textComponent);
     }
 
     @Override
