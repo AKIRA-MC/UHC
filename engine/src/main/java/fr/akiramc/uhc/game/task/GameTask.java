@@ -12,6 +12,8 @@ public class GameTask extends BukkitRunnable {
     private final GameEngine gameEngine;
     private final GameHandler gameHandler;
 
+    private int latestGroupChange = -1;
+
     public GameTask(GameEngine gameEngine, GameHandler gameHandler) {
         this.gameEngine = gameEngine;
         this.gameHandler = gameHandler;
@@ -43,12 +45,14 @@ public class GameTask extends BukkitRunnable {
         }
 
         for (GroupParameter groupParameter : groupHandler.getGroupParameters()) {
-            if (groupParameter.getGroup() >= groupHandler.getGroupSize()) {
+            int groups = latestGroupChange == -1 ? groupHandler.getGroupSize() : latestGroupChange;
+            if (groupParameter.getGroup() >= groups) {
                 continue;
             }
 
-            if (groupParameter.getPredicate().test(null)) {
+            if (groupParameter.isValid()) {
                 groupHandler.setGroupSize(groupParameter.getGroup());
+                latestGroupChange = groupParameter.getGroup();
                 groupHandler.alertGroup();
                 break;
             }

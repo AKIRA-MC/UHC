@@ -25,9 +25,7 @@ public interface GroupHandler {
 
     Collection<GroupParameter> getGroupParameters();
 
-    void registerParameter(GroupParameter parameter);
-
-    void registerParameter(int groups, Predicate<?> predicate);
+    boolean addGroupParameter(GroupParameter groupParameter);
 
     Collection<Group> getGroups();
 

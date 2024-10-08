@@ -17,7 +17,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.*;
-import java.util.function.Predicate;
 
 @Getter
 @Setter
@@ -26,7 +25,7 @@ public class EngineGroupHandler implements GroupHandler {
     private final EngineGameHandler gameHandler;
 
     private final List<EngineGroup> groupsList = new ArrayList<>();
-    private final List<EngineGroupParameter> parameters = new ArrayList<>();
+    private final List<GroupParameter> parameters = new ArrayList<>();
 
     private int groupSize = 5;
     private int groupDistance = 30;
@@ -114,13 +113,8 @@ public class EngineGroupHandler implements GroupHandler {
     }
 
     @Override
-    public void registerParameter(GroupParameter parameter) {
-        this.parameters.add((EngineGroupParameter) parameter);
-    }
-
-    @Override
-    public void registerParameter(int groups, Predicate<?> predicate) {
-        this.parameters.add(new EngineGroupParameter(groups, predicate));
+    public boolean addGroupParameter(GroupParameter groupParameter) {
+        return parameters.add(groupParameter);
     }
 
     public Collection<Group> getGroups() {

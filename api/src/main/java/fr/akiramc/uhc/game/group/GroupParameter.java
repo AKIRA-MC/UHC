@@ -5,5 +5,5 @@ import java.util.function.Predicate;
 public interface GroupParameter {
     int getGroup();
 
-    Predicate<?> getPredicate();
+    boolean isValid();
 }
