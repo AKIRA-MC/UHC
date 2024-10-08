@@ -159,7 +159,8 @@ public class EngineWinHandler implements WinHandler {
                     " §7(§a§l" + gameHandler.getPlayers().size() + "§7/§a" + validProfiles.size() + "§7)");
         }
 
-        long endTime = System.currentTimeMillis() - gameHandler.getStartTime();
+        long currentTime = System.currentTimeMillis();
+        long endTime = currentTime - gameHandler.getStartTime();
         module.onEnd(endTime);
         if (!module.mustSaveMatch(endTime)) {
             return;
@@ -173,7 +174,7 @@ public class EngineWinHandler implements WinHandler {
 
         MatchUHC matchUHC = matchData.getMatch();
         matchUHC.setStartTime(gameHandler.getStartTime());
-        matchUHC.setEndTime(endTime);
+        matchUHC.setEndTime(currentTime);
         matchUHC.setGameName(gameHandler.getGameConfiguration().getName());
         matchUHC.setHostUniqueId(gameHandler.getHost());
 
