@@ -1,5 +1,6 @@
 package fr.akiramc.uhc.game.timer.impl;
 
+import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.timer.CustomTimer;
@@ -22,6 +23,16 @@ import java.util.UUID;
 public class RoleTimer extends CustomTimer {
     public RoleTimer(GameEngine gameEngine, GameHandler gameHandler) {
         super(gameEngine, gameHandler, gameHandler.getGameConfiguration().getTimers().getRolesTimer());
+    }
+
+    @Override
+    public void onSecond(int timeLeft) {
+        if (timeLeft >= 1 && timeLeft <= 5) {
+            for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
+                onlinePlayer.playSound(onlinePlayer.getLocation(), Sound.ORB_PICKUP, 1, 1);
+                onlinePlayer.sendMessage(CC.prefix("Annonce des §6rôles§f dans §b" + timeLeft + " secondes§f...", CC.GAME_PREFIX));
+            }
+        }
     }
 
     @Override
