@@ -54,7 +54,7 @@ public class EditRolesCamp extends PaginatedMenu {
                 .stream().sorted(Comparator.comparing(QuickRoleInfo::getName)).toList();
 
         for (QuickRoleInfo role : roles) {
-            if (camps.contains(role.getCamp())) {
+            if (camps.contains(role.getCamp()) && role.isEnabled()) {
                 buttons.put(buttons.size(), new EditRoleButton(role));
             }
         }

@@ -18,4 +18,6 @@ public interface QuickRoleInfo {
     Class<? extends Role> getRoleClass();
 
     void setRoleClass(Class<? extends Role> roleClass);
+
+    boolean isEnabled();
 }
