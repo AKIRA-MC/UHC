@@ -10,6 +10,7 @@ import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.server.ServerHandler;
+import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.events.game.list.player.list.GameHostRevivePlayerEvent;
 import fr.akiramc.uhc.game.EngineGameHandler;
@@ -18,6 +19,9 @@ import fr.akiramc.uhc.game.configuration.menu.HostConfigurationMenu;
 import fr.akiramc.uhc.game.configuration.menu.enchant.EnchantmentMenu;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.game.timer.Timers;
+import fr.akiramc.uhc.module.power.Power;
+import fr.akiramc.uhc.module.power.defaults.ItemPower;
+import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
 import net.md_5.bungee.api.chat.BaseComponent;
@@ -36,7 +40,9 @@ import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
+import java.awt.*;
 import java.util.Arrays;
+import java.util.List;
 import java.util.UUID;
 
 @RequiredArgsConstructor
@@ -410,5 +416,62 @@ public class HostCommand {
         serverHandler.removeServer(Bukkit.getPort());
 
         player.getServer().shutdown();
+    }
+
+    @SubCommand(names = "refill", description = "Refill les items du rôle", priority = 15, disableHelp = true)
+    public void refillItem(Player player, @Param(name = "joueur", completePlayers = true) String targetName) {
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
+        if (!profile.hasHostAccess()) {
+            player.sendMessage(CC.prefix("§cTu dois être hôte pour effectuer cette commande.", CC.UHC_PREFIX));
+            return;
+        }
+
+        GameProfile targetProfile = gameEngine.getProfileHandler().getProfile(targetName);
+        if (targetProfile == null) {
+            player.sendMessage(CC.error("Le joueur §4" + targetName + " §cne s'est jamais connecté."));
+            return;
+        }
+
+        Role role = targetProfile.getRole();
+        if (role == null) {
+            player.sendMessage(CC.prefix("§cLe joueur §4" + targetProfile.getName() + " §cn'a pas de rôle.", CC.UHC_PREFIX));
+            return;
+        }
+
+        List<ItemPower> powers = role.getPowers().stream()
+                .filter(power -> power instanceof ItemPower)
+                .map(power -> (ItemPower) power)
+                .filter(itemPower -> itemPower.isGiven() && itemPower.isGive() && !isSimilar(itemPower, targetProfile.getPlayer()))
+                .toList();
+
+        if (powers.isEmpty()) {
+            player.sendMessage(CC.prefix("§cLe joueur §4" + targetProfile.getName() + " §cn'a pas d'item à refill.", CC.UHC_PREFIX));
+            return;
+        }
+
+        powers.forEach(itemPower -> itemPower.setGiven(false));
+        player.sendMessage(CC.prefix("§fLes §bitems§f du joueur §a" + targetProfile.getName() + " §font été refill.", CC.UHC_PREFIX));
+        Player target = targetProfile.getPlayer();
+        if (target != null) {
+            target.sendMessage(CC.error("Tu peux utiliser §4/claim §cpour récupérer tes items."));
+        }
+    }
+
+    public boolean isSimilar(ItemPower itemPower, Player player) {
+        if (player == null) {
+            return false;
+        }
+
+        for (ItemStack itemStack : player.getInventory().getContents()) {
+            if (itemStack == null) {
+                continue;
+            }
+
+            if (itemPower.isSimilar(itemStack)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }
