@@ -24,7 +24,7 @@ public class PollViewMenu extends SmallPaginatedMenu {
 
     @Override
     public String getPrePaginatedTitle(Player player) {
-        return "Sondages de la partie";
+        return "Liste de sondages";
     }
 
     @Override
