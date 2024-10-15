@@ -229,6 +229,7 @@ public class EngineGameProfile implements GameProfile {
 
         this.clearInventory();
 
+        SitUtil.sit(player, false);
         gameEngine.getGameHandler().getPlayers().remove(this.uniqueId);
         player.setGameMode(GameMode.SPECTATOR);
 
