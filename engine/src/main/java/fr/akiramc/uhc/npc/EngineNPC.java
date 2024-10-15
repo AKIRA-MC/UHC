@@ -55,8 +55,7 @@ public class EngineNPC implements NPC {
 
         Navigator navigator = this.npc.getNavigator();
         NavigatorParameters parameters = navigator.getDefaultParameters();
-        parameters.attackRange(this.reach + 0.5).attackDelayTicks(getDelayTicks()).updatePathRate(40).useNewPathfinder(true)
-                .speedModifier(1.6F);
+        parameters.attackRange(this.reach + 0.5).attackDelayTicks(getDelayTicks()).updatePathRate(40).useNewPathfinder(true).speedModifier(1.6F);
 
         Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
             EntityTarget targetPlayer = navigator.getEntityTarget();
@@ -201,6 +200,7 @@ public class EngineNPC implements NPC {
         return 20 / this.cps;
     }
 
+    @Override
     public void setCps(int cps) {
         this.cps = cps;
 
@@ -211,6 +211,7 @@ public class EngineNPC implements NPC {
         }
     }
 
+    @Override
     public void setReach(int reach) {
         this.reach = reach;
         NavigatorParameters parameters = getNavigator().getDefaultParameters();
@@ -218,5 +219,11 @@ public class EngineNPC implements NPC {
             parameters.updatePathRate(getDelayTicks());
             parameters.attackRange(this.reach).attackDelayTicks(getDelayTicks());
         }
+    }
+
+    @Override
+    public void setSpeedModifier(float speedModifier) {
+        NavigatorParameters parameters = getNavigator().getDefaultParameters();
+        parameters.speedModifier(speedModifier);
     }
 }

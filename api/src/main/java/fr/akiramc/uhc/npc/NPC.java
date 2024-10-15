@@ -47,4 +47,6 @@ public interface NPC {
     void setReach(int reach);
 
     Object getCitizensNavigator();
+
+    void setSpeedModifier(float speedModifier);
 }
