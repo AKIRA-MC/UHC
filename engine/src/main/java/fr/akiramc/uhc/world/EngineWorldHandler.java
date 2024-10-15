@@ -170,6 +170,13 @@ public class EngineWorldHandler implements WorldHandler {
             this.waitingHologram = null;
         }
 
+        Cuboid footballCuboid = new Cuboid(new Location(gameWorld, -36.5, 178, 35.5), new Location(gameWorld, -64.5, 178, -12.5));
+        for (BlockLocation blockLocation : footballCuboid.getBlockList()) {
+            // set biome to plains
+            Block block = blockLocation.getLocation().getBlock();
+            block.setBiome(Biome.ROOFED_FOREST);
+        }
+
         BukkitEngine.getInstance().getFootballHandler().destroyFootballWrapper();
         BukkitAPI.getExecutorService().execute(() -> {
             World world = gameEngine.getGameHandler().getLobbyWorld();
