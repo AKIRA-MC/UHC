@@ -5,6 +5,7 @@ import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.item.ItemHandler;
 import lombok.RequiredArgsConstructor;
+import org.bukkit.GameMode;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -25,7 +26,7 @@ public class ItemListener implements Listener {
         ItemStack item = event.getItem();
         Player player = event.getPlayer();
 
-        if (item == null || !event.getAction().name().contains("RIGHT")) {
+        if (item == null || !event.getAction().name().contains("RIGHT") || player.getGameMode() == GameMode.SPECTATOR) {
             return;
         }
 
