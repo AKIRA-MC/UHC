@@ -447,7 +447,7 @@ public class HostCommand {
         List<ItemPower> powers = role.getPowers().stream()
                 .filter(power -> power instanceof ItemPower)
                 .map(power -> (ItemPower) power)
-                .filter(itemPower -> itemPower.isGiven() && itemPower.isGive() && !isSimilar(itemPower, targetProfile.getPlayer()))
+                .filter(itemPower -> itemPower.isGiven() && itemPower.isGive() && itemPower.first(targetProfile.getPlayer()) == -1)
                 .toList();
 
         if (powers.isEmpty()) {
@@ -461,23 +461,5 @@ public class HostCommand {
         if (target != null) {
             target.sendMessage(CC.error("Tu peux utiliser §4/claim §cpour récupérer tes items."));
         }
-    }
-
-    public boolean isSimilar(ItemPower itemPower, Player player) {
-        if (player == null) {
-            return false;
-        }
-
-        for (ItemStack itemStack : player.getInventory().getContents()) {
-            if (itemStack == null) {
-                continue;
-            }
-
-            if (itemPower.isSimilar(itemStack)) {
-                return true;
-            }
-        }
-
-        return false;
     }
 }
