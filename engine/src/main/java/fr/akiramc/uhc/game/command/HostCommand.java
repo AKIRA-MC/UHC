@@ -292,7 +292,7 @@ public class HostCommand {
 
     @Command(names = "force", description = "Permet de forcer un timer")
     @SubCommand(names = "force", description = "Permet de forcer un timer", priority = 10)
-    public void force(Player sender, @Param(name = "timer", tabCompleteFlags = {"pvp", "mur", "roles"}) String timer) {
+    public void force(Player sender, @Param(name = "timer", tabCompleteFlags = {"pvp", "mur", "roles", "invincibility"}) String timer) {
         if (gameEngine.getGameHandler().getGameState() != GameState.PLAYING) {
             sender.sendMessage(CC.prefix("§cTu ne peux pas faire cette commande en dehors de la partie.", CC.UHC_PREFIX));
             return;
@@ -327,6 +327,14 @@ public class HostCommand {
                 }
                 sender.sendMessage(CC.prefix("§fAnnonce des §eRôles §fdans §a10 §fsecondes.", CC.UHC_PREFIX));
                 Timers.ROLES.getCustomTimer().setTimer(10);
+            }
+            case "invincibility" -> {
+                if (!Timers.INVINCIBILITY.isLoading() || Timers.INVINCIBILITY.getCustomTimer().getTimer() < 3) {
+                    sender.sendMessage(CC.prefix("§cL'invincibilité est déjà activée.", CC.UHC_PREFIX));
+                    break;
+                }
+                Bukkit.broadcastMessage(CC.prefix("§fActivation de l'§eInvincibilité §fdans §a10 §fsecondes.", CC.UHC_PREFIX));
+                Timers.INVINCIBILITY.getCustomTimer().setTimer(3);
             }
             default -> sender.sendMessage(CC.prefix("§cImpossible de trouver le timer §4" + timer + "§c.", CC.UHC_PREFIX));
         }
