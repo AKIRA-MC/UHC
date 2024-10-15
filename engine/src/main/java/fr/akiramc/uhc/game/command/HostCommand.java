@@ -205,9 +205,7 @@ public class HostCommand {
         target.setGameMode(GameMode.SURVIVAL);
 
         targetProfile.getDeathLocation().getWorld().getNearbyEntities(targetProfile.getDeathLocation(), 10, 10, 10)
-                .stream()
-                .filter(entity -> entity instanceof Item || entity instanceof ExperienceOrb)
-                .forEach(Entity::remove);
+                .stream().filter(entity -> entity instanceof Item || entity instanceof ExperienceOrb).forEach(Entity::remove);
         targetProfile.setOfflineRemainingTime(20 * 60);
 
         target.teleport(targetProfile.getDeathLocation());

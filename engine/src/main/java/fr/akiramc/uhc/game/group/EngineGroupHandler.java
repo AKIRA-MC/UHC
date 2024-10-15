@@ -64,20 +64,17 @@ public class EngineGroupHandler implements GroupHandler {
                     group.getPlayersList().add(uuid);
                     String playerWorldName = player.getWorld().getName();
 
-                    players.stream()
-                            .filter(uuid2 -> !uuid.equals(uuid2))
-                            .filter(uuid2 -> {
-                                Player player2 = Bukkit.getPlayer(uuid2);
-                                if (player2 == null || group.getPlayersList().contains(uuid2) || getGroup(uuid2) != null) {
-                                    return false;
-                                }
+                    players.stream().filter(uuid2 -> !uuid.equals(uuid2)).filter(uuid2 -> {
+                        Player player2 = Bukkit.getPlayer(uuid2);
+                        if (player2 == null || group.getPlayersList().contains(uuid2) || getGroup(uuid2) != null) {
+                            return false;
+                        }
 
-                                GameProfile gameProfile2 = gameEngine.getProfileHandler().getProfile(player2);
-                                return playerWorldName.equals(player2.getWorld().getName()) &&
-                                        gameProfile2.getRecentlyDamagedPlayers().isEmpty() &&
-                                        player.getLocation().distance(player2.getLocation()) <= groupDistance;
-                            })
-                            .forEach(group.getPlayersList()::add);
+                        GameProfile gameProfile2 = gameEngine.getProfileHandler().getProfile(player2);
+                        return playerWorldName.equals(player2.getWorld().getName()) &&
+                                gameProfile2.getRecentlyDamagedPlayers().isEmpty() &&
+                                player.getLocation().distance(player2.getLocation()) <= groupDistance;
+                    }).forEach(group.getPlayersList()::add);
 
                     groupsList.add(group);
                 }

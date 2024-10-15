@@ -123,8 +123,7 @@ public class RoleTimer extends CustomTimer {
     private void attributeRole(GameProfile profile, QuickRoleInfo roleInfo) {
         Module module = gameEngine.getModuleHandler().getCurrentModule();
         try {
-            Role role = roleInfo.getRoleClass().getDeclaredConstructor(module.getPlugin().getClass(), GameProfile.class)
-                    .newInstance(module.getPlugin(), profile);
+            Role role = roleInfo.getRoleClass().getDeclaredConstructor(module.getPlugin().getClass(), GameProfile.class).newInstance(module.getPlugin(), profile);
             this.handleDistribution(profile, role);
         } catch (Exception e) {
             System.out.println("Une erreur est survenue lors de la distribution des rôles... (" + roleInfo.getName() + ")");
