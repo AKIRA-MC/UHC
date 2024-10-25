@@ -28,27 +28,28 @@ import java.util.UUID;
 public class EngineNPC implements NPC {
     public static final String NPC_METADATA = "NPC";
     private final GameEngine gameEngine;
+    private final EngineNPCHandler npcHandler;
 
     private final UUID id;
     private final net.citizensnpcs.api.npc.NPC npc;
-    private final EngineNPCHandler npcHandler;
+    private final Skin skin;
     private int cps = 17;
     private int reach = 3;
 
     public EngineNPC(GameEngine gameEngine, EngineNPCHandler npcHandler, String name, Skin skin) {
         this.gameEngine = gameEngine;
         this.npcHandler = npcHandler;
+        this.skin = skin;
 
         this.npc = CitizensAPI.getNPCRegistry().createNPC(EntityType.PLAYER, "§f" + name);
-        this.npc.getTrait(SkinTrait.class).setTexture(skin.getValue(), skin.getSignature());
 
         this.id = this.npc.getUniqueId();
-
         this.npc.setUseMinecraftAI(true);
         this.npc.setProtected(false);
     }
 
     public void spawn(Location location) {
+        this.npc.getTrait(SkinTrait.class).setSkinPersistent(npc.getName(), skin.getSignature(), skin.getValue());
         this.npc.spawn(location);
         this.npc.getEntity().setMetadata(NPC_METADATA, new FixedMetadataValue(gameEngine, true));
         this.npc.getEntity().setMetadata(GameListener.LAST_NPC_DAMAGE, new FixedMetadataValue(gameEngine, System.currentTimeMillis()));
