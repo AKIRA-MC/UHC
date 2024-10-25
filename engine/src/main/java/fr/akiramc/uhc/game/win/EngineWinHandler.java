@@ -197,7 +197,13 @@ public class EngineWinHandler implements WinHandler {
                 continue;
             }
 
+
             gameProfile.incrementMatchStatistics();
+
+            if (winData instanceof MatchRoleWinData && (gameProfile.getRole() == null || gameProfile.getCamp() == null)) {
+                continue;
+            }
+
             matchUHC.addProfile(matchProfile);
 
             API.getStatisticsHandler().loadModel(uuid, statisticModel -> {
