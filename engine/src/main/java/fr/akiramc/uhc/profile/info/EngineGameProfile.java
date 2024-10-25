@@ -600,6 +600,16 @@ public class EngineGameProfile implements GameProfile {
             return;
         }
 
+        if (!overrideWater) {
+            Player player = this.getPlayer();
+            if (player == null) {
+                return;
+            }
+
+            player.setFireTicks(ticks);
+            return;
+        }
+
         new Scheduler.Builder().asTimerTask(20).asTask(new ActionRunnable() {
             private int timer = ticks;
 
