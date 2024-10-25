@@ -9,6 +9,7 @@ import fr.akiramc.bukkit.server.command.StopCommand;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
+import fr.akiramc.shared.rank.RankWeight;
 import fr.akiramc.shared.server.ServerHandler;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
@@ -376,6 +377,7 @@ public class HostCommand {
             return;
         }
 
+        Profile apiProfile = API.getProfileHandler().getProfile(target.getUniqueId());
         EngineGameHandler gameHandler = gameEngine.getGameHandler();
         GameState gameState = gameHandler.getGameState();
 
@@ -384,7 +386,7 @@ public class HostCommand {
             return;
         }
 
-        if (!Timers.PVP.isLoading()) {
+        if (!Timers.PVP.isLoading() && !apiProfile.getRanks().hasPermission(RankWeight.ADMIN)) {
             sender.sendMessage(CC.prefix("§cVous ne pouvez pas scatter un joueur après le PvP.", CC.UHC_PREFIX));
             return;
         }
