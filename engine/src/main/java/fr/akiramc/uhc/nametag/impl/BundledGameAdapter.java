@@ -63,7 +63,7 @@ public class BundledGameAdapter implements NametagAdapter {
             if (!otherGameProfile.isAlive() && !otherGameProfile.isObfuscatedDeath()) {
                 String realName = otherGameProfile.getName();
                 String prefix = onlineRole == null ? "§7§o" : "§7☠ ";
-                String suffix = onlineRole == null ? "" : " §7§o[" + onlineRole.getName() + "]";
+                String suffix = onlineRole == null ? "" : " [" + onlineRole.getName() + "]";
                 nametags.add(new BufferedNametag(otherGameProfile.getName(), prefix, suffix, true, true, realName));
                 continue;
             }
@@ -84,7 +84,7 @@ public class BundledGameAdapter implements NametagAdapter {
 
             nametags.add(new BufferedNametag(otherGameProfile.getName(), prefix + color.getChatColor(), suffix, false, visibility, forcedName));
         }
-
+        
         return nametags;
     }
 
