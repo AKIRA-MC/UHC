@@ -8,6 +8,7 @@ import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.event.ServerTickEvent;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.module.power.defaults.ClickPlayerPower;
+import fr.akiramc.uhc.module.power.defaults.ItemPower;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.utils.GlobalUtils;
 import org.bukkit.Bukkit;
@@ -73,19 +74,20 @@ public class GlowEffectHandler implements Listener {
             ApolloPlayer apolloPlayer = apolloPlayerOptional.get();
             GameProfile targetProfile = glowTargets.get(profile);
             Player target = targetProfile == null ? null : targetProfile.getPlayer();
-            ClickPlayerPower holdingClickPower = profile.getRole().getPowers().stream()
-                    .filter(power -> power instanceof ClickPlayerPower)
-                    .map(power -> (ClickPlayerPower) power)
+            ItemPower holdingPower = profile.getRole().getPowers().stream()
+                    .filter(power -> power instanceof ItemPower)
+                    .map(power -> (ItemPower) power)
+                    .filter(power -> power instanceof ClickPlayerPower || power.getPlayerGlowingDistance() != -1)
                     .filter(clickPlayerPower -> clickPlayerPower.isSimilar(player.getItemInHand()))
                     .findFirst().orElse(null);
-            if (holdingClickPower == null) {
+            if (holdingPower == null) {
                 if (targetProfile != null) {
                     glowModule.resetGlow(apolloPlayer, targetProfile.getDisplayUniqueId());
                 }
                 continue;
             }
 
-            int maxDistance = holdingClickPower.getDistance();
+            int maxDistance = holdingPower instanceof ClickPlayerPower clickPower ? clickPower.getDistance() : holdingPower.getPlayerGlowingDistance();
             Player lookingAt = GlobalUtils.getLookingPlayer(player, maxDistance);
             if (targetProfile != null) {
                 if (target == null) {
@@ -105,7 +107,7 @@ public class GlowEffectHandler implements Listener {
 
             GameProfile lookingAtProfile = gameEngine.getProfileHandler().getProfile(lookingAt);
             glowTargets.put(profile, lookingAtProfile);
-            glowModule.overrideGlow(apolloPlayer, lookingAtProfile.getDisplayUniqueId(), COLOR_MAPPINGS.get(holdingClickPower.getColor()));
+            glowModule.overrideGlow(apolloPlayer, lookingAtProfile.getDisplayUniqueId(), COLOR_MAPPINGS.get(holdingPower.getColor()));
         }
     }
 }
