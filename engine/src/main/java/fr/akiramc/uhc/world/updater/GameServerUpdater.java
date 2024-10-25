@@ -13,6 +13,8 @@ import fr.akiramc.uhc.game.configuration.GameConfiguration;
 import fr.akiramc.uhc.game.scenario.Scenario;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.game.timer.Timers;
+import fr.akiramc.uhc.game.whitelist.WhitelistHandler;
+import fr.akiramc.uhc.game.whitelist.WhitelistPlayer;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.world.WorldHandler;
@@ -36,6 +38,8 @@ public class GameServerUpdater implements ServerUpdater {
         GameProfile hostProfile = gameHandler.getHostProfile();
         UHCStatus uhcStatus = this.getStatus();
         GameState gameState = gameHandler.getGameState();
+
+        WhitelistHandler whitelistHandler = gameHandler.getWhitelistHandler();
 
         return API.getServerHandler().createUHCServerData(
                 getServerId(Bukkit.getPort()),
@@ -61,9 +65,9 @@ public class GameServerUpdater implements ServerUpdater {
                         Timers.BORDER.getCustomTimer().getTimer(),
                 gameState == GameState.WAITING ? gameConfiguration.getBorder().getInitialBorder() :
                         (int) worldHandler.getGameWorld().getWorldBorder().getSize() / 2,
-                gameHandler.isWhitelist(),
+                whitelistHandler.isWhitelist(),
                 gameHandler.isPrivateServer(),
-                new ArrayList<>(gameHandler.getWhitelistedPlayers()),
+                whitelistHandler.getWhitelistedPlayers().stream().map(WhitelistPlayer::getName).toList(),
                 gameHandler.getGameConfiguration().getEnabledScenarios().stream().map(Scenario::getName).toList(),
                 new ArrayList<>(gameHandler.getPlayers()),
                 blacklistHandler.getBlacklist()

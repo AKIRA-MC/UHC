@@ -75,7 +75,7 @@ public class PlayerGameRulesMenu extends GlassMenu {
         }
         buttons.put(22, new DisplayButton(new ItemBuilder(Material.INK_SACK).setDurability(6).setName("§6§lGame").setLore(
                 " §8» §7Slots: §e" + configuration.getSlots(),
-                " §8» §7Whitelist: §e" + format(gameHandler.isWhitelist()),
+                " §8» §7Whitelist: §e" + format(gameHandler.getWhitelistHandler().isWhitelist()),
                 " §8» §7Spectateurs: §e" + format(configuration.isSpectator()),
                 " §8» §7Nom du Serveur: §e" + (configuration.getName()),
                 " §8» §7Host: §e" + host,

@@ -7,6 +7,11 @@ import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.API;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.GameHandler;
+import fr.akiramc.uhc.game.whitelist.EngineWhitelistAutoInfo;
+import fr.akiramc.uhc.game.whitelist.EngineWhitelistHandler;
+import fr.akiramc.uhc.game.whitelist.WhitelistHandler;
+import fr.akiramc.uhc.game.whitelist.WhitelistPlayer;
+import fr.akiramc.uhc.game.whitelist.auto.info.HostMCInfo;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
@@ -14,6 +19,7 @@ import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
 
@@ -30,14 +36,15 @@ public class WhitelistCommand {
             return;
         }
 
+        WhitelistHandler whitelistHandler = gameEngine.getGameHandler().getWhitelistHandler();
         player.sendMessage(CC.prefix("§fAjout de joueurs à la §6whitelist§f:", CC.UHC_PREFIX));
         for (String s : target.split(" ")) {
-            if (gameEngine.getGameHandler().isWhitelisted(s)) {
+            if (whitelistHandler.isWhitelisted(s)) {
                 player.sendMessage(" §7- §7(§6=§7) §e" + s);
                 continue;
             }
 
-            gameEngine.getGameHandler().getWhitelistedPlayers().add(s);
+            whitelistHandler.addWhitelisted(s, WhitelistPlayer.WhitelistState.MANUAL);
             player.sendMessage(" §7- §7(§a+§7) §e" + s);
         }
     }
@@ -50,12 +57,17 @@ public class WhitelistCommand {
             return;
         }
 
-        if (!gameEngine.getGameHandler().isWhitelisted(target)) {
-            player.sendMessage(CC.prefix("§cLe joueur §4" + target + " §cn'est pas whitelisté.", CC.UHC_PREFIX));
+        EngineWhitelistHandler whitelistHandler = gameEngine.getGameHandler().getWhitelistHandler();
+
+        EngineWhitelistAutoInfo currentInfo = whitelistHandler.getWhitelistAutoInfo();
+        boolean isWhitelisted = currentInfo.isEnable() ? whitelistHandler.isWhitelisted(target, WhitelistPlayer.WhitelistState.AUTOMATIC) : whitelistHandler.isWhitelisted(target);
+
+        if (!isWhitelisted) {
+            player.sendMessage(CC.prefix("§cLe joueur §4" + target + " §cn'est pas whitelisté" + (currentInfo.isEnable() ? " par l'host" : "") + ".", CC.UHC_PREFIX));
             return;
         }
 
-        gameEngine.getGameHandler().getWhitelistedPlayers().removeIf(s -> s.equalsIgnoreCase(target));
+        whitelistHandler.removeWhitelisted(target);
         player.sendMessage(CC.prefix("§fLe joueur §c" + target + " §fa été retiré de la whitelist.", CC.UHC_PREFIX));
     }
 
@@ -67,16 +79,17 @@ public class WhitelistCommand {
             return;
         }
 
-        List<String> whitelistedPlayers = gameEngine.getGameHandler().getWhitelistedPlayers();
+        WhitelistHandler whitelistHandler = gameEngine.getGameHandler().getWhitelistHandler();
+        Collection<WhitelistPlayer> whitelistedPlayers = whitelistHandler.getWhitelistedPlayers();
         API.getExecutorService().execute(() -> {
             List<String> realNames = new ArrayList<>();
 
-            whitelistedPlayers.forEach(s -> {
-                UUID uuid = API.getProfileHandler().getUniqueId(s);
+            whitelistedPlayers.forEach(whitelistPlayer -> {
+                UUID uuid = API.getProfileHandler().getUniqueId(whitelistPlayer.getName());
                 if (uuid != null) {
                     realNames.add(API.getProfileHandler().getUsername(uuid));
                 } else {
-                    realNames.add(s);
+                    realNames.add(whitelistPlayer.getName());
                 }
             });
             realNames.sort(String::compareToIgnoreCase);
@@ -116,7 +129,8 @@ public class WhitelistCommand {
             return;
         }
 
-        gameEngine.getGameHandler().getWhitelistedPlayers().clear();
+        WhitelistHandler whitelistHandler = gameEngine.getGameHandler().getWhitelistHandler();
+        whitelistHandler.clearWhitelist();
         player.sendMessage(CC.prefix("§fLa whitelist a été §cvidée§f avec §asuccès§f.", CC.UHC_PREFIX));
     }
 
@@ -133,12 +147,13 @@ public class WhitelistCommand {
             return;
         }
 
-        if (!gameEngine.getGameHandler().isWhitelist()) {
+        WhitelistHandler whitelistHandler = gameEngine.getGameHandler().getWhitelistHandler();
+        if (!whitelistHandler.isWhitelist()) {
             player.sendMessage(CC.prefix("§cLa whitelist est déjà désactivée.", CC.UHC_PREFIX));
             return;
         }
 
-        gameEngine.getGameHandler().setWhitelist(false);
+        whitelistHandler.setWhitelist(false);
         player.sendMessage(CC.prefix("§fLa §awhitelist §fa été §cdésactivée§f.", CC.UHC_PREFIX));
     }
 
@@ -150,13 +165,49 @@ public class WhitelistCommand {
             return;
         }
 
-        if (gameEngine.getGameHandler().isWhitelist()) {
+        WhitelistHandler whitelistHandler = gameEngine.getGameHandler().getWhitelistHandler();
+        if (whitelistHandler.isWhitelist()) {
             player.sendMessage(CC.prefix("§cLa whitelist est déjà activée.", CC.UHC_PREFIX));
             return;
         }
 
-        gameEngine.getGameHandler().setWhitelist(false);
+        whitelistHandler.setWhitelist(false);
         player.sendMessage(CC.prefix("§fLa §awhitelist §fa été §aactivée.", CC.UHC_PREFIX));
+    }
+
+    @SubCommand(names = "setup", description = "Whitelist Automatique", priority = 8)
+    public void setupWhitelist(Player player, @Param(name = "code", baseValue = "off") String code) {
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
+        if (!profile.hasHostAccess()) {
+            player.sendMessage(CC.prefix("§cTu n'as pas accès à cette commande.", CC.UHC_PREFIX));
+            return;
+        }
+
+        if (!gameEngine.getGameHandler().isPrivateServer()) {
+            player.sendMessage(CC.prefix("§cTu ne peux pas utiliser la whitelist automatique sur un serveur public.", CC.UHC_PREFIX));
+            return;
+        }
+
+
+        EngineWhitelistHandler whitelistHandler = gameEngine.getGameHandler().getWhitelistHandler();
+        EngineWhitelistAutoInfo currentInfo = whitelistHandler.getWhitelistAutoInfo();
+
+        boolean disable = code.equalsIgnoreCase("off");
+
+        if (!currentInfo.isEnable() && disable) {
+            player.sendMessage(CC.prefix("§cLa whitelist automatique est déjà désactivée.", CC.UHC_PREFIX));
+            return;
+        }
+
+        if (disable) {
+            currentInfo.disableWhitelist();
+            player.sendMessage(CC.prefix("§fTu as §cdésactivé§f la §bwhitelist§f automatique.", CC.UHC_PREFIX));
+            return;
+        }
+
+        currentInfo.enableWhitelist(code.toLowerCase());
+        HostMCInfo whitelistInfo = currentInfo.getWhitelistInfo();
+        player.sendMessage(CC.prefix("§fTa §bwhitelist§f est maintenant §aautomatique§f avec l'infrastructure de §6" + whitelistInfo.getName() + "§f.", CC.UHC_PREFIX));
     }
 }
 

@@ -10,6 +10,12 @@ import fr.akiramc.shared.server.protocol.queue.QueueCreatePacket;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.state.GameState;
+import fr.akiramc.uhc.game.whitelist.EngineWhitelistAutoInfo;
+import fr.akiramc.uhc.game.whitelist.EngineWhitelistHandler;
+import fr.akiramc.uhc.game.whitelist.WhitelistHandler;
+import fr.akiramc.uhc.game.whitelist.auto.hostmc.HostMCGame;
+import fr.akiramc.uhc.game.whitelist.auto.hostmc.HostMCPlayer;
+import fr.akiramc.uhc.game.whitelist.auto.info.HostMCInfo;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.pack.ModulePack;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
@@ -127,6 +133,10 @@ public class WaitingListener implements Listener {
         Profile profile = API.getProfileHandler().getProfile(player.getUniqueId());
         ProfileStaff staff = profile.getStaff();
 
+        EngineWhitelistHandler whitelistHandler = gameHandler.getWhitelistHandler();
+        EngineWhitelistAutoInfo whitelistAutoInfo = whitelistHandler.getWhitelistAutoInfo();
+        HostMCGame whitelistedGame = whitelistAutoInfo.getWhitelistedGame();
+
         if (staff.isStaff()) {
             gameHandler.getWaitingSpectators().add(player.getUniqueId());
             player.setGameMode(GameMode.SPECTATOR);
@@ -140,11 +150,20 @@ public class WaitingListener implements Listener {
                 }
             }
         } else {
-            gameHandler.getPlayers().add(event.getPlayer().getUniqueId());
-            Title.sendActionBar("§a" + player.getName() + " §fa rejoint la partie §7(§e" + gameHandler.getPlayers().size() + "§7/§e"
-                    + gameHandler.getGameConfiguration().getSlots() + "§7)");
+            HostMCPlayer whitelistedPlayer = whitelistedGame == null ? null : whitelistedGame.getPlayer(player.getUniqueId());
 
-            gameProfile.refreshHotbar();
+            if (whitelistedPlayer != null && whitelistedPlayer.isModerator()) {
+                gameHandler.getWaitingSpectators().add(player.getUniqueId());
+                player.setGameMode(GameMode.SPECTATOR);
+                player.sendMessage(" ");
+                player.sendMessage(CC.prefix("§cTu as rejoint la partie en tant que spectateur.", CC.STAFF_PREFIX));
+                player.sendMessage(" ");
+            } else {
+                gameHandler.getPlayers().add(event.getPlayer().getUniqueId());
+                Title.sendActionBar("§a" + player.getName() + " §fa rejoint la partie §7(§e" + gameHandler.getPlayers().size() + "§7/§e"
+                        + gameHandler.getGameConfiguration().getSlots() + "§7)");
+                gameProfile.refreshHotbar();
+            }
         }
         for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
             Profile onlineProfile = API.getProfileHandler().getProfile(onlinePlayer.getUniqueId());
@@ -179,7 +198,8 @@ public class WaitingListener implements Listener {
             return;
         }
 
-        if (gameHandler.getGameState() != GameState.WAITING || gameHandler.isWhitelisted(player.getName())
+        WhitelistHandler whitelistHandler = gameHandler.getWhitelistHandler();
+        if (gameHandler.getGameState() != GameState.WAITING || whitelistHandler.isWhitelisted(player.getName())
                 || (profile != null && profile.hasHostAccess())) {
             return;
         }
@@ -190,7 +210,7 @@ public class WaitingListener implements Listener {
         }
 
         Profile realProfile = ClientAPI.getInstance().getProfileHandler().getProfile(player.getUniqueId());
-        if (gameHandler.isWhitelist() && !realProfile.getRanks().isModerator()) {
+        if (whitelistHandler.isWhitelist() && !realProfile.getRanks().isModerator()) {
             event.disallow(PlayerLoginEvent.Result.KICK_OTHER, "La whitelist est déjà activée.");
         }
     }

@@ -8,6 +8,7 @@ import fr.akiramc.uhc.game.group.GroupHandler;
 import fr.akiramc.uhc.game.scenario.ScenarioHandler;
 import fr.akiramc.uhc.game.start.StartHandler;
 import fr.akiramc.uhc.game.state.GameState;
+import fr.akiramc.uhc.game.whitelist.WhitelistHandler;
 import fr.akiramc.uhc.module.win.WinHandler;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.team.TeamHandler;
@@ -34,6 +35,8 @@ public interface GameHandler {
 
     TeamHandler getTeamHandler();
 
+    WhitelistHandler getWhitelistHandler();
+
     GameConfiguration getGameConfiguration();
 
     void setGameConfiguration(GameConfiguration gameConfiguration);
@@ -42,23 +45,15 @@ public interface GameHandler {
 
     void setHost(UUID host);
 
-    boolean isWhitelist();
-
-    void setWhitelist(boolean whitelist);
-
     List<UUID> getCoHosts();
 
     List<UUID> getPlayers();
-
-    List<String> getWhitelistedPlayers();
 
     List<UUID> getWaitingSpectators();
 
     GameState getGameState();
 
     void setGameState(GameState gameState);
-
-    boolean isWhitelisted(String name);
 
     int getDuration();
 

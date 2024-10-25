@@ -25,6 +25,7 @@ import fr.akiramc.uhc.game.scenario.EngineScenarioHandler;
 import fr.akiramc.uhc.game.start.EngineStartHandler;
 import fr.akiramc.uhc.game.start.task.StartTask;
 import fr.akiramc.uhc.game.state.GameState;
+import fr.akiramc.uhc.game.whitelist.EngineWhitelistHandler;
 import fr.akiramc.uhc.game.win.EngineWinHandler;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.team.EngineTeamHandler;
@@ -52,9 +53,8 @@ public class EngineGameHandler implements GameHandler {
     private final EngineGroupHandler groupHandler;
     private final EngineBlacklistHandler blacklistHandler;
     private final EngineTeamHandler teamHandler;
+    private final EngineWhitelistHandler whitelistHandler;
 
-    private final List<UUID> whitelistSetup = new ArrayList<>();
-    private final List<String> whitelistedPlayers = new ArrayList<>();
     private final List<UUID> coHosts = new ArrayList<>();
     private final List<UUID> players = new ArrayList<>();
     private final List<UUID> playingPlayers = new ArrayList<>();
@@ -79,7 +79,6 @@ public class EngineGameHandler implements GameHandler {
     private long startTime = -1L;
 
     private boolean privateServer;
-    private boolean whitelist = true;
 
     public EngineGameHandler(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
@@ -93,6 +92,7 @@ public class EngineGameHandler implements GameHandler {
         this.blacklistHandler = new EngineBlacklistHandler(gameEngine, this);
         this.gameConfiguration = new EngineGameConfiguration(gameEngine, this);
         this.teamHandler = new EngineTeamHandler(gameEngine, this);
+        this.whitelistHandler = new EngineWhitelistHandler(gameEngine);
 
         this.lobbyWorld = Bukkit.getWorld("world");
         this.lobbyLocation = new Location(lobbyWorld, 0.5, 180, 0.5, 90, 0);
@@ -125,17 +125,6 @@ public class EngineGameHandler implements GameHandler {
     @Override
     public void setGameConfiguration(GameConfiguration gameConfiguration) {
         this.gameConfiguration = (EngineGameConfiguration) gameConfiguration;
-    }
-
-    @Override
-    public boolean isWhitelisted(String target) {
-        for (String s : gameEngine.getGameHandler().getWhitelistedPlayers()) {
-            if (s.equalsIgnoreCase(target)) {
-                return true;
-            }
-        }
-
-        return false;
     }
 
     @Override

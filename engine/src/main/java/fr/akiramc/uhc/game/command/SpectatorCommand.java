@@ -29,6 +29,11 @@ public class SpectatorCommand {
             return;
         }
 
+        if (gameEngine.getGameHandler().getWaitingSpectators().contains(target.getUniqueId())) {
+            player.sendMessage(CC.prefix("§cCe joueur est déjà un spectateur.", CC.UHC_PREFIX));
+            return;
+        }
+
         GameProfile targetProfile = gameEngine.getProfileHandler().getProfile(target);
         EngineGameHandler gameHandler = gameEngine.getGameHandler();
 

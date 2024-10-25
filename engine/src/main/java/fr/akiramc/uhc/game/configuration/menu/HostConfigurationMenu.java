@@ -13,6 +13,7 @@ import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.scenario.menu.EditScenariosMenu;
 import fr.akiramc.uhc.game.start.task.StartTask;
 import fr.akiramc.uhc.game.state.GameState;
+import fr.akiramc.uhc.game.whitelist.WhitelistHandler;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.menu.ModuleMenu;
 import fr.akiramc.uhc.game.configuration.menu.team.TeamManageMenu;
@@ -141,11 +142,12 @@ public class HostConfigurationMenu extends GlassMenu {
     private class PartyAccessibilityButton extends Button {
         @Override
         public ItemStack getItem(Player player) {
+            WhitelistHandler whitelistHandler = gameEngine.getGameHandler().getWhitelistHandler();
             return new ItemBuilder(Material.MINECART).setName("§6§lAccès à la Partie").setLore(
                     "§7Permet de §bconfigurer§7 l'accès",
                     "§7à la partie.",
                     "",
-                    " §8» §7État: " + (gameEngine.getGameHandler().isWhitelist() ? "§c§lFermé" : "§a§lOuvert"),
+                    " §8» §7État: " + (whitelistHandler.isWhitelist() ? "§c§lFermé" : "§a§lOuvert"),
                     "",
                     CC.CLICK_ME
             ).toItemStack();
@@ -159,7 +161,8 @@ public class HostConfigurationMenu extends GlassMenu {
                 return;
             }
 
-            gameEngine.getGameHandler().setWhitelist(!gameEngine.getGameHandler().isWhitelist());
+            WhitelistHandler whitelistHandler = gameEngine.getGameHandler().getWhitelistHandler();
+            whitelistHandler.setWhitelist(!whitelistHandler.isWhitelist());
         }
     }
 
