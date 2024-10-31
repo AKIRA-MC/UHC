@@ -377,7 +377,7 @@ public class HostCommand {
             return;
         }
 
-        Profile apiProfile = API.getProfileHandler().getProfile(target.getUniqueId());
+        Profile apiProfile = API.getProfileHandler().getProfile(sender.getUniqueId());
         EngineGameHandler gameHandler = gameEngine.getGameHandler();
         GameState gameState = gameHandler.getGameState();
 
