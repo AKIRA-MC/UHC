@@ -13,6 +13,7 @@ import fr.akiramc.uhc.minigame.MatchHandler;
 import fr.akiramc.uhc.module.EngineModuleHandler;
 import fr.akiramc.uhc.nametag.EngineEffectNameTagHandler;
 import fr.akiramc.uhc.npc.EngineNPCHandler;
+import fr.akiramc.uhc.ore.OreHiderHandler;
 import fr.akiramc.uhc.poll.EnginePollHandler;
 import fr.akiramc.uhc.profile.EngineProfileHandler;
 import fr.akiramc.uhc.sidebar.GameSidebarHandler;
@@ -40,6 +41,7 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
     private EngineEffectNameTagHandler effectNameTagHandler;
     private EnginePollHandler pollHandler;
 
+    private OreHiderHandler oreHiderHandler;
     private MatchHandler matchHandler;
     private GameSidebarHandler gameSidebarHandler;
     private GlowEffectHandler glowEffectHandler;
@@ -60,6 +62,7 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
         this.effectNameTagHandler = new EngineEffectNameTagHandler(this);
         this.pollHandler = new EnginePollHandler(this);
 
+        this.oreHiderHandler = new OreHiderHandler(this);
         this.matchHandler = new MatchHandler(this);
         this.gameSidebarHandler = new GameSidebarHandler(this);
         this.glowEffectHandler = new GlowEffectHandler(this);

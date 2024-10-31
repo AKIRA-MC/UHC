@@ -27,6 +27,8 @@ import fr.akiramc.uhc.module.power.defaults.BlockPlacePower;
 import fr.akiramc.uhc.module.power.defaults.ItemPower;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.npc.EngineNPC;
+import fr.akiramc.uhc.ore.OreHiderHandler;
+import fr.akiramc.uhc.ore.OreHiderPlayer;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.profile.info.alert.ProfileAlert;
@@ -426,6 +428,8 @@ public class GameListener implements Listener {
             return;
         }
 
+        OreHiderHandler oreHiderHandler = gameEngine.getOreHiderHandler();
+
         switch (material) {
             case STONE -> {
                 byte data = block.getData();
@@ -440,6 +444,12 @@ public class GameListener implements Listener {
                 }
             }
             case DIAMOND_ORE -> {
+                OreHiderPlayer oreHiderPlayer = oreHiderHandler.getPlayer(player.getUniqueId());
+                if (oreHiderPlayer != null && oreHiderHandler.isEnabled()) {
+                    block.setType(Material.STONE);
+                    return;
+                }
+
                 if (block.hasMetadata("fake_ore")) {
                     block.setType(Material.AIR);
                     alert.handleAlert(FakeDiamondOreAlert.class, false);
@@ -459,6 +469,12 @@ public class GameListener implements Listener {
                 }
             }
             case GOLD_ORE -> {
+                OreHiderPlayer oreHiderPlayer = oreHiderHandler.getPlayer(player.getUniqueId());
+                if (oreHiderPlayer != null && oreHiderHandler.isEnabled()) {
+                    block.setType(Material.STONE);
+                    return;
+                }
+
                 alert.handleAlert(GoldOreAlert.class, false);
 
                 profile.setMinedGold(profile.getMinedGold() + 1);
