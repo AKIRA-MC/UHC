@@ -62,7 +62,8 @@ public class EngineModuleHandler implements ModuleHandler {
         protocolHandler.registerTypeAdapter(QuickRoleInfo.class, new RoleTypeAdapter(gameEngine));
 
         // update saved configurations
-        gameEngine.getGameHandler().getGameConfiguration().getEnabledRoles().addAll(module.getRoles());
+        gameEngine.getGameHandler().getGameConfiguration().getEnabledRoles().addAll(module.getRoles().stream()
+                .filter(QuickRoleInfo::isEnabled).toList());
         gameEngine.getConfigurationHandler().loadSavedConfigurations(module);
 
         Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
