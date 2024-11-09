@@ -8,6 +8,7 @@ import fr.akiramc.shared.match.data.MatchData;
 import fr.akiramc.shared.match.defaults.MatchUHC;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.profile.modules.staff.ProfileStaff;
+import fr.akiramc.shared.server.bukkit.impl.uhc.UHCGameMode;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.events.game.list.GameStartEvent;
 import fr.akiramc.uhc.game.EngineGameHandler;
@@ -93,6 +94,15 @@ public class EngineStartHandler implements StartHandler {
         // Call the event
         Bukkit.getPluginManager().callEvent(new GameStartEvent());
         BukkitAPI.getNametagHandler().registerAdapter(new BundledGameAdapter(gameEngine));
+
+        API.getProfileHandler().loadProfile(gameHandler.getHost(), profile -> {
+            if (profile == null) {
+                return;
+            }
+
+            UHCGameMode gameMode = gameEngine.getModuleHandler().getCurrentModule().getGameMode();
+            gameMode.getCustomHostCurrency().removeCredit(profile);
+        });
 
         // other stuff
         new GameTask(gameEngine, gameHandler);
