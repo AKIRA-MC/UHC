@@ -34,7 +34,7 @@ public class StartTask extends BukkitRunnable {
         if (timer <= 0) {
             EngineGameHandler gameHandler = gameEngine.getGameHandler();
 
-            gameHandler.getStartHandler().startProcess();
+            gameHandler.getStartHandler().startProcess(false);
             gameHandler.setStartTask(null);
             cancel();
         }

@@ -1,5 +1,6 @@
 package fr.akiramc.uhc.game.start.task.teleport;
 
+import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.start.task.FinalStartTask;
@@ -15,14 +16,17 @@ import java.util.UUID;
 public class TeleportPlayersTask extends BukkitRunnable {
     private final GameEngine gameEngine;
 
+    private final boolean instantStart;
     private final int initialSize;
     private final List<UUID> remaining;
+
     private int done = 0;
 
-    public TeleportPlayersTask(GameEngine gameEngine) {
-        this.runTaskTimer(gameEngine, 0, 2);
+    public TeleportPlayersTask(GameEngine gameEngine, boolean instantStart) {
+        this.runTaskTimer(gameEngine, 0, 8);
 
         this.gameEngine = gameEngine;
+        this.instantStart = instantStart;
         this.initialSize = gameEngine.getGameHandler().getPlayers().size();
         this.remaining = new ArrayList<>(gameEngine.getGameHandler().getPlayers());
 
@@ -34,7 +38,11 @@ public class TeleportPlayersTask extends BukkitRunnable {
         if (this.remaining.isEmpty()) {
             gameEngine.getWorldHandler().removeLobby();
 
-            new FinalStartTask(gameEngine);
+            if (instantStart) {
+                gameEngine.getGameHandler().getStartHandler().startGame();
+            } else {
+                new FinalStartTask(gameEngine);
+            }
             this.cancel();
             return;
         }

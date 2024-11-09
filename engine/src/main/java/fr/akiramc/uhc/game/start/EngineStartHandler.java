@@ -44,7 +44,7 @@ public class EngineStartHandler implements StartHandler {
     }
 
     @Override
-    public void startProcess() {
+    public void startProcess(boolean instantStart) {
         gameEngine.getWorldHandler().updateBorder();
 
         Bukkit.getOnlinePlayers().forEach(player -> gameEngine.getProfileHandler().getProfile(player).clearInventory());
@@ -63,7 +63,7 @@ public class EngineStartHandler implements StartHandler {
         }
         gameHandler.getWaitingSpectators().clear();
 
-        new LoadPlayersTask(gameEngine);
+        new LoadPlayersTask(gameEngine, instantStart);
         this.setStarting(true);
     }
 
