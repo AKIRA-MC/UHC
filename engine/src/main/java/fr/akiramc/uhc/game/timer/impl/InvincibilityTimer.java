@@ -17,7 +17,7 @@ public class InvincibilityTimer extends CustomTimer {
     @Override
     public void onEnable() {
         Bukkit.getOnlinePlayers().forEach(player -> gameEngine.getActionBarHandler().removeActionBarValue(player, "invincibility"));
-        Bukkit.broadcastMessage(CC.prefix("§fVous êtes désormais §avunérable §faux dégâts.", CC.UHC_PREFIX));
+        Bukkit.broadcastMessage(CC.prefix("§fVous êtes désormais §avulnérable §faux dégâts.", CC.UHC_PREFIX));
     }
 
     @Override
