@@ -6,6 +6,7 @@ import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.group.GroupHandler;
 import fr.akiramc.uhc.game.group.GroupParameter;
 import fr.akiramc.uhc.game.state.GameState;
+import fr.akiramc.uhc.game.timer.Timers;
 import org.bukkit.scheduler.BukkitRunnable;
 
 public class GameTask extends BukkitRunnable {
@@ -41,6 +42,10 @@ public class GameTask extends BukkitRunnable {
 
         GroupHandler groupHandler = gameHandler.getGroupHandler();
         if (!groupHandler.isAutomaticGroup()) {
+            return;
+        }
+
+        if (Timers.ROLES.isLoading()) {
             return;
         }
 

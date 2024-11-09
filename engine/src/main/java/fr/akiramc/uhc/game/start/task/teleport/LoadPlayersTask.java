@@ -17,14 +17,16 @@ import java.util.UUID;
 public class LoadPlayersTask extends BukkitRunnable {
     private final GameEngine gameEngine;
 
+    private final boolean instantStart;
     private final int initialSize;
     private final List<UUID> remaining;
     private int done = 0;
 
-    public LoadPlayersTask(GameEngine gameEngine) {
+    public LoadPlayersTask(GameEngine gameEngine, boolean instantStart) {
         this.runTaskTimer(gameEngine, 0, 2);
 
         this.gameEngine = gameEngine;
+        this.instantStart = instantStart;
         this.initialSize = gameEngine.getGameHandler().getPlayers().size();
         this.remaining = new ArrayList<>(gameEngine.getGameHandler().getPlayers());
     }
@@ -32,7 +34,7 @@ public class LoadPlayersTask extends BukkitRunnable {
     @Override
     public void run() {
         if (this.remaining.isEmpty()) {
-            Bukkit.getScheduler().runTaskLater(gameEngine, () -> new TeleportPlayersTask(gameEngine), 40);
+            Bukkit.getScheduler().runTaskLater(gameEngine, () -> new TeleportPlayersTask(gameEngine, instantStart), instantStart ? 1 : 40);
             this.cancel();
             return;
         }

@@ -1,7 +1,7 @@
 package fr.akiramc.uhc.game.start;
 
 public interface StartHandler {
-    void startProcess();
+    void startProcess(boolean instantStart);
 
     void startGame();
 

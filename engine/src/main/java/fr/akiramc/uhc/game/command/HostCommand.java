@@ -18,6 +18,8 @@ import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.configuration.menu.CoHostsPlayersMenu;
 import fr.akiramc.uhc.game.configuration.menu.HostConfigurationMenu;
 import fr.akiramc.uhc.game.configuration.menu.enchant.EnchantmentMenu;
+import fr.akiramc.uhc.game.start.EngineStartHandler;
+import fr.akiramc.uhc.game.start.StartHandler;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.game.timer.Timers;
 import fr.akiramc.uhc.module.power.Power;
@@ -50,6 +52,22 @@ import java.util.UUID;
 @MainCommand(displayName = "Host", names = {"h", "host"}, description = "Commandes de host", helpCommand = "help")
 public class HostCommand {
     private final GameEngine gameEngine;
+
+    @Command(names = "instantstart", description = "Démarrer la partie instantanément", weight = RankWeight.ADMIN)
+    public void instantStart(Player player) {
+        if (gameEngine.getGameHandler().getGameState() != GameState.WAITING) {
+            player.sendMessage(CC.prefix("§cLa partie a déjà commencé.", CC.UHC_PREFIX));
+            return;
+        }
+
+        EngineStartHandler startHandler = gameEngine.getGameHandler().getStartHandler();
+        if (startHandler.isStarting() || gameEngine.getGameHandler().getStartTask() != null) {
+            player.sendMessage(CC.prefix("§cLa partie est déjà en cours de démarrage.", CC.UHC_PREFIX));
+            return;
+        }
+
+        startHandler.startProcess(true);
+    }
 
     @Command(names = "say", description = "Envoyer une annonce")
     @SubCommand(names = "say", description = "Envoyer une annonce", priority = 1)

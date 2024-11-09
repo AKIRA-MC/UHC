@@ -3,23 +3,17 @@ package fr.akiramc.uhc.ore;
 import com.github.retrooper.packetevents.PacketEvents;
 import com.github.retrooper.packetevents.event.PacketListener;
 import com.github.retrooper.packetevents.event.PacketListenerPriority;
-import com.github.retrooper.packetevents.event.PacketReceiveEvent;
 import com.github.retrooper.packetevents.event.PacketSendEvent;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
-import com.github.retrooper.packetevents.protocol.world.chunk.BaseChunk;
-import com.github.retrooper.packetevents.protocol.world.chunk.Column;
-import com.github.retrooper.packetevents.protocol.world.states.WrappedBlockState;
-import com.github.retrooper.packetevents.util.Vector3i;
-import com.github.retrooper.packetevents.wrapper.play.client.WrapperPlayClientPlayerBlockPlacement;
-import com.github.retrooper.packetevents.wrapper.play.server.*;
+import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerBlockAction;
+import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerBlockChange;
+import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerMultiBlockChange;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.scheduler.Scheduler;
-import fr.akiramc.bukkit.util.block.BlockUtils;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.events.game.list.GameStartEvent;
 import fr.akiramc.uhc.ore.commands.OreHiderCommand;
 import fr.akiramc.uhc.profile.info.GameProfile;
-import io.github.retrooper.packetevents.util.SpigotConversionUtil;
 import lombok.Getter;
 import lombok.Setter;
 import org.bukkit.Bukkit;
@@ -54,24 +48,21 @@ public class OreHiderHandler implements PacketListener, Listener {
 
     @EventHandler
     public void onStartGame(GameStartEvent event) {
-        new Scheduler.Builder()
-                .asTimerTask(10)
-                .asTask(() -> {
+        new Scheduler.Builder().asTimerTask(10).asTask(() -> {
+            if (!enabled) {
+                return;
+            }
 
-                    if(!enabled) {
-                        return;
-                    }
+            players.values().forEach(oreHiderPlayer -> {
+                GameProfile gameProfile = oreHiderPlayer.getGameProfile();
+                Player player = gameProfile.getPlayer();
+                if (player == null || !gameProfile.isAlive()) {
+                    return;
+                }
 
-                    players.values().forEach(oreHiderPlayer -> {
-                        GameProfile gameProfile = oreHiderPlayer.getGameProfile();
-                        Player player = gameProfile.getPlayer();
-                        if (player == null || !gameProfile.isAlive()) {
-                            return;
-                        }
-
-                        oreHiderPlayer.updateHider(player);
-                    });
-                }).run();
+                oreHiderPlayer.updateHider(player);
+            });
+        }).run();
     }
 
     @Override

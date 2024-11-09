@@ -1,4 +1,4 @@
-package fr.akiramc.uhc.gloweffect;
+package fr.akiramc.uhc.effect.glow;
 
 import com.lunarclient.apollo.Apollo;
 import com.lunarclient.apollo.module.glow.GlowModule;
@@ -22,7 +22,6 @@ import java.awt.*;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
-import java.util.UUID;
 
 public class GlowEffectHandler implements Listener {
     private static final Map<ChatColor, Color> COLOR_MAPPINGS = new HashMap<>() {{

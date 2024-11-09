@@ -106,7 +106,7 @@ public class EngineWorldHandler implements WorldHandler {
                 .line(new TextLine(" §7■ §eHost: §3§l" + hostName + "   "))
                 .line(new TextLine(" §7■ §eJeu: §c§l" + gameEngine.getModuleHandler().getCurrentModule().getDisplayName() + "   "))
                 .line(SpacerLine.createSmall())
-                .line(new TextLine(" §7[§6§l!§7] §f§lVous avez besoin d'aide ?" + "      "))
+                .line(new TextLine(" §7[§6!§7] §f§lVous avez besoin d'aide ?" + "      "))
                 .line(new TextLine(" §8[§b§l▪ /rules - /helpop - /aide§8]" + "      "))
                 .line(new TextLine("§f§m+----§e§m----§6§m-----------§e§m----§f§m----+"))
                 .build();

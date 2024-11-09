@@ -61,7 +61,7 @@ public class TimberScenario extends WrappedScenario {
 
     @Override
     public boolean isEnabledAfterPvP() {
-        return false;
+        return true;
     }
 
     @Override
@@ -71,7 +71,7 @@ public class TimberScenario extends WrappedScenario {
 
     @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGHEST)
     public void onBlockBreak(BlockBreakEvent event) {
-        if (!Timers.PVP.isLoading() || !(event.getBlock().getType().name().contains("LOG"))) {
+        if (!(event.getBlock().getType().name().contains("LOG"))) {
             return;
         }
 
