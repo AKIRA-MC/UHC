@@ -63,7 +63,7 @@ public class WhitelistCommand {
         boolean isWhitelisted = currentInfo.isEnable() ? whitelistHandler.isWhitelisted(target, WhitelistPlayer.WhitelistState.AUTOMATIC) : whitelistHandler.isWhitelisted(target);
 
         if (!isWhitelisted) {
-            player.sendMessage(CC.prefix("§cLe joueur §4" + target + " §cn'est pas whitelisté" + (currentInfo.isEnable() ? " par l'host" : "") + ".", CC.UHC_PREFIX));
+            player.sendMessage(CC.prefix("§cLe joueur §4" + target + " §cn'est pas whitelisté" + (currentInfo.isEnable() ? " par un joueur" : "") + ".", CC.UHC_PREFIX));
             return;
         }
 
