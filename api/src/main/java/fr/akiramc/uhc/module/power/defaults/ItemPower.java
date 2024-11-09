@@ -18,6 +18,7 @@ public abstract class ItemPower extends Power {
     public static final String IN_HAND = "§8▎ §7Item en main";
 
     private boolean given = true;
+    private boolean glint = false;
 
     public ItemPower(GameProfile gameProfile, int cooldown, int maxUses) {
         super(gameProfile, cooldown, maxUses);
@@ -26,6 +27,14 @@ public abstract class ItemPower extends Power {
     public abstract Material getMaterial();
 
     public void onGive(Player player) {
+    }
+
+    public void setGlint(boolean glint) {
+        this.glint = glint;
+    }
+
+    public boolean hasGlint() {
+        return glint;
     }
 
     public boolean onPreInteraction(Player player) {
