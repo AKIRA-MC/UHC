@@ -2,7 +2,7 @@ package fr.akiramc.uhc.module.pack;
 
 import org.bukkit.inventory.ItemStack;
 
-public class ModulePack {
+public abstract class ModulePack {
     private final String url;
     private final String cleanUrl;
     private final ItemStack itemStack;
@@ -24,4 +24,6 @@ public class ModulePack {
     public ItemStack getItemStack() {
         return itemStack;
     }
+
+    public abstract String getHash();
 }

@@ -1,5 +1,8 @@
 package fr.akiramc.uhc.module.menu.pack;
 
+import com.github.retrooper.packetevents.PacketEvents;
+import com.github.retrooper.packetevents.wrapper.configuration.server.WrapperConfigServerResourcePackSend;
+import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerResourcePackSend;
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.button.DisplayButton;
 import fr.akiramc.bukkit.menu.button.GlassButton;
@@ -12,6 +15,8 @@ import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.pack.ModulePack;
 import lombok.RequiredArgsConstructor;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
@@ -74,7 +79,14 @@ public class PackMenu extends GlassMenu {
         @Override
         public void clicked(Player player, ClickType clickType) {
             player.closeInventory();
-            player.setResourcePack(modulePack.getUrl());
+
+            WrapperPlayServerResourcePackSend packSend = new WrapperPlayServerResourcePackSend(
+                    modulePack.getUrl(),
+                    modulePack.getHash(),
+                    true,
+                    LegacyComponentSerializer.legacySection().deserialize("§fLe pack est §cobligatoire§f pour jouer.")
+            );
+            PacketEvents.getAPI().getPlayerManager().sendPacket(player, packSend);
 
             if (modulePack.getItemStack() != null) {
                 player.sendMessage(CC.prefix("Si le pack de texture ne s'applique §cpas§f, veuillez §aautoriser§f les ressources externes dans vos " +
