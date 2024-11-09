@@ -55,14 +55,15 @@ public class WhitelistThread {
         call.enqueue(new Callback() {
             @Override
             public void onFailure(@NotNull Call call, @NotNull IOException e) {
-                handleError(code);
+                handleError(code, e);
             }
 
             @Override
             public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
                 int statusCode = response.code();
                 if (statusCode != 200 || response.body() == null) {
-                    handleError(code);
+                    handleError(code, null);
+                    response.close();
                     return;
                 }
 
@@ -78,8 +79,12 @@ public class WhitelistThread {
         });
     }
 
-    private void handleError(String code) {
+    private void handleError(String code, IOException exception) {
+        if (exception != null) {
+            exception.printStackTrace();
+        }
         whitelistAutoInfo.setWhitelistedGame(null);
+        whitelistAutoInfo.setEnable(false);
         GameEngine gameEngine = whitelistAutoInfo.getWhitelistHandler().getGameEngine();
         GameProfile gameProfile = gameEngine.getGameHandler().getHostProfile();
 
