@@ -257,7 +257,7 @@ public class ModuleCommand {
         List<GameProfile> targets = new ArrayList<>();
         for (String str : targetName.split(" ")) {
             GameProfile target = gameEngine.getProfileHandler().getProfile(str);
-            if (target.isAlive() || target.isObfuscatedDeath()) {
+            if (target != null && (target.isAlive() || target.isObfuscatedDeath())) {
                 targets.add(target);
             }
         }
