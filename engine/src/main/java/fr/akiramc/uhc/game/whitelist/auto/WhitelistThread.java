@@ -73,7 +73,9 @@ public class WhitelistThread {
                 HostMCGame game = GSON.fromJson(body, HostMCGame.class);
                 whitelistAutoInfo.setWhitelistedGame(game);
                 whitelistHandler.clearWhitelist(WhitelistPlayer.WhitelistState.MANUAL);
-                game.getPlayers().forEach(player -> whitelistHandler.addWhitelisted(player.getName(), WhitelistPlayer.WhitelistState.AUTOMATIC));
+                if (game != null && game.getPlayers() != null) {
+                    game.getPlayers().forEach(player -> whitelistHandler.addWhitelisted(player.getName(), WhitelistPlayer.WhitelistState.AUTOMATIC));
+                }
                 response.close();
             }
         });
