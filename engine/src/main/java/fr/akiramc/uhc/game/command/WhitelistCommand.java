@@ -102,20 +102,19 @@ public class WhitelistCommand {
             player.sendMessage("  §7■ §eInfo: §a" + gameHandler.getPlayers().size() + "§7/§c" + gameHandler.getGameConfiguration().getSlots());
             if (realNames.isEmpty()) {
                 player.sendMessage("  §7■ §6Joueurs: §cAucun joueur whitelisté.");
-                return;
-            }
+            } else {
+                StringBuilder builder = new StringBuilder();
+                for (String realName : realNames) {
+                    if (!builder.isEmpty()) {
+                        builder.append("§8, ");
+                    }
 
-            StringBuilder builder = new StringBuilder();
-            for (String realName : realNames) {
-                if (!builder.isEmpty()) {
-                    builder.append("§8, ");
+                    boolean online = Bukkit.getPlayer(realName) != null;
+                    ChatColor color = online ? ChatColor.GREEN : ChatColor.RED;
+                    builder.append(color).append(realName);
                 }
-
-                boolean online = Bukkit.getPlayer(realName) != null;
-                ChatColor color = online ? ChatColor.GREEN : ChatColor.RED;
-                builder.append(color).append(realName);
+                player.sendMessage("  §7■ §6Joueurs: " + builder);
             }
-            player.sendMessage("  §7■ §6Joueurs: " + builder);
             player.sendMessage();
             player.sendMessage("§7§m+-------§c§m-------§4§m--------------§c§m-------§7§m-------+");
         });
