@@ -437,6 +437,10 @@ public class HostCommand {
 
         API.getExecutorService().execute(StopCommand::uploadLogs);
 
+        ServerHandler serverHandler = API.getServerHandler();
+        serverHandler.setStopped(true);
+        serverHandler.removeServer(Bukkit.getPort());
+
         player.getServer().shutdown();
     }
 
