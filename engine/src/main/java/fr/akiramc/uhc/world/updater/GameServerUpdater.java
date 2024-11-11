@@ -85,6 +85,10 @@ public class GameServerUpdater implements ServerUpdater {
             return UHCStatus.PLAYING;
         }
 
+        if (gameHandler.getWinHandler().isWon()) {
+            return UHCStatus.FINISHED;
+        }
+
         return switch (gameHandler.getGameState()) {
             case WAITING -> UHCStatus.WAITING;
             case PLAYING -> UHCStatus.PLAYING;
