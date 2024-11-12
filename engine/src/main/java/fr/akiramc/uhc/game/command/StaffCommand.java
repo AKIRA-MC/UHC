@@ -8,6 +8,7 @@ import fr.akiramc.bukkit.util.block.BlockLocation;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.rank.RankWeight;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.configuration.menu.staff.TopLuckMenu;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.profile.info.alert.ProfileAlert;
@@ -16,6 +17,7 @@ import lombok.RequiredArgsConstructor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.metadata.FixedMetadataValue;
 
@@ -102,6 +104,14 @@ public class StaffCommand {
 
         profileAlert.setAlerted(!profileAlert.isAlerted());
         sender.sendMessage(CC.prefix("Les alertes sont maintenant " + (profileAlert.isAlerted() ? "§aactivées" : "§cdésactivées") + "§f.", CC.STAFF_PREFIX));
+    }
+
+    @Command(names = "cancelshutdown", weight = RankWeight.RESP)
+    public void cancelShutdown(CommandSender sender) {
+        EngineGameHandler gameHandler = gameEngine.getGameHandler();
+        gameHandler.setCancelledShutdown(!gameHandler.isCancelledShutdown());
+
+        sender.sendMessage(CC.prefix("L'arrêt §aautomatique§f du §bserveur§f est " + (gameHandler.isCancelledShutdown() ? "§cannulé" : "§aactivé") + "§f.", CC.STAFF_PREFIX));
     }
 
 }

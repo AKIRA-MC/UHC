@@ -1,17 +1,24 @@
 package fr.akiramc.uhc.game.win;
 
+import fr.akiramc.bukkit.BukkitAPI;
+import fr.akiramc.bukkit.util.SpigotLogFetcher;
 import fr.akiramc.bukkit.util.chat.CC;
+import fr.akiramc.bukkit.util.hastebin.HasteBin;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.API;
+import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.match.data.MatchData;
 import fr.akiramc.shared.match.defaults.MatchUHC;
 import fr.akiramc.shared.match.profile.defaults.MatchUHCProfile;
 import fr.akiramc.shared.match.win.MatchWinData;
 import fr.akiramc.shared.match.win.defaults.MatchRoleWinData;
+import fr.akiramc.shared.protocol.discord.Channel;
+import fr.akiramc.shared.protocol.discord.DiscordMessagePacket;
+import fr.akiramc.shared.server.ServerData;
+import fr.akiramc.shared.server.ServerHandler;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
-import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.Role;
@@ -30,7 +37,9 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.meta.FireworkMeta;
 import org.bukkit.util.Vector;
 
+import java.io.File;
 import java.util.*;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Collectors;
 
 @Getter
@@ -162,71 +171,128 @@ public class EngineWinHandler implements WinHandler {
         long currentTime = System.currentTimeMillis();
         long endTime = currentTime - gameHandler.getStartTime();
         module.onEnd(endTime);
-        if (!module.mustSaveMatch(endTime)) {
-            return;
-        }
+        if (module.mustSaveMatch(endTime)) {
+            MatchData<? extends MatchUHC> matchData = module.getMatchData();
 
-        MatchData<? extends MatchUHC> matchData = module.getMatchData();
-
-        if (matchData == null) {
-            return;
-        }
-
-        MatchUHC matchUHC = matchData.getMatch();
-        matchUHC.setStartTime(gameHandler.getStartTime());
-        matchUHC.setEndTime(currentTime);
-        matchUHC.setGameName(gameHandler.getGameConfiguration().getName());
-        matchUHC.setHostUniqueId(gameHandler.getHost());
-
-        MatchWinData winData = matchUHC.getWinData();
-        winData.addAllWinners(new HashSet<>(gameHandler.getPlayers()));
-
-        if (winData instanceof MatchRoleWinData roleWinData) {
-            roleWinData.setCampName(winners.getColor().toString() + winners.getName());
-        }
-
-        for (UUID uuid : gameHandler.getPlayingPlayers()) {
-            GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(uuid);
-
-            if (gameProfile.isNPC()) {
-                continue;
+            if (matchData == null) {
+                return;
             }
 
-            MatchUHCProfile matchProfile = gameProfile.getMatchProfile();
-            if (!gameProfile.hasPlayed() || matchProfile == null) {
-                continue;
+            MatchUHC matchUHC = matchData.getMatch();
+            matchUHC.setStartTime(gameHandler.getStartTime());
+            matchUHC.setEndTime(currentTime);
+            matchUHC.setGameName(gameHandler.getGameConfiguration().getName());
+            matchUHC.setHostUniqueId(gameHandler.getHost());
+
+            MatchWinData winData = matchUHC.getWinData();
+            winData.addAllWinners(new HashSet<>(gameHandler.getPlayers()));
+
+            if (winData instanceof MatchRoleWinData roleWinData) {
+                roleWinData.setCampName(winners.getColor().toString() + winners.getName());
             }
 
+            for (UUID uuid : gameHandler.getPlayingPlayers()) {
+                GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(uuid);
 
-            gameProfile.incrementMatchStatistics();
-
-            if (winData instanceof MatchRoleWinData && (gameProfile.getRole() == null || gameProfile.getCamp() == null)) {
-                continue;
-            }
-
-            matchUHC.addProfile(matchProfile);
-
-            API.getStatisticsHandler().loadModel(uuid, statisticModel -> {
-                module.incrementStatistics(gameProfile, statisticModel);
-                API.getStatisticsHandler().updateModel(uuid, statisticModel);
-            });
-
-            API.getProfileHandler().loadProfile(uuid, loadedProfile -> {
-                if (loadedProfile == null) {
-                    return;
+                if (gameProfile.isNPC()) {
+                    continue;
                 }
 
-                module.onSave(gameProfile, loadedProfile);
+                MatchUHCProfile matchProfile = gameProfile.getMatchProfile();
+                if (!gameProfile.hasPlayed() || matchProfile == null) {
+                    continue;
+                }
 
-                loadedProfile.getMatch().addMatchId(matchData.getId());
-                API.getProfileHandler().saveProfile(loadedProfile);
-            });
+
+                gameProfile.incrementMatchStatistics();
+
+                if (winData instanceof MatchRoleWinData && (gameProfile.getRole() == null || gameProfile.getCamp() == null)) {
+                    continue;
+                }
+
+                matchUHC.addProfile(matchProfile);
+
+                API.getStatisticsHandler().loadModel(uuid, statisticModel -> {
+                    module.incrementStatistics(gameProfile, statisticModel);
+                    API.getStatisticsHandler().updateModel(uuid, statisticModel);
+                });
+
+                API.getProfileHandler().loadProfile(uuid, loadedProfile -> {
+                    if (loadedProfile == null) {
+                        return;
+                    }
+
+                    module.onSave(gameProfile, loadedProfile);
+
+                    loadedProfile.getMatch().addMatchId(matchData.getId());
+                    API.getProfileHandler().saveProfile(loadedProfile);
+                });
+            }
+
+            API.getMatchHandler().saveMatch(matchData);
+            TextComponent textComponent = new TextComponent(CC.prefix("Un §erésumé§f de la partie est disponible. §e[§6≡ §eRésumé]", CC.GAME_PREFIX));
+            textComponent.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/match " + matchData.getId().toString()));
+            Bukkit.spigot().broadcast(textComponent);
         }
 
-        API.getMatchHandler().saveMatch(matchData);
-        TextComponent textComponent = new TextComponent(CC.prefix("Un §erésumé§f de la partie est disponible. §e[§6≡ §eRésumé]", CC.GAME_PREFIX));
-        textComponent.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/match " + matchData.getId().toString()));
-        Bukkit.spigot().broadcast(textComponent);
+        ServerHandler serverHandler = API.getServerHandler();
+        ServerData serverData = serverHandler.getServer(Bukkit.getPort());
+        if (!ClientAPI.DEV && !serverData.getId().contains("-Dev") && !gameHandler.isCancelledShutdown()) {
+
+            Bukkit.broadcastMessage(CC.prefix("§cLa partie est terminée, le serveur va s'arrêter dans §c§lquelques minutes§c.", CC.GAME_PREFIX));
+
+            BukkitAPI.getExecutorService().execute(() -> {
+
+                String serverName = serverData.getId();
+                String discordTimeStamp = "<t:" + currentTime / 1000 + ">";
+                String serverDisplay = serverName == null ? "" : " (" + serverName + " | HOST-" + serverData.getServerId().substring(0, 6) + ")";
+
+                String fullMessage = "> " + discordTimeStamp + serverDisplay + " `" + gameHandler.getHostProfile().getName() + "`";
+
+
+                try {
+                    File logsFile = new File(Bukkit.getWorldContainer().getAbsolutePath().replace("/./", "/") + "/logs");
+                    StringBuilder logs = SpigotLogFetcher.fetchLog(logsFile);
+                    String url = HasteBin.paste(logs.toString());
+
+
+
+                    fullMessage = fullMessage + " [Lien vers les logs]" + "("+ url +")" + " (Suppression <t:" + (currentTime / 1000 + 300) + ":R>)";
+
+                    API.getProtocolHandler().sendPacket(new DiscordMessagePacket(
+                            Channel.LOGS_SERVERS,
+                            fullMessage
+                    ));
+
+                    Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
+                        Bukkit.getOnlinePlayers().forEach(player -> player.kickPlayer("§cArrêt du serveur..."));
+
+                        serverHandler.setStopped(true);
+                        serverHandler.removeServer(Bukkit.getPort());
+
+                        Bukkit.shutdown();
+                    }, 20 * 60 * 5);
+                } catch (Exception e) {
+                    fullMessage = fullMessage + " Le serveur est dans l'incapacité de récupérer les logs, veuillez les récupérer manuellement. (Suppression <t:" + (currentTime / 1000 + 600) + ":R>)";
+
+                    API.getProtocolHandler().sendPacket(new DiscordMessagePacket(
+                            Channel.LOGS_SERVERS,
+                            fullMessage
+                    ));
+
+                    Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
+                        Bukkit.getOnlinePlayers().forEach(player -> player.kickPlayer("§cArrêt du serveur..."));
+
+                        serverHandler.setStopped(true);
+                        serverHandler.removeServer(Bukkit.getPort());
+
+                        Bukkit.shutdown();
+                    }, 20 * 60 * 10);
+                }
+            });
+
+
+        }
     }
 
     @Override

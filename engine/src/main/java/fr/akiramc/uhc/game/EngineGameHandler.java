@@ -79,6 +79,7 @@ public class EngineGameHandler implements GameHandler {
     private long startTime = -1L;
 
     private boolean privateServer;
+    private boolean cancelledShutdown = false;
 
     public EngineGameHandler(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
