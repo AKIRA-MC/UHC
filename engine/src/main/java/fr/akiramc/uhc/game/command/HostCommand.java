@@ -428,10 +428,10 @@ public class HostCommand {
             return;
         }
 
-        /*if (gameEngine.getGameHandler().getGameState() == GameState.PLAYING && !gameEngine.getGameHandler().getWinHandler().isWon()) {
+        if (gameEngine.getGameHandler().getGameState() == GameState.PLAYING) {
             player.sendMessage(CC.prefix("§cTu ne peux pas arrêter une partie en cours.", CC.UHC_PREFIX));
             return;
-        }*/
+        }
 
         Bukkit.getOnlinePlayers().forEach(target -> target.kickPlayer("§cArrêt du serveur..."));
 
