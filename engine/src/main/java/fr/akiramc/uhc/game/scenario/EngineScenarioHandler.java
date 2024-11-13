@@ -36,6 +36,7 @@ public class EngineScenarioHandler implements ScenarioHandler {
         this.registerScenario(new CatEyesScenario(gameEngine));
         this.registerScenario(new CutCleanScenario(gameEngine));
         this.registerScenario(new HasteyBoysScenario(gameEngine));
+        this.registerScenario(new QuiverScenario(gameEngine));
         this.registerScenario(new SafeMinersScenario(gameEngine));
         this.registerScenario(new TimberScenario(gameEngine));
         this.registerScenario(new GoneFishingScenario(gameEngine));
