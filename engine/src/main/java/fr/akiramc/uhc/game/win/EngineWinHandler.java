@@ -1,6 +1,7 @@
 package fr.akiramc.uhc.game.win;
 
 import fr.akiramc.bukkit.BukkitAPI;
+import fr.akiramc.bukkit.server.command.StopCommand;
 import fr.akiramc.bukkit.util.SpigotLogFetcher;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.hastebin.HasteBin;
@@ -238,13 +239,12 @@ public class EngineWinHandler implements WinHandler {
         ServerHandler serverHandler = API.getServerHandler();
         ServerData serverData = serverHandler.getServer(Bukkit.getPort());
         if (!ClientAPI.DEV && !serverData.getId().contains("-Dev") && !gameHandler.isCancelledShutdown()) {
-
-            Bukkit.broadcastMessage(CC.prefix("§cLa partie est terminée, le serveur va s'arrêter dans §c§lquelques minutes§c.", CC.GAME_PREFIX));
+            Bukkit.broadcastMessage(CC.prefix("§cLa partie est terminée, le serveur va s'arrêter dans §c§lquelques minutes§c.", CC.UHC_PREFIX));
 
             BukkitAPI.getExecutorService().execute(() -> {
-
+                long discordCurrentTime = System.currentTimeMillis();
                 String serverName = serverData.getId();
-                String discordTimeStamp = "<t:" + currentTime / 1000 + ">";
+                String discordTimeStamp = "<t:" + discordCurrentTime / 1000 + ">";
                 String serverDisplay = serverName == null ? "" : " (" + serverName + " | HOST-" + serverData.getServerId().substring(0, 6) + ")";
 
                 String fullMessage = "> " + discordTimeStamp + serverDisplay + " `" + gameHandler.getHostProfile().getName() + "`";
@@ -255,12 +255,17 @@ public class EngineWinHandler implements WinHandler {
                     StringBuilder logs = SpigotLogFetcher.fetchLog(logsFile);
                     String url = HasteBin.paste(logs.toString());
 
-                    fullMessage = fullMessage + " [Lien vers les logs]" + "("+ url +")" + " (Suppression <t:" + (currentTime / 1000 + 300) + ":R>)";
+                    fullMessage = fullMessage + " [Lien vers les logs]" + "("+ url +")" + " (Suppression <t:" + (discordCurrentTime / 1000 + 300) + ":R>)";
 
-                    API.getProtocolHandler().sendPacket(new DiscordMessagePacket(Channel.LOGS_SERVERS, fullMessage));
+                    API.getProtocolHandler().sendPacket(new DiscordMessagePacket(
+                            Channel.LOGS_SERVERS,
+                            fullMessage
+                    ));
 
                     Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
                         Bukkit.getOnlinePlayers().forEach(player -> player.kickPlayer("§cArrêt du serveur..."));
+
+                        StopCommand.sendDiscordMessage(null);
 
                         serverHandler.setStopped(true);
                         serverHandler.removeServer(Bukkit.getPort());
@@ -268,19 +273,12 @@ public class EngineWinHandler implements WinHandler {
                         Bukkit.shutdown();
                     }, 20 * 60 * 5);
                 } catch (Exception e) {
-                    fullMessage = fullMessage + " Le serveur est dans l'incapacité de récupérer les logs, veuillez les récupérer manuellement. " +
-                            "(Suppression <t:" + (currentTime / 1000 + 600) + ":R>)";
+                    fullMessage = fullMessage + " Le serveur est dans l'incapacité de récupérer les logs, veuillez les récupérer manuellement. (<@&1124016681505800272>)";
 
-                    API.getProtocolHandler().sendPacket(new DiscordMessagePacket(Channel.LOGS_SERVERS, fullMessage));
-
-                    Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
-                        Bukkit.getOnlinePlayers().forEach(player -> player.kickPlayer("§cArrêt du serveur..."));
-
-                        serverHandler.setStopped(true);
-                        serverHandler.removeServer(Bukkit.getPort());
-
-                        Bukkit.shutdown();
-                    }, 20 * 60 * 10);
+                    API.getProtocolHandler().sendPacket(new DiscordMessagePacket(
+                            Channel.LOGS_SERVERS,
+                            fullMessage
+                    ));
                 }
             });
 

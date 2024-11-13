@@ -47,6 +47,7 @@ public class RoleTimer extends CustomTimer {
         gameHandler.setChat(false);
         List<QuickRoleInfo> roles = new ArrayList<>(gameHandler.getGameConfiguration().getEnabledRoles());
         Collections.shuffle(roles);
+        Collections.shuffle(gameHandler.getPlayers());
 
         List<UUID> affectedPlayers = new ArrayList<>();
         for (UUID uuid : gameHandler.getPlayers()) {

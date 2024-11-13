@@ -21,6 +21,7 @@ import org.bukkit.block.Block;
 import org.bukkit.entity.ExperienceOrb;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.scheduler.BukkitRunnable;
 
@@ -169,6 +170,12 @@ public class EngineProfileDeath implements ProfileDeath {
 
             Player player = this.profile.getPlayer();
             if (player != null) {
+                PlayerInventory playerInventory = player.getInventory();
+                int firstEmpty = playerInventory.firstEmpty();
+
+                if (firstEmpty >= 0 && firstEmpty < 9) {
+                    playerInventory.setHeldItemSlot(firstEmpty);
+                }
                 player.teleport(this.getDeathLocation());
             }
         }, 2);
