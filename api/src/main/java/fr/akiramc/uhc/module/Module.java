@@ -136,6 +136,10 @@ public abstract class Module {
         return new HashMap<>();
     }
 
+    public Menu getGroupsMenu(Menu menu) {
+        return null;
+    }
+
     public final MatchData<? extends MatchUHC> getMatchData() {
         return matchData;
     }

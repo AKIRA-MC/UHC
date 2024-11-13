@@ -106,7 +106,14 @@ public class ModuleMenu extends GlassMenu {
             if (engineGroupHandler.getGroupParameters().isEmpty()) {
                 lore.add("§4§l» §c§mCliquez-ici pour y accéder");
             } else {
-                lore.add(CC.CLICK_ME);
+
+                Module module = gameEngine.getModuleHandler().getCurrentModule();
+                if (module.getGroupsMenu(ModuleMenu.this) != null) {
+                    lore.add("§6§l» §eClic-gauche: §fActiver ou désactiver");
+                    lore.add("§6§l» §eClic-droit: §fConfigurer les groupes");
+                } else {
+                    lore.add(CC.CLICK_ME);
+                }
             }
 
             return new ItemBuilder(Material.LEASH).setName("§6§lAutomatisation des Groupes").setLore(lore).toItemStack();
@@ -119,6 +126,15 @@ public class ModuleMenu extends GlassMenu {
 
             if (engineGroupHandler.getGroupParameters().isEmpty()) {
                 return;
+            }
+
+            if (clickType.isRightClick()) {
+                Module module = gameEngine.getModuleHandler().getCurrentModule();
+                Menu groupsMenu = module.getGroupsMenu(ModuleMenu.this);
+                if (groupsMenu != null) {
+                    BukkitAPI.getMenuHandler().openMenu(player, groupsMenu);
+                    return;
+                }
             }
 
             engineGroupHandler.setAutomaticGroup(!engineGroupHandler.isAutomaticGroup());
