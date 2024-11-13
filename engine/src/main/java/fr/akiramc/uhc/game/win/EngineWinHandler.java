@@ -164,8 +164,8 @@ public class EngineWinHandler implements WinHandler {
         for (Player player : Bukkit.getOnlinePlayers()) {
             spawnFireworks(player.getLocation(), 5);
 
-            Title.sendTitle(player, 10, 100, 10, "§6§lFIN DE PARTIE", "§fVictoire du camp des " + winners.getColor() + "§l" + winners.getName() +
-                    " §7(§a§l" + gameHandler.getPlayers().size() + "§7/§a" + validProfiles.size() + "§7)");
+            Title.sendTitle(player, 10, 100, 10, "§6§lFIN DE PARTIE", "§fVictoire du camp des " + winners.getColor() + "§l" +
+                    winners.getName() + " §7(§a§l" + gameHandler.getPlayers().size() + "§7/§a" + validProfiles.size() + "§7)");
         }
 
         long currentTime = System.currentTimeMillis();
@@ -255,14 +255,9 @@ public class EngineWinHandler implements WinHandler {
                     StringBuilder logs = SpigotLogFetcher.fetchLog(logsFile);
                     String url = HasteBin.paste(logs.toString());
 
-
-
                     fullMessage = fullMessage + " [Lien vers les logs]" + "("+ url +")" + " (Suppression <t:" + (currentTime / 1000 + 300) + ":R>)";
 
-                    API.getProtocolHandler().sendPacket(new DiscordMessagePacket(
-                            Channel.LOGS_SERVERS,
-                            fullMessage
-                    ));
+                    API.getProtocolHandler().sendPacket(new DiscordMessagePacket(Channel.LOGS_SERVERS, fullMessage));
 
                     Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
                         Bukkit.getOnlinePlayers().forEach(player -> player.kickPlayer("§cArrêt du serveur..."));
@@ -273,12 +268,10 @@ public class EngineWinHandler implements WinHandler {
                         Bukkit.shutdown();
                     }, 20 * 60 * 5);
                 } catch (Exception e) {
-                    fullMessage = fullMessage + " Le serveur est dans l'incapacité de récupérer les logs, veuillez les récupérer manuellement. (Suppression <t:" + (currentTime / 1000 + 600) + ":R>)";
+                    fullMessage = fullMessage + " Le serveur est dans l'incapacité de récupérer les logs, veuillez les récupérer manuellement. " +
+                            "(Suppression <t:" + (currentTime / 1000 + 600) + ":R>)";
 
-                    API.getProtocolHandler().sendPacket(new DiscordMessagePacket(
-                            Channel.LOGS_SERVERS,
-                            fullMessage
-                    ));
+                    API.getProtocolHandler().sendPacket(new DiscordMessagePacket(Channel.LOGS_SERVERS, fullMessage));
 
                     Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
                         Bukkit.getOnlinePlayers().forEach(player -> player.kickPlayer("§cArrêt du serveur..."));

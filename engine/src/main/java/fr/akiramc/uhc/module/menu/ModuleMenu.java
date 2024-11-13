@@ -63,7 +63,7 @@ public class ModuleMenu extends GlassMenu {
                 .filter(info -> info.getCamp().equals(camp))
                 .count()).reversed());
         biggestCamps.removeIf(camp -> camp.isSolo() || camp.isDisplayAsSolo());
-        buttons.putAll(module.getCustomButtons());
+        buttons.putAll(module.getCustomButtons(this));
 
         if (!biggestCamps.isEmpty()) {
             Camp camp = biggestCamps.get(0);

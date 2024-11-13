@@ -1,6 +1,7 @@
 package fr.akiramc.uhc.module;
 
 import fr.akiramc.bukkit.menu.Button;
+import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.scoreboard.sidebar.SidebarAddon;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.match.data.MatchData;
@@ -131,7 +132,7 @@ public abstract class Module {
         return new HashMap<>();
     }
 
-    public Map<Integer, Button> getCustomButtons() {
+    public Map<Integer, Button> getCustomButtons(Menu menu) {
         return new HashMap<>();
     }
 
