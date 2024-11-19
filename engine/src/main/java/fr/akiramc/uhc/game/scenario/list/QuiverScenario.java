@@ -12,6 +12,8 @@ import org.bukkit.Material;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.inventory.CraftItemEvent;
+import org.bukkit.event.inventory.InventoryAction;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.player.PlayerPickupItemEvent;
@@ -114,7 +116,7 @@ public class QuiverScenario extends WrappedScenario {
         Player player = (Player) event.getWhoClicked();
         ItemStack item = player.getItemOnCursor();
 
-        if (item == null || item.getType() != Material.ARROW) {
+        if (item == null || item.getType() != Material.ARROW || event.getAction() == InventoryAction.DROP_ALL_CURSOR) {
             return;
         }
 
@@ -134,26 +136,74 @@ public class QuiverScenario extends WrappedScenario {
     }
 
     @EventHandler
+    public void onCraft(CraftItemEvent event) {
+        Player player = (Player) event.getWhoClicked();
+        ItemStack item = event.getCurrentItem();
+
+        if (item == null) {
+            return;
+        }
+
+        if (item.getType() == Material.ARROW) {
+            int arrowCount = 0;
+            int maxArrow = getConfiguration(ArrowConfiguration.class).getValue();
+
+            for (ItemStack content : player.getInventory().getContents()) {
+                if (content != null && content.getType() == Material.ARROW) {
+                    arrowCount += content.getAmount();
+                }
+            }
+            arrowCount += event.getRecipe().getResult().getAmount();
+            if (player.getItemOnCursor() != null && player.getItemOnCursor().getType() == Material.ARROW) {
+                arrowCount += player.getItemOnCursor().getAmount();
+            }
+
+            if (arrowCount > maxArrow) {
+                event.setCancelled(true);
+                alertPlayer(player);
+            }
+        }
+    }
+
+    @EventHandler
     public void onDrag(InventoryDragEvent event) {
         Player player = (Player) event.getWhoClicked();
         ItemStack item = event.getOldCursor();
 
-        if (item == null || item.getType() != Material.ARROW) {
+        if (item == null) {
             return;
         }
 
-        int arrowCount = 0;
-        int maxArrow = getConfiguration(ArrowConfiguration.class).getValue();
+        if (item.getType() == Material.ARROW) {
+            int arrowCount = 0;
+            int maxArrow = getConfiguration(ArrowConfiguration.class).getValue();
 
-        for (ItemStack content : player.getInventory().getContents()) {
-            if (content != null && content.getType() == Material.ARROW) {
-                arrowCount += content.getAmount();
+            for (ItemStack content : player.getInventory().getContents()) {
+                if (content != null && content.getType() == Material.ARROW) {
+                    arrowCount += content.getAmount();
+                }
+            }
+
+            if (arrowCount >= maxArrow) {
+                event.setCancelled(true);
+                alertPlayer(player);
             }
         }
 
-        if (arrowCount >= maxArrow) {
-            event.setCancelled(true);
-            alertPlayer(player);
+        if (item.getType() == Material.FEATHER) {
+            boolean hasFeather = player.getInventory().contains(Material.FEATHER);
+            int arrowCount = 0;
+
+            for (ItemStack content : player.getInventory().getContents()) {
+                if (content != null && content.getType() == Material.ARROW) {
+                    arrowCount += content.getAmount();
+                }
+            }
+
+            if (hasFeather && arrowCount > 0) {
+                event.setCancelled(true);
+                alertPlayer(player, true, true);
+            }
         }
     }
 
