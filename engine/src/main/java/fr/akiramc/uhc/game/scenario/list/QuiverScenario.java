@@ -12,10 +12,7 @@ import org.bukkit.Material;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.inventory.CraftItemEvent;
-import org.bukkit.event.inventory.InventoryAction;
-import org.bukkit.event.inventory.InventoryClickEvent;
-import org.bukkit.event.inventory.InventoryDragEvent;
+import org.bukkit.event.inventory.*;
 import org.bukkit.event.player.PlayerPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
 
@@ -138,13 +135,31 @@ public class QuiverScenario extends WrappedScenario {
     @EventHandler
     public void onCraft(CraftItemEvent event) {
         Player player = (Player) event.getWhoClicked();
-        ItemStack item = event.getCurrentItem();
+        ItemStack item = event.getRecipe().getResult();
 
         if (item == null) {
             return;
         }
 
         if (item.getType() == Material.ARROW) {
+            if (event.getClick() == ClickType.SHIFT_RIGHT || event.getClick() == ClickType.SHIFT_LEFT) {
+                player.sendMessage(CC.prefix("§cTu ne peux pas craft de flèches en shift-click.", CC.GAME_PREFIX));
+                event.setCancelled(true);
+                return;
+            }
+
+            int featherCount = 0;
+            for (ItemStack content : player.getInventory().getContents()) {
+                if (content != null && content.getType() == Material.FEATHER) {
+                    featherCount += content.getAmount();
+                }
+            }
+            if (featherCount > 0) {
+                event.setCancelled(true);
+                player.sendMessage(CC.prefix("§cTu ne peux pas craft de flèches si tu as des plumes dans ton inventaire.", CC.GAME_PREFIX));
+                return;
+            }
+
             int arrowCount = 0;
             int maxArrow = getConfiguration(ArrowConfiguration.class).getValue();
 
