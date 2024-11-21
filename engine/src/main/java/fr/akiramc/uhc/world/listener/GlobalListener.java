@@ -3,6 +3,7 @@ package fr.akiramc.uhc.world.listener;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.GameHandler;
+import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
@@ -22,12 +23,19 @@ public class GlobalListener implements Listener {
     public void onChat(AsyncPlayerChatEvent event) {
         Player player = event.getPlayer();
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
+        GameState gameState = gameEngine.getGameHandler().getGameState();
         if (!profile.isAlive()) {
             event.setCancelled(true);
             String spectatorMessage = "§7[Spectateur] " + player.getName() + " §8» §f" + event.getMessage();
 
             for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
                 GameProfile onlineProfile = gameEngine.getProfileHandler().getProfile(onlinePlayer);
+
+                if (gameState != GameState.PLAYING || gameHandler.getWinHandler().isWon()) {
+                    onlinePlayer.sendMessage(spectatorMessage);
+                    continue;
+                }
+
                 if (!onlineProfile.isAlive()) {
                     onlinePlayer.sendMessage(spectatorMessage);
                 }
