@@ -54,8 +54,7 @@ public class WaitingListener implements Listener {
 
         if (gameHandler.getHost() == null) {
             gameHandler.setHost(player.getUniqueId());
-            gameHandler.getBlacklistHandler().initializeBlacklist(player.getUniqueId());
-            gameHandler.getGameEngine().getWorldHandler().loadHologram(player.getName());
+            gameHandler.loadGame(player.getUniqueId());
 
             String serverType = gameEngine.getGameHandler().isPrivateServer() ? "§c§lServeur Privé" : "§6§lServeur Public";
             player.sendMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
@@ -87,8 +86,6 @@ public class WaitingListener implements Listener {
 
             player.sendMessage();
             player.sendMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
-
-            ClientAPI.getInstance().getProtocolHandler().sendPacket(new QueueCreatePacket(API.getServerHandler().getServerId(Bukkit.getPort())));
         } else {
             GameProfile hostProfile = gameHandler.getGameEngine().getProfileHandler().getProfile(gameHandler.getHost());
             if (hostProfile == null) {

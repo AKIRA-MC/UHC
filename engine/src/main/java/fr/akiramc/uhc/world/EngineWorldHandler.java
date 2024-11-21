@@ -45,10 +45,7 @@ import java.io.File;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.security.SecureRandom;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import static com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerMultiBlockChange.EncodedBlock;
 
@@ -83,7 +80,13 @@ public class EngineWorldHandler implements WorldHandler {
         pluginManager.registerEvents(new GlobalListener(gameEngine, gameEngine.getGameHandler()), gameEngine);
 
         pasteLobby();
-        Bukkit.getScheduler().runTaskLater(gameEngine, () -> API.getServerHandler().setServerUpdater(new GameServerUpdater(gameEngine)), 3 * 20);
+        Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
+            UUID host = gameEngine.getGameHandler().getHost();
+            if (host != null) {
+                gameEngine.getGameHandler().loadGame(host);
+            }
+            API.getServerHandler().setServerUpdater(new GameServerUpdater(gameEngine));
+        }, 3 * 20);
 
         Cuboid footballCuboid = new Cuboid(new Location(gameWorld, -36.5, 178, 35.5), new Location(gameWorld, -64.5, 178, -12.5));
         for (BlockLocation blockLocation : footballCuboid.getBlockList()) {

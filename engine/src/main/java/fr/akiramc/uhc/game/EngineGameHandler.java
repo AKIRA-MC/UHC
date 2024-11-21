@@ -6,6 +6,8 @@ import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.command.CommandHandler;
 import fr.akiramc.bukkit.protocol.HostAnnouncePacket;
 import fr.akiramc.shared.API;
+import fr.akiramc.shared.ClientAPI;
+import fr.akiramc.shared.server.protocol.queue.QueueCreatePacket;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.blacklist.EngineBlacklistHandler;
 import fr.akiramc.uhc.game.command.HostCommand;
@@ -27,6 +29,8 @@ import fr.akiramc.uhc.game.start.task.StartTask;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.game.whitelist.EngineWhitelistHandler;
 import fr.akiramc.uhc.game.win.EngineWinHandler;
+import fr.akiramc.uhc.profile.EngineProfileHandler;
+import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.team.EngineTeamHandler;
 import lombok.Getter;
@@ -70,7 +74,7 @@ public class EngineGameHandler implements GameHandler {
 
     private int duration = 0;
 
-    private UUID host = null;
+    private UUID host;
     private int announceCooldown = 0;
 
     private boolean chat = true;
@@ -99,6 +103,7 @@ public class EngineGameHandler implements GameHandler {
         this.lobbyLocation = new Location(lobbyWorld, 0.5, 180, 0.5, 90, 0);
 
         this.privateServer = System.getProperty("fr.akiramc.shared.private-server", "false").equalsIgnoreCase("true");
+        this.host = API.getServerHandler().getCreator();
 
         PluginManager pluginManager = Bukkit.getPluginManager();
         pluginManager.registerEvents(new MatchListener(gameEngine), gameEngine);
@@ -141,5 +146,18 @@ public class EngineGameHandler implements GameHandler {
         String serverId = API.getServerHandler().getServerId(Bukkit.getPort());
         this.announceCooldown = 120;
         API.getProtocolHandler().sendPacket(new HostAnnouncePacket(serverId));
+    }
+
+    public void loadGame(UUID hostId) {
+        String hostName = API.getProfileHandler().getUsername(hostId);
+        blacklistHandler.initializeBlacklist(hostId);
+        gameEngine.getWorldHandler().loadHologram(hostName);
+
+        EngineProfileHandler profileHandler = gameEngine.getProfileHandler();
+        if (!profileHandler.getProfilesMap().containsKey(hostId)) {
+            profileHandler.getProfilesMap().put(hostId, new EngineGameProfile(gameEngine, gameEngine.getModuleHandler().getCurrentModule(), hostName, hostId));
+        }
+
+        ClientAPI.getInstance().getProtocolHandler().sendPacket(new QueueCreatePacket(API.getServerHandler().getServerId(Bukkit.getPort())));
     }
 }

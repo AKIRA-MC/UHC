@@ -22,7 +22,8 @@ public class EngineProfileHandler implements GameProfileHandler {
 
     private final EngineGameProfile defaultNPCProfile;
 
-    private final Map<UUID, EngineGameProfile> profiles = new HashMap<>();
+    @Deprecated
+    private final Map<UUID, EngineGameProfile> profilesMap = new HashMap<>();
 
     public EngineProfileHandler(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
@@ -33,9 +34,8 @@ public class EngineProfileHandler implements GameProfileHandler {
         commandHandler.registerCommands(new ProfileCommand(gameEngine));
     }
 
-    @Override
     public Collection<EngineGameProfile> getProfiles() {
-        return profiles.values();
+        return profilesMap.values();
     }
 
     @Override
@@ -49,20 +49,20 @@ public class EngineProfileHandler implements GameProfileHandler {
         }
 
         Module module = gameEngine.getModuleHandler().getCurrentModule();
-        if (!profiles.containsKey(player.getUniqueId())) {
-            this.profiles.put(player.getUniqueId(), new EngineGameProfile(gameEngine, module, player));
+        if (!profilesMap.containsKey(player.getUniqueId())) {
+            this.profilesMap.put(player.getUniqueId(), new EngineGameProfile(gameEngine, module, player));
         }
 
-        return this.profiles.get(player.getUniqueId());
+        return this.profilesMap.get(player.getUniqueId());
     }
 
     @Override
     public EngineGameProfile getProfile(UUID uuid) {
-        return this.profiles.get(uuid);
+        return this.profilesMap.get(uuid);
     }
 
     @Override
     public GameProfile getProfile(String name) {
-        return this.profiles.values().stream().filter(profile -> profile.getName().equalsIgnoreCase(name)).findFirst().orElse(null);
+        return this.profilesMap.values().stream().filter(profile -> profile.getName().equalsIgnoreCase(name)).findFirst().orElse(null);
     }
 }

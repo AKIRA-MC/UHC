@@ -188,7 +188,9 @@ public class EngineGameProfile implements GameProfile {
         player.setFoodLevel(20);
         player.setExp(0);
         player.setLevel(0);
-        player.setGameMode(GameMode.SURVIVAL);
+        if (isAlive()) {
+            player.setGameMode(GameMode.SURVIVAL);
+        }
     }
 
     public void refreshHotbar() {
@@ -207,7 +209,9 @@ public class EngineGameProfile implements GameProfile {
         }
 
         this.clearInventory();
-        player.setGameMode(gameMode);
+        if (gameMode != null) {
+            player.setGameMode(gameMode);
+        }
         gameEngine.getItemHandler().getItems().forEach(lobbyItem -> {
             if (!((lobbyItem.isOnlyHost() && !this.hasHostAccess()) || (lobbyItem.isStaff() && !staff) || lobbyItem.isSpectator())) {
                 player.getInventory().setItem(lobbyItem.getSlot(), lobbyItem.getItemStack());
