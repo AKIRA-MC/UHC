@@ -89,45 +89,46 @@ public class HostCommand {
                 return;
             }
         }
-        if (gameEngine.getGameHandler().getCoHosts().contains(target.getUniqueId())) {
-            sender.sendMessage(CC.prefix("§cTu as déjà ajouté ce joueur à la liste des co-hosts.", CC.UHC_PREFIX));
+        GameProfile targetProfile = gameEngine.getProfileHandler().getProfile(target);
+        if (targetProfile.hasHostAccess()) {
+            sender.sendMessage(CC.prefix("§cCe joueur possède déjà les permissions d'host.", CC.UHC_PREFIX));
             return;
         }
 
+        sender.sendMessage(CC.prefix("§fTu as ajouté §a" + target.getName() + " §fà la liste des §bco-hosts§f.", CC.UHC_PREFIX));
+        gameEngine.getGameHandler().getCoHosts().add(target.getUniqueId());
         if (gameEngine.getGameHandler().getGameState() == GameState.WAITING) {
-            GameProfile targetProfile = gameEngine.getProfileHandler().getProfile(target);
             if (targetProfile.isAlive()) {
                 targetProfile.refreshHotbar();
             }
         }
-
-        gameEngine.getGameHandler().getCoHosts().add(target.getUniqueId());
-        sender.sendMessage(CC.prefix("§fTu as ajouté §a" + target.getName() + " §fà la liste des §bco-hosts§f.", CC.UHC_PREFIX));
-        if (gameEngine.getGameHandler().getGameState() == GameState.WAITING) {
-            gameEngine.getProfileHandler().getProfile(target).refreshHotbar();
-        }
     }
 
     @SubCommand(names = "remove", description = "Retirer un hôte", priority = 3)
-    public void removeCoHost(Player player, @Param(name = "joueur") Player target) {
-        if (!gameEngine.getProfileHandler().getProfile(player).isMainHost()) {
-            player.sendMessage(CC.prefix("§cTu dois être hôte pour effectuer cette commande.", CC.UHC_PREFIX));
+    public void removeCoHost(CommandSender sender, @Param(name = "joueur") Player target) {
+        if (sender instanceof Player player) {
+            if (!gameEngine.getProfileHandler().getProfile(player).isMainHost()
+                    && !API.getProfileHandler().getProfile(player.getUniqueId()).getRanks().isModerator()) {
+                sender.sendMessage(CC.prefix("§cTu dois être hôte pour effectuer cette commande.", CC.UHC_PREFIX));
+                return;
+            }
+        }
+
+        GameProfile targetProfile = gameEngine.getProfileHandler().getProfile(target);
+        if (targetProfile.isMainHost()) {
+            sender.sendMessage(CC.prefix("§cTu ne peux pas retirer l'host principal§c.", CC.UHC_PREFIX));
             return;
         }
 
         if (!gameEngine.getGameHandler().getCoHosts().contains(target.getUniqueId())) {
-            player.sendMessage(CC.prefix("§cTu n'as pas ajouté ce joueur à la liste des co-hosts.", CC.UHC_PREFIX));
+            sender.sendMessage(CC.prefix("§cTu n'as pas ajouté ce joueur à la liste des co-hosts.", CC.UHC_PREFIX));
             return;
         }
 
-        if (gameEngine.getGameHandler().getGameState() == GameState.WAITING) {
-            GameProfile targetProfile = gameEngine.getProfileHandler().getProfile(target);
-            targetProfile.refreshHotbar();
-        }
+        sender.sendMessage(CC.prefix("§fTu as retiré §a" + target.getName() + " §fde la liste des §bco-hosts§f.", CC.UHC_PREFIX));
         gameEngine.getGameHandler().getCoHosts().remove(target.getUniqueId());
-        player.sendMessage(CC.prefix("§fTu as retiré §a" + target.getName() + " §fde la liste des §bco-hosts§f.", CC.UHC_PREFIX));
         if (gameEngine.getGameHandler().getGameState() == GameState.WAITING) {
-            gameEngine.getProfileHandler().getProfile(target).refreshHotbar();
+            targetProfile.refreshHotbar();
         }
     }
 
