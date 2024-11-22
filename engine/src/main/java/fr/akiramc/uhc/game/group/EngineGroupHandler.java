@@ -56,7 +56,7 @@ public class EngineGroupHandler implements GroupHandler {
                     }
 
                     GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
-                    if (gameProfile.getRecentlyDamagedPlayers().isEmpty()) {
+                    if (!gameProfile.getRecentlyDamagedPlayers().isEmpty()) {
                         continue;
                     }
 
