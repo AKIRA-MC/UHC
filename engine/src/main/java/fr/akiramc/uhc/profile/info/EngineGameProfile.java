@@ -812,8 +812,8 @@ public class EngineGameProfile implements GameProfile {
             data.setHighestKills(this.kills);
         }
 
-        data.setDamageDealt((float) (data.getDamageDealt() + this.damageDealt));
-        data.setDamageTaken((float) (data.getDamageTaken() + this.damageTaken));
+        data.setDamageDealt(data.getDamageDealt() + this.damageDealt);
+        data.setDamageTaken(data.getDamageTaken() + this.damageTaken);
 
         long startTime = gameEngine.getGameHandler().getStartTime();
         long timeMatch = this.deathTime == -1L ? System.currentTimeMillis() - startTime : this.deathTime - startTime;
@@ -831,10 +831,10 @@ public class EngineGameProfile implements GameProfile {
         GameProfile killerProfile = killerPair.getLeft();
 
         if (killerProfile != null) {
-            data.addPlayerDeath(killerProfile.getName());
+            data.addPlayerDeath(killerProfile.getUniqueId());
         }
 
-        this.killedPlayers.keySet().forEach(profile -> data.addPlayerKill(profile.getName()));
+        this.killedPlayers.keySet().forEach(profile -> data.addPlayerKill(profile.getUniqueId()));
     }
 
     @Override
