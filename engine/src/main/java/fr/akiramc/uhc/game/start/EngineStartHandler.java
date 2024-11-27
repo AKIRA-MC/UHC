@@ -130,12 +130,12 @@ public class EngineStartHandler implements StartHandler {
 
         Module module = gameEngine.getModuleHandler().getCurrentModule();
 
-        TextComponent rulesComponent = new TextComponent("§7┃ §eRègles et détails de la partie. §6[§e§lClique§e - ➲§6]");
+        TextComponent rulesComponent = new TextComponent(CC.prefix("§eRègles et détails de la partie. §6[§e§lClique§e - ➲§6]", CC.UHC_PREFIX));
         rulesComponent.setHoverEvent(CC.hover("§eCliquez pour voir les règles et détails de la partie."));
         rulesComponent.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/rules"));
         Bukkit.spigot().broadcast(rulesComponent);
 
-        TextComponent scenarioComponent = new TextComponent("§7┃ §eDocument du mode de jeu. §3[§b§lClique§b - ➲§3]");
+        TextComponent scenarioComponent = new TextComponent(CC.prefix("§eDocument du mode de jeu. §3[§b§lClique§b - ➲§3]", CC.UHC_PREFIX));
         scenarioComponent.setHoverEvent(CC.hover("§eCliquez pour voir le document du mode de jeu."));
         scenarioComponent.setClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, module.getDocumentURL()));
         Bukkit.spigot().broadcast(scenarioComponent);

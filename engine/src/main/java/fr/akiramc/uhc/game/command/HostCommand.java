@@ -242,7 +242,7 @@ public class HostCommand {
         Bukkit.getPluginManager().callEvent(new GameHostRevivePlayerEvent(target, targetProfile));
     }
 
-    @Command(names = "heal", description = "Soigner un joueur ou tous les joueurs")
+    @Command(names = "heal", description = "Soigner un ou des joueurs")
     @SubCommand(names = "heal", description = "Soigner un joueur ou tous les joueurs", priority = 8)
     public void heal(Player player, @Param(name = "joueur", completePlayers = true, baseValue = "all") String pseudo) {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);

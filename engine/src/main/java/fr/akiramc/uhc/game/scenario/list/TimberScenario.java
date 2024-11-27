@@ -32,7 +32,7 @@ import java.util.List;
 import java.util.Map;
 
 public class TimberScenario extends WrappedScenario {
-    private static final int MAX_TIMER = 90;
+    private static final int MAX_TIMER = 200;
 
     private final Map<Location, Integer> limitTimber = new HashMap<>();
 
