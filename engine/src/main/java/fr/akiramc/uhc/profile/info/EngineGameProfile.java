@@ -6,11 +6,14 @@ import fr.akiramc.bukkit.scheduler.Scheduler;
 import fr.akiramc.bukkit.util.SitUtil;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.API;
+import fr.akiramc.shared.match.Match;
 import fr.akiramc.shared.match.data.MatchData;
 import fr.akiramc.shared.match.defaults.MatchUHC;
 import fr.akiramc.shared.match.profile.defaults.MatchRoleProfile;
 import fr.akiramc.shared.match.profile.defaults.MatchUHCProfile;
+import fr.akiramc.shared.mode.impl.UHCMode;
 import fr.akiramc.shared.profile.Profile;
+import fr.akiramc.shared.rank.RankWeight;
 import fr.akiramc.shared.statistics.StatisticData;
 import fr.akiramc.shared.statistics.defaults.RoleStatisticData;
 import fr.akiramc.uhc.GameEngine;
@@ -141,8 +144,8 @@ public class EngineGameProfile implements GameProfile {
             return;
         }
 
-        MatchData<? extends MatchUHC> matchData = module.getMatchData();
-        this.matchProfile = matchData != null ? matchData.getMatch().createProfile(uniqueId) : null;
+        MatchData<? extends Match> matchData = module.getMatchData();
+        this.matchProfile = matchData.getMatch() instanceof MatchUHC matchUHC ? matchUHC.createProfile(this.uniqueId) : null;
     }
 
     public EngineGameProfile(GameEngine gameEngine, Module module, Player player) {
@@ -268,7 +271,24 @@ public class EngineGameProfile implements GameProfile {
     public boolean isMainHost() {
         UUID host = gameEngine.getGameHandler().getHost();
 
-        return host != null && host.equals(this.uniqueId);
+        if (host != null && host.equals(this.uniqueId)) {
+            return true;
+        }
+
+        Module module = gameEngine.getModuleHandler().getCurrentModule();
+        UHCMode mode = API.getModeHandler().getMode(module.getModeId());
+        if (mode.hasPermission(this.uniqueId)) {
+            return true;
+        }
+
+        Profile profile = API.getProfileHandler().getProfile(this.uniqueId);
+
+        if (profile != null && (profile.getStaff().isStaff() || profile.getRanks().hasPermission(RankWeight.ADMIN))) {
+            return true;
+        }
+
+
+        return false;
     }
 
     @Override

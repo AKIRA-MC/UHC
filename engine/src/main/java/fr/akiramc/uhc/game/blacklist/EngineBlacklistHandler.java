@@ -5,7 +5,7 @@ import fr.akiramc.bukkit.command.CommandHandler;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.ProfileHandler;
 import fr.akiramc.shared.server.bukkit.impl.uhc.ClientUHCBlacklist;
-import fr.akiramc.shared.server.bukkit.impl.uhc.UHCBlacklist;
+import fr.akiramc.shared.server.bukkit.impl.mode.uhc.UHCBlacklist;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.blacklist.command.BlacklistCommand;

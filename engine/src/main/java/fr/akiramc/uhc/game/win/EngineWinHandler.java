@@ -8,15 +8,19 @@ import fr.akiramc.bukkit.util.hastebin.HasteBin;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.ClientAPI;
+import fr.akiramc.shared.match.Match;
 import fr.akiramc.shared.match.data.MatchData;
 import fr.akiramc.shared.match.defaults.MatchUHC;
 import fr.akiramc.shared.match.profile.defaults.MatchUHCProfile;
 import fr.akiramc.shared.match.win.MatchWinData;
 import fr.akiramc.shared.match.win.defaults.MatchRoleWinData;
+import fr.akiramc.shared.mode.impl.UHCMode;
 import fr.akiramc.shared.protocol.discord.Channel;
 import fr.akiramc.shared.protocol.discord.DiscordMessagePacket;
 import fr.akiramc.shared.server.ServerData;
 import fr.akiramc.shared.server.ServerHandler;
+import fr.akiramc.shared.statistics.StatisticData;
+import fr.akiramc.shared.statistics.defaults.RoleStatisticData;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
@@ -172,14 +176,14 @@ public class EngineWinHandler implements WinHandler {
         long currentTime = System.currentTimeMillis();
         long endTime = currentTime - gameHandler.getStartTime();
         module.onEnd(endTime);
-        if (module.mustSaveMatch(endTime)) {
-            MatchData<? extends MatchUHC> matchData = module.getMatchData();
+        UHCMode mode = API.getModeHandler().getMode(module.getModeId());
+        if (module.mustSaveMatch(endTime) && mode.getStatistics().isEnable()) {
+            MatchData<? extends Match> matchData = module.getMatchData();
 
-            if (matchData == null) {
+            if (matchData == null || !(matchData.getMatch() instanceof MatchUHC matchUHC)) {
                 return;
             }
 
-            MatchUHC matchUHC = matchData.getMatch();
             matchUHC.setStartTime(gameHandler.getStartTime());
             matchUHC.setEndTime(currentTime);
             matchUHC.setGameName(gameHandler.getGameConfiguration().getName());
@@ -214,7 +218,12 @@ public class EngineWinHandler implements WinHandler {
                 matchUHC.addProfile(matchProfile);
 
                 API.getStatisticsHandler().loadModel(uuid, statisticModel -> {
-                    module.incrementStatistics(gameProfile, statisticModel);
+                    StatisticData statisticData = mode.getStatistics().getStatistic(statisticModel);
+                    if (statisticData instanceof RoleStatisticData roleStatisticData) {
+                        gameProfile.incrementRoleStatistics(roleStatisticData);
+                    } else {
+                        gameProfile.incrementDefaultStatistics(statisticData);
+                    }
                     API.getStatisticsHandler().updateModel(uuid, statisticModel);
                 });
 

@@ -4,6 +4,7 @@ import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.ClientAPI;
+import fr.akiramc.shared.mode.Mode;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.profile.modules.staff.ProfileStaff;
 import fr.akiramc.shared.server.protocol.queue.QueueCreatePacket;
@@ -56,13 +57,15 @@ public class WaitingListener implements Listener {
             gameHandler.setHost(player.getUniqueId());
             gameHandler.loadGame(player.getUniqueId());
 
+            Mode mode = API.getModeHandler().getMode(module.getModeId());
+
             String serverType = gameEngine.getGameHandler().isPrivateServer() ? "§c§lServeur Privé" : "§6§lServeur Public";
             player.sendMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
             player.sendMessage();
             player.sendMessage(" §8» " + serverType + " §7▪ §e§l" + player.getName());
             player.sendMessage();
             player.sendMessage("  §7■ §eHost: §3" + player.getName());
-            player.sendMessage("  §7■ §eJeu: §c§l" + module.getGameMode().getCustomName());
+            player.sendMessage("  §7■ §eJeu: §c§l" + mode.getName());
             player.sendMessage();
             player.sendMessage(" §7[§a§l?§7] §f§lBesoin de plus d'informations ?");
 
@@ -92,13 +95,15 @@ public class WaitingListener implements Listener {
                 return;
             }
 
+            Mode mode = API.getModeHandler().getMode(gameEngine.getModuleHandler().getCurrentModule().getModeId());
+
             String serverType = gameEngine.getGameHandler().isPrivateServer() ? "§c§lServeur Privé" : "§6§lServeur Public";
             player.sendMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
             player.sendMessage(" ");
             player.sendMessage(" §8» " + serverType + " §7▪ §e§l" + hostProfile.getName());
             player.sendMessage(" ");
             player.sendMessage("  §7■ §eHost: §3§l" + hostProfile.getName());
-            player.sendMessage("  §7■ §eJeu: §c§l" + gameEngine.getModuleHandler().getCurrentModule().getGameMode().getCustomName());
+            player.sendMessage("  §7■ §eJeu: §c§l" + mode.getName());
             player.sendMessage(" ");
             player.sendMessage(" §7[§a§l?§7] §f§lBesoin de plus d'informations ?");
 

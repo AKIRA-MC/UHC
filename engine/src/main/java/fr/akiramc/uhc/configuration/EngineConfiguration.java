@@ -35,7 +35,7 @@ public class EngineConfiguration implements Configuration {
     public EngineConfiguration(GameEngine gameEngine, UUID authorId, EngineGameConfiguration gameConfiguration) {
         this.authorId = authorId;
         this.gameConfiguration = gameConfiguration;
-        this.module = gameEngine.getModuleHandler().getCurrentModule().getName();
+        this.module = gameEngine.getModuleHandler().getCurrentModule().getModeId();
         this.name = gameEngine.getGameHandler().getGameConfiguration().getName();
     }
 

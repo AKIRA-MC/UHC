@@ -3,6 +3,7 @@ package fr.akiramc.uhc.world.overrider;
 import fr.akiramc.bukkit.overrider.PrivateOverrider;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
+import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.entity.Player;
 
 public class GameEnginePrivateOverrider implements PrivateOverrider {
@@ -16,6 +17,7 @@ public class GameEnginePrivateOverrider implements PrivateOverrider {
 
     @Override
     public boolean hasPermission(Player player) {
-        return gameHandler.getHost().equals(player.getUniqueId()) || gameHandler.getCoHosts().contains(player.getUniqueId());
+        GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player.getUniqueId());
+        return gameProfile.hasHostAccess();
     }
 }

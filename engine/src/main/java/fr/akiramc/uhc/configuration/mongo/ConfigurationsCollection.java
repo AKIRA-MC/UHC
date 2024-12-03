@@ -29,7 +29,7 @@ public class ConfigurationsCollection extends MongoCollection {
     }
 
     public Flux<EngineConfiguration> findConfigurations(Module module) {
-        return Flux.from(collection.find(Filters.eq("module", module.getName()))).map(document -> gson.fromJson(document.toJson(JSON_WRITER_SETTINGS), EngineConfiguration.class));
+        return Flux.from(collection.find(Filters.eq("module", module.getModeId()))).map(document -> gson.fromJson(document.toJson(JSON_WRITER_SETTINGS), EngineConfiguration.class));
     }
 
     public Mono<Document> deleteSavedConfiguration(String id) {

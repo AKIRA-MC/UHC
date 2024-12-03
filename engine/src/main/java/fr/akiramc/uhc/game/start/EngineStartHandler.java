@@ -6,9 +6,10 @@ import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.match.data.MatchData;
 import fr.akiramc.shared.match.defaults.MatchUHC;
+import fr.akiramc.shared.mode.impl.UHCMode;
+import fr.akiramc.shared.mode.price.ModePrice;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.profile.modules.staff.ProfileStaff;
-import fr.akiramc.shared.server.bukkit.impl.uhc.UHCGameMode;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.events.game.list.GameStartEvent;
 import fr.akiramc.uhc.game.EngineGameHandler;
@@ -100,8 +101,12 @@ public class EngineStartHandler implements StartHandler {
                 return;
             }
 
-            UHCGameMode gameMode = gameEngine.getModuleHandler().getCurrentModule().getGameMode();
-            gameMode.getCustomHostCurrency().removeCredit(profile);
+            Module module = gameEngine.getModuleHandler().getCurrentModule();
+            UHCMode mode = API.getModeHandler().getMode(module.getModeId());
+            ModePrice modePrice = mode.getPrice();
+            if (modePrice.isEnable()) {
+                modePrice.getType().removeCredit(profile, mode);
+            }
         });
 
         // other stuff

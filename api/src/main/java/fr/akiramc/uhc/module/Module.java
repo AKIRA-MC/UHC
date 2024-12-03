@@ -4,10 +4,11 @@ import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.scoreboard.sidebar.SidebarAddon;
 import fr.akiramc.shared.API;
+import fr.akiramc.shared.match.Match;
 import fr.akiramc.shared.match.data.MatchData;
 import fr.akiramc.shared.match.defaults.MatchUHC;
+import fr.akiramc.shared.mode.impl.UHCMode;
 import fr.akiramc.shared.profile.Profile;
-import fr.akiramc.shared.server.bukkit.impl.uhc.UHCGameMode;
 import fr.akiramc.shared.statistics.model.StatisticModel;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
@@ -23,28 +24,19 @@ import java.util.List;
 import java.util.Map;
 
 public abstract class Module {
-    private final String name;
-    private final String documentURL;
-    private final String version;
+    private final String modeId;
 
-    private final MatchData<? extends MatchUHC> matchData;
+    private final MatchData<? extends Match> matchData;
 
-    public Module(String name, String documentURL, String version, Class<? extends MatchUHC> matchClass) {
-        this.name = name;
-        this.documentURL = documentURL;
-        this.version = version;
-
-        this.matchData = matchClass == null ? null : API.getMatchHandler().createMatch(matchClass);
+    public Module() {
+        this.modeId = API.getServerHandler().getServerOption("mode-id");
+        UHCMode mode = API.getModeHandler().getMode(modeId);
+        this.matchData = mode.getStatistics().getMatchClass() == null || !mode.getStatistics().isEnable() ? null : API.getMatchHandler().createMatch(mode.getStatistics().getMatchClass());
     }
 
-    public Module(String name, String documentURL, String version) {
-        this(name, documentURL, version, null);
+    public String getDisplayName(){
+        return API.getModeHandler().getMode(modeId).getDisplayName();
     }
-
-
-    public abstract UHCGameMode getGameMode();
-
-    public abstract String getDisplayName();
 
     public abstract boolean hasRoles();
 
@@ -60,7 +52,9 @@ public abstract class Module {
 
     public abstract <T extends JavaPlugin> T getPlugin();
 
-    public abstract String getColoredName();
+    public String getColoredName() {
+        return getMainColor() + getDisplayName();
+    }
 
     public abstract Camp getSoloCamp();
 
@@ -109,15 +103,15 @@ public abstract class Module {
     }
 
     public String getName() {
-        return name;
+        return API.getModeHandler().getMode(modeId).getDisplayName();
     }
 
     public String getDocumentURL() {
-        return documentURL;
+        return API.getModeHandler().getMode(modeId).getDocumentation();
     }
 
     public String getVersion() {
-        return version;
+        return API.getModeHandler().getMode(modeId).getVersion();
     }
 
     public SidebarAddon getModuleAddon() {
@@ -140,13 +134,14 @@ public abstract class Module {
         return null;
     }
 
-    public final MatchData<? extends MatchUHC> getMatchData() {
+    public final MatchData<? extends Match> getMatchData() {
         return matchData;
     }
 
-    public void incrementStatistics(GameProfile gameProfile, StatisticModel statisticModel) {
+    public void onSave(GameProfile gameProfile, Profile profile) {
     }
 
-    public void onSave(GameProfile gameProfile, Profile profile) {
+    public String getModeId() {
+        return modeId;
     }
 }
