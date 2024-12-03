@@ -8,6 +8,7 @@ import fr.akiramc.shared.match.Match;
 import fr.akiramc.shared.match.data.MatchData;
 import fr.akiramc.shared.match.defaults.MatchUHC;
 import fr.akiramc.shared.mode.impl.UHCMode;
+import fr.akiramc.shared.mode.price.ModePrice;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.statistics.model.StatisticModel;
 import fr.akiramc.uhc.module.camp.Camp;
@@ -25,12 +26,14 @@ import java.util.Map;
 
 public abstract class Module {
     private final String modeId;
+    private final ModePrice modePrice;
 
     private final MatchData<? extends Match> matchData;
 
     public Module() {
         this.modeId = API.getServerHandler().getServerOption("mode-id");
         UHCMode mode = API.getModeHandler().getMode(modeId);
+        this.modePrice = mode.getPrice();
         this.matchData = mode.getStatistics().getMatchClass() == null || !mode.getStatistics().isEnable() ? null : API.getMatchHandler().createMatch(mode.getStatistics().getMatchClass());
     }
 
@@ -136,6 +139,10 @@ public abstract class Module {
 
     public final MatchData<? extends Match> getMatchData() {
         return matchData;
+    }
+
+    public ModePrice getModePrice() {
+        return modePrice;
     }
 
     public void onSave(GameProfile gameProfile, Profile profile) {

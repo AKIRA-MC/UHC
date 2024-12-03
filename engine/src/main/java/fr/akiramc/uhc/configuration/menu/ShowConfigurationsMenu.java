@@ -60,7 +60,7 @@ public class ShowConfigurationsMenu extends PaginatedMenu {
         List<Configuration> configurations = new ArrayList<>();
         for (Configuration configuration : gameEngine.getConfigurationHandler().getSavedConfigurations()) {
             if (!configurationFilter.getPredicate().test(configuration, player) ||
-                    !configuration.getModule().equals(gameEngine.getModuleHandler().getCurrentModule().getName())) {
+                    !configuration.getModule().equals(gameEngine.getModuleHandler().getCurrentModule().getModeId())) {
                 continue;
             }
 

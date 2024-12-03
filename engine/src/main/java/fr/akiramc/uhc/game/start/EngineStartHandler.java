@@ -102,8 +102,8 @@ public class EngineStartHandler implements StartHandler {
             }
 
             Module module = gameEngine.getModuleHandler().getCurrentModule();
+            ModePrice modePrice = module.getModePrice();
             UHCMode mode = API.getModeHandler().getMode(module.getModeId());
-            ModePrice modePrice = mode.getPrice();
             if (modePrice.isEnable()) {
                 modePrice.getType().removeCredit(profile, mode);
             }
