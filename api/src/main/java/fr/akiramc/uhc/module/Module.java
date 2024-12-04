@@ -26,15 +26,13 @@ import java.util.Map;
 
 public abstract class Module {
     private final String modeId;
-    private final ModePrice modePrice;
 
     private final MatchData<? extends Match> matchData;
 
     public Module() {
         this.modeId = API.getServerHandler().getServerOption("mode-id");
         UHCMode mode = API.getModeHandler().getMode(modeId);
-        this.modePrice = mode.getPrice();
-        this.matchData = mode.getStatistics().getMatchClass() == null || !mode.getStatistics().isEnable() ? null : API.getMatchHandler().createMatch(mode.getStatistics().getMatchClass());
+        this.matchData = mode.getStatistics().getMatchClass() == null ? null : API.getMatchHandler().createMatch(mode.getStatistics().getMatchClass());
     }
 
     public String getDisplayName(){
@@ -54,10 +52,6 @@ public abstract class Module {
     public abstract ChatColor getSecondaryColor();
 
     public abstract <T extends JavaPlugin> T getPlugin();
-
-    public String getColoredName() {
-        return getMainColor() + getDisplayName();
-    }
 
     public abstract Camp getSoloCamp();
 
@@ -139,10 +133,6 @@ public abstract class Module {
 
     public final MatchData<? extends Match> getMatchData() {
         return matchData;
-    }
-
-    public ModePrice getModePrice() {
-        return modePrice;
     }
 
     public void onSave(GameProfile gameProfile, Profile profile) {

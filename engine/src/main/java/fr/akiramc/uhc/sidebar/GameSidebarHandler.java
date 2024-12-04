@@ -6,11 +6,13 @@ import fr.akiramc.bukkit.scoreboard.sidebar.SidebarAddon;
 import fr.akiramc.bukkit.scoreboard.sidebar.SidebarPriority;
 import fr.akiramc.bukkit.scoreboard.sidebar.addons.SeparatorSidebarAddon;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.sidebar.addons.BorderInfoAddon;
 import fr.akiramc.uhc.sidebar.addons.GameInfoAddon;
 import fr.akiramc.uhc.sidebar.addons.LobbyInfoAddon;
 import fr.akiramc.uhc.sidebar.addons.PlayerStatsAddon;
 import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
 import org.bukkit.World;
 
 public class GameSidebarHandler {
@@ -56,7 +58,7 @@ public class GameSidebarHandler {
 
     public void updateTitle() {
         Sidebar lobbySidebar = BukkitAPI.getScoreboardHandler().getSidebar(gameEngine.getGameHandler().getLobbyWorld());
-
-        lobbySidebar.updateTitle(gameEngine.getModuleHandler().getCurrentModule().getColoredName());
+        Module module = gameEngine.getModuleHandler().getCurrentModule();
+        lobbySidebar.updateTitle(module.getMainColor() + ChatColor.BOLD.toString()  + module.getDisplayName());
     }
 }

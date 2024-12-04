@@ -62,6 +62,11 @@ public class EditRolesCamp extends PaginatedMenu {
         return buttons;
     }
 
+    @Override
+    public boolean isAutoUpdate() {
+        return true;
+    }
+
     @RequiredArgsConstructor
     private class EditRoleButton extends Button {
         private final QuickRoleInfo role;
