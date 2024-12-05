@@ -7,7 +7,7 @@ import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.mode.Mode;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.profile.modules.staff.ProfileStaff;
-import fr.akiramc.shared.server.protocol.queue.QueueCreatePacket;
+
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.state.GameState;
@@ -213,7 +213,7 @@ public class WaitingListener implements Listener {
 
         Profile realProfile = ClientAPI.getInstance().getProfileHandler().getProfile(player.getUniqueId());
         if (whitelistHandler.isWhitelist() && !realProfile.getRanks().isModerator()) {
-            event.disallow(PlayerLoginEvent.Result.KICK_OTHER, "La whitelist est déjà activée.");
+            event.disallow(PlayerLoginEvent.Result.KICK_OTHER, "La partie est en whitelist.");
         }
     }
 

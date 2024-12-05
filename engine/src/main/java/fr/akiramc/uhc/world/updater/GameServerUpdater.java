@@ -19,7 +19,6 @@ import fr.akiramc.uhc.game.whitelist.WhitelistPlayer;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.world.WorldHandler;
-import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 
 import java.util.ArrayList;
@@ -31,7 +30,6 @@ public class GameServerUpdater implements ServerUpdater {
     public GameServerUpdater(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
         this.modeId = API.getServerHandler().getServerOption("mode-id");
-
     }
 
     @Override

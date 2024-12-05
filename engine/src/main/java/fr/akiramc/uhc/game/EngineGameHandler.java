@@ -7,7 +7,7 @@ import fr.akiramc.bukkit.command.CommandHandler;
 import fr.akiramc.bukkit.protocol.HostAnnouncePacket;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.ClientAPI;
-import fr.akiramc.shared.server.protocol.queue.QueueCreatePacket;
+import fr.akiramc.shared.server.protocol.queue.CreateQueuePacket;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.blacklist.EngineBlacklistHandler;
 import fr.akiramc.uhc.game.command.HostCommand;
@@ -29,6 +29,7 @@ import fr.akiramc.uhc.game.start.task.StartTask;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.game.whitelist.EngineWhitelistHandler;
 import fr.akiramc.uhc.game.win.EngineWinHandler;
+import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.profile.EngineProfileHandler;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
@@ -152,12 +153,13 @@ public class EngineGameHandler implements GameHandler {
         String hostName = API.getProfileHandler().getUsername(hostId);
         blacklistHandler.initializeBlacklist(hostId);
         gameEngine.getWorldHandler().loadHologram(hostName);
+        Module module = gameEngine.getModuleHandler().getCurrentModule();
 
         EngineProfileHandler profileHandler = gameEngine.getProfileHandler();
         if (!profileHandler.getProfilesMap().containsKey(hostId)) {
-            profileHandler.getProfilesMap().put(hostId, new EngineGameProfile(gameEngine, gameEngine.getModuleHandler().getCurrentModule(), hostName, hostId));
+            profileHandler.getProfilesMap().put(hostId, new EngineGameProfile(gameEngine, module, hostName, hostId));
         }
 
-        ClientAPI.getInstance().getProtocolHandler().sendPacket(new QueueCreatePacket(API.getServerHandler().getServerId(Bukkit.getPort())));
+        ClientAPI.getInstance().getProtocolHandler().sendPacket(new CreateQueuePacket(module.getModeId(), API.getServerHandler().getServerId(Bukkit.getPort())));
     }
 }
