@@ -20,7 +20,7 @@ import java.util.List;
 public abstract class Power implements Listener {
     public static final int NONE = -1;
 
-    protected final GameProfile profile;
+    protected GameProfile profile;
 
     protected final List<RestrictionType> restrictions = new ArrayList<>();
     protected final Cooldown cooldown;
@@ -52,6 +52,10 @@ public abstract class Power implements Listener {
         this.cooldown = new Cooldown(profile, this.getPowerName(), null);
 
         Bukkit.getPluginManager().registerEvents(this, GameAPI.getPlugin());
+    }
+
+    public void setProfile(GameProfile profile) {
+        this.profile = profile;
     }
 
     public abstract String getPowerName();

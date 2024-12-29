@@ -29,7 +29,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import static fr.akiramc.uhc.utils.RoleUtils.findPlayers;
 
 public abstract class Role implements Listener {
-    protected final GameProfile profile;
+    protected GameProfile profile;
 
     private final Queue<Power> powers = new ConcurrentLinkedQueue<>();
     private final List<PermanentEffect> permanentEffects = Lists.newArrayList();
@@ -51,6 +51,10 @@ public abstract class Role implements Listener {
             this.powers.add(power);
             power.setRoleDescriptionDisplay(true);
         }
+    }
+
+    public void setProfile(GameProfile profile) {
+        this.profile = profile;
     }
 
     public abstract void onDistribute(GameProfile gameProfile, Player player);

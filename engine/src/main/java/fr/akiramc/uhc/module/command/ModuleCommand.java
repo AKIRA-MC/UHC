@@ -61,7 +61,7 @@ public class ModuleCommand {
 
         Module module = gameEngine.getModuleHandler().getCurrentModule();
         for (EngineGameProfile alivePlayer : gameEngine.getProfileHandler().getProfiles()) {
-            if (!alivePlayer.isAlive()) {
+            if (!alivePlayer.isAlive() && !alivePlayer.isObfuscatedDeath()) {
                 continue;
             }
 

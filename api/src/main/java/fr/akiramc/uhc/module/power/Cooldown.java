@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 import java.util.function.Consumer;
 
 public class Cooldown {
-    private final GameProfile profile;
+    private GameProfile profile;
 
     private final Consumer<Player> consumer;
     private final String name;
@@ -53,6 +53,10 @@ public class Cooldown {
                 onEnd(player);
             }
         }.runTaskTimer(GameAPI.getPlugin(), 0, 20);
+    }
+
+    public void setProfile(GameProfile profile) {
+        this.profile = profile;
     }
 
     public void onSecond() {
