@@ -3,6 +3,7 @@ package fr.akiramc.uhc.game.start.task.teleport;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.scenario.Scenario;
 import fr.akiramc.uhc.game.start.task.FinalStartTask;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.entity.Player;
@@ -23,7 +24,7 @@ public class TeleportPlayersTask extends BukkitRunnable {
     private int done = 0;
 
     public TeleportPlayersTask(GameEngine gameEngine, boolean instantStart) {
-        this.runTaskTimer(gameEngine, 0, 8);
+        this.runTaskTimer(gameEngine, 0, 4);
 
         this.gameEngine = gameEngine;
         this.instantStart = instantStart;
