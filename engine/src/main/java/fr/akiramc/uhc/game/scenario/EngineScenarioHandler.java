@@ -35,6 +35,7 @@ public class EngineScenarioHandler implements ScenarioHandler {
         this.registerScenario(new BetaZombieScenario(gameEngine));
         this.registerScenario(new CatEyesScenario(gameEngine));
         this.registerScenario(new CutCleanScenario(gameEngine));
+        this.registerScenario(new FastMeltingScenario(gameEngine));
         this.registerScenario(new HasteyBoysScenario(gameEngine));
         this.registerScenario(new QuiverScenario(gameEngine));
         this.registerScenario(new SafeMinersScenario(gameEngine));
@@ -42,6 +43,7 @@ public class EngineScenarioHandler implements ScenarioHandler {
         this.registerScenario(new GoneFishingScenario(gameEngine));
         this.registerScenario(new SkyHighScenario(gameEngine));
         this.registerScenario(new NoFallScenario(gameEngine));
+        this.registerScenario(new XenophobiaScenario(gameEngine));
         this.registerScenario(new MasterLevelScenario(gameEngine));
         this.registerScenario(new NoSwordScenario(gameEngine));
         this.registerScenario(new BloodDiamondScenario(gameEngine));
