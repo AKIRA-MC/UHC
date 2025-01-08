@@ -954,9 +954,4 @@ public class GameListener implements Listener {
             event.setCancelled(true);
         }
     }
-
-    @EventHandler
-    public void onPortal(PlayerPortalEvent event) {
-        event.setCancelled(true);
-    }
 }

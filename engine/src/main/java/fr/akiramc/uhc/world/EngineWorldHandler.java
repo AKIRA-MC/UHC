@@ -123,7 +123,7 @@ public class EngineWorldHandler implements WorldHandler {
         this.gameWorld.setGameRuleValue("naturalRegeneration", "false");
         this.gameWorld.setGameRuleValue("doDaylightCycle", "false");
         this.gameWorld.setGameRuleValue("doFireTick", "false");
-        this.gameWorld.setGameRuleValue("doMobSpawning", "false");
+        this.gameWorld.setGameRuleValue("doMobSpawning", "true");
         this.gameWorld.setSpawnLocation(0, 100, 0);
 
         CraftWorld craftWorld = (CraftWorld) this.gameWorld;
@@ -135,6 +135,16 @@ public class EngineWorldHandler implements WorldHandler {
         modifiers.setInt(generatorField, generatorField.getModifiers() & ~Modifier.FINAL);
 
         generatorField.set(craftWorld, new VoidGenerator());
+
+        World netherWorld = Bukkit.getWorld("world_nether");
+        if (netherWorld != null) {
+            netherWorld.setGameRuleValue("naturalRegeneration", "false");
+            netherWorld.setGameRuleValue("doDaylightCycle", "false");
+            netherWorld.setGameRuleValue("doFireTick", "false");
+            netherWorld.setGameRuleValue("doMobSpawning", "true");
+
+            netherWorld.getWorldBorder().setSize(800);
+        }
     }
 
     @Override
@@ -174,10 +184,13 @@ public class EngineWorldHandler implements WorldHandler {
         }
 
         Cuboid footballCuboid = new Cuboid(new Location(gameWorld, -36.5, 178, 35.5), new Location(gameWorld, -64.5, 178, -12.5));
+
+        Chunk centerChunk = gameWorld.getChunkAt(0, 0);
+        Biome centerBiome = centerChunk.getBlock(0, 0, 0).getBiome();
         for (BlockLocation blockLocation : footballCuboid.getBlockList()) {
             // set biome to plains
             Block block = blockLocation.getLocation().getBlock();
-            block.setBiome(Biome.ROOFED_FOREST);
+            block.setBiome(centerBiome);
         }
 
         BukkitEngine.getInstance().getFootballHandler().destroyFootballWrapper();
