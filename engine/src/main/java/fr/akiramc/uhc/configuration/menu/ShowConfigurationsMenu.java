@@ -153,6 +153,7 @@ public class ShowConfigurationsMenu extends PaginatedMenu {
                 }
 
                 gameEngine.getConfigurationHandler().loadConfiguration(configuration);
+                gameEngine.getGameSidebarHandler().updateTitle();
                 player.sendMessage(CC.prefix("§fConfiguration chargée avec §asuccès§f.", CC.UHC_PREFIX));
             } else if (clickType.isRightClick()) {
                 if (!canEdit) {
