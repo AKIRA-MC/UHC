@@ -10,6 +10,7 @@ import fr.akiramc.shared.mode.impl.UHCMode;
 import fr.akiramc.shared.mode.price.ModePrice;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.profile.modules.staff.ProfileStaff;
+import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.events.game.list.GameStartEvent;
 import fr.akiramc.uhc.game.EngineGameHandler;
@@ -23,6 +24,7 @@ import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.nametag.impl.BundledGameAdapter;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.profile.task.DisconnectTask;
+import fr.akiramc.uhc.team.Team;
 import lombok.Getter;
 import lombok.Setter;
 import net.md_5.bungee.api.chat.ClickEvent;
@@ -64,6 +66,30 @@ public class EngineStartHandler implements StartHandler {
             }
         }
         gameHandler.getWaitingSpectators().clear();
+
+
+        for (UUID player : GameAPI.getGameHandler().getPlayers()) {
+            GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
+            Team team = profile.getTeam();
+            if (gameEngine.getGameHandler().getTeamHandler().hasTeams() && team == null) {
+                Team newTeam = gameEngine.getGameHandler().getTeamHandler().getTeams().stream()
+                        .filter(team1 -> {
+                            int aliveMembers = (int) team1.getMembers().stream()
+                                    .filter(uuid1 -> gameEngine.getProfileHandler().getProfile(uuid1).isAlive())
+                                    .count();
+                            return aliveMembers < gameEngine.getGameHandler().getGameConfiguration().getTeams().getTeamSize();
+                        })
+                        .max((team1, team2) -> (int) (team1.getMembers().stream()
+                                .filter(uuid1 -> gameEngine.getProfileHandler().getProfile(uuid1).isAlive()).count()
+                                - team2.getMembers().stream()
+                                .filter(uuid1 -> gameEngine.getProfileHandler().getProfile(uuid1).isAlive()).count()))
+                        .orElse(null);
+                if (newTeam != null) {
+                    newTeam.addMember(player);
+                    profile.setTeam(newTeam);
+                }
+            }
+        }
 
         new LoadPlayersTask(gameEngine, instantStart);
         this.setStarting(true);
