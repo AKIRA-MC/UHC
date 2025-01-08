@@ -17,6 +17,7 @@ import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.List;
@@ -33,7 +34,7 @@ public abstract class Module {
         this.matchData = mode.getStatistics().getMatchClass() == null ? null : API.getMatchHandler().createMatch(mode.getStatistics().getMatchClass());
     }
 
-    public String getDisplayName(){
+    public String getDisplayName() {
         return API.getModeHandler().getMode(modeId).getDisplayName();
     }
 
@@ -48,6 +49,14 @@ public abstract class Module {
     public abstract ChatColor getMainColor();
 
     public abstract ChatColor getSecondaryColor();
+
+    public ChatColor getScoreboardDarkColor() {
+        return getMainColor();
+    }
+
+    public ChatColor getScoreboardLightColor() {
+        return getSecondaryColor();
+    }
 
     public abstract <T extends JavaPlugin> T getPlugin();
 
@@ -113,6 +122,10 @@ public abstract class Module {
         return null;
     }
 
+    public SidebarAddon getPreModuleAddon() {
+        return null;
+    }
+
     public int getOverridePlayerCount(Player player) {
         return -1;
     }
@@ -139,6 +152,11 @@ public abstract class Module {
     public String getModeId() {
         return modeId;
     }
+
+    public boolean isCancelVictory(@Nullable Camp winnersCamp, @Nullable Team winnersTeam) {
+        return false;
+    }
+
     public boolean isShowTimers() {
         return true;
     }
@@ -149,6 +167,10 @@ public abstract class Module {
 
     public boolean isShowKills() {
         return true;
+    }
+
+    public Menu getModuleMenu(Player player, Menu oldMenu) {
+        return null;
     }
 
     public boolean isHideKiller() {
