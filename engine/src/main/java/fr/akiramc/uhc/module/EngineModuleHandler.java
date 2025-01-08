@@ -2,6 +2,7 @@ package fr.akiramc.uhc.module;
 
 import fr.akiramc.bukkit.BukkitEngine;
 import fr.akiramc.bukkit.command.EngineCommandHandler;
+import fr.akiramc.bukkit.scoreboard.animation.FancyIp;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.protocol.ProtocolHandler;
 import fr.akiramc.uhc.GameEngine;
@@ -23,6 +24,7 @@ import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.Getter;
 import net.md_5.bungee.api.chat.*;
 import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
 
@@ -84,6 +86,10 @@ public class EngineModuleHandler implements ModuleHandler {
             commandHandler.registerCommandWithSubCommands(moduleCommand);
             commandHandler.registerCommands(moduleCommand);
         }, 3 * 20);
+
+        gameEngine.getGameHandler().getGameConfiguration().setName(module.getDisplayName());
+        FancyIp.MAIN_COLOR = module.getMainColor();
+        FancyIp.INTERMEDIATE_COLOR = module.getSecondaryColor() == module.getMainColor() ? ChatColor.GRAY : module.getSecondaryColor();
     }
 
     @Override
