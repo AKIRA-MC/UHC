@@ -155,4 +155,7 @@ public abstract class Module {
         return false;
     }
 
+    public boolean isShowHealth() {
+        return false;
+    }
 }

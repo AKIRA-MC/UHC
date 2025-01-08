@@ -5,12 +5,15 @@ import fr.akiramc.bukkit.nametag.HealthView;
 import fr.akiramc.bukkit.nametag.NametagAdapter;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
+import fr.akiramc.shared.rank.Rank;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.module.role.health.HealthType;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.profile.info.color.WrappedColor;
+import fr.akiramc.uhc.team.Team;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffectType;
 
@@ -119,6 +122,10 @@ public class BundledGameAdapter implements NametagAdapter {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         Profile apiProfile = API.getProfileHandler().getProfile(player.getUniqueId());
         if (apiProfile.getStaff().isStaff() || (!profile.isAlive() && profile.hasHostAccess())) {
+            return HealthView.HEALTH;
+        }
+
+        if (gameEngine.getModuleHandler().getCurrentModule().isShowHealth()) {
             return HealthView.HEALTH;
         }
 
