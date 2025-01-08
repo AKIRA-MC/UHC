@@ -2,11 +2,14 @@ package fr.akiramc.uhc.game.configuration.menu;
 
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.menu.Button;
+import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.menu.button.AnvilButton;
 import fr.akiramc.bukkit.menu.defaults.GlassMenu;
+import fr.akiramc.bukkit.scoreboard.sidebar.Sidebar;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.shared.util.TimeUtil;
+import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.configuration.menu.list.SettingsConfigurationMenu;
 import fr.akiramc.uhc.game.EngineGameHandler;
@@ -18,6 +21,7 @@ import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.menu.ModuleMenu;
 import fr.akiramc.uhc.game.configuration.menu.team.TeamManageMenu;
 import lombok.RequiredArgsConstructor;
+import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.enchantments.Enchantment;
@@ -80,22 +84,29 @@ public class HostConfigurationMenu extends GlassMenu {
 
         @Override
         public ItemStack getItem(Player player) {
-            return new ItemBuilder(Material.SKULL_ITEM).setDurability(3).setTexture(STEVE_HEAD_SKULL).setName("§6§lSlots").setLore(
+            List<String> lore = new ArrayList<>(List.of(
                     "§7Permet de changer le nombre",
                     "§7de slots de la partie.",
                     "",
                     " §8» §7Slots: §b" + gameEngine.getGameHandler().getGameConfiguration().getSlots(),
-                    "",
-                    "§4§l» §c§mCliquez-ici pour y accéder",
-                    " ",
-                    "§4⚠ §cLe nombre de slots est le",
-                    "  §cnombre de rôles activés"
-            ).setAmount(gameEngine.getGameHandler().getGameConfiguration().getSlots()).toItemStack();
+                    ""
+            ));
+            if (GameAPI.getModuleHandler().getCurrentModule().hasRoles()) {
+                lore.add("§4⚠ §cLe nombre de slots est le");
+                lore.add("  §cnombre de rôles activées");
+                lore.add(" ");
+                lore.add("§4§L» §c§mCliquez-ici pour y accéder");
+            } else {
+                lore.add("§6§L» §eCliquez-ici pour y accéder");
+            }
+
+            return new ItemBuilder(Material.SKULL_ITEM).setDurability(3).setTexture(STEVE_HEAD_SKULL).setName("§6§lSlots").setLore(lore)
+                    .setAmount(gameEngine.getGameHandler().getGameConfiguration().getSlots()).toItemStack();
         }
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            if (menu != null && gameEngine.getGameHandler().getTeamHandler().hasTeams()) {
+            if (menu != null && !GameAPI.getModuleHandler().getCurrentModule().hasRoles()) {
                 BukkitAPI.getMenuHandler().openMenu(player, new ChangeSlotsMenu(gameEngine, menu));
             }
         }
@@ -240,6 +251,8 @@ public class HostConfigurationMenu extends GlassMenu {
                     CC.CLICK_ME
             ).toItemStack(), "Renommer la partie", gameEngine.getGameHandler().getGameConfiguration().getName(), (player, s) -> {
                 gameEngine.getGameHandler().getGameConfiguration().setName(s);
+                gameEngine.getGameSidebarHandler().updateTitle();
+
                 player.sendMessage(CC.prefix("§fTu as changé le nom de ta partie en §6" + s + "§f.", CC.UHC_PREFIX));
                 Button.playSuccess(player);
                 BukkitAPI.getMenuHandler().openMenu(player, HostConfigurationMenu.this);
@@ -250,17 +263,30 @@ public class HostConfigurationMenu extends GlassMenu {
     private class ModuleButton extends Button {
         @Override
         public ItemStack getItem(Player player) {
+            Menu currentMenu = gameEngine.getModuleHandler().getCurrentModule().getModuleMenu(player, HostConfigurationMenu.this);
+            boolean enabled = gameEngine.getModuleHandler().getCurrentModule().hasRoles() || currentMenu != null;
             return new ItemBuilder(gameEngine.getModuleHandler().getCurrentModule().getItemStack()).setName("§6§lMode de jeu").setLore(
                     "§7Permet de §bconfigurer§7 les",
                     "§7paramètres du §amodule§7 de",
                     "§7la partie.",
                     "",
-                    CC.CLICK_ME
+                    enabled ? CC.CLICK_ME : "§4§l» §c§mCliquez-ici pour y accéder"
             ).toItemStack();
         }
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
+            Menu currentMenu = gameEngine.getModuleHandler().getCurrentModule().getModuleMenu(player, HostConfigurationMenu.this);
+            if (currentMenu != null) {
+                BukkitAPI.getMenuHandler().openMenu(player, currentMenu);
+                return;
+            }
+
+            if (!gameEngine.getModuleHandler().getCurrentModule().hasRoles()) {
+                player.sendMessage(CC.prefix("§cCe mode de jeu ne possède pas de configuration.", CC.UHC_PREFIX));
+                return;
+            }
+
             BukkitAPI.getMenuHandler().openMenu(player, new ModuleMenu(gameEngine, HostConfigurationMenu.this));
         }
     }
