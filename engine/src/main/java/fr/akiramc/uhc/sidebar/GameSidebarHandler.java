@@ -7,10 +7,7 @@ import fr.akiramc.bukkit.scoreboard.sidebar.SidebarPriority;
 import fr.akiramc.bukkit.scoreboard.sidebar.addons.SeparatorSidebarAddon;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.module.Module;
-import fr.akiramc.uhc.sidebar.addons.BorderInfoAddon;
-import fr.akiramc.uhc.sidebar.addons.GameInfoAddon;
-import fr.akiramc.uhc.sidebar.addons.LobbyInfoAddon;
-import fr.akiramc.uhc.sidebar.addons.PlayerStatsAddon;
+import fr.akiramc.uhc.sidebar.addons.*;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.World;
@@ -28,6 +25,7 @@ public class GameSidebarHandler {
         World lobbyWorld = gameEngine.getGameHandler().getLobbyWorld();
         Sidebar lobbySidebar = BukkitAPI.getScoreboardHandler().getSidebar(lobbyWorld);
         lobbySidebar.registerAddon(new LobbyInfoAddon(gameEngine), SidebarPriority.FIRST);
+        this.updateTitle();
 
         for (World world : Bukkit.getWorlds()) {
             BukkitAPI.getScoreboardHandler().setSidebarMirror(gameEngine.getWorldHandler().getGameWorld(), world);
@@ -40,15 +38,19 @@ public class GameSidebarHandler {
         this.updateTitle();
 
         uhcSidebar.registerAddon(new GameInfoAddon(gameEngine), SidebarPriority.FIRST);
+        SidebarAddon preModuleAddon = gameEngine.getModuleHandler().getCurrentModule().getPreModuleAddon();
+        if (preModuleAddon != null) {
+            uhcSidebar.registerAddon(preModuleAddon, SidebarPriority.FIRST);
+        }
         uhcSidebar.registerAddon(new SeparatorSidebarAddon(gameEngine), SidebarPriority.TOP);
 
-        uhcSidebar.registerAddon(new PlayerStatsAddon(gameEngine), SidebarPriority.NORMAL);
+        uhcSidebar.registerAddon(new TimersInfoAddon(gameEngine), SidebarPriority.NORMAL);
+        uhcSidebar.registerAddon(new ClassicLayoutAddon(gameEngine), SidebarPriority.NORMAL);
         SidebarAddon moduleAddon = gameEngine.getModuleHandler().getCurrentModule().getModuleAddon();
         if (moduleAddon != null) {
             uhcSidebar.registerAddon(moduleAddon, SidebarPriority.NORMAL);
         }
 
-        uhcSidebar.registerAddon(new SeparatorSidebarAddon(gameEngine), SidebarPriority.BOTTOM);
         uhcSidebar.registerAddon(new BorderInfoAddon(gameEngine), SidebarPriority.LAST);
 
         for (World world : Bukkit.getWorlds()) {
@@ -59,6 +61,10 @@ public class GameSidebarHandler {
     public void updateTitle() {
         Sidebar lobbySidebar = BukkitAPI.getScoreboardHandler().getSidebar(gameEngine.getGameHandler().getLobbyWorld());
         Module module = gameEngine.getModuleHandler().getCurrentModule();
-        lobbySidebar.updateTitle(module.getMainColor() + ChatColor.BOLD.toString()  + module.getDisplayName());
+        if (module.hasRoles()) {
+            lobbySidebar.updateTitle(module.getMainColor() + ChatColor.BOLD.toString() + module.getDisplayName());
+        } else {
+            lobbySidebar.updateTitle(module.getMainColor() + ChatColor.BOLD.toString() + gameEngine.getGameHandler().getGameConfiguration().getName());
+        }
     }
 }

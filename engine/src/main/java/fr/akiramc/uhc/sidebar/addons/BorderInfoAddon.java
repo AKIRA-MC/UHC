@@ -33,7 +33,8 @@ public class BorderInfoAddon extends SidebarAddon {
                 new SimpleSidebarEntry(sidebar, "Bordure") {
                     @Override
                     public String getLine(Player player, List<String> slots, int position, int remainingSize) {
-                        return "§6┃ §f§lBordure";
+                        ChatColor color = gameEngine.getModuleHandler().getCurrentModule().getScoreboardDarkColor();
+                        return color + "┃ §f§lBordure";
                     }
                 },
                 new KeyValueSidebarEntry(sidebar, "Taille") {
@@ -44,14 +45,14 @@ public class BorderInfoAddon extends SidebarAddon {
                             border += ".0";
                         }
                         Module module = gameEngine.getModuleHandler().getCurrentModule();
-                        return module.getSecondaryColor() + ChatColor.BOLD.toString() + "±" + module.getSecondaryColor() + border;
+                        return module.getScoreboardLightColor() + ChatColor.BOLD.toString() + "± " + module.getScoreboardLightColor() + border;
                     }
                 },
                 new KeyValueSidebarEntry(sidebar, "Centre") {
                     @Override
                     public String getValueFor(Player player) {
                         Module module = gameEngine.getModuleHandler().getCurrentModule();
-                        return module.getSecondaryColor() + gameEngine.getProfileHandler().getProfile(player).getArrowString(
+                        return module.getScoreboardLightColor() + gameEngine.getProfileHandler().getProfile(player).getArrowString(
                                 new Location(gameEngine.getWorldHandler().getGameWorld(), 0, 100, 0));
                     }
                 }

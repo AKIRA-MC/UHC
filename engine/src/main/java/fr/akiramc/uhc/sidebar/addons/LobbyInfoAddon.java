@@ -33,7 +33,8 @@ public class LobbyInfoAddon extends SidebarAddon {
                 new SimpleSidebarEntry(sidebar, "Durée") {
                     @Override
                     public String getLine(Player player, List<String> slots, int position, int remainingSize) {
-                        return "§6┃ §f§lInformations";
+                        ChatColor color = gameEngine.getModuleHandler().getCurrentModule().getScoreboardDarkColor();
+                        return color + "┃ §f§lInformations";
                     }
                 },
                 new KeyValueSidebarEntry(sidebar, "Host") {
@@ -51,7 +52,7 @@ public class LobbyInfoAddon extends SidebarAddon {
                         }
 
                         Module module = gameEngine.getModuleHandler().getCurrentModule();
-                        return module.getSecondaryColor() + host.getName();
+                        return module.getScoreboardLightColor() + host.getName();
                     }
                 },
                 new KeyValueSidebarEntry(sidebar, "Joueurs") {
@@ -60,29 +61,23 @@ public class LobbyInfoAddon extends SidebarAddon {
                         GameHandler gameHandler = gameEngine.getGameHandler();
 
                         Module module = gameEngine.getModuleHandler().getCurrentModule();
-                        return module.getSecondaryColor().toString() + gameHandler.getPlayers().size() + ChatColor.DARK_GRAY +
-                                "/" + module.getSecondaryColor() + gameHandler.getGameConfiguration().getSlots();
-                    }
-                },
-                new KeyValueSidebarEntry(sidebar, "Équipe") {
-                    @Override
-                    public String getValueFor(Player player) {
-                        GameHandler gameHandler = gameEngine.getGameHandler();
-                        GameConfiguration configuration = gameHandler.getGameConfiguration();
-                        ConfigurationTeams teams = configuration.getTeams();
-
-                        if (teams.getTeamSize() <= 1) {
-                            return null;
-                        }
-
-                        return ChatColor.RED + "To" + teams.getTeamSize();
+                        return module.getScoreboardLightColor().toString() + gameHandler.getPlayers().size() + ChatColor.DARK_GRAY +
+                                "/" + module.getScoreboardLightColor() + gameHandler.getGameConfiguration().getSlots();
                     }
                 },
                 new KeyValueSidebarEntry(sidebar, "Jeu") {
                     @Override
                     public String getValueFor(Player player) {
+                        GameHandler gameHandler = gameEngine.getGameHandler();
+                        GameConfiguration configuration = gameHandler.getGameConfiguration();
+                        ConfigurationTeams teams = configuration.getTeams();
                         Module module = gameEngine.getModuleHandler().getCurrentModule();
-                        return module.getSecondaryColor() + gameEngine.getModuleHandler().getCurrentModule().getName();
+
+                        if (teams.getTeamSize() <= 1) {
+                            return module.getScoreboardLightColor() + gameEngine.getModuleHandler().getCurrentModule().getName();
+                        }
+
+                        return module.getScoreboardLightColor() + (teams.isRandomTeams() ? "Random" : "Chosen") + " To" + teams.getTeamSize();
                     }
                 }
         );

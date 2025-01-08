@@ -6,14 +6,12 @@ import fr.akiramc.bukkit.scoreboard.sidebar.SidebarAddon;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.match.Match;
 import fr.akiramc.shared.match.data.MatchData;
-import fr.akiramc.shared.match.defaults.MatchUHC;
 import fr.akiramc.shared.mode.impl.UHCMode;
-import fr.akiramc.shared.mode.price.ModePrice;
 import fr.akiramc.shared.profile.Profile;
-import fr.akiramc.shared.statistics.model.StatisticModel;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.profile.info.GameProfile;
+import fr.akiramc.uhc.team.Team;
 import org.apache.commons.lang3.tuple.Pair;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
@@ -141,4 +139,16 @@ public abstract class Module {
     public String getModeId() {
         return modeId;
     }
+    public boolean isShowTimers() {
+        return true;
+    }
+
+    public boolean isClassicLayout() {
+        return false;
+    }
+
+    public boolean isShowKills() {
+        return true;
+    }
+
 }

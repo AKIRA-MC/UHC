@@ -9,15 +9,16 @@ import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.timer.Timers;
 import fr.akiramc.uhc.module.Module;
+import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 
 import java.util.Arrays;
 import java.util.List;
 
-public class PlayerStatsAddon extends SidebarAddon {
+public class TimersInfoAddon extends SidebarAddon {
     private final GameEngine gameEngine;
 
-    public PlayerStatsAddon(GameEngine gameEngine) {
+    public TimersInfoAddon(GameEngine gameEngine) {
         super(gameEngine, "PlayerStats");
         this.gameEngine = gameEngine;
     }
@@ -28,7 +29,14 @@ public class PlayerStatsAddon extends SidebarAddon {
                 new SimpleSidebarEntry(sidebar, "Durée") {
                     @Override
                     public String getLine(Player player, List<String> slots, int position, int remainingSize) {
-                        return "§6┃ §f§lDurée §f(§6" + TimeUtil.niceTimeOM(gameEngine.getGameHandler().getDuration()) + "§f)";
+                        Module module = gameEngine.getModuleHandler().getCurrentModule();
+                        ChatColor color = gameEngine.getModuleHandler().getCurrentModule().getScoreboardDarkColor();
+
+                        if (!module.isShowTimers()) {
+                            return null;
+                        }
+
+                        return color + "┃ §f§lDurée §f(" + (color == ChatColor.AQUA ? "§7" : color) + TimeUtil.niceTimeOM(gameEngine.getGameHandler().getDuration()) + "§f)";
                     }
                 },
                 new KeyValueSidebarEntry(sidebar, "PvP") {
@@ -40,7 +48,11 @@ public class PlayerStatsAddon extends SidebarAddon {
                         }
 
                         Module module = gameEngine.getModuleHandler().getCurrentModule();
-                        return module.getSecondaryColor().toString() + TimeUtil.niceTimeOM(pvpTimer);
+                        if (!module.isShowTimers()) {
+                            return null;
+                        }
+
+                        return module.getScoreboardLightColor().toString() + TimeUtil.niceTimeOM(pvpTimer);
                     }
                 },
                 new KeyValueSidebarEntry(sidebar, "Bordure") {
@@ -52,7 +64,22 @@ public class PlayerStatsAddon extends SidebarAddon {
                         }
 
                         Module module = gameEngine.getModuleHandler().getCurrentModule();
-                        return module.getSecondaryColor().toString() + TimeUtil.niceTimeOM(borderTimer);
+                        if (!module.isShowTimers()) {
+                            return null;
+                        }
+
+                        return module.getScoreboardLightColor().toString() + TimeUtil.niceTimeOM(borderTimer);
+                    }
+                },
+                new SidebarEntry(sidebar) {
+                    @Override
+                    public String getLine(Player player, List<String> list, int i, int i1) {
+                        Module module = gameEngine.getModuleHandler().getCurrentModule();
+                        if (!module.isShowTimers()) {
+                            return null;
+                        }
+
+                        return "§1§2§3§4§5§6";
                     }
                 }
         );
