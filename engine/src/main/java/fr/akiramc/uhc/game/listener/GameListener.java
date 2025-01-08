@@ -890,6 +890,31 @@ public class GameListener implements Listener {
     }
 
     @EventHandler
+    public void onPlayerDamageByEntity(EntityDamageByEntityEvent event) {
+        if (!(event.getEntity() instanceof Player player)) {
+            return;
+        }
+
+        Player damager = event.getDamager() instanceof Player tmp ? tmp : event.getDamager() instanceof Projectile projectile &&
+                projectile.getShooter() instanceof Player tmp2 ? tmp2 : null;
+        if (damager == null) {
+            return;
+        }
+
+        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
+        GameProfile damagerProfile = gameEngine.getProfileHandler().getProfile(damager);
+        if (profile.getTeam() == null || damagerProfile.getTeam() == null) {
+            return;
+        }
+
+        if (!gameEngine.getGameHandler().getGameConfiguration().getTeams().isFriendlyFire()) {
+            if (profile.getTeam().equals(damagerProfile.getTeam())) {
+                event.setCancelled(true);
+            }
+        }
+    }
+
+    @EventHandler
     public void onBlockDispense(BlockDispenseEvent event) {
         event.setCancelled(true);
     }

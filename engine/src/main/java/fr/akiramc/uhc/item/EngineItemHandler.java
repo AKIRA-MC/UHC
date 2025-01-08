@@ -4,6 +4,7 @@ import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.item.list.lobby.ConfigurationItem;
 import fr.akiramc.uhc.item.list.lobby.ReturnToLobbyItem;
 import fr.akiramc.uhc.item.list.lobby.ScenarioItem;
+import fr.akiramc.uhc.item.list.lobby.TeamsItem;
 import fr.akiramc.uhc.item.list.spectator.*;
 import fr.akiramc.uhc.item.list.staff.RandomTeleportationItem;
 import fr.akiramc.uhc.item.list.staff.TopLuckItem;
@@ -34,6 +35,7 @@ public class EngineItemHandler implements ItemHandler {
         this.items.add(new ScenarioItem(gameEngine));
         this.items.add(new ConfigurationItem(gameEngine));
         this.items.add(new ReturnToLobbyItem(gameEngine));
+        this.items.add(new TeamsItem(gameEngine));
 
         // spectator
         this.items.add(new RandomTeleportationItem(gameEngine));
@@ -63,7 +65,12 @@ public class EngineItemHandler implements ItemHandler {
                 continue;
             }
 
-            if (lobbyItem.getItemStack().isSimilar(itemStack)) {
+            ItemStack lobbyItemStack = lobbyItem.getItemStack(player);
+            if (lobbyItemStack == null) {
+                continue;
+            }
+
+            if (lobbyItemStack.isSimilar(itemStack)) {
                 lobbyItem.clicked(player, target);
                 break;
             }

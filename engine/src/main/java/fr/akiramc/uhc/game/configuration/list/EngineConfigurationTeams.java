@@ -12,6 +12,7 @@ public class EngineConfigurationTeams implements ConfigurationTeams, Cloneable {
 
     private int teamSize = 1;
     private boolean friendlyFire = false;
+    private boolean randomTeams = false;
 
     public EngineConfigurationTeams(EngineConfigurationTeams other) {
         this.teamSize = other.teamSize;

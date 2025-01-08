@@ -30,13 +30,39 @@ public class BundledGameAdapter implements NametagAdapter {
     public List<BufferedNametag> getPlate(Player player) {
         List<BufferedNametag> nametags = new ArrayList<>();
 
+        if (!gameEngine.getModuleHandler().getCurrentModule().hasRoles()) {
+            for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
+                GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(onlinePlayer);
+                Profile profile = API.getProfileHandler().getProfile(onlinePlayer.getUniqueId());
+                if (profile == null) {
+                    continue;
+                }
+
+                if (!gameProfile.isAlive()) {
+                    String realName = gameProfile.getName();
+                    String prefix = gameProfile.getDeathLocation() == null ? "§7§o" : "§7☠ ";
+                    nametags.add(new BufferedNametag(gameProfile.getName(), prefix, "", true, true, realName));
+                    continue;
+                }
+
+                Team team = gameProfile.getTeam();
+                boolean showNameTag = !onlinePlayer.hasPotionEffect(PotionEffectType.INVISIBILITY);
+                if (team == null) {
+                    nametags.add(new BufferedNametag(profile.getDisplayName(), "", "", false, showNameTag, onlinePlayer.getDisplayName()));
+                    continue;
+                }
+
+                nametags.add(new BufferedNametag(team.getGroupName(), team.getPrefix(), "", false, showNameTag, onlinePlayer.getDisplayName()));
+            }
+            return nametags;
+        }
+
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         Profile apiProfile = API.getProfileHandler().getProfile(player.getUniqueId());
         Role role = profile.getRole();
 
         Map<GameProfile, String> suffixes = role == null ? new HashMap<>() : role.getSuffixes();
         Map<GameProfile, String> prefixes = role == null ? new HashMap<>() : role.getPrefixes();
-
         for (EngineGameProfile otherGameProfile : gameEngine.getProfileHandler().getProfiles()) {
             Profile otherApiProfile = API.getProfileHandler().getProfile(otherGameProfile.getUniqueId());
             Role onlineRole = otherGameProfile.getRole();

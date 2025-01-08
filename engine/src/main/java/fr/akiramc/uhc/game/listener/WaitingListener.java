@@ -238,5 +238,11 @@ public class WaitingListener implements Listener {
             Title.sendActionBar("§c" + player.getName() + " §fa quitté la partie §7(§e" + gameHandler
                     .getPlayers().size() + "§7/§e" + gameHandler.getGameConfiguration().getSlots() + "§7)");
         }
+
+        GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
+        if (gameProfile.getTeam() != null) {
+            gameProfile.getTeam().removeMember(player.getUniqueId());
+            gameProfile.setTeam(null);
+        }
     }
 }

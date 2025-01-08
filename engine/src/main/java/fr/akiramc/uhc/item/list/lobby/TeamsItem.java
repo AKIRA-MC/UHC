@@ -1,0 +1,41 @@
+package fr.akiramc.uhc.item.list.lobby;
+
+import fr.akiramc.bukkit.BukkitAPI;
+import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.configuration.list.ConfigurationTeams;
+import fr.akiramc.uhc.item.Item;
+import fr.akiramc.uhc.profile.info.GameProfile;
+import fr.akiramc.uhc.team.Team;
+import fr.akiramc.uhc.team.menu.TeamSelectorMenu;
+import org.bukkit.ChatColor;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+
+public class TeamsItem extends Item {
+    private final GameEngine gameEngine;
+
+    public TeamsItem(GameEngine gameEngine) {
+        super(4, false, false, false);
+        this.gameEngine = gameEngine;
+    }
+
+    @Override
+    public void clicked(Player player, Player target) {
+        BukkitAPI.getMenuHandler().openMenu(player, new TeamSelectorMenu(gameEngine));
+    }
+
+    @Override
+    public ItemStack getItemStack(Player player) {
+        ConfigurationTeams configurationTeams = gameEngine.getGameHandler().getGameConfiguration().getTeams();
+        if (configurationTeams.isRandomTeams() || configurationTeams.getTeamSize() <= 1) {
+            return null;
+        }
+
+        GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
+        Team team = gameProfile.getTeam();
+
+        String name = (team == null ? "§f§l" : team.getPrefix() + "§l") + "Équipe";
+        return format(team == null ? new ItemStack(Material.BANNER, 1, (byte) 15) : team.getBanner(), name, ChatColor.WHITE, false);
+    }
+}

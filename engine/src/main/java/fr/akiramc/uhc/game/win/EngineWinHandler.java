@@ -13,7 +13,6 @@ import fr.akiramc.shared.match.data.MatchData;
 import fr.akiramc.shared.match.defaults.MatchUHC;
 import fr.akiramc.shared.match.profile.defaults.MatchUHCProfile;
 import fr.akiramc.shared.match.win.MatchWinData;
-import fr.akiramc.shared.match.win.defaults.MatchRoleWinData;
 import fr.akiramc.shared.mode.impl.UHCMode;
 import fr.akiramc.shared.protocol.discord.Channel;
 import fr.akiramc.shared.protocol.discord.DiscordMessagePacket;
@@ -29,6 +28,7 @@ import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.module.win.WinHandler;
 import fr.akiramc.uhc.profile.info.GameProfile;
+import fr.akiramc.uhc.team.Team;
 import fr.akiramc.uhc.utils.Random;
 import lombok.Getter;
 import lombok.Setter;
@@ -44,7 +44,6 @@ import org.bukkit.util.Vector;
 
 import java.io.File;
 import java.util.*;
-import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Collectors;
 
 @Getter
@@ -66,72 +65,101 @@ public class EngineWinHandler implements WinHandler {
             return;
         }
 
-        Module module = gameEngine.getModuleHandler().getCurrentModule();
-        HashMap<Camp, Integer> camps = new HashMap<>();
-        for (UUID uuid : gameHandler.getPlayers()) {
-            Player player = Bukkit.getPlayer(uuid);
-            if (player == null) {
-                continue;
-            }
-
-            GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
-            Camp camp = gameProfile.getCamp();
-            Role role = gameProfile.getRole();
-
-            if (role != null && camp != null) {
-                camps.put(camp, camps.getOrDefault(camp, 0) + 1);
-            }
-        }
-
-        // if there's more than 1 camp, nobody is currently winning
-        if (camps.size() != 1) {
-            return;
-        }
-
+        List<GameProfile> validProfiles;
+        Map<Camp, String> campText = null;
+        Team winnersTeam = null;
         Camp winners = null;
-        for (Camp camp1 : camps.keySet()) {
-            winners = camp1;
-            break;
-        }
-
-        if (winners == null || (winners.isSolo() && camps.get(winners) > 1)) {
-            return;
-        }
-
-        this.setWon(true);
-
-        List<GameProfile> validProfiles = gameEngine.getProfileHandler().getProfiles().stream()
-                .filter(profile -> profile.getRole() != null && profile.getCamp() != null)
-                .collect(Collectors.toList());
-
-        Map<Camp, String> campText = new HashMap<>();
-        for (Camp camp : module.getCamps()) {
-            campText.put(camp, "\n  " + camp.getDarkColor() + "§l┃ " + camp.getColor() + "§l" + camp.getName());
-        }
-
-        for (GameProfile profile : validProfiles) {
-            if (profile.getCamp() == null) {
-                continue;
+        Module module = gameEngine.getModuleHandler().getCurrentModule();
+        if (module.hasTeam()) {
+            List<Team> teamsAlive = gameEngine.getGameHandler().getTeamHandler().getTeams().stream().filter(Team::isAlive).toList();
+            if (teamsAlive.size() != 1) {
+                return;
             }
 
-            Camp camp = profile.getCamp();
-            String text = campText.get(camp);
-            text += "\n" + "  " + camp.getColor() + "▪ §f" + camp.getColor() + (profile.isAlive() ? "" : "§m") + profile.getName() +
-                    "§r §7(§c" + profile.getKills() + "§7): " + profile.getRole().getName();
+            validProfiles = gameEngine.getProfileHandler().getProfiles().stream()
+                    .filter(profile -> profile.getDeathLocation() != null)
+                    .collect(Collectors.toList());
+            winnersTeam = teamsAlive.get(0);
+            this.setWon(true);
+        } else {
+            HashMap<Camp, Integer> camps = new HashMap<>();
+            for (UUID uuid : gameHandler.getPlayers()) {
+                Player player = Bukkit.getPlayer(uuid);
+                if (player == null) {
+                    continue;
+                }
 
-            campText.put(profile.getCamp(), text);
+                GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
+                Camp camp = gameProfile.getCamp();
+                Role role = gameProfile.getRole();
+
+                if (role != null && camp != null) {
+                    camps.put(camp, camps.getOrDefault(camp, 0) + 1);
+                }
+            }
+
+            // if there's more than 1 camp, nobody is currently winning
+            if (camps.size() != 1) {
+                return;
+            }
+
+            for (Camp camp1 : camps.keySet()) {
+                winners = camp1;
+                break;
+            }
+
+            if (winners == null || (winners.isSolo() && camps.get(winners) > 1)) {
+                return;
+            }
+
+            this.setWon(true);
+
+            validProfiles = gameEngine.getProfileHandler().getProfiles().stream()
+                    .filter(profile -> profile.getRole() != null && profile.getCamp() != null)
+                    .collect(Collectors.toList());
+
+            campText = new HashMap<>();
+            for (Camp camp : module.getCamps()) {
+                campText.put(camp, "\n  " + camp.getDarkColor() + "§l┃ " + camp.getColor() + "§l" + camp.getName());
+            }
+
+            for (GameProfile profile : validProfiles) {
+                if (profile.getCamp() == null) {
+                    continue;
+                }
+
+                Camp camp = profile.getCamp();
+                String text = campText.get(camp);
+                text += "\n" + "  " + camp.getColor() + "▪ §f" + camp.getColor() + (profile.isAlive() ? "" : "§m") + profile.getName() +
+                        "§r §7(§c" + profile.getKills() + "§7): " + profile.getRole().getName();
+
+                campText.put(profile.getCamp(), text);
+            }
+        }
+
+        if (module.isCancelVictory(winners, winnersTeam)) {
+            return;
         }
 
         Bukkit.broadcastMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
         Bukkit.broadcastMessage(" ");
-        Bukkit.broadcastMessage(" §8» §6§lVictoire §7▪ §e§l" + winners.getColor() + ChatColor.BOLD + winners.getName());
+        if (winners == null) {
+            GameProfile winner = gameHandler.getPlayers().isEmpty() ? null : gameEngine.getProfileHandler().getProfile(gameHandler.getPlayers().get(0));
+            String winnerText = winnersTeam == null ? winner == null ? "§c§lPersonne" :
+                    "§f§l" + winner.getName() : winnersTeam.getChatColor() + "§lÉquipe " + winnersTeam.getPrefix() + "§l" + winnersTeam.getName();
+            Bukkit.broadcastMessage(" §8» §6§lVictoire §7▪ §e§l" + winnerText);
+        } else {
+            Bukkit.broadcastMessage(" §8» §6§lVictoire §7▪ " + winners.getColor() + ChatColor.BOLD + winners.getName());
+        }
 
-        for (Camp camp : module.getCamps()) {
-            if (campText.get(camp).isEmpty()) {
-                continue;
+        if (campText != null) {
+            for (Camp camp : module.getCamps()) {
+                if (campText.get(camp).isEmpty()) {
+                    continue;
+                }
+
+                Bukkit.broadcastMessage(campText.get(camp));
             }
-
-            Bukkit.broadcastMessage(campText.get(camp));
         }
 
         Bukkit.broadcastMessage(" ");
@@ -169,8 +197,15 @@ public class EngineWinHandler implements WinHandler {
         for (Player player : Bukkit.getOnlinePlayers()) {
             spawnFireworks(player.getLocation(), 5);
 
-            Title.sendTitle(player, 10, 100, 10, "§6§lFIN DE PARTIE", "§fVictoire du camp des " + winners.getColor() + "§l" +
-                    winners.getName() + " §7(§a§l" + gameHandler.getPlayers().size() + "§7/§a" + validProfiles.size() + "§7)");
+            if (winners == null) {
+                GameProfile winner = gameHandler.getPlayers().isEmpty() ? null : gameEngine.getProfileHandler().getProfile(gameHandler.getPlayers().get(0));
+                String winnerText = winnersTeam == null ? winner == null ? "de §cPersonne" :
+                        "de §6" + winner.getName() : winnersTeam.getPrefix() + "§l" + winnersTeam.getName();
+                Title.sendTitle(player, 10, 100, 10, "§6§lFIN DE PARTIE", "§fVictoire de l'équipe " + winnerText);
+            } else {
+                Title.sendTitle(player, 10, 100, 10, "§6§lFIN DE PARTIE", "§fVictoire du camp des " + winners.getColor() + "§l" +
+                        winners.getName() + " §7(§a§l" + gameHandler.getPlayers().size() + "§7/§a" + validProfiles.size() + "§7)");
+            }
         }
 
         long currentTime = System.currentTimeMillis();
@@ -190,10 +225,15 @@ public class EngineWinHandler implements WinHandler {
             matchUHC.setHostUniqueId(gameHandler.getHost());
 
             MatchWinData winData = matchUHC.getWinData();
-            winData.addAllWinners(new HashSet<>(gameHandler.getPlayers()));
 
-            if (winData instanceof MatchRoleWinData roleWinData) {
-                roleWinData.setCampName(winners.getColor().toString() + winners.getName());
+            winData.addAllWinners(new HashSet<>(gameHandler.getPlayers()));
+            if (winners != null) {
+                winData.setTeamName(winners.getColor().toString() + winners.getName());
+            } else if (winnersTeam != null) {
+                winData.setTeamName(winnersTeam.getName());
+            } else {
+                GameProfile winner = gameHandler.getPlayers().isEmpty() ? null : gameEngine.getProfileHandler().getProfile(gameHandler.getPlayers().get(0));
+                winData.setTeamName(winner == null ? null : "§6" + winner.getName());
             }
 
             for (UUID uuid : gameHandler.getPlayingPlayers()) {
@@ -211,7 +251,11 @@ public class EngineWinHandler implements WinHandler {
 
                 gameProfile.incrementMatchStatistics();
 
-                if (winData instanceof MatchRoleWinData && (gameProfile.getRole() == null || gameProfile.getCamp() == null)) {
+                if (winners != null && (gameProfile.getRole() == null || gameProfile.getCamp() == null)) {
+                    continue;
+                }
+
+                if (winnersTeam != null && (!gameProfile.isAlive() && gameProfile.getDeathLocation() == null)) {
                     continue;
                 }
 
@@ -264,7 +308,7 @@ public class EngineWinHandler implements WinHandler {
                     StringBuilder logs = SpigotLogFetcher.fetchLog(logsFile);
                     String url = HasteBin.paste(logs.toString());
 
-                    fullMessage = fullMessage + " [Lien vers les logs]" + "("+ url +")" + " (Suppression <t:" + (discordCurrentTime / 1000 + 300) + ":R>)";
+                    fullMessage = fullMessage + " [Lien vers les logs]" + "(" + url + ")" + " (Suppression <t:" + (discordCurrentTime / 1000 + 300) + ":R>)";
 
                     API.getProtocolHandler().sendPacket(new DiscordMessagePacket(
                             Channel.LOGS_SERVERS,

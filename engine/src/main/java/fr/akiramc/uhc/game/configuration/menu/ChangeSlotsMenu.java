@@ -75,10 +75,12 @@ public class ChangeSlotsMenu extends GlassMenu {
             if (gameConfiguration.getSlots() + value <= 2) {
                 playFail(player);
                 gameConfiguration.setSlots(2);
+                gameEngine.getGameHandler().getTeamHandler().updateTeams();
                 return;
             }
 
             gameConfiguration.setSlots(gameConfiguration.getSlots() + value);
+            gameEngine.getGameHandler().getTeamHandler().updateTeams();
         }
     }
 
@@ -104,13 +106,16 @@ public class ChangeSlotsMenu extends GlassMenu {
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
             GameConfiguration gameConfiguration = gameEngine.getGameHandler().getGameConfiguration();
-            if (gameConfiguration.getSlots() + value > 60) {
+            if (gameConfiguration.getSlots() + value > 150) {
                 playFail(player);
-                gameConfiguration.setSlots(60);
+                gameConfiguration.setSlots(150);
+
+                gameEngine.getGameHandler().getTeamHandler().updateTeams();
                 return;
             }
 
             gameConfiguration.setSlots(gameConfiguration.getSlots() + value);
+            gameEngine.getGameHandler().getTeamHandler().updateTeams();
         }
     }
 }

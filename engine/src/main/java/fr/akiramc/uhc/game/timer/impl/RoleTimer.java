@@ -27,6 +27,11 @@ public class RoleTimer extends CustomTimer {
 
     @Override
     public void onSecond(int timeLeft) {
+        Module module = gameEngine.getModuleHandler().getCurrentModule();
+        if (!module.hasRoles()) {
+            return;
+        }
+
         if (timeLeft >= 1 && timeLeft <= 5) {
             for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
                 onlinePlayer.playSound(onlinePlayer.getLocation(), Sound.ORB_PICKUP, 1, 1);

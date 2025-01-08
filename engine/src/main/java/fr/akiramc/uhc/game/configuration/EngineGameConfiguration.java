@@ -1,5 +1,6 @@
 package fr.akiramc.uhc.game.configuration;
 
+import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.configuration.list.*;
@@ -73,11 +74,11 @@ public class EngineGameConfiguration implements GameConfiguration, Cloneable {
 
     @Override
     public int getSlots() {
-        if (teams.getTeamSize() > 1) {
-            return slots;
+        if (GameAPI.getModuleHandler().getCurrentModule().hasRoles()) {
+            return enabledRoles.size();
         }
 
-        return enabledRoles.size();
+        return slots;
     }
 
     @Override

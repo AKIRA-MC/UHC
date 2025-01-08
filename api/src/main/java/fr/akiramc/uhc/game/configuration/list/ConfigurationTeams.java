@@ -8,4 +8,8 @@ public interface ConfigurationTeams {
     boolean isFriendlyFire();
 
     void setFriendlyFire(boolean friendlyFire);
+
+    boolean isRandomTeams();
+
+    void setRandomTeams(boolean randomTeams);
 }

@@ -10,6 +10,7 @@ import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.configuration.GameConfiguration;
 import fr.akiramc.uhc.game.configuration.list.ConfigurationTeams;
+import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.team.EngineTeamHandler;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
@@ -40,7 +41,8 @@ public class TeamManageMenu extends GlassMenu {
         ConfigurationTeams configurationTeams = configuration.getTeams();
 
         buttons.put(12, new SizeButton(configurationTeams, gameHandler.getTeamHandler()));
-        buttons.put(14, new FriendlyFireButton(configurationTeams));
+        buttons.put(13, new FriendlyFireButton(configurationTeams));
+        buttons.put(14, new RandomTeamsButton(configurationTeams, gameHandler.getTeamHandler()));
         buttons.put(22, new BackButton(oldMenu));
 
         return buttons;
@@ -52,7 +54,7 @@ public class TeamManageMenu extends GlassMenu {
     }
 
     @RequiredArgsConstructor
-    private static class SizeButton extends Button {
+    private class SizeButton extends Button {
 
         private final ConfigurationTeams configuration;
         private final EngineTeamHandler teamHandler;
@@ -68,7 +70,8 @@ public class TeamManageMenu extends GlassMenu {
                     " ",
                     " §8» §7Taille: §e" + (configuration.getTeamSize() <= 1 ? "FFA" : "To" + configuration.getTeamSize()),
                     " ",
-                    CC.CLICK_ME
+                    "§6§l» §eClic-gauche: §fAugmenter",
+                    "§6§l» §eClic-droit: §fDiminuer"
             );
 
             builder.setLore(lore);
@@ -77,6 +80,10 @@ public class TeamManageMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, ClickType clickType) {
+            if (gameEngine.getGameHandler().getGameState() != GameState.WAITING) {
+                return;
+            }
+
             if (clickType.isLeftClick()) {
                 configuration.setTeamSize(configuration.getTeamSize() + 1);
             } else if (clickType.isRightClick()) {
@@ -117,6 +124,46 @@ public class TeamManageMenu extends GlassMenu {
         @Override
         public void clicked(Player player, ClickType clickType) {
             configuration.setFriendlyFire(!configuration.isFriendlyFire());
+        }
+
+        @Override
+        public boolean shouldUpdate(Player player, ClickType clickType) {
+            return true;
+        }
+    }
+
+    @RequiredArgsConstructor
+    private class RandomTeamsButton extends Button {
+        private final ConfigurationTeams configuration;
+        private final EngineTeamHandler teamHandler;
+
+        @Override
+        public ItemStack getItem(Player player) {
+            ItemBuilder builder = new ItemBuilder(Material.NAME_TAG);
+            builder.setName("§6§lEquipes aléatoires");
+
+            List<String> lore = List.of(
+                    "§7Permet de §echanger §7si les",
+                    "§7teams sont §baléatoires§7 ou",
+                    "§7non.",
+                    " ",
+                    " §8» §7Statut: " + (configuration.isRandomTeams() ? "§cRandom" : "§aChosen"),
+                    " ",
+                    CC.CLICK_ME
+            );
+
+            builder.setLore(lore);
+            return builder.toItemStack();
+        }
+
+        @Override
+        public void clicked(Player player, ClickType clickType) {
+            if (gameEngine.getGameHandler().getGameState() != GameState.WAITING) {
+                return;
+            }
+
+            configuration.setRandomTeams(!configuration.isRandomTeams());
+            teamHandler.refreshTeams();
         }
 
         @Override
