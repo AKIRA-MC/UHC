@@ -165,10 +165,12 @@ public class EngineProfileDeath implements ProfileDeath {
 
         this.profile.clearInventory();
 
-        Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
-            profile.setSpectator();
-
+        if (!module.isWaitBeforeDeath()) {
             Player player = this.profile.getPlayer();
+            if (player != null) {
+                player.spigot().respawn();
+                profile.setSpectator();
+            }
             if (player != null) {
                 PlayerInventory playerInventory = player.getInventory();
                 int firstEmpty = playerInventory.firstEmpty();
@@ -178,6 +180,21 @@ public class EngineProfileDeath implements ProfileDeath {
                 }
                 player.teleport(this.getDeathLocation());
             }
-        }, 2);
+        } else {
+            Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
+                profile.setSpectator();
+
+                Player player = this.profile.getPlayer();
+                if (player != null) {
+                    PlayerInventory playerInventory = player.getInventory();
+                    int firstEmpty = playerInventory.firstEmpty();
+
+                    if (firstEmpty >= 0 && firstEmpty < 9) {
+                        playerInventory.setHeldItemSlot(firstEmpty);
+                    }
+                    player.teleport(this.getDeathLocation());
+                }
+            }, 2);
+        }
     }
 }
