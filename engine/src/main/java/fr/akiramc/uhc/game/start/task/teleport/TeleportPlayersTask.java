@@ -47,6 +47,10 @@ public class TeleportPlayersTask extends BukkitRunnable {
             return;
         }
 
+        for (Scenario enabledScenario : gameEngine.getGameHandler().getScenarioHandler().getEnabledScenarios()) {
+            enabledScenario.onPreStart();
+        }
+
         this.done++;
 
         UUID uuid = this.remaining.remove(0);

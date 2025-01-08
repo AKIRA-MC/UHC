@@ -38,4 +38,7 @@ public abstract class Scenario implements Listener {
 
     public void onGameStart() {
     }
+
+    public void onPreStart() {
+    }
 }
