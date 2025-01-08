@@ -108,6 +108,8 @@ public class EditScenariosMenu extends PaginatedMenu {
                     scenarioHandler.addEnabledScenario(scenario);
 
                     if (gameEngine.getGameHandler().getGameState() == GameState.PLAYING) {
+                        scenario.onPreStart();
+                        scenario.onGameStart();
                         Bukkit.getPluginManager().registerEvents(scenario, gameEngine.getPlugin());
                     }
                 }
