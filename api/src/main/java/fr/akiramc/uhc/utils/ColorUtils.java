@@ -5,17 +5,22 @@ import org.bukkit.DyeColor;
 
 public class ColorUtils {
 
-    public static String getNameByColor(ChatColor color) {
+    public static String getAllNamesByColor(ChatColor color) {
         return switch (color) {
             case BLACK -> "Noir";
-            case DARK_BLUE, BLUE -> "Bleu";
-            case DARK_GREEN, GREEN -> "Vert";
-            case DARK_AQUA, AQUA -> "Cyan";
-            case DARK_RED, RED -> "Rouge";
-            case DARK_PURPLE -> "Violet";
+            case DARK_BLUE -> "Bleu foncé";
+            case BLUE -> "Bleu";
+            case DARK_GREEN -> "Vert foncé";
+            case GREEN -> "Vert";
+            case DARK_AQUA -> "Cyan";
+            case AQUA -> "Bleu clair";
+            case DARK_RED -> "Rouge foncé";
+            case RED -> "Rouge";
+            case DARK_PURPLE -> "Violet foncé";
             case GOLD -> "Or";
-            case DARK_GRAY, GRAY -> "Gris";
-            case LIGHT_PURPLE -> "Rose";
+            case DARK_GRAY -> "Gris foncé";
+            case GRAY -> "Gris";
+            case LIGHT_PURPLE -> "Rose clair";
             case YELLOW -> "Jaune";
             case WHITE -> "Blanc";
             default -> "Unknown";
