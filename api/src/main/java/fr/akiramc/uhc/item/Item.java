@@ -26,7 +26,13 @@ public abstract class Item {
         return false;
     }
 
-    public abstract ItemStack getItemStack();
+    public ItemStack getItemStack() {
+        return null;
+    }
+
+    public ItemStack getItemStack(Player player) {
+        return getItemStack();
+    }
 
     public int getSlot() {
         return slot;

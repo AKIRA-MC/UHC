@@ -4,6 +4,7 @@ import com.google.common.collect.Sets;
 import fr.akiramc.bukkit.scheduler.ActionRunnable;
 import fr.akiramc.bukkit.scheduler.Scheduler;
 import fr.akiramc.bukkit.util.SitUtil;
+import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.match.Match;
@@ -215,11 +216,14 @@ public class EngineGameProfile implements GameProfile {
         if (gameMode != null) {
             player.setGameMode(gameMode);
         }
-        gameEngine.getItemHandler().getItems().forEach(lobbyItem -> {
+        for (Item lobbyItem : gameEngine.getItemHandler().getItems()) {
             if (!((lobbyItem.isOnlyHost() && !this.hasHostAccess()) || (lobbyItem.isStaff() && !staff) || lobbyItem.isSpectator())) {
-                player.getInventory().setItem(lobbyItem.getSlot(), lobbyItem.getItemStack());
+                ItemStack item = lobbyItem.getItemStack(player);
+                if (item != null) {
+                    player.getInventory().setItem(lobbyItem.getSlot(), item);
+                }
             }
-        });
+        }
     }
 
     @Override
@@ -255,7 +259,11 @@ public class EngineGameProfile implements GameProfile {
             }
 
             if ((item.isStaff() && staff) || item.isSpectator()) {
-                player.getInventory().setItem(item.getSlot(), item.getItemStack());
+                ItemStack itemStack = item.getItemStack(player);
+                if (itemStack != null) {
+                    player.getInventory().setItem(item.getSlot(), itemStack);
+                }
+
             }
         }
 
@@ -822,7 +830,7 @@ public class EngineGameProfile implements GameProfile {
             ChatColor campColor = camp.getColor();
 
             roleProfile.setRoleName(campColor + role.getName());
-            roleProfile.setCampName(campColor + camp.getName());
+            matchProfile.setTeamName(campColor + camp.getName());
         }
     }
 
