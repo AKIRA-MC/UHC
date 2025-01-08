@@ -1,11 +1,10 @@
 package fr.akiramc.uhc.game.start.task.teleport;
 
-import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
-import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.profile.info.plate.EngineProfilePlate;
+import fr.akiramc.uhc.team.Team;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -20,14 +19,20 @@ public class LoadPlayersTask extends BukkitRunnable {
     private final boolean instantStart;
     private final int initialSize;
     private final List<UUID> remaining;
-    private int done = 0;
+    private int done = 1;
 
     public LoadPlayersTask(GameEngine gameEngine, boolean instantStart) {
-        this.runTaskTimer(gameEngine, 0, 2);
+        this.runTaskTimer(gameEngine, 0, 1);
 
         this.gameEngine = gameEngine;
         this.instantStart = instantStart;
-        this.initialSize = gameEngine.getGameHandler().getPlayers().size();
+
+        if (gameEngine.getGameHandler().getTeamHandler().hasTeams()) {
+            this.initialSize = (int) gameEngine.getGameHandler().getTeamHandler().getTeams()
+                    .stream().filter(Team::isAlive).count();
+        } else {
+            this.initialSize = gameEngine.getGameHandler().getPlayers().size();
+        }
         this.remaining = new ArrayList<>(gameEngine.getGameHandler().getPlayers());
     }
 
@@ -38,9 +43,6 @@ public class LoadPlayersTask extends BukkitRunnable {
             this.cancel();
             return;
         }
-
-        this.done++;
-
         UUID uuid = this.remaining.remove(0);
         GameProfile profile = gameEngine.getProfileHandler().getProfile(uuid);
         if (profile == null) {
@@ -53,11 +55,21 @@ public class LoadPlayersTask extends BukkitRunnable {
         double z = radius * Math.sin(n);
         Location location = new Location(gameEngine.getWorldHandler().getGameWorld(), x, 175, z);
 
-        EngineProfilePlate plate = new EngineProfilePlate(location);
-        profile.setPlate(plate);
-        plate.create();
+        Team team = profile.getTeam();
+        if (team == null || team.getPlate() == null) {
+            EngineProfilePlate plate = new EngineProfilePlate(location);
+            profile.setPlate(plate);
+            plate.create();
+
+            if (team != null) {
+                team.setPlate(plate);
+            }
+
+            this.done++;
+        } else {
+            profile.setPlate(team.getPlate());
+        }
 
         Title.sendActionBar("§8» §6§lPréparation§f en cours §7(§e" + done + "§7/§e" + initialSize + "§7) §8«");
-
     }
 }
