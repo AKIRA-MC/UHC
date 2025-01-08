@@ -34,6 +34,7 @@ import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.profile.info.alert.ProfileAlert;
 import fr.akiramc.uhc.profile.info.alert.impl.*;
 import fr.akiramc.uhc.profile.info.death.EngineProfileDeath;
+import fr.akiramc.uhc.team.Team;
 import fr.akiramc.uhc.utils.Random;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.tuple.Pair;
@@ -260,12 +261,8 @@ public class GameListener implements Listener {
                 Bukkit.getPluginManager().callEvent(new GamePreDeathPlayerEvent(deathProcess, player, profile));
             }, 15);
         } else {
-            Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
-                player.spigot().respawn();
-
-                new EngineProfileDeath(gameEngine, profile, player.getKiller(), player.getLocation(), player.getInventory().getContents(),
-                        player.getInventory().getArmorContents()).end();
-            }, 15);
+            new EngineProfileDeath(gameEngine, profile, player.getKiller(), player.getLocation(), player.getInventory().getContents(),
+                    player.getInventory().getArmorContents()).end();
         }
     }
 
@@ -804,9 +801,18 @@ public class GameListener implements Listener {
             Bukkit.getPluginManager().callEvent(new PlayerDamageByPlayerEvent(event, (Player) event.getEntity(), (Player) event.getDamager()));
         }
 
-        if (event.getEntity() instanceof Player && event.getDamager() instanceof Arrow arrow) {
-            if (arrow.getShooter() instanceof Player) {
-                Bukkit.getPluginManager().callEvent(new PlayerShootEvent(event, (Player) event.getEntity(), (Player) arrow.getShooter(), arrow));
+        if (event.getEntity() instanceof Player player && event.getDamager() instanceof Arrow arrow) {
+            if (arrow.getShooter() instanceof Player shooter) {
+                Bukkit.getPluginManager().callEvent(new PlayerShootEvent(event, player, shooter, arrow));
+
+                Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
+                    GameProfile playerProfile = gameEngine.getProfileHandler().getProfile(player);
+                    Team team = playerProfile.getTeam();
+
+                    double health = player.getHealth();
+                    String format = String.format("%.1f", health);
+                    //shooter.sendMessage(CC.prefix((team == null ? "§c" : team.getPrefix()) + player.getName() + " §fest maintenant à §c" + format, CC.UHC_PREFIX));
+                }, 1);
             }
         }
     }
