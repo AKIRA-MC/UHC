@@ -151,4 +151,8 @@ public abstract class Module {
         return true;
     }
 
+    public boolean isHideKiller() {
+        return false;
+    }
+
 }

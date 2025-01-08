@@ -350,7 +350,22 @@ public class EngineGameProfile implements GameProfile {
         this.deathTime = System.currentTimeMillis();
 
         if (module.isAnnounceDeath()) {
-            this.sendDeathMessage(disconnect);
+            if (gameEngine.getModuleHandler().getCurrentModule().hasRoles()) {
+                this.sendDeathMessage(disconnect);
+            } else {
+                GameProfile killerProfile = killer == null ? null : gameEngine.getProfileHandler().getProfile(killer.getUniqueId());
+                Team killerTeam = killer == null ? null : killerProfile.getTeam();
+
+                String prefix = team == null ? "§a" : team.getPrefix();
+                String killerPrefix = killerTeam == null ? "§c" : killerTeam.getPrefix();
+                if (killer == null || module.isHideKiller()) {
+                    Bukkit.broadcastMessage(CC.prefix(prefix + name + " §fest mort.", CC.UHC_PREFIX));
+                } else {
+                    Bukkit.broadcastMessage(CC.prefix(prefix + name + " §fa été tué par " + killerPrefix + killer.getName(), CC.UHC_PREFIX));
+                }
+                deathLocation.getWorld().playSound(deathLocation, Sound.IRONGOLEM_DEATH, 1f, 1f);
+                deathLocation.getWorld().spigot().strikeLightningEffect(deathLocation, true);
+            }
 
             if (disconnect && role != null) {
                 ItemStack[] deathInventory = this.getDeathInventory();
