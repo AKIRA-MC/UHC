@@ -113,7 +113,7 @@ public class GameInfoAddon extends SidebarAddon {
                     public String getValueFor(Player player) {
                         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
                         Module module = gameEngine.getModuleHandler().getCurrentModule();
-                        if (profile.getKills() == 0 || !module.isShowKills()) {
+                        if ((profile.getKills() == 0 && profile.getAssists() == 0) || !module.isShowKills()) {
                             return null;
                         }
 
@@ -121,7 +121,7 @@ public class GameInfoAddon extends SidebarAddon {
                             return null;
                         }
 
-                        return module.getScoreboardLightColor().toString() + profile.getKills();
+                        return module.getScoreboardLightColor().toString() + profile.getKills() + " §7(" + profile.getAssists() + "§7)" + module.getScoreboardLightColor();
                     }
                 }
         );
