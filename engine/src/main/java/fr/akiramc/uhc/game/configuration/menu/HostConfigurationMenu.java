@@ -250,6 +250,10 @@ public class HostConfigurationMenu extends GlassMenu {
                     "",
                     CC.CLICK_ME
             ).toItemStack(), "Renommer la partie", gameEngine.getGameHandler().getGameConfiguration().getName(), (player, s) -> {
+                if (s == null || s.isBlank() || s.isEmpty()) {
+                    s = gameEngine.getModuleHandler().getCurrentModule().getDisplayName();
+                }
+
                 gameEngine.getGameHandler().getGameConfiguration().setName(s);
                 gameEngine.getGameSidebarHandler().updateTitle();
 

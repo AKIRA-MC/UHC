@@ -291,12 +291,7 @@ public class EngineGameProfile implements GameProfile {
 
         Profile profile = API.getProfileHandler().getProfile(this.uniqueId);
 
-        if (profile != null && (profile.getStaff().isStaff() || profile.getRanks().hasPermission(RankWeight.ADMIN))) {
-            return true;
-        }
-
-
-        return false;
+        return profile != null && (profile.getStaff().isStaff() || profile.getRanks().hasPermission(RankWeight.ADMIN));
     }
 
     @Override
