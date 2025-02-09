@@ -206,12 +206,12 @@ public class WaitingListener implements Listener {
             return;
         }
 
-        if (gameHandler.getPlayers().size() > gameHandler.getGameConfiguration().getSlots()) {
+        Profile realProfile = ClientAPI.getInstance().getProfileHandler().getProfile(player.getUniqueId());
+        if ((gameHandler.getPlayers().size() > gameHandler.getGameConfiguration().getSlots()) && !realProfile.getStaff().isStaff()) {
             event.disallow(PlayerLoginEvent.Result.KICK_OTHER, "La partie est pleine.");
             return;
         }
 
-        Profile realProfile = ClientAPI.getInstance().getProfileHandler().getProfile(player.getUniqueId());
         if (whitelistHandler.isWhitelist() && !realProfile.getRanks().isModerator()) {
             event.disallow(PlayerLoginEvent.Result.KICK_OTHER, "La partie est en whitelist.");
         }
