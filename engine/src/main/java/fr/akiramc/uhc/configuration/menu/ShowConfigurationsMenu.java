@@ -3,6 +3,7 @@ package fr.akiramc.uhc.configuration.menu;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
+import fr.akiramc.bukkit.menu.defaults.ConfirmationMenu;
 import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.Heads;
@@ -138,7 +139,10 @@ public class ShowConfigurationsMenu extends PaginatedMenu {
                     return;
                 }
 
-                gameEngine.getConfigurationHandler().deleteConfiguration(configuration);
+                BukkitAPI.getMenuHandler().openMenu(player, new ConfirmationMenu("Supprimer " + configuration.getId() + " ?", getItem(player), ShowConfigurationsMenu.this, (action) -> {
+                    gameEngine.getConfigurationHandler().deleteConfiguration(configuration);
+                    action.sendMessage(CC.prefix("§fConfiguration §csupprimée§f avec §asuccès§f.", CC.UHC_PREFIX));
+                }));
 
             } else if (clickType.isLeftClick()) {
                 GameHandler gameHandler = gameEngine.getGameHandler();
