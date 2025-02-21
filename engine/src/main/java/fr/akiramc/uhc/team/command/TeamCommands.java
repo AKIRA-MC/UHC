@@ -6,6 +6,7 @@ import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.team.Team;
+import fr.akiramc.uhc.team.TeamMember;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -33,8 +34,8 @@ public class TeamCommands {
         Location location = player.getLocation();
         String message = CC.prefix("§6Coordonnées§f de " + team.getPrefix() + player.getName() + " §8» §a" + location.getBlockX() + "§8, §a" + location.getBlockY()
                 + "§8, §a" + location.getBlockZ(), CC.UHC_PREFIX);
-        for (UUID member : team.getMembers()) {
-            Player target = gameEngine.getServer().getPlayer(member);
+        for (TeamMember member : team.getMembers()) {
+            Player target = gameEngine.getServer().getPlayer(member.getUniqueId());
             if (target == null) {
                 continue;
             }
@@ -64,5 +65,6 @@ public class TeamCommands {
         }
 
         Team team = gameProfile.getTeam();
+        player.openInventory(team.getInventory());
     }
 }

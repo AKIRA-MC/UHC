@@ -7,6 +7,9 @@ import fr.akiramc.bukkit.command.annotations.MainCommand;
 import fr.akiramc.bukkit.command.annotations.Param;
 import fr.akiramc.bukkit.command.annotations.SubCommand;
 import fr.akiramc.bukkit.util.chat.CC;
+import fr.akiramc.shared.API;
+import fr.akiramc.shared.mode.Mode;
+import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.rank.RankWeight;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.state.GameState;
@@ -210,7 +213,16 @@ public class ModuleCommand {
     @SubCommand(names = "forcerole", disableHelp = true, description = "Forcer un rôle à un joueur", weight = RankWeight.RESP)
     public void forceRole(Player player, @Param(name = "joueur") Player target, @Param(name = "rôle") String roleName) {
         QuickRoleInfo quickRoleInfo = null;
-        for (QuickRoleInfo quickRoleInfo1 : gameEngine.getModuleHandler().getCurrentModule().getRoles()) {
+
+        Module currentModule = gameEngine.getModuleHandler().getCurrentModule();
+        Mode mode = API.getModeHandler().getMode(currentModule.getModeId());
+        Profile apiProfile = API.getProfileHandler().getProfile(player.getUniqueId());
+
+        for (QuickRoleInfo quickRoleInfo1 : currentModule.getRoles()) {
+            if (!quickRoleInfo1.isEnabled() && (!mode.hasPermission(player.getUniqueId()) && !apiProfile.getRanks().hasPermission(RankWeight.RESP))) {
+                continue;
+            }
+
             if (quickRoleInfo1.getName().replace(" ", "").equalsIgnoreCase(roleName)) {
                 quickRoleInfo = quickRoleInfo1;
                 break;
@@ -222,7 +234,6 @@ public class ModuleCommand {
             return;
         }
 
-        Module module = gameEngine.getModuleHandler().getCurrentModule();
         GameProfile profile = gameEngine.getProfileHandler().getProfile(target);
         if (profile.getRole() != null) {
             Role role = profile.getRole();
@@ -234,8 +245,8 @@ public class ModuleCommand {
         profile.setRole(null);
         player.getActivePotionEffects().forEach(potionEffect -> player.removePotionEffect(potionEffect.getType()));
 
-        Role role = quickRoleInfo.getRoleClass().getDeclaredConstructor(module.getPlugin().getClass(), GameProfile.class)
-                .newInstance(module.getPlugin(), profile);
+        Role role = quickRoleInfo.getRoleClass().getDeclaredConstructor(currentModule.getPlugin().getClass(), GameProfile.class)
+                .newInstance(currentModule.getPlugin(), profile);
         Bukkit.getServer().getPluginManager().registerEvents(role, gameEngine);
 
         profile.setRole(role);

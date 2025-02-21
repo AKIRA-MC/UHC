@@ -49,38 +49,40 @@ public class ModuleMenu extends GlassMenu {
     public Map<Integer, Button> getAllButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
-        buttons.put(10, new HiddenCompositionButton());
-        buttons.put(22, new RolesTimerButton());
-
-        buttons.put(18, new AutomaticGroupButton());
-
         Module module = gameEngine.getModuleHandler().getCurrentModule();
+        if (module.hasRoles()) {
+            buttons.put(10, new HiddenCompositionButton());
+            buttons.put(22, new RolesTimerButton());
 
-        List<Camp> allCamps = new ArrayList<>(module.getCamps());
-        List<Camp> biggestCamps = new ArrayList<>(allCamps);
-        biggestCamps.sort(Comparator.comparingInt(camp -> (int) module.getRoles().stream()
-                .filter(Objects::nonNull)
-                .filter(info -> info.getCamp().equals(camp))
-                .count()).reversed());
-        biggestCamps.removeIf(camp -> camp.isSolo() || camp.isDisplayAsSolo());
+            buttons.put(18, new AutomaticGroupButton());
+
+            List<Camp> allCamps = new ArrayList<>(module.getCamps());
+            List<Camp> biggestCamps = new ArrayList<>(allCamps);
+            biggestCamps.sort(Comparator.comparingInt(camp -> (int) module.getRoles().stream()
+                    .filter(Objects::nonNull)
+                    .filter(info -> info.getCamp().equals(camp))
+                    .count()).reversed());
+            biggestCamps.removeIf(camp -> camp.isSolo() || camp.isDisplayAsSolo());
+
+            if (!biggestCamps.isEmpty()) {
+                Camp camp = biggestCamps.get(0);
+                buttons.put(21, new ViewCampButton(gameEngine, camp));
+                allCamps.remove(camp);
+            }
+            if (biggestCamps.size() >= 2) {
+                Camp camp = biggestCamps.get(1);
+                buttons.put(23, new ViewCampButton(gameEngine, camp));
+                allCamps.remove(camp);
+            }
+            if (biggestCamps.size() >= 3) {
+                Camp camp = biggestCamps.get(2);
+                buttons.put(3, new ViewCampButton(gameEngine, camp));
+                allCamps.remove(camp);
+            }
+            buttons.put(5, new ViewOtherCampsButton(allCamps));
+        }
+
         buttons.putAll(module.getCustomButtons(this));
-
-        if (!biggestCamps.isEmpty()) {
-            Camp camp = biggestCamps.get(0);
-            buttons.put(21, new ViewCampButton(gameEngine, camp));
-            allCamps.remove(camp);
-        }
-        if (biggestCamps.size() >= 2) {
-            Camp camp = biggestCamps.get(1);
-            buttons.put(23, new ViewCampButton(gameEngine, camp));
-            allCamps.remove(camp);
-        }
-        if (biggestCamps.size() >= 3) {
-            Camp camp = biggestCamps.get(2);
-            buttons.put(3, new ViewCampButton(gameEngine, camp));
-            allCamps.remove(camp);
-        }
-        buttons.put(5, new ViewOtherCampsButton(allCamps));
 
         if (oldMenu != null) {
             buttons.put(40, new BackButton(oldMenu));

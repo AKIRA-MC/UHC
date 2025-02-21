@@ -17,7 +17,7 @@ public class ColorUtils {
             case DARK_RED -> "Rouge foncé";
             case RED -> "Rouge";
             case DARK_PURPLE -> "Violet foncé";
-            case GOLD -> "Or";
+            case GOLD -> "Orange";
             case DARK_GRAY -> "Gris foncé";
             case GRAY -> "Gris";
             case LIGHT_PURPLE -> "Rose clair";

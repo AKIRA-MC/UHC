@@ -1,8 +1,6 @@
 package fr.akiramc.uhc.team.menu;
 
-import com.lunarclient.apollo.module.team.TeamMember;
 import fr.akiramc.bukkit.menu.Button;
-import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.Heads;
@@ -86,18 +84,18 @@ public class TeamSelectorMenu extends PaginatedMenu {
         @Override
         public ItemStack getItem(Player player) {
             int maxSize = gameEngine.getGameHandler().getGameConfiguration().getTeams().getTeamSize();
-            String size = "§8(" + team.getChatColor() + "§l" + team.getMembers().size() + team.getChatColor() + "/" + maxSize + "§8)";
+            String size = "§8(" + team.getBaseColor() + "§l" + team.getMembers().size() + team.getBaseColor() + "/" + maxSize + "§8)";
             List<String> lore = new ArrayList<>();
             lore.add("§7Permet de rejoindre cette");
             lore.add("§7équipe.");
             lore.add(" ");
             for (int i = 0; i < maxSize; i++) {
-                UUID teamMember = team.getMembers().size() > i ? team.getMembers().get(i) : null;
+                UUID teamMember = team.getMembers().size() > i ? team.getMembers().get(i).getUniqueId() : null;
                 if (teamMember == null) {
                     lore.add(" §8» §7§oPlace disponible");
                 } else {
                     GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(teamMember);
-                    lore.add(" §8» " + team.getChatColor() + gameProfile.getName());
+                    lore.add(" §8» " + team.getPrefix() + gameProfile.getName());
                 }
             }
 
@@ -109,7 +107,7 @@ public class TeamSelectorMenu extends PaginatedMenu {
                 lore.add("§6§l» §eClique pour rejoindre");
             }
 
-            return new ItemBuilder(team.getBanner()).setLore(lore).setName(team.getChatColor() + "Équipe " + team.getPrefix() + team.getName() + " " + size).toItemStack();
+            return new ItemBuilder(team.getBanner()).setLore(lore).setName(team.getBaseColor() + "Équipe " + team.getPrefix() + team.getName() + " " + size).toItemStack();
         }
 
         @Override

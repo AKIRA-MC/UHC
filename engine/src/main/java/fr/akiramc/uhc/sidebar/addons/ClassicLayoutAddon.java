@@ -11,6 +11,8 @@ import fr.akiramc.uhc.game.timer.Timers;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.team.EngineTeamHandler;
+import fr.akiramc.uhc.team.Team;
+import fr.akiramc.uhc.team.TeamMember;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 
@@ -81,8 +83,8 @@ public class ClassicLayoutAddon extends SidebarAddon {
                         int teamKills = -1;
                         if (profile.getTeam() != null) {
                             teamKills = 0;
-                            for (UUID member : profile.getTeam().getMembers()) {
-                                GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(member);
+                            for (TeamMember member : profile.getTeam().getMembers()) {
+                                GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(member.getUniqueId());
                                 teamKills += gameProfile.getKills();
                             }
                         }

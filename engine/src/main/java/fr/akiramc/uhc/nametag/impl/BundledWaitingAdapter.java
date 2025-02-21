@@ -46,16 +46,17 @@ public class BundledWaitingAdapter implements NametagAdapter {
                 continue;
             }
 
+            Rank rank = profile.getDisplayRank();
+
+
+            String prefixFormatted = rank.getPrefix() + (rank.isSpaceAfterPrefix() ? " " : "");
+            String groupName = alphabetRank.get(rank) + profile.getDisplayName();
+
+            if (groupName.length() > 16) {
+                groupName = groupName.substring(0, 16);
+            }
+
             if (!teamHandler.hasTeams()) {
-                Rank rank = profile.getDisplayRank();
-
-                String prefixFormatted = rank.getPrefix() + (rank.isSpaceAfterPrefix() ? " " : "");
-                String groupName = alphabetRank.get(rank) + profile.getDisplayName();
-
-                if (groupName.length() > 16) {
-                    groupName = groupName.substring(0, 16);
-                }
-
                 nametags.add(new BufferedNametag(groupName,
                         "§" + alphabetRank.get(rank) + prefixFormatted, profile.getStaff().isStaff() ? " §8[§cS§8]" : "",
                         false, true, profile.getDisplayName()));
@@ -63,7 +64,9 @@ public class BundledWaitingAdapter implements NametagAdapter {
                 Team team = gameProfile.getTeam();
 
                 if (team == null) {
-                    nametags.add(new BufferedNametag(profile.getDisplayName(), "", "", false, true, onlinePlayer.getDisplayName()));
+                    nametags.add(new BufferedNametag(groupName,
+                            "§" + alphabetRank.get(rank) + prefixFormatted, profile.getStaff().isStaff() ? " §8[§cS§8]" : "",
+                            false, true, profile.getDisplayName()));
                     continue;
                 }
 

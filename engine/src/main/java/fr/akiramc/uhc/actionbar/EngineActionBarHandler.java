@@ -14,6 +14,7 @@ public class EngineActionBarHandler implements ActionBarHandler {
 
     public EngineActionBarHandler(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
+        new ActionBarTask(gameEngine, this);
     }
 
     @Override
@@ -84,6 +85,6 @@ public class EngineActionBarHandler implements ActionBarHandler {
 
     @Override
     public void startActionBarTask() {
-        new ActionBarTask(gameEngine, this);
+        //new ActionBarTask(gameEngine, this);
     }
 }

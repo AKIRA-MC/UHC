@@ -13,10 +13,13 @@ public class EngineConfigurationTeams implements ConfigurationTeams, Cloneable {
     private int teamSize = 1;
     private boolean friendlyFire = false;
     private boolean randomTeams = false;
+    private TeamView teamView = TeamView.NONE;
 
     public EngineConfigurationTeams(EngineConfigurationTeams other) {
         this.teamSize = other.teamSize;
         this.friendlyFire = other.friendlyFire;
+        this.randomTeams = other.randomTeams;
+        this.teamView = other.teamView;
     }
 
     @Override

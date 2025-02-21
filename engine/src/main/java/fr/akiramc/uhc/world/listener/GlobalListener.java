@@ -6,6 +6,7 @@ import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.team.Team;
+import fr.akiramc.uhc.team.TeamMember;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -70,8 +71,8 @@ public class GlobalListener implements Listener {
             }
             if (teamChat) {
                 event.setCancelled(true);
-                for (UUID member : profile.getTeam().getMembers()) {
-                    Player target = Bukkit.getPlayer(member);
+                for (TeamMember member : profile.getTeam().getMembers()) {
+                    Player target = Bukkit.getPlayer(member.getUniqueId());
                     if (target != null) {
                         target.sendMessage(teamPrefix.getPrefix() + player.getName() + " §8» §7" + message);
                     }

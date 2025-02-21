@@ -425,6 +425,10 @@ public class GameListener implements Listener {
             return;
         }
 
+        if (!block.getWorld().equals(gameEngine.getWorldHandler().getGameWorld())) {
+            return;
+        }
+
         OreHiderHandler oreHiderHandler = gameEngine.getOreHiderHandler();
 
         switch (material) {
@@ -756,6 +760,10 @@ public class GameListener implements Listener {
     }
 
     private void handleAppleRate(Block block) {
+        if (!block.getWorld().equals(gameEngine.getWorldHandler().getGameWorld())) {
+            return;
+        }
+
         Location loc = new Location(block.getWorld(), (block.getLocation().getBlockX() + 0.0f), (block.getLocation().getBlockY() + 0.0f),
                 (block.getLocation().getBlockZ() + 0.0f));
         double r = Random.RANDOM.nextDouble();

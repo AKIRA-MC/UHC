@@ -9,6 +9,7 @@ import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.GameProfileHandler;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.team.Team;
+import fr.akiramc.uhc.team.TeamMember;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
@@ -41,19 +42,6 @@ public class TickTask extends BukkitRunnable {
             Player player = profile == null ? null : profile.getPlayer();
             if (player == null) {
                 continue;
-            }
-
-            Team team = profile.getTeam();
-            if (team != null) {
-                for (UUID member : team.getMembers()) {
-                    Player teamPlayer = playerHandler.getProfile(member).getPlayer();
-                    if (teamPlayer == null || member.equals(uuid)) {
-                        continue;
-                    }
-
-                    GameAPI.getActionBarHandler().addActionBarValue(player, new ActionBarValue("TRACKER_" + teamPlayer.getName(),
-                            team.getPrefix() + teamPlayer.getName() + " §f" + profile.getArrowString(teamPlayer.getLocation())));
-                }
             }
 
             Role role = profile.getRole();

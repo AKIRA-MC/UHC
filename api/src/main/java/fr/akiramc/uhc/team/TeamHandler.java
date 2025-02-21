@@ -12,7 +12,9 @@ public interface TeamHandler {
 
     Collection<Team> getTeams();
 
-    Team createTeam(String name, ChatColor color, String symbol, boolean invisible);
+    void addTeam(Team team);
 
     boolean hasTeams();
+
+    void clearTeams();
 }

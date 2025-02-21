@@ -1,44 +1,121 @@
 package fr.akiramc.uhc.team;
 
+import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.profile.info.plate.ProfilePlate;
-import org.bukkit.ChatColor;
-import org.bukkit.DyeColor;
+import fr.akiramc.uhc.utils.ColorUtils;
+import lombok.Getter;
+import lombok.Setter;
+import org.bukkit.*;
+import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.BannerMeta;
 
-import java.util.Collection;
+import java.util.*;
 import java.util.List;
-import java.util.UUID;
 
-public interface Team {
-    UUID getUniqueId();
+@Getter
+@Setter
+public class Team {
+    private final UUID uniqueId = UUID.randomUUID();
+    private final String name;
 
-    int getIndex();
+    private final ChatColor baseColor;
+    private final DyeColor dyeColor;
 
-    String getName();
-    
-    String getPrefix();
+    private final String prefix;
+    private final String symbol;
 
-    ChatColor getChatColor();
+    private final boolean invisible;
 
-    DyeColor getDyeColor();
+    private final Inventory inventory;
+    private final Map<UUID, TeamMember> members = new HashMap<>();
+    private ProfilePlate plate = null;
 
-    String getSymbol();
+    public Team(String name, ChatColor baseColor, boolean invisible, ChatColor... chatColor) {
+        this(name, baseColor, invisible, null, chatColor);
+    }
 
-    boolean isInvisible();
+    public Team(String name, ChatColor baseColor, boolean invisible, String symbol, ChatColor... chatColor) {
+        this.name = name;
+        this.baseColor = baseColor;
+        this.symbol = symbol;
+        this.invisible = invisible;
+        this.dyeColor = ColorUtils.getDyeByColor(baseColor);
+        this.inventory = Bukkit.createInventory(null, 9 * 4, "Team Inventory - " + name);
 
-    List<UUID> getMembers();
+        StringBuilder builder = new StringBuilder();
+        builder.append(baseColor);
+        for (ChatColor color : chatColor) {
+            builder.append(color);
+        }
 
-    void addMember(UUID uuid);
+        this.prefix = builder.toString();
+    }
 
-    void removeMember(UUID uuid);
+    public Team(ChatColor baseColor, boolean invisible, String symbol, ChatColor... chatColor) {
+        this.name = ColorUtils.getAllNamesByColor(baseColor);
+        this.baseColor = baseColor;
+        this.symbol = symbol;
+        this.invisible = invisible;
+        this.dyeColor = ColorUtils.getDyeByColor(baseColor);
+        this.inventory = Bukkit.createInventory(null, 9 * 4, "Team Inventory - " + name);
 
-    String getGroupName();
+        StringBuilder builder = new StringBuilder();
+        builder.append(baseColor)
+                .append(!hasSymbol() ? "" : symbol);
+        for (ChatColor color : chatColor) {
+            builder.append(color);
+        }
 
-    ItemStack getBanner();
+        if (hasSymbol()) {
+            builder.append(" ");
+        }
 
-    boolean isAlive();
+        this.prefix = builder.toString();
+    }
 
-    ProfilePlate getPlate();
+    private boolean hasSymbol() {
+        return symbol != null && !symbol.isEmpty() && !symbol.isBlank();
+    }
 
-    void setPlate(ProfilePlate plate);
+    public final void addMember(UUID uuid) {
+        if (members.containsKey(uuid)) {
+            return;
+        }
+        this.members.put(uuid, new TeamMember(this, uuid));
+    }
+
+    public final void removeMember(UUID uuid) {
+        members.remove(uuid);
+    }
+
+    public String getGroupName() {
+        String groupName = (invisible ? "-" : "") + "z" + baseColor.getChar() + name;
+        if (groupName.length() > 16) {
+            groupName = groupName.substring(0, 16);
+        }
+        return groupName;
+    }
+
+    public ItemStack getBanner() {
+        ItemStack banner = new ItemStack(Material.BANNER);
+        BannerMeta meta = (BannerMeta) banner.getItemMeta();
+        meta.setBaseColor(dyeColor);
+        banner.setItemMeta(meta);
+        return banner;
+    }
+
+    public List<TeamMember> getMembers() {
+        return List.copyOf(members.values());
+    }
+
+    public boolean isAlive() {
+        return members.keySet().stream().anyMatch(uuid -> GameAPI.getGameHandler().getPlayers().contains(uuid));
+    }
+
+    public void refreshViews() {
+        for (TeamMember value : this.members.values()) {
+            value.refreshView();
+        }
+    }
 }

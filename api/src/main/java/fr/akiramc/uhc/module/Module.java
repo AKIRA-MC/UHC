@@ -102,6 +102,10 @@ public abstract class Module {
         return false;
     }
 
+    public boolean isForcedTeam() {
+        return false;
+    }
+
     public boolean mustSaveMatch(long gameDuration) {
         return false;
     }
@@ -178,6 +182,10 @@ public abstract class Module {
     }
 
     public boolean isShowHealth() {
+        return false;
+    }
+
+    public boolean shouldStart(Player player) {
         return false;
     }
 }

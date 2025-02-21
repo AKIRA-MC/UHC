@@ -146,7 +146,7 @@ public class EngineWinHandler implements WinHandler {
         if (winners == null) {
             GameProfile winner = gameHandler.getPlayers().isEmpty() ? null : gameEngine.getProfileHandler().getProfile(gameHandler.getPlayers().get(0));
             String winnerText = winnersTeam == null ? winner == null ? "§c§lPersonne" :
-                    "§f§l" + winner.getName() : winnersTeam.getChatColor() + "§lÉquipe " + winnersTeam.getPrefix() + "§l" + winnersTeam.getName();
+                    "§f§l" + winner.getName() : winnersTeam.getBaseColor() + "§lÉquipe " + winnersTeam.getPrefix() + "§l" + winnersTeam.getName();
             Bukkit.broadcastMessage(" §8» §6§lVictoire §7▪ §e§l" + winnerText);
         } else {
             Bukkit.broadcastMessage(" §8» §6§lVictoire §7▪ " + winners.getColor() + ChatColor.BOLD + winners.getName());

@@ -5,7 +5,6 @@ import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.menu.button.AnvilButton;
 import fr.akiramc.bukkit.menu.defaults.GlassMenu;
-import fr.akiramc.bukkit.scoreboard.sidebar.Sidebar;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.shared.util.TimeUtil;
@@ -21,7 +20,6 @@ import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.menu.ModuleMenu;
 import fr.akiramc.uhc.game.configuration.menu.team.TeamManageMenu;
 import lombok.RequiredArgsConstructor;
-import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.enchantments.Enchantment;
@@ -135,8 +133,13 @@ public class HostConfigurationMenu extends GlassMenu {
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
             EngineGameHandler gameHandler = gameEngine.getGameHandler();
+            Module module = gameEngine.getModuleHandler().getCurrentModule();
 
             if (gameHandler.getStartTask() == null) {
+                if (module != null && module.shouldStart(player)) {
+                    return;
+                }
+
                 gameHandler.setStartTask(new StartTask(gameEngine));
             } else {
                 gameHandler.getStartTask().cancel();
@@ -283,11 +286,6 @@ public class HostConfigurationMenu extends GlassMenu {
             Menu currentMenu = gameEngine.getModuleHandler().getCurrentModule().getModuleMenu(player, HostConfigurationMenu.this);
             if (currentMenu != null) {
                 BukkitAPI.getMenuHandler().openMenu(player, currentMenu);
-                return;
-            }
-
-            if (!gameEngine.getModuleHandler().getCurrentModule().hasRoles()) {
-                player.sendMessage(CC.prefix("§cCe mode de jeu ne possède pas de configuration.", CC.UHC_PREFIX));
                 return;
             }
 
