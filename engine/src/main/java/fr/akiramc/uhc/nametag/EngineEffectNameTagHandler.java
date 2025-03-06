@@ -3,6 +3,7 @@ package fr.akiramc.uhc.nametag;
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.event.ServerTickEvent;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.module.role.health.HealthType;
 import fr.akiramc.uhc.nametag.impl.DefaultNameTagAdapter;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.utils.hologram.HologramUtils;
@@ -116,8 +117,11 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
                                 continue;
                             }
 
+                            HealthType healthType = profile.getRole().getShowHealthType();
+                            boolean health = healthType != null && healthType != HealthType.NONE;
+                            double height = !health ? 2.1 : 2.35;
                             HologramUtils.renameHologram(player, hologram, text);
-                            HologramUtils.teleportEntity(player, target.getLocation().add(0, 2.1, 0), hologram);
+                            HologramUtils.teleportEntity(player, target.getLocation().add(0, height, 0), hologram);
                         }
                     }
                 }

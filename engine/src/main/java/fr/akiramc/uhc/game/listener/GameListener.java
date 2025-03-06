@@ -225,16 +225,6 @@ public class GameListener implements Listener {
             return;
         }
 
-        for (GameProfile targetProfile : gameEngine.getProfileHandler().getProfiles()) {
-            if (player.getKiller() != null && player.getKiller().getUniqueId().equals(targetProfile.getUniqueId())) {
-                continue;
-            }
-
-            if (targetProfile.getRecentlyDamagedPlayers().contains(player.getUniqueId())) {
-                targetProfile.setAssists(targetProfile.getAssists() + 1);
-            }
-        }
-
         if (!gameHandler.getPlayers().contains(player.getUniqueId()) || profile.getDeathProcess() != null) {
             return;
         }
