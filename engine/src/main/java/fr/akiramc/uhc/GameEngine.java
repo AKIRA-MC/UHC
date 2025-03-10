@@ -78,7 +78,7 @@ public class GameEngine extends JavaPlugin implements GameAPI.Implementation {
     public void onDisable() {
         ServerHandler serverHandler = API.getServerHandler();
 
-        serverHandler.removeServer(Bukkit.getPort());
+        serverHandler.removeServer(Bukkit.getIp(), Bukkit.getPort());
         serverHandler.setStopped(true);
     }
 

@@ -144,7 +144,7 @@ public class EngineGameHandler implements GameHandler {
     }
 
     public void announceHost() {
-        String serverId = API.getServerHandler().getServerId(Bukkit.getPort());
+        String serverId = API.getServerHandler().getServerId(Bukkit.getIp(), Bukkit.getPort());
         this.announceCooldown = 120;
         API.getProtocolHandler().sendPacket(new HostAnnouncePacket(serverId));
     }
@@ -160,6 +160,7 @@ public class EngineGameHandler implements GameHandler {
             profileHandler.getProfilesMap().put(hostId, new EngineGameProfile(gameEngine, module, hostName, hostId));
         }
 
-        ClientAPI.getInstance().getProtocolHandler().sendPacket(new CreateQueuePacket(module.getModeId(), API.getServerHandler().getServerId(Bukkit.getPort())));
+        ClientAPI.getInstance().getProtocolHandler().sendPacket(new CreateQueuePacket(module.getModeId(),
+                API.getServerHandler().getServerId(Bukkit.getIp(), Bukkit.getPort())));
     }
 }

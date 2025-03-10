@@ -48,7 +48,7 @@ public class GameServerUpdater implements ServerUpdater {
         UHCMode mode = API.getModeHandler().getMode(modeId);
 
         return API.getServerHandler().createUHCServerData(
-                getServerId(Bukkit.getPort()),
+                getServerId(Bukkit.getIp(), Bukkit.getPort()),
                 module == null ? "..." : module.getDisplayName(),
                 SERVER_ID,
                 ServerType.BUKKIT,

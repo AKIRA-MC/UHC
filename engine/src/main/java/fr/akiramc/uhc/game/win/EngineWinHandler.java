@@ -290,7 +290,7 @@ public class EngineWinHandler implements WinHandler {
         }
 
         ServerHandler serverHandler = API.getServerHandler();
-        ServerData serverData = serverHandler.getServer(Bukkit.getPort());
+        ServerData serverData = serverHandler.getServer(Bukkit.getIp(), Bukkit.getPort());
         if (!ClientAPI.DEV && !serverData.getId().contains("-Dev") && !gameHandler.isCancelledShutdown()) {
             Bukkit.broadcastMessage(CC.prefix("§cLa partie est terminée, le serveur va s'arrêter dans §c§lquelques minutes§c.", CC.UHC_PREFIX));
 
@@ -321,7 +321,7 @@ public class EngineWinHandler implements WinHandler {
                         StopCommand.sendDiscordMessage(null);
 
                         serverHandler.setStopped(true);
-                        serverHandler.removeServer(Bukkit.getPort());
+                        serverHandler.removeServer(Bukkit.getIp(), Bukkit.getPort());
 
                         Bukkit.shutdown();
                     }, 20 * 60 * 5);

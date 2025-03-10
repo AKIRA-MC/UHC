@@ -440,7 +440,7 @@ public class HostCommand {
 
         ServerHandler serverHandler = API.getServerHandler();
         serverHandler.setStopped(true);
-        serverHandler.removeServer(Bukkit.getPort());
+        serverHandler.removeServer(Bukkit.getIp(), Bukkit.getPort());
 
         player.getServer().shutdown();
     }
