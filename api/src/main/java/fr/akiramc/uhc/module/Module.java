@@ -31,7 +31,7 @@ public abstract class Module {
     public Module() {
         this.modeId = API.getServerHandler().getServerOption("mode-id");
         UHCMode mode = API.getModeHandler().getMode(modeId);
-        this.matchData = mode.getStatistics().getMatchClass() == null ? null : API.getMatchHandler().createMatch(mode.getStatistics().getMatchClass());
+        this.matchData = mode.getStatistics().getMatchClass() == null ? null : API.getMatchHandler().createMatch(mode);
     }
 
     public String getDisplayName() {
