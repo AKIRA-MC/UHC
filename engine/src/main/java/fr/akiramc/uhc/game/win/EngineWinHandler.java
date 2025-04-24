@@ -278,7 +278,6 @@ public class EngineWinHandler implements WinHandler {
 
                     module.onSave(gameProfile, loadedProfile);
 
-                    loadedProfile.getMatch().addMatchId(matchData.getId());
                     API.getProfileHandler().saveProfile(loadedProfile);
                 });
             }
