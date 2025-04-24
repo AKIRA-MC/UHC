@@ -69,22 +69,25 @@ public class EngineModuleHandler implements ModuleHandler {
         gameEngine.getConfigurationHandler().loadSavedConfigurations(module);
 
         Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
-            EngineCommandHandler commandHandler = BukkitEngine.getInstance().getCommandHandler();
-            commandHandler.registerSubCommandOverrider(new GameCommandOverrider(gameEngine));
-
             String commandPrefix = module.getCommandPrefix();
-            commandHandler.getNonFixedCommands().put("module", commandPrefix);
-            commandHandler.getNonFixedMainCommand().put("module", module.getName());
-            commandHandler.registerType(new CampTypeAdapter(gameEngine, module), Camp.class);
 
-            if (otherCommands != null) {
-                commandHandler.getNonFixedObjects().put("module", otherCommands);
-                commandHandler.registerCommands(otherCommands);
+            if (commandPrefix != null) {
+                EngineCommandHandler commandHandler = BukkitEngine.getInstance().getCommandHandler();
+                commandHandler.registerSubCommandOverrider(new GameCommandOverrider(gameEngine));
+
+                commandHandler.getNonFixedCommands().put("module", commandPrefix);
+                commandHandler.getNonFixedMainCommand().put("module", module.getName());
+                commandHandler.registerType(new CampTypeAdapter(gameEngine, module), Camp.class);
+
+                if (otherCommands != null) {
+                    commandHandler.getNonFixedObjects().put("module", otherCommands);
+                    commandHandler.registerCommands(otherCommands);
+                }
+
+                ModuleCommand moduleCommand = new ModuleCommand(gameEngine);
+                commandHandler.registerCommandWithSubCommands(moduleCommand);
+                commandHandler.registerCommands(moduleCommand);
             }
-
-            ModuleCommand moduleCommand = new ModuleCommand(gameEngine);
-            commandHandler.registerCommandWithSubCommands(moduleCommand);
-            commandHandler.registerCommands(moduleCommand);
         }, 3 * 20);
 
         gameEngine.getGameHandler().getGameConfiguration().setName(module.getDisplayName());
