@@ -3,15 +3,12 @@ package fr.akiramc.uhc.sidebar.addons;
 import fr.akiramc.bukkit.scoreboard.sidebar.Sidebar;
 import fr.akiramc.bukkit.scoreboard.sidebar.SidebarAddon;
 import fr.akiramc.bukkit.scoreboard.sidebar.entries.KeyValueSidebarEntry;
-import fr.akiramc.bukkit.scoreboard.sidebar.entries.RegularSidebarEntry;
 import fr.akiramc.bukkit.scoreboard.sidebar.entries.SidebarEntry;
 import fr.akiramc.bukkit.scoreboard.sidebar.entries.SimpleSidebarEntry;
-import fr.akiramc.bukkit.util.chat.CC;
-import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.profile.info.GameProfile;
-import fr.akiramc.uhc.team.EngineTeamHandler;
+import fr.akiramc.uhc.game.team.EngineTeamHandler;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 

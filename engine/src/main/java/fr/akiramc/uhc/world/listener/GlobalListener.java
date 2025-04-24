@@ -5,19 +5,15 @@ import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.profile.info.GameProfile;
-import fr.akiramc.uhc.team.Team;
-import fr.akiramc.uhc.team.TeamMember;
+import fr.akiramc.uhc.game.team.Team;
+import fr.akiramc.uhc.game.team.TeamMember;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
-import org.bukkit.event.player.PlayerTeleportEvent;
-
-import java.util.UUID;
 
 @RequiredArgsConstructor
 public class GlobalListener implements Listener {

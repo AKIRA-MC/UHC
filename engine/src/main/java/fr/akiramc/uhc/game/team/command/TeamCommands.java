@@ -1,17 +1,15 @@
-package fr.akiramc.uhc.team.command;
+package fr.akiramc.uhc.game.team.command;
 
 import fr.akiramc.bukkit.command.annotations.Command;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.profile.info.GameProfile;
-import fr.akiramc.uhc.team.Team;
-import fr.akiramc.uhc.team.TeamMember;
+import fr.akiramc.uhc.game.team.Team;
+import fr.akiramc.uhc.game.team.TeamMember;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
-
-import java.util.UUID;
 
 @RequiredArgsConstructor
 public class TeamCommands {

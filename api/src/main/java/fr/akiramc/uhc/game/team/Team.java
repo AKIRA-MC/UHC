@@ -1,6 +1,7 @@
-package fr.akiramc.uhc.team;
+package fr.akiramc.uhc.game.team;
 
 import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.profile.info.plate.ProfilePlate;
 import fr.akiramc.uhc.utils.ColorUtils;
 import lombok.Getter;
@@ -15,7 +16,7 @@ import java.util.List;
 
 @Getter
 @Setter
-public class Team {
+public class Team implements Camp {
     private final UUID uniqueId = UUID.randomUUID();
     private final String name;
 
@@ -44,9 +45,14 @@ public class Team {
         this.inventory = Bukkit.createInventory(null, 9 * 4, "Team Inventory - " + name);
 
         StringBuilder builder = new StringBuilder();
-        builder.append(baseColor);
+        builder.append(baseColor)
+                .append(!hasSymbol() ? "" : symbol);
         for (ChatColor color : chatColor) {
             builder.append(color);
+        }
+
+        if (hasSymbol()) {
+            builder.append(" ");
         }
 
         this.prefix = builder.toString();
@@ -113,9 +119,28 @@ public class Team {
         return members.keySet().stream().anyMatch(uuid -> GameAPI.getGameHandler().getPlayers().contains(uuid));
     }
 
-    public void refreshViews() {
-        for (TeamMember value : this.members.values()) {
-            value.refreshView();
-        }
+    @Override
+    public ChatColor getColor() {
+        return baseColor;
+    }
+
+    @Override
+    public ChatColor getDarkColor() {
+        return baseColor;
+    }
+
+    @Override
+    public ItemStack getDisplay() {
+        return this.getBanner();
+    }
+
+    @Override
+    public boolean isSolo() {
+        return false;
+    }
+
+    @Override
+    public boolean isDisplayAsSolo() {
+        return false;
     }
 }

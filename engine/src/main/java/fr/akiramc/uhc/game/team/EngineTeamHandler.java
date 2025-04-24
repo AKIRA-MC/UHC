@@ -1,21 +1,17 @@
-package fr.akiramc.uhc.team;
+package fr.akiramc.uhc.game.team;
 
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.command.CommandHandler;
 import fr.akiramc.bukkit.scheduler.Scheduler;
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.configuration.EngineGameConfiguration;
 import fr.akiramc.uhc.game.configuration.list.EngineConfigurationTeams;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.module.Module;
-import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
-import fr.akiramc.uhc.team.command.TeamCommands;
-import fr.akiramc.uhc.utils.ColorUtils;
+import fr.akiramc.uhc.game.team.command.TeamCommands;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -108,6 +104,15 @@ public class EngineTeamHandler implements TeamHandler {
         }
         teams.clear();
         orderedTeams.clear();
+
+        if (gameHandler.getGameState() != GameState.WAITING) {
+            return;
+        }
+
+        for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
+            GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(onlinePlayer);
+            gameProfile.refreshHotbar();
+        }
     }
 
     public void refreshTeams() {

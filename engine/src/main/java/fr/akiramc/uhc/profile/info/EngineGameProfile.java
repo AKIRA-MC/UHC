@@ -37,7 +37,7 @@ import fr.akiramc.uhc.profile.info.death.EngineProfileDeath;
 import fr.akiramc.uhc.profile.info.death.ProfileDeath;
 import fr.akiramc.uhc.profile.info.fight.EngineProfileFight;
 import fr.akiramc.uhc.profile.info.plate.ProfilePlate;
-import fr.akiramc.uhc.team.Team;
+import fr.akiramc.uhc.game.team.Team;
 import fr.akiramc.uhc.utils.GlobalUtils;
 import lombok.Getter;
 import lombok.Setter;

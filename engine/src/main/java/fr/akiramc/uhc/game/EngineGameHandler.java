@@ -33,7 +33,7 @@ import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.profile.EngineProfileHandler;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
-import fr.akiramc.uhc.team.EngineTeamHandler;
+import fr.akiramc.uhc.game.team.EngineTeamHandler;
 import lombok.Getter;
 import lombok.Setter;
 import org.bukkit.Bukkit;

@@ -8,8 +8,8 @@ import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.rank.Rank;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.profile.info.GameProfile;
-import fr.akiramc.uhc.team.Team;
-import fr.akiramc.uhc.team.TeamHandler;
+import fr.akiramc.uhc.game.team.Team;
+import fr.akiramc.uhc.game.team.TeamHandler;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 

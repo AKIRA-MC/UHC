@@ -5,20 +5,16 @@ import fr.akiramc.bukkit.scoreboard.sidebar.SidebarAddon;
 import fr.akiramc.bukkit.scoreboard.sidebar.entries.KeyValueSidebarEntry;
 import fr.akiramc.bukkit.scoreboard.sidebar.entries.SidebarEntry;
 import fr.akiramc.bukkit.scoreboard.sidebar.entries.SimpleSidebarEntry;
-import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.game.timer.Timers;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.profile.info.GameProfile;
-import fr.akiramc.uhc.team.EngineTeamHandler;
-import fr.akiramc.uhc.team.Team;
-import fr.akiramc.uhc.team.TeamMember;
+import fr.akiramc.uhc.game.team.EngineTeamHandler;
+import fr.akiramc.uhc.game.team.TeamMember;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.UUID;
 
 public class ClassicLayoutAddon extends SidebarAddon {
     private final GameEngine gameEngine;

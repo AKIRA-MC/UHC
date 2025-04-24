@@ -1,4 +1,4 @@
-package fr.akiramc.uhc.team.menu;
+package fr.akiramc.uhc.game.team.menu;
 
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
@@ -8,7 +8,7 @@ import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.profile.info.GameProfile;
-import fr.akiramc.uhc.team.Team;
+import fr.akiramc.uhc.game.team.Team;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;

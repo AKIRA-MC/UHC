@@ -34,7 +34,7 @@ import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.profile.info.alert.ProfileAlert;
 import fr.akiramc.uhc.profile.info.alert.impl.*;
 import fr.akiramc.uhc.profile.info.death.EngineProfileDeath;
-import fr.akiramc.uhc.team.Team;
+import fr.akiramc.uhc.game.team.Team;
 import fr.akiramc.uhc.utils.Random;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.tuple.Pair;

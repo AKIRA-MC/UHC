@@ -11,7 +11,7 @@ import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.game.whitelist.WhitelistHandler;
 import fr.akiramc.uhc.module.win.WinHandler;
 import fr.akiramc.uhc.profile.info.GameProfile;
-import fr.akiramc.uhc.team.TeamHandler;
+import fr.akiramc.uhc.game.team.TeamHandler;
 import org.bukkit.Location;
 import org.bukkit.World;
 

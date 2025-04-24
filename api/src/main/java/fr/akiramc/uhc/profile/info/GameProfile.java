@@ -10,7 +10,7 @@ import fr.akiramc.uhc.profile.info.alert.ProfileAlert;
 import fr.akiramc.uhc.profile.info.color.ProfileColor;
 import fr.akiramc.uhc.profile.info.death.ProfileDeath;
 import fr.akiramc.uhc.profile.info.plate.ProfilePlate;
-import fr.akiramc.uhc.team.Team;
+import fr.akiramc.uhc.game.team.Team;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;

@@ -12,7 +12,7 @@ import fr.akiramc.uhc.game.configuration.GameConfiguration;
 import fr.akiramc.uhc.game.configuration.list.ConfigurationTeams;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.module.Module;
-import fr.akiramc.uhc.team.EngineTeamHandler;
+import fr.akiramc.uhc.game.team.EngineTeamHandler;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;

@@ -1,8 +1,4 @@
-package fr.akiramc.uhc.team;
-
-import org.bukkit.ChatColor;
-import org.bukkit.DyeColor;
-import org.bukkit.entity.Player;
+package fr.akiramc.uhc.game.team;
 
 import java.util.Collection;
 import java.util.UUID;

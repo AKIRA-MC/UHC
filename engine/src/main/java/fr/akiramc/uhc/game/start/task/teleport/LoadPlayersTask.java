@@ -4,7 +4,7 @@ import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.profile.info.plate.EngineProfilePlate;
-import fr.akiramc.uhc.team.Team;
+import fr.akiramc.uhc.game.team.Team;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.scheduler.BukkitRunnable;

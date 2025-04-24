@@ -1,15 +1,11 @@
 package fr.akiramc.uhc.game.task;
 
-import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.actionbar.ActionBarValue;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.GameProfileHandler;
 import fr.akiramc.uhc.profile.info.GameProfile;
-import fr.akiramc.uhc.team.Team;
-import fr.akiramc.uhc.team.TeamMember;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
