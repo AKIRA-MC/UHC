@@ -6,7 +6,9 @@ import fr.akiramc.bukkit.menu.button.BackButton;
 import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.scenario.Scenario;
+import fr.akiramc.uhc.game.scenario.ScenarioHandler;
 import fr.akiramc.uhc.game.scenario.configuration.ScenarioConfiguration;
+import fr.akiramc.uhc.game.scenario.configuration.adapter.ScenarioAdapter;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.entity.Player;
@@ -60,7 +62,10 @@ public class ScenarioConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            configuration.onClick(ScenarioConfigurationMenu.this, player);
+            ScenarioHandler scenarioHandler = gameEngine.getGameHandler().getScenarioHandler();
+
+            ScenarioAdapter<ScenarioConfiguration> adapter = scenarioHandler.getAdapter(configuration.getClass());
+            adapter.onClick(ScenarioConfigurationMenu.this, player, configuration);
         }
     }
 }

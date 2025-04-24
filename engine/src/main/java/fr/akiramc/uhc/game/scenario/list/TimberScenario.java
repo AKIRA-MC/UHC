@@ -4,6 +4,7 @@ import com.github.retrooper.packetevents.PacketEvents;
 import com.github.retrooper.packetevents.util.Vector3i;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEffect;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.scenario.EngineScenarioType;
 import fr.akiramc.uhc.game.scenario.ScenarioType;
 import fr.akiramc.uhc.game.scenario.WrappedScenario;
 import fr.akiramc.uhc.game.timer.Timers;
@@ -47,7 +48,7 @@ public class TimberScenario extends WrappedScenario {
 
     @Override
     public ScenarioType getCategory() {
-        return ScenarioType.MINING;
+        return EngineScenarioType.MINING;
     }
 
     @Override

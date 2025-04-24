@@ -1,6 +1,7 @@
 package fr.akiramc.uhc.game.scenario.list;
 
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.scenario.EngineScenarioType;
 import fr.akiramc.uhc.game.scenario.ScenarioType;
 import fr.akiramc.uhc.game.scenario.WrappedScenario;
 import org.bukkit.Material;
@@ -26,7 +27,7 @@ public class FastMeltingScenario extends WrappedScenario {
 
     @Override
     public ScenarioType getCategory() {
-        return ScenarioType.MINING;
+        return EngineScenarioType.MINING;
     }
 
     @Override

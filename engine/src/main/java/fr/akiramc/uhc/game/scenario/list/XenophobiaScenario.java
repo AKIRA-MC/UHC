@@ -2,6 +2,7 @@ package fr.akiramc.uhc.game.scenario.list;
 
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.events.game.list.player.list.GameDeathPlayerEvent;
+import fr.akiramc.uhc.game.scenario.EngineScenarioType;
 import fr.akiramc.uhc.game.scenario.ScenarioType;
 import fr.akiramc.uhc.game.scenario.WrappedScenario;
 import io.netty.channel.Channel;
@@ -50,7 +51,7 @@ public class XenophobiaScenario extends WrappedScenario {
 
     @Override
     public ScenarioType getCategory() {
-        return ScenarioType.MINING;
+        return EngineScenarioType.MINING;
     }
 
     @Override

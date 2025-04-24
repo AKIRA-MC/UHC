@@ -9,22 +9,20 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class ScenarioConfiguration {
-    public abstract String getName();
+public interface ScenarioConfiguration {
+    String getName();
 
-    public abstract String toString();
+    String toString();
 
-    public abstract ItemStack getItem();
+    ItemStack getItem();
 
-    public abstract List<String> getDescription();
+    List<String> getDescription();
 
-    public ChatColor getColor() {
+    default ChatColor getColor() {
         return ChatColor.AQUA;
     }
 
-    public abstract void onClick(Menu oldMenu, Player player);
-
-    public ItemStack toItemStack() {
+    default ItemStack toItemStack() {
         List<String> lore = new ArrayList<>(this.getDescription());
         lore.add(" ");
         lore.add(" §8» §7Valeur actuelle: §e" + this.getColor() + this);

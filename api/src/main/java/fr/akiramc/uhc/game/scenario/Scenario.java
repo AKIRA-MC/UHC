@@ -36,6 +36,18 @@ public abstract class Scenario implements Listener {
         return (T) configurations.stream().filter(configuration -> configuration.getClass().equals(clazz)).findFirst().orElse(null);
     }
 
+    public void onEnable() {
+
+    }
+
+    public List<Class<? extends Scenario>> getIncompatibleScenarios() {
+        return List.of();
+    }
+
+    public void onDisable() {
+
+    }
+
     public void onGameStart() {
     }
 

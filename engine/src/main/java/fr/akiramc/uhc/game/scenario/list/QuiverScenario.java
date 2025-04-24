@@ -2,11 +2,13 @@ package fr.akiramc.uhc.game.scenario.list;
 
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.scenario.EngineScenarioType;
 import fr.akiramc.uhc.game.scenario.ScenarioType;
 import fr.akiramc.uhc.game.scenario.WrappedScenario;
-import fr.akiramc.uhc.game.scenario.configuration.number.NumberConfiguration;
-import fr.akiramc.uhc.game.scenario.configuration.number.NumberConfigurationType;
+import fr.akiramc.uhc.game.scenario.configuration.list.number.NumberConfiguration;
 import fr.akiramc.uhc.profile.info.GameProfile;
+import lombok.Getter;
+import lombok.Setter;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Item;
@@ -25,7 +27,7 @@ public class QuiverScenario extends WrappedScenario {
     private final Map<GameProfile, Long> latestAlert = new HashMap<>();
 
     public QuiverScenario(GameEngine gameEngine) {
-        super(gameEngine, new ArrowConfiguration(gameEngine));
+        super(gameEngine, new ArrowConfiguration(16));
     }
 
     @Override
@@ -35,7 +37,7 @@ public class QuiverScenario extends WrappedScenario {
 
     @Override
     public ScenarioType getCategory() {
-        return ScenarioType.GAMEPLAY;
+        return EngineScenarioType.GAMEPLAY;
     }
 
     @Override
@@ -247,19 +249,16 @@ public class QuiverScenario extends WrappedScenario {
         }
     }
 
+    @Getter
+    @Setter
     private static class ArrowConfiguration extends NumberConfiguration {
-        public ArrowConfiguration(GameEngine gameEngine) {
-            super(gameEngine, 16, " flèches");
+        public ArrowConfiguration(int defaultValue) {
+            super("Flèches", " flèches", defaultValue);
         }
 
         @Override
         public ChatColor getColor() {
             return ChatColor.RED;
-        }
-
-        @Override
-        public String getName() {
-            return "Flèches";
         }
 
         @Override

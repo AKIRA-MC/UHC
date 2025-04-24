@@ -1,11 +1,12 @@
 package fr.akiramc.uhc.game.scenario.list;
 
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.scenario.EngineScenarioType;
 import fr.akiramc.uhc.game.scenario.ScenarioType;
 import fr.akiramc.uhc.game.scenario.WrappedScenario;
-import fr.akiramc.uhc.game.scenario.configuration.number.NumberConfiguration;
-import fr.akiramc.uhc.game.scenario.configuration.number.NumberConfigurationType;
+import fr.akiramc.uhc.game.scenario.configuration.list.number.NumberConfiguration;
 import lombok.Getter;
+import lombok.Setter;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -18,7 +19,7 @@ import java.util.List;
 @Getter
 public class SafeMinersScenario extends WrappedScenario {
     public SafeMinersScenario(GameEngine gameEngine) {
-        super(gameEngine, new YLevelConfiguration(gameEngine));
+        super(gameEngine, new YLevelConfiguration(40));
     }
 
     @Override
@@ -28,7 +29,7 @@ public class SafeMinersScenario extends WrappedScenario {
 
     @Override
     public ScenarioType getCategory() {
-        return ScenarioType.MINING;
+        return EngineScenarioType.MINING;
     }
 
     @Override
@@ -68,14 +69,11 @@ public class SafeMinersScenario extends WrappedScenario {
                 || cause == EntityDamageEvent.DamageCause.FIRE_TICK;
     }
 
+    @Getter
+    @Setter
     private static class YLevelConfiguration extends NumberConfiguration {
-        public YLevelConfiguration(GameEngine gameEngine) {
-            super(gameEngine, 40, "y");
-        }
-
-        @Override
-        public String getName() {
-            return "Couche";
+        public YLevelConfiguration(int defaultValue) {
+            super("Couche", "y", defaultValue);
         }
 
         @Override

@@ -1,12 +1,12 @@
-package fr.akiramc.uhc.game.scenario.configuration.timer;
+package fr.akiramc.uhc.game.scenario.configuration.adapter.number;
 
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.menu.button.BackButton;
 import fr.akiramc.bukkit.menu.button.DisplayButton;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
-import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.scenario.configuration.list.number.NumberConfiguration;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.ChatColor;
 import org.bukkit.DyeColor;
@@ -21,22 +21,22 @@ import java.util.HashMap;
 import java.util.Map;
 
 @RequiredArgsConstructor
-public class TimerConfigurationMenu extends Menu {
+public class NumberConfigurationMenu extends Menu {
     private final GameEngine gameEngine;
 
     private final Menu oldMenu;
-    private final TimerConfiguration timerConfiguration;
+    private final NumberConfiguration numberConfiguration;
 
     @Override
     public Map<Integer, Button> getButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
-        TimerConfigurationType type = timerConfiguration.getType();
+        NumberConfiguration.NumberConfigurationType type = numberConfiguration.getType();
         buttons.put(10, new RemoveValue(DyeColor.RED, ChatColor.RED, -type.getMax()));
         buttons.put(11, new RemoveValue(DyeColor.ORANGE, ChatColor.GOLD, -type.getNormal()));
         buttons.put(12, new RemoveValue(DyeColor.YELLOW, ChatColor.YELLOW, -type.getMin()));
 
-        buttons.put(13, new DisplayButton(timerConfiguration.toItemStack()));
+        buttons.put(13, new DisplayButton(numberConfiguration.toItemStack()));
 
         buttons.put(14, new AddValue(DyeColor.LIGHT_BLUE, ChatColor.AQUA, type.getMin()));
         buttons.put(15, new AddValue(DyeColor.LIME, ChatColor.GREEN, type.getNormal()));
@@ -51,7 +51,7 @@ public class TimerConfigurationMenu extends Menu {
 
     @Override
     public String getTitle(Player player) {
-        return timerConfiguration.getName();
+        return numberConfiguration.getName();
     }
 
     @RequiredArgsConstructor
@@ -67,20 +67,20 @@ public class TimerConfigurationMenu extends Menu {
                     .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_TOP))
                     .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_BOTTOM))
                     .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.BORDER))
-                    .setName(chatColor + "-" + TimeUtil.niceTime(-value))
+                    .setName(chatColor.toString() + value)
                     .hideItemFlags()
                     .toItemStack();
         }
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            if (timerConfiguration.getValue() + value <= timerConfiguration.minValue()) {
+            if (numberConfiguration.getValue() + value <= numberConfiguration.minValue()) {
                 playFail(player);
-                timerConfiguration.setValue(timerConfiguration.minValue());
+                numberConfiguration.setValue(numberConfiguration.minValue());
                 return;
             }
 
-            timerConfiguration.setValue(timerConfiguration.getValue() + value);
+            numberConfiguration.setValue(numberConfiguration.getValue() + value);
         }
     }
 
@@ -98,20 +98,20 @@ public class TimerConfigurationMenu extends Menu {
                     .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_TOP))
                     .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_BOTTOM))
                     .addBannerPattern(new Pattern(DyeColor.WHITE, PatternType.BORDER))
-                    .setName(chatColor + TimeUtil.niceTime(value))
+                    .setName(chatColor + "+" + value)
                     .hideItemFlags()
                     .toItemStack();
         }
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            if (timerConfiguration.getValue() + value > timerConfiguration.maxValue()) {
+            if (numberConfiguration.getValue() + value > numberConfiguration.maxValue() && numberConfiguration.maxValue() != -1) {
                 playFail(player);
-                timerConfiguration.setValue(timerConfiguration.maxValue());
+                numberConfiguration.setValue(numberConfiguration.maxValue());
                 return;
             }
 
-            timerConfiguration.setValue(timerConfiguration.getValue() + value);
+            numberConfiguration.setValue(numberConfiguration.getValue() + value);
         }
     }
 }

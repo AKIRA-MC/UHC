@@ -1,10 +1,12 @@
 package fr.akiramc.uhc.game.scenario.list;
 
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.scenario.EngineScenarioType;
 import fr.akiramc.uhc.game.scenario.ScenarioType;
 import fr.akiramc.uhc.game.scenario.WrappedScenario;
-import fr.akiramc.uhc.game.scenario.configuration.number.NumberConfiguration;
-import fr.akiramc.uhc.game.scenario.configuration.number.NumberConfigurationType;
+import fr.akiramc.uhc.game.scenario.configuration.list.number.NumberConfiguration;
+import lombok.Getter;
+import lombok.Setter;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
@@ -13,7 +15,7 @@ import java.util.List;
 
 public class MasterLevelScenario extends WrappedScenario {
     public MasterLevelScenario(GameEngine gameEngine) {
-        super(gameEngine, new LevelConfiguration(gameEngine));
+        super(gameEngine, new LevelConfiguration(1000));
     }
 
     @Override
@@ -36,7 +38,7 @@ public class MasterLevelScenario extends WrappedScenario {
 
     @Override
     public ScenarioType getCategory() {
-        return ScenarioType.MINING;
+        return EngineScenarioType.MINING;
     }
 
     @Override
@@ -44,14 +46,11 @@ public class MasterLevelScenario extends WrappedScenario {
         return true;
     }
 
+    @Getter
+    @Setter
     private static class LevelConfiguration extends NumberConfiguration {
-        public LevelConfiguration(GameEngine gameEngine) {
-            super(gameEngine, 1000, "xp");
-        }
-
-        @Override
-        public String getName() {
-            return "Niveaux";
+        public LevelConfiguration(int defaultValue) {
+            super("Niveaux", "xp", defaultValue);
         }
 
         @Override

@@ -2,13 +2,14 @@ package fr.akiramc.uhc.game.scenario.list;
 
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.scenario.EngineScenarioType;
 import fr.akiramc.uhc.game.scenario.ScenarioType;
 import fr.akiramc.uhc.game.scenario.WrappedScenario;
-import fr.akiramc.uhc.game.scenario.configuration.number.NumberConfiguration;
-import fr.akiramc.uhc.game.scenario.configuration.number.NumberConfigurationType;
-import fr.akiramc.uhc.game.scenario.configuration.timer.TimerConfiguration;
-import fr.akiramc.uhc.game.scenario.configuration.timer.TimerConfigurationType;
+import fr.akiramc.uhc.game.scenario.configuration.list.number.NumberConfiguration;
+import fr.akiramc.uhc.game.scenario.configuration.list.timer.TimerConfiguration;
 import fr.akiramc.uhc.util.nms.ItemMetadata;
+import lombok.Getter;
+import lombok.Setter;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -24,7 +25,7 @@ import java.util.UUID;
 
 public class SkyHighScenario extends WrappedScenario {
     public SkyHighScenario(GameEngine gameEngine) {
-        super(gameEngine, new YHighConfiguration(gameEngine), new ActivationTimerConfiguration(gameEngine), new DamageConfiguration(gameEngine));
+        super(gameEngine, new YHighConfiguration(200), new ActivationTimerConfiguration(10*16), new DamageConfiguration(3));
     }
 
     @Override
@@ -48,7 +49,7 @@ public class SkyHighScenario extends WrappedScenario {
 
     @Override
     public ScenarioType getCategory() {
-        return ScenarioType.GAMEPLAY;
+        return EngineScenarioType.GAMEPLAY;
     }
 
     @Override
@@ -121,14 +122,11 @@ public class SkyHighScenario extends WrappedScenario {
         }.runTaskTimer(gameEngine, 0, 20 * 60);
     }
 
+    @Getter
+    @Setter
     private static class YHighConfiguration extends NumberConfiguration {
-        public YHighConfiguration(GameEngine gameEngine) {
-            super(gameEngine, 200, "y");
-        }
-
-        @Override
-        public String getName() {
-            return "Couche";
+        public YHighConfiguration(int defaultValue) {
+            super("Couche", "y", defaultValue);
         }
 
         @Override
@@ -161,14 +159,12 @@ public class SkyHighScenario extends WrappedScenario {
         }
     }
 
+    @Getter
+    @Setter
     private static class ActivationTimerConfiguration extends TimerConfiguration {
-        public ActivationTimerConfiguration(GameEngine gameEngine) {
-            super(gameEngine, 10 * 60);
-        }
 
-        @Override
-        public String getName() {
-            return "Activation";
+        public ActivationTimerConfiguration(int defaultValue) {
+            super("Activation", defaultValue);
         }
 
         @Override
@@ -201,19 +197,17 @@ public class SkyHighScenario extends WrappedScenario {
         }
     }
 
+    @Getter
+    @Setter
     private static class DamageConfiguration extends NumberConfiguration {
-        public DamageConfiguration(GameEngine gameEngine) {
-            super(gameEngine, 3, "§4❤");
+        public DamageConfiguration(int defaultValue) {
+            super("Dégâts", " §4❤", defaultValue);
         }
+
 
         @Override
         public ChatColor getColor() {
             return ChatColor.RED;
-        }
-
-        @Override
-        public String getName() {
-            return "Dégâts";
         }
 
         @Override

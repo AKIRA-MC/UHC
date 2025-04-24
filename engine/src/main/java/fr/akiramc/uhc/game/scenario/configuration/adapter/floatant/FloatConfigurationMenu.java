@@ -1,4 +1,4 @@
-package fr.akiramc.uhc.game.scenario.configuration.floatant;
+package fr.akiramc.uhc.game.scenario.configuration.adapter.floatant;
 
 import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
@@ -6,6 +6,7 @@ import fr.akiramc.bukkit.menu.button.BackButton;
 import fr.akiramc.bukkit.menu.button.DisplayButton;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.scenario.configuration.list.floatant.FloatConfiguration;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.ChatColor;
 import org.bukkit.DyeColor;
@@ -33,7 +34,7 @@ public class FloatConfigurationMenu extends Menu {
     public Map<Integer, Button> getButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
 
-        FloatConfigurationType type = floatConfiguration.getType();
+        FloatConfiguration.FloatConfigurationType type = floatConfiguration.getType();
         buttons.put(10, new RemoveValue(DyeColor.RED, ChatColor.RED, -type.getMax()));
         buttons.put(11, new RemoveValue(DyeColor.ORANGE, ChatColor.GOLD, -type.getNormal()));
         buttons.put(12, new RemoveValue(DyeColor.YELLOW, ChatColor.YELLOW, -type.getMin()));
@@ -107,7 +108,7 @@ public class FloatConfigurationMenu extends Menu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            if (floatConfiguration.getValue() + value > floatConfiguration.maxValue()) {
+            if (floatConfiguration.getValue() + value > floatConfiguration.maxValue() && floatConfiguration.maxValue() != -1) {
                 playFail(player);
                 floatConfiguration.setValue(floatConfiguration.maxValue());
                 return;

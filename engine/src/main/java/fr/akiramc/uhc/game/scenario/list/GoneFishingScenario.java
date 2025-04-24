@@ -2,10 +2,12 @@ package fr.akiramc.uhc.game.scenario.list;
 
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.scenario.EngineScenarioType;
 import fr.akiramc.uhc.game.scenario.ScenarioType;
 import fr.akiramc.uhc.game.scenario.WrappedScenario;
-import fr.akiramc.uhc.game.scenario.configuration.number.NumberConfiguration;
-import fr.akiramc.uhc.game.scenario.configuration.number.NumberConfigurationType;
+import fr.akiramc.uhc.game.scenario.configuration.list.number.NumberConfiguration;
+import lombok.Getter;
+import lombok.Setter;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
@@ -18,7 +20,7 @@ import java.util.UUID;
 
 public class GoneFishingScenario extends WrappedScenario {
     public GoneFishingScenario(GameEngine gameEngine) {
-        super(gameEngine, new LureConfiguration(gameEngine));
+        super(gameEngine, new LureConfiguration(3));
     }
 
     @Override
@@ -42,7 +44,7 @@ public class GoneFishingScenario extends WrappedScenario {
 
     @Override
     public ScenarioType getCategory() {
-        return ScenarioType.GAMEPLAY;
+        return EngineScenarioType.GAMEPLAY;
     }
 
     @Override
@@ -69,14 +71,11 @@ public class GoneFishingScenario extends WrappedScenario {
         }
     }
 
+    @Getter
+    @Setter
     private static class LureConfiguration extends NumberConfiguration {
-        public LureConfiguration(GameEngine gameEngine) {
-            super(gameEngine, 3, " §8(§7Niveau§8)");
-        }
-
-        @Override
-        public String getName() {
-            return "Lure";
+        public LureConfiguration(int defaultValue) {
+            super("Lure", " §8(§7Niveau§8)", defaultValue);
         }
 
         @Override

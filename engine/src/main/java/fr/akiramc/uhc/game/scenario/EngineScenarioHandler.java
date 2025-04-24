@@ -5,14 +5,19 @@ import fr.akiramc.shared.protocol.ProtocolHandler;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.configuration.mongo.adapters.ScenarioTypeAdapter;
 import fr.akiramc.uhc.game.GameHandler;
+import fr.akiramc.uhc.game.scenario.configuration.ScenarioConfiguration;
+import fr.akiramc.uhc.game.scenario.configuration.adapter.ScenarioAdapter;
+import fr.akiramc.uhc.game.scenario.configuration.adapter.floatant.FloatScenarioAdapter;
+import fr.akiramc.uhc.game.scenario.configuration.adapter.number.NumberScenarioAdapter;
+import fr.akiramc.uhc.game.scenario.configuration.adapter.timer.TimerScenarioAdapter;
+import fr.akiramc.uhc.game.scenario.configuration.list.floatant.FloatConfiguration;
+import fr.akiramc.uhc.game.scenario.configuration.list.number.NumberConfiguration;
+import fr.akiramc.uhc.game.scenario.configuration.list.timer.TimerConfiguration;
 import fr.akiramc.uhc.game.scenario.list.*;
 import lombok.Getter;
 import org.bukkit.Bukkit;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 
 @Getter
 public class EngineScenarioHandler implements ScenarioHandler {
@@ -21,6 +26,8 @@ public class EngineScenarioHandler implements ScenarioHandler {
 
     private final List<Scenario> scenarios = new ArrayList<>();
 
+    private final Map<Class<? extends ScenarioConfiguration>, ScenarioAdapter<?>> adapters = new HashMap<>();
+
     public EngineScenarioHandler(GameEngine gameEngine, GameHandler gameHandler) {
         this.gameEngine = gameEngine;
         this.gameHandler = gameHandler;
@@ -28,7 +35,14 @@ public class EngineScenarioHandler implements ScenarioHandler {
         ProtocolHandler protocolHandler = API.getProtocolHandler();
         protocolHandler.registerTypeAdapter(Scenario.class, new ScenarioTypeAdapter(gameEngine));
 
+        this.registerAdapters();
         this.registerScenarios();
+    }
+
+    private void registerAdapters() {
+        this.registerAdapter(TimerConfiguration.class, new TimerScenarioAdapter(gameEngine));
+        this.registerAdapter(NumberConfiguration.class, new NumberScenarioAdapter(gameEngine));
+        this.registerAdapter(FloatConfiguration.class, new FloatScenarioAdapter(gameEngine));
     }
 
     private void registerScenarios() {
@@ -70,18 +84,42 @@ public class EngineScenarioHandler implements ScenarioHandler {
     }
 
     @Override
+    public <T extends ScenarioConfiguration> void registerAdapter(Class<T> configurationClass, ScenarioAdapter<T> adapter) {
+        if (adapters.containsKey(configurationClass)) {
+            throw new IllegalArgumentException("Adapter already registered for " + configurationClass.getSimpleName());
+        }
+
+        adapters.put(configurationClass, adapter);
+    }
+
+    @Override
+    public ScenarioAdapter<ScenarioConfiguration> getAdapter(Class<? extends ScenarioConfiguration> configurationClass) {
+        return adapters.entrySet().stream().filter(entry -> entry.getKey().isAssignableFrom(configurationClass))
+                .map(entry -> (ScenarioAdapter<ScenarioConfiguration>) entry.getValue())
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("No adapter registered for " + configurationClass.getSimpleName()));
+    }
+
+    @Override
     public Collection<Scenario> getEnabledScenarios() {
         return Collections.unmodifiableCollection(gameHandler.getGameConfiguration().getEnabledScenarios());
     }
 
     @Override
+    public Collection<Scenario> getScenarios(ScenarioType scenarioType) {
+        return this.scenarios.stream().filter(scenario -> scenario.getCategory().equals(scenarioType)).toList();
+    }
+
+    @Override
     public void addEnabledScenario(Scenario scenario) {
         gameHandler.getGameConfiguration().addEnabledScenario(scenario);
+        scenario.onEnable();
     }
 
     @Override
     public void removeEnabledScenario(Scenario scenario) {
         gameHandler.getGameConfiguration().removeEnabledScenario(scenario);
+        scenario.onDisable();
     }
 
     @Override
