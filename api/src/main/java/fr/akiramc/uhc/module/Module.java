@@ -20,9 +20,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public abstract class Module {
     private final String modeId;
@@ -65,9 +63,24 @@ public abstract class Module {
 
     public abstract ItemStack getItemStack();
 
-    public abstract Pair<GameProfile, Integer> getTopKiller();
+    public Pair<GameProfile, Integer> getTopKiller() {
+        List<GameProfile> gameProfiles = new ArrayList<>(GameAPI.getProfileHandler().getProfiles());
+        gameProfiles.sort(Comparator.comparingInt(GameProfile::getKills));
+        Collections.reverse(gameProfiles);
 
-    public abstract Pair<GameProfile, Integer> getTopDamager();
+        GameProfile topKiller = gameProfiles.stream().findFirst().orElse(null);
+        return topKiller == null ? null : Pair.of(topKiller, topKiller.getKills());
+    }
+
+    public Pair<GameProfile, Integer> getTopDamager() {
+        List<GameProfile> gameProfiles = new ArrayList<>(GameAPI.getProfileHandler().getProfiles());
+        gameProfiles.sort(Comparator.comparingDouble(GameProfile::getDamageDealt));
+        Collections.reverse(gameProfiles);
+
+        GameProfile topDamager = gameProfiles.stream().findFirst().orElse(null);
+        return topDamager == null ? null : Pair.of(topDamager, (int) topDamager.getDamageDealt());
+    }
+
 
     public void onStart() {
     }
