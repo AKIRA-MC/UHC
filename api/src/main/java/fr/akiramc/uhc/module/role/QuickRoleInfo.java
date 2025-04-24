@@ -20,4 +20,8 @@ public interface QuickRoleInfo {
     void setRoleClass(Class<? extends Role> roleClass);
 
     boolean isEnabled();
+
+    default int getMaxAmount() {
+        return 1;
+    }
 }

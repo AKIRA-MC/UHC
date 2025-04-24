@@ -87,10 +87,22 @@ public class EditRolesCamp extends PaginatedMenu {
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
             GameConfiguration gameConfiguration = gameEngine.getGameHandler().getGameConfiguration();
-            if (gameConfiguration.getEnabledRoles().contains(role)) {
-                gameConfiguration.removeEnabledRole(role);
+
+            if (role.getMaxAmount() > 1) {
+                int count = gameConfiguration.getEnabledRolesCount(role);
+
+                if (clickType == ClickType.LEFT && count < role.getMaxAmount()) {
+                    gameConfiguration.addEnabledRole(role);
+                } else if (clickType == ClickType.RIGHT && count > 0) {
+                    gameConfiguration.removeEnabledRole(role);
+                }
+
             } else {
-                gameConfiguration.addEnabledRole(role);
+                if (gameConfiguration.getEnabledRoles().contains(role)) {
+                    gameConfiguration.removeEnabledRole(role);
+                } else {
+                    gameConfiguration.addEnabledRole(role);
+                }
             }
             player.playSound(player.getLocation(), Sound.ORB_PICKUP, 1f, 1f);
         }
