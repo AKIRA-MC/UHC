@@ -289,6 +289,11 @@ public class HostConfigurationMenu extends GlassMenu {
                 return;
             }
 
+            if (!gameEngine.getModuleHandler().getCurrentModule().hasRoles()) {
+                player.sendMessage(CC.prefix("§cCe mode de jeu ne possède pas de configuration.", CC.UHC_PREFIX));
+                return;
+            }
+
             BukkitAPI.getMenuHandler().openMenu(player, new ModuleMenu(gameEngine, HostConfigurationMenu.this));
         }
     }
