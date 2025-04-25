@@ -45,7 +45,8 @@ public class TeamManageMenu extends GlassMenu {
 
         int i = 13;
 
-        buttons.put(12, new ViewButton(configurationTeams, gameHandler.getTeamHandler()));
+        buttons.put(11, new ViewButton(configurationTeams, gameHandler.getTeamHandler()));
+        buttons.put(12, new InventoryButton(configurationTeams));
         if (!module.isForcedTeam()) {
             buttons.put(i++, new SizeButton(configurationTeams, gameHandler.getTeamHandler()));
         }
@@ -71,11 +72,11 @@ public class TeamManageMenu extends GlassMenu {
         @Override
         public ItemStack getItem(Player player) {
             ItemBuilder builder = new ItemBuilder(Material.EYE_OF_ENDER);
-            builder.setName("§6§lTaille des équipes");
+            builder.setName("§6§lAffichage des équipes");
 
             List<String> lore = List.of(
-                    "§7Permet de §echanger §7la",
-                    "§7taille des §béquipes§7.",
+                    "§7Permet de §echanger",
+                    "§7l'affichage des §béquipes§7.",
                     " ",
                     " §8» " + (configuration.getTeamView() == ConfigurationTeams.TeamView.NONE ? "§a" : "§7") + ConfigurationTeams.TeamView.NONE.getName(),
                     " §8» " + (configuration.getTeamView() == ConfigurationTeams.TeamView.ACTION_BAR ? "§a" : "§7") + ConfigurationTeams.TeamView.ACTION_BAR.getName(),
@@ -166,6 +167,39 @@ public class TeamManageMenu extends GlassMenu {
         @Override
         public void clicked(Player player, ClickType clickType) {
             configuration.setFriendlyFire(!configuration.isFriendlyFire());
+        }
+
+        @Override
+        public boolean shouldUpdate(Player player, ClickType clickType) {
+            return true;
+        }
+    }
+
+    @RequiredArgsConstructor
+    private class InventoryButton extends Button {
+        private final ConfigurationTeams configuration;
+
+        @Override
+        public ItemStack getItem(Player player) {
+            ItemBuilder builder = new ItemBuilder(Material.CHEST);
+            builder.setName("§6§lTeam Inventory");
+
+            List<String> lore = List.of(
+                    "§7Permet de §echanger §7si les",
+                    "§7teams ont un §binventaire§7.",
+                    " ",
+                    " §8» §7Statut: " + (configuration.isInventory() ? "§aActivé" : "§cDésactivé"),
+                    " ",
+                    CC.CLICK_ME
+            );
+
+            builder.setLore(lore);
+            return builder.toItemStack();
+        }
+
+        @Override
+        public void clicked(Player player, ClickType clickType) {
+            configuration.setInventory(!configuration.isInventory());
         }
 
         @Override

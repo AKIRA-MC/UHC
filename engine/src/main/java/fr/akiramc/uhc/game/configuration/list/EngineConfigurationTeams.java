@@ -1,6 +1,5 @@
 package fr.akiramc.uhc.game.configuration.list;
 
-import fr.akiramc.uhc.GameEngine;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -13,6 +12,7 @@ public class EngineConfigurationTeams implements ConfigurationTeams, Cloneable {
     private int teamSize = 1;
     private boolean friendlyFire = false;
     private boolean randomTeams = false;
+    private boolean inventory = false;
     private TeamView teamView = TeamView.NONE;
 
     public EngineConfigurationTeams(EngineConfigurationTeams other) {
@@ -20,6 +20,7 @@ public class EngineConfigurationTeams implements ConfigurationTeams, Cloneable {
         this.friendlyFire = other.friendlyFire;
         this.randomTeams = other.randomTeams;
         this.teamView = other.teamView;
+        this.inventory = other.inventory;
     }
 
     @Override

@@ -1,7 +1,5 @@
 package fr.akiramc.uhc.game.configuration.list;
 
-import lombok.Getter;
-
 public interface ConfigurationTeams {
     int getTeamSize();
 
@@ -14,6 +12,10 @@ public interface ConfigurationTeams {
     boolean isRandomTeams();
 
     void setRandomTeams(boolean randomTeams);
+
+    boolean isInventory();
+
+    void setInventory(boolean inventory);
 
     TeamView getTeamView();
 
