@@ -60,6 +60,9 @@ import org.bukkit.event.player.*;
 import org.bukkit.event.vehicle.VehicleEnterEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.metadata.FixedMetadataValue;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
+import org.github.paperspigot.PaperSpigotConfig;
 
 @RequiredArgsConstructor
 public class GameListener implements Listener {
@@ -832,9 +835,24 @@ public class GameListener implements Listener {
 
         EngineGameProfile damagerInfo = gameEngine.getProfileHandler().getProfile(damager);
 
-        if (event.getEntityEvent().getDamage() > 0) {
+        EntityDamageByEntityEvent byEntityEvent = event.getEntityEvent();
+        if (byEntityEvent.getDamage() > 0) {
+            PotionEffect strengthEffect = damager.getActivePotionEffects().stream().filter(potionEffect -> potionEffect.getType() == PotionEffectType.INCREASE_DAMAGE)
+                    .findFirst().orElse(null);
+            double strengthEffectAmplifier = strengthEffect == null ? 1 : ((strengthEffect.getAmplifier() + 1) * PaperSpigotConfig.strengthEffectModifier);
+            if (strengthEffectAmplifier != 1D) {
+                byEntityEvent.setDamage(byEntityEvent.getDamage() * strengthEffectAmplifier);
+            }
+
+            PotionEffect weaknessEffect = damager.getActivePotionEffects().stream().filter(potionEffect -> potionEffect.getType() == PotionEffectType.WEAKNESS)
+                    .findFirst().orElse(null);
+            double weaknessEffectAmplifier = weaknessEffect == null ? 1 : ((weaknessEffect.getAmplifier() + 1) * PaperSpigotConfig.weaknessEffectModifier);
+            if (weaknessEffectAmplifier != 1D) {
+                byEntityEvent.setDamage(byEntityEvent.getDamage() * weaknessEffectAmplifier);
+            }
+
             if (damagerInfo.getRole() != null && !damagerInfo.getRole().isPassivesDisabled() && damagerInfo.getRole().getStrengthAmplifier() != 1D) {
-                event.getEntityEvent().setDamage(event.getEntityEvent().getDamage() * (damagerInfo.getRole().getStrengthAmplifier()));
+                byEntityEvent.setDamage(byEntityEvent.getDamage() * (damagerInfo.getRole().getStrengthAmplifier()));
             }
         }
 
