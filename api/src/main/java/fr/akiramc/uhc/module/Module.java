@@ -6,7 +6,7 @@ import fr.akiramc.bukkit.scoreboard.sidebar.SidebarAddon;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.match.Match;
 import fr.akiramc.shared.match.data.MatchData;
-import fr.akiramc.shared.mode.impl.UHCMode;
+import fr.akiramc.shared.mode.impl.uhc.UHCMode;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.module.camp.Camp;

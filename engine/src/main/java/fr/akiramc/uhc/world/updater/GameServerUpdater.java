@@ -1,7 +1,7 @@
 package fr.akiramc.uhc.world.updater;
 
 import fr.akiramc.shared.API;
-import fr.akiramc.shared.mode.impl.UHCMode;
+import fr.akiramc.shared.mode.impl.uhc.UHCMode;
 import fr.akiramc.shared.server.ServerData;
 import fr.akiramc.shared.server.ServerType;
 import fr.akiramc.shared.server.ServerUpdater;

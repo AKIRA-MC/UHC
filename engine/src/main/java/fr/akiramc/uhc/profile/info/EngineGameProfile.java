@@ -12,7 +12,7 @@ import fr.akiramc.shared.match.data.MatchData;
 import fr.akiramc.shared.match.defaults.MatchUHC;
 import fr.akiramc.shared.match.profile.defaults.MatchRoleProfile;
 import fr.akiramc.shared.match.profile.defaults.MatchUHCProfile;
-import fr.akiramc.shared.mode.impl.UHCMode;
+import fr.akiramc.shared.mode.impl.uhc.UHCMode;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.rank.RankWeight;
 import fr.akiramc.shared.statistics.StatisticData;
