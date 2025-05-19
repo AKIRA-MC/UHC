@@ -436,8 +436,6 @@ public class HostCommand {
 
         Bukkit.getOnlinePlayers().forEach(target -> target.kickPlayer("§cArrêt du serveur..."));
 
-        API.getExecutorService().execute(StopCommand::uploadLogs);
-
         ServerHandler serverHandler = API.getServerHandler();
         serverHandler.setStopped(true);
         serverHandler.removeServer(Bukkit.getIp(), Bukkit.getPort());
