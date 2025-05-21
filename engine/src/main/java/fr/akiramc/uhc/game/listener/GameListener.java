@@ -17,10 +17,7 @@ import fr.akiramc.uhc.events.other.PlayerDamageByPlayerEvent;
 import fr.akiramc.uhc.events.other.PlayerShootEvent;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.configuration.GameConfiguration;
-import fr.akiramc.uhc.game.configuration.list.ConfigurationEnchantments;
-import fr.akiramc.uhc.game.configuration.list.ConfigurationLimits;
-import fr.akiramc.uhc.game.configuration.list.ConfigurationNether;
-import fr.akiramc.uhc.game.configuration.list.ConfigurationRules;
+import fr.akiramc.uhc.game.configuration.list.*;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.game.timer.Timers;
 import fr.akiramc.uhc.module.Module;
@@ -1008,6 +1005,114 @@ public class GameListener implements Listener {
     }
 
     @EventHandler
+    public void onBrewClick(InventoryClickEvent event) {
+        Player player = (Player) event.getWhoClicked();
+
+        if (event.getInventory().getType() != InventoryType.BREWING) {
+            return;
+        }
+
+        ItemStack newItem = null;
+
+        ItemStack currentItem = event.getCurrentItem();
+        ItemStack targetItemStack = event.getInventory().getItem(3);
+
+        if ((targetItemStack == null || targetItemStack.getType() == Material.AIR) && currentItem != null && event.getClick().name().contains("SHIFT")) {
+            newItem = currentItem;
+        } else if (event.getSlot() == 3 && event.getHotbarButton() != -1 && event.getClickedInventory().getType() == InventoryType.BREWING) {
+            newItem = player.getInventory().getItem(event.getHotbarButton());
+        } else if (event.getHotbarButton() == -1 && event.getSlot() == 3) {
+            newItem = player.getItemOnCursor();
+        }
+
+        if (newItem != null && newItem.getType() != Material.AIR) {
+            GameConfiguration gameConfiguration = gameEngine.getGameHandler().getGameConfiguration();
+            ConfigurationNether nether = gameConfiguration.getNether();
+
+            Material newItemType = newItem.getType();
+            if (newItemType == Material.NETHER_STALK) {
+                return;
+            }
+
+            boolean levelTwo = newItemType == Material.GLOWSTONE_DUST;
+            boolean splash = newItemType == Material.SULPHUR;
+
+            if (levelTwo) {
+                ItemStack found = null;
+                for (int i = 0; i <= 2; i++) {
+                    ItemStack itemStack = event.getInventory().getItem(i);
+                    if (itemStack != null && itemStack.getType() == Material.POTION) {
+                        found = itemStack;
+                        break;
+                    }
+                }
+
+                if (found == null) {
+                    event.setCancelled(true);
+                    return;
+                }
+
+                Potion potion = Potion.fromItemStack(found);
+                PotionType potionType = potion.getType();
+
+                if (nether.getLevelPotions().get(potionType) < 2) {
+                    event.setCancelled(true);
+                }
+                return;
+            }
+
+            if (splash) {
+                ItemStack found = null;
+                for (int i = 0; i <= 2; i++) {
+                    ItemStack itemStack = event.getInventory().getItem(i);
+                    if (itemStack != null && itemStack.getType() == Material.POTION) {
+                        found = itemStack;
+                        break;
+                    }
+                }
+
+                if (found == null) {
+                    event.setCancelled(true);
+                    return;
+                }
+
+                Potion potion = Potion.fromItemStack(found);
+                PotionType potionType = potion.getType();
+                if (!nether.getSplashPotions().get(potionType)) {
+                    event.setCancelled(true);
+                }
+                return;
+            }
+
+            PotionType potionType = EngineConfigurationNether.POTION_RECIPES.get(newItemType);
+            if (potionType == null) {
+                if (newItemType == Material.POTION) {
+                    return;
+                }
+
+                event.setCancelled(true);
+                return;
+            }
+
+            int maxLevel = nether.getLevelPotions().get(potionType);
+            if (maxLevel == 0) {
+                event.setCancelled(true);
+            }
+        }
+    }
+
+    @EventHandler
+    public void onBrewDrag(InventoryDragEvent event) {
+        if (event.getInventory().getType() != InventoryType.BREWING) {
+            return;
+        }
+
+        if (event.getInventorySlots().contains(3)) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
     public void onBrew(BrewEvent event) {
         GameConfiguration gameConfiguration = gameEngine.getGameHandler().getGameConfiguration();
         ConfigurationNether nether = gameConfiguration.getNether();
@@ -1030,7 +1135,7 @@ public class GameListener implements Listener {
                 break;
             }
 
-            if (potion.isSplash() && !nether.isSplashEnabled(potion.getType())){
+            if (potion.isSplash() && !nether.isSplashEnabled(potion.getType())) {
                 event.setCancelled(true);
                 break;
             }

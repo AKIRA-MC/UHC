@@ -5,6 +5,9 @@ import com.google.common.collect.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.apache.commons.lang3.tuple.Pair;
+import org.bukkit.Material;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.potion.PotionType;
 
@@ -16,32 +19,30 @@ import java.util.Map;
 @Setter
 @NoArgsConstructor
 public class EngineConfigurationNether implements ConfigurationNether, Cloneable {
+    public static final Map<Material, PotionType> POTION_RECIPES = Map.ofEntries(
+            Map.entry(Material.SUGAR, PotionType.SPEED),
+            Map.entry(Material.MAGMA_CREAM, PotionType.FIRE_RESISTANCE),
+            Map.entry(Material.SPIDER_EYE, PotionType.POISON),
+            Map.entry(Material.BLAZE_POWDER, PotionType.STRENGTH),
+            Map.entry(Material.GHAST_TEAR, PotionType.REGEN)
+    );
+
     private boolean nether = false;
 
     private Map<PotionType, Integer> levelPotions = new HashMap<>() {{
         put(PotionType.SPEED, 1);
         put(PotionType.FIRE_RESISTANCE, 1);
         put(PotionType.POISON, 0);
-        put(PotionType.REGEN, 0);
-        put(PotionType.INSTANT_HEAL, 0);
-        put(PotionType.WEAKNESS, 0);
         put(PotionType.STRENGTH, 0);
-        put(PotionType.INSTANT_DAMAGE, 0);
-        put(PotionType.SLOWNESS, 0);
-        put(PotionType.INVISIBILITY, 0);
+        put(PotionType.REGEN, 1);
     }};
 
     private Map<PotionType, Boolean> splashPotions = new HashMap<>() {{
         put(PotionType.SPEED, true);
         put(PotionType.FIRE_RESISTANCE, false);
         put(PotionType.POISON, false);
-        put(PotionType.REGEN, false);
-        put(PotionType.INSTANT_HEAL, false);
-        put(PotionType.WEAKNESS, false);
-        put(PotionType.INSTANT_DAMAGE, false);
-        put(PotionType.SLOWNESS, false);
         put(PotionType.STRENGTH, false);
-        put(PotionType.INVISIBILITY, false);
+        put(PotionType.REGEN, true);
     }};
 
     public EngineConfigurationNether(EngineConfigurationNether other) {
