@@ -113,9 +113,9 @@ public class InitialBorderMenu extends GlassMenu {
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
             ConfigurationBorder border = gameEngine.getGameHandler().getGameConfiguration().getBorder();
 
-            if (border.getInitialBorder() + value > 1250) {
+            if (border.getInitialBorder() + value > 2000) {
                 playFail(player);
-                border.setInitialBorder(1250);
+                border.setInitialBorder(2000);
                 return;
             }
 

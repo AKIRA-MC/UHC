@@ -10,6 +10,7 @@ import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.configuration.list.ConfigurationTimers;
 import fr.akiramc.uhc.game.configuration.menu.GameRulesMenu;
+import fr.akiramc.uhc.game.configuration.menu.border.BorderConfigurationMenu;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.ChatColor;
 import org.bukkit.DyeColor;
@@ -41,7 +42,7 @@ public class BorderTimerMenu extends GlassMenu {
         buttons.put(11, new RemoveValue(DyeColor.ORANGE, ChatColor.GOLD, 5 * 60));
         buttons.put(12, new RemoveValue(DyeColor.YELLOW, ChatColor.YELLOW, 60));
 
-        buttons.put(13, new DisplayButton(GameRulesMenu.getBorderTimerItem(gameEngine).toItemStack()));
+        buttons.put(13, new DisplayButton(BorderConfigurationMenu.getBorderTimerItem(gameEngine).toItemStack()));
 
         buttons.put(14, new AddValue(DyeColor.LIGHT_BLUE, ChatColor.AQUA, 60));
         buttons.put(15, new AddValue(DyeColor.LIME, ChatColor.GREEN, 5 * 60));

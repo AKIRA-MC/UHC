@@ -8,17 +8,22 @@ import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
+import fr.akiramc.shared.API;
+import fr.akiramc.shared.mode.impl.uhc.UHCMode;
+import fr.akiramc.shared.mode.impl.uhc.WorldType;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.configuration.menu.border.BorderConfigurationMenu;
 import fr.akiramc.uhc.game.configuration.menu.inventory.StartInventoryMenu;
 import fr.akiramc.uhc.game.configuration.menu.limit.OreLimitMenu;
+import fr.akiramc.uhc.game.configuration.menu.nether.NetherConfigurationMenu;
 import fr.akiramc.uhc.game.configuration.menu.rates.DropRateMenu;
 import fr.akiramc.uhc.game.configuration.menu.rules.RulesMenu;
 import fr.akiramc.uhc.game.configuration.menu.timer.BorderTimerMenu;
 import fr.akiramc.uhc.game.configuration.menu.timer.CycleTimerMenu;
 import fr.akiramc.uhc.game.configuration.menu.timer.DeconnexionTimerMenu;
 import fr.akiramc.uhc.game.configuration.menu.timer.PvPTimerMenu;
+import fr.akiramc.uhc.module.Module;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -45,7 +50,7 @@ public class GameRulesMenu extends GlassMenu {
         buttons.put(10, new OreLimitButton());
         buttons.put(11, new EnchantementLimitButton());
 
-        buttons.put(15, new BorderTimerButton());
+        buttons.put(15, new NetherConfigurationButton());
         buttons.put(16, new PvPTimerButton());
 
         buttons.put(28, new DropRateButton());
@@ -142,18 +147,6 @@ public class GameRulesMenu extends GlassMenu {
         }
     }
 
-    private class BorderTimerButton extends Button {
-        @Override
-        public ItemStack getItem(Player player) {
-            return getBorderTimerItem(gameEngine).toItemStack();
-        }
-
-        @Override
-        public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            BukkitAPI.getMenuHandler().openMenu(player, new BorderTimerMenu(gameEngine, GameRulesMenu.this));
-        }
-    }
-
     private class PvPTimerButton extends Button {
         @Override
         public ItemStack getItem(Player player) {
@@ -207,6 +200,32 @@ public class GameRulesMenu extends GlassMenu {
         }
     }
 
+    private class NetherConfigurationButton extends Button {
+        @Override
+        public ItemStack getItem(Player player) {
+            return new ItemBuilder(Material.NETHERRACK).setName("§6§lConfiguration Nether").setLore(
+                    "§7Permet de §bconfigurer §7toutes",
+                    "§7les options du §cnether§7.",
+                    "",
+                    CC.CLICK_ME
+            ).toItemStack();
+        }
+
+        @Override
+        public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
+            Module module = gameEngine.getModuleHandler().getCurrentModule();
+
+            boolean nether = module != null && ((UHCMode) API.getModeHandler().getMode(module.getModeId())).getWorldTypes().contains(WorldType.NETHER);
+
+            if (!nether) {
+                player.sendMessage(CC.prefix("§cLa gestion du Nether est désactivée pour ce mode de jeu.", CC.UHC_PREFIX));
+                return;
+            }
+
+            BukkitAPI.getMenuHandler().openMenu(player, new NetherConfigurationMenu(gameEngine, GameRulesMenu.this));
+        }
+    }
+
     private class BorderConfigurationButton extends Button {
         @Override
         public ItemStack getItem(Player player) {
@@ -239,17 +258,6 @@ public class GameRulesMenu extends GlassMenu {
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
             BukkitAPI.getMenuHandler().openMenu(player, new RulesMenu(gameEngine, GameRulesMenu.this));
         }
-    }
-
-    public static ItemBuilder getBorderTimerItem(GameEngine gameEngine) {
-        return new ItemBuilder(Material.IRON_FENCE).setName("§6§lRéduction de la Bordure").setLore(
-                "§7Permet de définir le §atimer§7 de",
-                "§7réduction de la §cbordure§7.",
-                "",
-                " §8» §7Bordure: §b" + TimeUtil.niceTime(gameEngine.getGameHandler().getGameConfiguration().getTimers().getBorderTimer()),
-                "",
-                CC.CLICK_ME
-        );
     }
 
     public static ItemBuilder getPvPTimerItem(GameEngine gameEngine) {

@@ -1,10 +1,14 @@
 package fr.akiramc.uhc.game.configuration;
 
+import fr.akiramc.shared.API;
+import fr.akiramc.shared.mode.impl.uhc.UHCMode;
+import fr.akiramc.shared.mode.impl.uhc.WorldType;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.configuration.list.*;
 import fr.akiramc.uhc.game.scenario.Scenario;
+import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import lombok.AllArgsConstructor;
@@ -33,6 +37,7 @@ public class EngineGameConfiguration implements GameConfiguration, Cloneable {
     private EngineConfigurationRules rules = new EngineConfigurationRules();
     private EngineConfigurationInventories inventories = new EngineConfigurationInventories();
     private EngineConfigurationTeams teams = new EngineConfigurationTeams();
+    private EngineConfigurationNether nether = new EngineConfigurationNether();
 
     private String name = "UHC";
     private int slots = 30;
@@ -50,7 +55,7 @@ public class EngineGameConfiguration implements GameConfiguration, Cloneable {
     public EngineGameConfiguration(UUID uniqueId, List<QuickRoleInfo> enabledRoles, List<Scenario> enabledScenarios, EngineConfigurationBorder border,
                                    EngineConfigurationEnchantments enchantments, EngineConfigurationRates rates, EngineConfigurationLimits limits,
                                    EngineConfigurationTimers timers, EngineConfigurationRules rules, EngineConfigurationInventories inventories,
-                                   EngineConfigurationTeams teams, String name, int slots, boolean spectator, boolean hiddenComposition,
+                                   EngineConfigurationTeams teams, EngineConfigurationNether nether, String name, int slots, boolean spectator, boolean hiddenComposition,
                                    boolean automaticGroup) {
         this.gameEngine = GameEngine.getInstance();
         this.gameHandler = this.gameEngine.getGameHandler();
@@ -65,6 +70,7 @@ public class EngineGameConfiguration implements GameConfiguration, Cloneable {
         this.rules = rules;
         this.inventories = inventories;
         this.teams = teams;
+        this.nether = nether;
         this.name = name;
         this.slots = slots;
         this.spectator = spectator;
@@ -148,6 +154,7 @@ public class EngineGameConfiguration implements GameConfiguration, Cloneable {
                 rules.clone(),
                 inventories.clone(),
                 teams.clone(),
+                nether.clone(),
                 name,
                 slots,
                 spectator,

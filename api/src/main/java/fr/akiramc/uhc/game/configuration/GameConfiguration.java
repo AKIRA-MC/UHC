@@ -61,6 +61,8 @@ public interface GameConfiguration {
 
     ConfigurationTeams getTeams();
 
+    ConfigurationNether getNether();
+
     Collection<Scenario> getEnabledScenarios();
 
     void addEnabledScenario(Scenario scenario);

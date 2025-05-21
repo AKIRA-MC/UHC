@@ -2,6 +2,7 @@ package fr.akiramc.uhc.game.listener;
 
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.player.menu.staff.ViewInventoryMenu;
+import fr.akiramc.bukkit.util.EffectUtils;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.shared.API;
@@ -15,8 +16,10 @@ import fr.akiramc.uhc.events.game.list.player.list.*;
 import fr.akiramc.uhc.events.other.PlayerDamageByPlayerEvent;
 import fr.akiramc.uhc.events.other.PlayerShootEvent;
 import fr.akiramc.uhc.game.EngineGameHandler;
+import fr.akiramc.uhc.game.configuration.GameConfiguration;
 import fr.akiramc.uhc.game.configuration.list.ConfigurationEnchantments;
 import fr.akiramc.uhc.game.configuration.list.ConfigurationLimits;
+import fr.akiramc.uhc.game.configuration.list.ConfigurationNether;
 import fr.akiramc.uhc.game.configuration.list.ConfigurationRules;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.game.timer.Timers;
@@ -42,6 +45,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
+import org.bukkit.block.BrewingStand;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
@@ -49,19 +53,18 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.*;
 import org.bukkit.event.enchantment.EnchantItemEvent;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.event.entity.EntityDamageEvent;
-import org.bukkit.event.entity.EntityDeathEvent;
-import org.bukkit.event.entity.PlayerDeathEvent;
-import org.bukkit.event.inventory.CraftItemEvent;
-import org.bukkit.event.inventory.InventoryClickEvent;
-import org.bukkit.event.inventory.InventoryType;
+import org.bukkit.event.entity.*;
+import org.bukkit.event.inventory.*;
 import org.bukkit.event.player.*;
 import org.bukkit.event.vehicle.VehicleEnterEvent;
+import org.bukkit.event.world.PortalCreateEvent;
+import org.bukkit.inventory.BrewerInventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.metadata.FixedMetadataValue;
+import org.bukkit.potion.Potion;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
+import org.bukkit.potion.PotionType;
 import org.github.paperspigot.PaperSpigotConfig;
 
 @RequiredArgsConstructor
@@ -974,6 +977,128 @@ public class GameListener implements Listener {
         EngineGameProfile damagerInfo = gameEngine.getProfileHandler().getProfile(damager);
         if (damagerInfo.isCantHit()) {
             event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onPortal(PortalCreateEvent event) {
+        GameConfiguration gameConfiguration = gameEngine.getGameHandler().getGameConfiguration();
+
+        if (gameConfiguration.getNether().hasNether()) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onPortal(PlayerPortalEvent event) {
+        Player player = event.getPlayer();
+        GameConfiguration gameConfiguration = gameEngine.getGameHandler().getGameConfiguration();
+        ConfigurationNether nether = gameConfiguration.getNether();
+
+        if (nether.hasNether() && event.getCause() == PlayerTeleportEvent.TeleportCause.NETHER_PORTAL) {
+            event.setCancelled(true);
+            player.sendMessage(CC.prefix("§cLe Nether est désactivé.", CC.UHC_PREFIX));
+            return;
+        }
+
+        if (event.getCause() == PlayerTeleportEvent.TeleportCause.END_PORTAL) {
+            event.setCancelled(true);
+            player.sendMessage(CC.prefix("§cL'End est désactivé.", CC.UHC_PREFIX));
+        }
+    }
+
+    @EventHandler
+    public void onBrew(BrewEvent event) {
+        GameConfiguration gameConfiguration = gameEngine.getGameHandler().getGameConfiguration();
+        ConfigurationNether nether = gameConfiguration.getNether();
+
+        BrewerInventory inventory = event.getContents();
+
+        for (ItemStack item : inventory.getContents()) {
+            if (item == null || item.getType() != Material.POTION) {
+                continue;
+            }
+
+            Potion potion = Potion.fromItemStack(item);
+            if (potion.getType() == PotionType.WATER) {
+                continue;
+            }
+
+            int maxLevel = nether.getLevelPotions().get(potion.getType());
+            if (maxLevel <= 0) {
+                event.setCancelled(true);
+                break;
+            }
+
+            if (potion.isSplash() && !nether.isSplashEnabled(potion.getType())){
+                event.setCancelled(true);
+                break;
+            }
+
+            if (potion.getLevel() > maxLevel) {
+                event.setCancelled(true);
+                break;
+            }
+        }
+    }
+
+    @EventHandler
+    public void onConsume(PlayerItemConsumeEvent event) {
+        Player player = event.getPlayer();
+        ItemStack stack = event.getItem();
+
+        if (stack.getType() != Material.POTION) {
+            return;
+        }
+
+        Potion potion = Potion.fromItemStack(stack);
+        if (potion.getType() == PotionType.WATER) {
+            return;
+        }
+
+        GameConfiguration gameConfiguration = gameEngine.getGameHandler().getGameConfiguration();
+        ConfigurationNether nether = gameConfiguration.getNether();
+        String potionName = EffectUtils.TYPE_TO_NAME.get(potion.getType().getEffectType());
+
+        int level = nether.getLevelPotions().get(potion.getType());
+        if (level <= 0) {
+            event.setCancelled(true);
+            player.sendMessage(CC.error("§cLes potions de §4" + potionName + " §csont désactivées."));
+            return;
+        }
+
+        if (potion.getLevel() > level) {
+            event.setCancelled(true);
+            player.sendMessage(CC.error("§cLes potions de §4" + potionName + " §cdu niveau §4" + potion.getLevel() + " §csont désactivées."));
+        }
+    }
+
+    @EventHandler
+    public void onSplash(PotionSplashEvent event) {
+        if (!(event.getEntity() instanceof Player player)) {
+            return;
+        }
+
+        Potion splashPotion = Potion.fromItemStack(event.getPotion().getItem());
+        if (splashPotion.getType() == PotionType.WATER) {
+            return;
+        }
+
+        GameConfiguration gameConfiguration = gameEngine.getGameHandler().getGameConfiguration();
+        ConfigurationNether nether = gameConfiguration.getNether();
+
+        String potionName = EffectUtils.TYPE_TO_NAME.get(splashPotion.getType().getEffectType());
+        int level = nether.getLevelPotions().get(splashPotion.getType());
+
+        if (level <= 0) {
+            event.setCancelled(true);
+            player.sendMessage(CC.error("§cLes potions de §4" + potionName + " §csont désactivées."));
+            return;
+        }
+
+        if (splashPotion.getLevel() > level) {
+            event.setCancelled(true);
+            player.sendMessage(CC.error("§cLes potions de §4" + potionName + " §cdu niveau §4" + splashPotion.getLevel() + " §csont désactivées."));
         }
     }
 }

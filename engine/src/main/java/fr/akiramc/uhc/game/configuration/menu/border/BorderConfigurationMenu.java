@@ -7,10 +7,13 @@ import fr.akiramc.bukkit.menu.button.BackButton;
 import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
+import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.configuration.menu.GameRulesMenu;
 import fr.akiramc.uhc.game.configuration.menu.border.list.BlocksPerSecondBorderMenu;
 import fr.akiramc.uhc.game.configuration.menu.border.list.FinalBorderMenu;
 import fr.akiramc.uhc.game.configuration.menu.border.list.InitialBorderMenu;
+import fr.akiramc.uhc.game.configuration.menu.timer.BorderTimerMenu;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -33,6 +36,8 @@ public class BorderConfigurationMenu extends GlassMenu {
     @Override
     public Map<Integer, Button> getAllButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
+
+        buttons.put(4, new BorderTimerButton());
 
         buttons.put(12, new ChangeInitialBorderButton());
         buttons.put(13, new ChangeFinalBorderButton());
@@ -84,6 +89,29 @@ public class BorderConfigurationMenu extends GlassMenu {
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
             BukkitAPI.getMenuHandler().openMenu(player, new BlocksPerSecondBorderMenu(gameEngine, BorderConfigurationMenu.this));
         }
+    }
+
+    private class BorderTimerButton extends Button {
+        @Override
+        public ItemStack getItem(Player player) {
+            return getBorderTimerItem(gameEngine).toItemStack();
+        }
+
+        @Override
+        public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
+            BukkitAPI.getMenuHandler().openMenu(player, new BorderTimerMenu(gameEngine, BorderConfigurationMenu.this));
+        }
+    }
+
+    public static ItemBuilder getBorderTimerItem(GameEngine gameEngine) {
+        return new ItemBuilder(Material.IRON_FENCE).setName("§6§lRéduction de la Bordure").setLore(
+                "§7Permet de définir le §atimer§7 de",
+                "§7réduction de la §cbordure§7.",
+                "",
+                " §8» §7Bordure: §b" + TimeUtil.niceTime(gameEngine.getGameHandler().getGameConfiguration().getTimers().getBorderTimer()),
+                "",
+                CC.CLICK_ME
+        );
     }
 
     public static ItemBuilder getInitialBorderItem(GameEngine gameEngine) {

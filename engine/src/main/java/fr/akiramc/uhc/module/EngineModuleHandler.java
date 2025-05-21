@@ -4,9 +4,12 @@ import fr.akiramc.bukkit.BukkitEngine;
 import fr.akiramc.bukkit.command.EngineCommandHandler;
 import fr.akiramc.bukkit.scoreboard.animation.FancyIp;
 import fr.akiramc.shared.API;
+import fr.akiramc.shared.mode.impl.uhc.UHCMode;
+import fr.akiramc.shared.mode.impl.uhc.WorldType;
 import fr.akiramc.shared.protocol.ProtocolHandler;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.configuration.mongo.adapters.RoleTypeAdapter;
+import fr.akiramc.uhc.game.configuration.GameConfiguration;
 import fr.akiramc.uhc.item.list.lobby.PackItem;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.command.ModuleCommand;
@@ -90,7 +93,14 @@ public class EngineModuleHandler implements ModuleHandler {
             }
         }, 3 * 20);
 
-        gameEngine.getGameHandler().getGameConfiguration().setName(module.getDisplayName());
+        GameConfiguration gameConfiguration = gameEngine.getGameHandler().getGameConfiguration();
+        gameConfiguration.setName(module.getDisplayName());
+
+        UHCMode mode = API.getModeHandler().getMode(module.getModeId());
+        if (mode != null) {
+            gameConfiguration.getNether().setNether(mode.getWorldTypes().contains(WorldType.NETHER));
+        }
+
         FancyIp.MAIN_COLOR = module.getMainColor();
         FancyIp.INTERMEDIATE_COLOR = module.getSecondaryColor() == module.getMainColor() ? ChatColor.GRAY : module.getSecondaryColor();
     }
