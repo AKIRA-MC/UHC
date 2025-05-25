@@ -42,7 +42,7 @@ public class EngineTeamHandler implements TeamHandler {
 
     private final GameEngine gameEngine;
     private final EngineGameHandler gameHandler;
-    private final Map<UUID, Team> teams = new HashMap<>();
+    private final Map<String, Team> teams = new HashMap<>();
     private final List<Team> orderedTeams = new ArrayList<>();
 
     private int aliveTeams = 0;
@@ -78,7 +78,7 @@ public class EngineTeamHandler implements TeamHandler {
     }
 
     public void addTeam(Team team) {
-        teams.put(team.getUniqueId(), team);
+        teams.put(team.getId(), team);
         orderedTeams.add(team);
     }
 
@@ -149,7 +149,7 @@ public class EngineTeamHandler implements TeamHandler {
             ChatColor color = VALID_COLORS.get(j);
             String symbolChar = SYMBOLS.get(symbol);
             Team team = new Team(color, false, symbolChar);
-            teams.put(team.getUniqueId(), team);
+            teams.put(team.getId(), team);
             orderedTeams.add(team);
 
             if (j == VALID_COLORS.size() - 1) {
@@ -179,7 +179,7 @@ public class EngineTeamHandler implements TeamHandler {
                 ChatColor color = VALID_COLORS.get(j);
                 String symbolChar = SYMBOLS.get(symbol);
                 Team team = new Team(color, false, symbolChar);
-                teams.put(team.getUniqueId(), team);
+                teams.put(team.getId(), team);
                 orderedTeams.add(team);
 
                 if (j == VALID_COLORS.size() - 1) {
@@ -202,7 +202,7 @@ public class EngineTeamHandler implements TeamHandler {
                     gameProfile.setTeam(null);
                     gameProfile.refreshHotbar();
                 }
-                teams.remove(team.getUniqueId());
+                teams.remove(team.getId());
                 orderedTeams.remove(team);
             }
         }

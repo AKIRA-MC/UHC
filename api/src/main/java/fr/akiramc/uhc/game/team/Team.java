@@ -17,7 +17,7 @@ import java.util.List;
 @Getter
 @Setter
 public class Team implements Camp {
-    private final UUID uniqueId = UUID.randomUUID();
+    private final String id;
     private final String name;
 
     private final ChatColor baseColor;
@@ -56,6 +56,7 @@ public class Team implements Camp {
         }
 
         this.prefix = builder.toString();
+        this.id = (this.hasSymbol() ? symbol + "_" : "") + this.name.replace(" ", "_");
     }
 
     public Team(ChatColor baseColor, boolean invisible, String symbol, ChatColor... chatColor) {
@@ -78,6 +79,7 @@ public class Team implements Camp {
         }
 
         this.prefix = builder.toString();
+        this.id = (this.hasSymbol() ? symbol + "_" : "") + this.name.replace(" ", "_");
     }
 
     private boolean hasSymbol() {
