@@ -1,6 +1,5 @@
 package fr.akiramc.uhc.game.start.task.teleport;
 
-import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.scenario.Scenario;
@@ -54,7 +53,7 @@ public class TeleportPlayersTask extends BukkitRunnable {
 
         this.done++;
 
-        UUID uuid = this.remaining.remove(0);
+        UUID uuid = this.remaining.removeFirst();
         GameProfile profile = gameEngine.getProfileHandler().getProfile(uuid);
 
         if (profile == null || profile.getPlate() == null || profile.getPlayer() == null) {

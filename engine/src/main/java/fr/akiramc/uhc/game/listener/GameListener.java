@@ -837,16 +837,16 @@ public class GameListener implements Listener {
 
         EntityDamageByEntityEvent byEntityEvent = event.getEntityEvent();
         if (byEntityEvent.getDamage() > 0) {
-            PotionEffect strengthEffect = damager.getActivePotionEffects().stream().filter(potionEffect -> potionEffect.getType() == PotionEffectType.INCREASE_DAMAGE)
+            PotionEffect strengthEffect = damager.getActivePotionEffects().stream().filter(potionEffect -> potionEffect.getType().equals(PotionEffectType.INCREASE_DAMAGE))
                     .findFirst().orElse(null);
-            double strengthEffectAmplifier = strengthEffect == null ? 1 : ((strengthEffect.getAmplifier() + 1) * PaperSpigotConfig.strengthEffectModifier);
+            double strengthEffectAmplifier = strengthEffect == null ? 1 : ((strengthEffect.getAmplifier() + 1) * (1 + PaperSpigotConfig.strengthEffectModifier));
             if (strengthEffectAmplifier != 1D) {
                 byEntityEvent.setDamage(byEntityEvent.getDamage() * strengthEffectAmplifier);
             }
 
-            PotionEffect weaknessEffect = damager.getActivePotionEffects().stream().filter(potionEffect -> potionEffect.getType() == PotionEffectType.WEAKNESS)
+            PotionEffect weaknessEffect = damager.getActivePotionEffects().stream().filter(potionEffect -> potionEffect.getType().equals(PotionEffectType.WEAKNESS))
                     .findFirst().orElse(null);
-            double weaknessEffectAmplifier = weaknessEffect == null ? 1 : ((weaknessEffect.getAmplifier() + 1) * PaperSpigotConfig.weaknessEffectModifier);
+            double weaknessEffectAmplifier = weaknessEffect == null ? 1 : ((weaknessEffect.getAmplifier() + 1) * (1 - PaperSpigotConfig.weaknessEffectModifier));
             if (weaknessEffectAmplifier != 1D) {
                 byEntityEvent.setDamage(byEntityEvent.getDamage() * weaknessEffectAmplifier);
             }
