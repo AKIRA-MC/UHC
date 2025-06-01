@@ -853,7 +853,7 @@ public class GameListener implements Listener {
 
             PotionEffect weaknessEffect = damager.getActivePotionEffects().stream().filter(potionEffect -> potionEffect.getType().equals(PotionEffectType.WEAKNESS))
                     .findFirst().orElse(null);
-            double weaknessEffectAmplifier = weaknessEffect == null ? 1 : ((weaknessEffect.getAmplifier() + 1) * (1 - PaperSpigotConfig.weaknessEffectModifier));
+            double weaknessEffectAmplifier = weaknessEffect == null ? 1 : ((weaknessEffect.getAmplifier() + 1) * (1 + PaperSpigotConfig.weaknessEffectModifier));
             if (weaknessEffectAmplifier != 1D) {
                 byEntityEvent.setDamage(byEntityEvent.getDamage() * weaknessEffectAmplifier);
             }
