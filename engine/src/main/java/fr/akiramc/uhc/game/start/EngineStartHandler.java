@@ -73,18 +73,18 @@ public class EngineStartHandler implements StartHandler {
                 Team newTeam = gameEngine.getGameHandler().getTeamHandler().getTeams().stream()
                         .filter(team1 -> {
                             int aliveMembers = (int) team1.getMembers().stream()
-                                    .filter(member -> gameEngine.getProfileHandler().getProfile(member.getUniqueId()).isAlive())
+                                    .filter(GameProfile::isAlive)
                                     .count();
                             return aliveMembers < gameEngine.getGameHandler().getGameConfiguration().getTeams().getTeamSize();
                         })
                         .max((team1, team2) -> (int) (team1.getMembers().stream()
-                                .filter(member -> gameEngine.getProfileHandler().getProfile(member.getUniqueId()).isAlive()).count()
+                                .filter(GameProfile::isAlive).count()
                                 - team2.getMembers().stream()
-                                .filter(member -> gameEngine.getProfileHandler().getProfile(member.getUniqueId()).isAlive()).count()))
+                                .filter(GameProfile::isAlive).count()))
                         .orElse(null);
                 if (newTeam != null) {
-                    newTeam.addMember(player);
                     profile.setTeam(newTeam);
+                    profile.setOriginalTeam(newTeam);
                 }
             }
         }

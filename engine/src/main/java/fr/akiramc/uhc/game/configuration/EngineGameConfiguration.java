@@ -80,7 +80,8 @@ public class EngineGameConfiguration implements GameConfiguration, Cloneable {
 
     @Override
     public int getSlots() {
-        if (GameAPI.getModuleHandler().getCurrentModule().hasRoles()) {
+        Module module = GameAPI.getModuleHandler().getCurrentModule();
+        if (module.hasRoles() && !module.isRoleDistributionPerTeam()) {
             return enabledRoles.size();
         }
 

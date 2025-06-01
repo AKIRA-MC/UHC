@@ -10,6 +10,7 @@ import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.game.team.Team;
 import lombok.RequiredArgsConstructor;
+import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
@@ -32,24 +33,29 @@ public class TeamSelectorMenu extends PaginatedMenu {
 
         buttons.put(0, new RandomTeamButton());
 
-        for (Team team : gameEngine.getGameHandler().getTeamHandler().getOrderedTeams()) {
+        for (Team team : gameEngine.getGameHandler().getTeamHandler().getTeams()) {
             buttons.put(buttons.size(), new TeamButton(team));
         }
 
         return buttons;
     }
 
+    @Override
+    public boolean isAutoUpdate() {
+        return true;
+    }
+
     private class RandomTeamButton extends Button {
         @Override
         public ItemStack getItem(Player player) {
             GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
-            boolean team = gameProfile.getTeam() != null;
+            boolean hasTeam = gameProfile.getTeam() != null;
 
-            return new ItemBuilder(Heads.DICE.createItemStack(player)).setName("§f§lÉquipe aléatoire " + (!team ? "§a§l✔" : "")).setLore(
+            return new ItemBuilder(Heads.DICE.createItemStack(player)).setName("§f§lÉquipe aléatoire " + (!hasTeam ? "§a§l✔" : "")).setLore(
                     "§7Permet de ne rejoindre",
                     "§caucune§7 équipe.",
                     " ",
-                    (team ? "§6§l» §e" : "§4§l» §c§m") + "Clique pour rejoindre"
+                    (hasTeam ? "§6§l» §e" : "§4§l» §c§m") + "Clique pour rejoindre"
             ).toItemStack();
         }
 
@@ -66,7 +72,7 @@ public class TeamSelectorMenu extends PaginatedMenu {
             }
 
             gameProfile.setTeam(null);
-            team.removeMember(player.getUniqueId());
+            gameProfile.setOriginalTeam(null);
             gameProfile.refreshHotbar();
             player.playSound(player.getLocation(), Sound.ORB_PICKUP, 1f, 1f);
         }
@@ -107,7 +113,10 @@ public class TeamSelectorMenu extends PaginatedMenu {
                 lore.add("§6§l» §eClique pour rejoindre");
             }
 
-            return new ItemBuilder(team.getBanner()).setLore(lore).setName(team.getBaseColor() + "Équipe " + team.getPrefix() + team.getName() + " " + size).toItemStack();
+            return new ItemBuilder(Material.BANNER).setBannerColor(team.getDyeColor())
+                    .setName(team.getBaseColor() + "Équipe " + team.getPrefix() + team.getName() + " " + size)
+                    .setLore(lore)
+                    .toItemStack();
         }
 
         @Override
@@ -123,14 +132,9 @@ public class TeamSelectorMenu extends PaginatedMenu {
                 return;
             }
 
-            Team team1 = gameProfile.getTeam();
-            if (team1 != null) {
-                team1.removeMember(player.getUniqueId());
-            }
-
             player.playSound(player.getLocation(), Sound.ORB_PICKUP, 1f, 1f);
             gameProfile.setTeam(team);
-            team.addMember(player.getUniqueId());
+            gameProfile.setOriginalTeam(team);
             gameProfile.refreshHotbar();
         }
 

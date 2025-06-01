@@ -32,7 +32,7 @@ public class BundledGameAdapter implements NametagAdapter {
     public List<BufferedNametag> getPlate(Player player) {
         List<BufferedNametag> nametags = new ArrayList<>();
 
-        if (!gameEngine.getModuleHandler().getCurrentModule().hasRoles()) {
+        if (gameEngine.getModuleHandler().getCurrentModule().isRoleDistributionPerTeam()) {
             for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
                 GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(onlinePlayer);
                 Profile profile = API.getProfileHandler().getProfile(onlinePlayer.getUniqueId());

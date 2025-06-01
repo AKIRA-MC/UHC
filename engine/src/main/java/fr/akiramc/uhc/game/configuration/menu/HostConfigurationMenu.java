@@ -82,6 +82,7 @@ public class HostConfigurationMenu extends GlassMenu {
 
         @Override
         public ItemStack getItem(Player player) {
+            Module module = gameEngine.getModuleHandler().getCurrentModule();
             List<String> lore = new ArrayList<>(List.of(
                     "§7Permet de changer le nombre",
                     "§7de slots de la partie.",
@@ -89,7 +90,7 @@ public class HostConfigurationMenu extends GlassMenu {
                     " §8» §7Slots: §b" + gameEngine.getGameHandler().getGameConfiguration().getSlots(),
                     ""
             ));
-            if (GameAPI.getModuleHandler().getCurrentModule().hasRoles()) {
+            if (module.hasRoles() && !module.isRoleDistributionPerTeam()) {
                 lore.add("§4⚠ §cLe nombre de slots est le");
                 lore.add("  §cnombre de rôles activées");
                 lore.add(" ");
@@ -104,7 +105,8 @@ public class HostConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            if (menu != null && !GameAPI.getModuleHandler().getCurrentModule().hasRoles()) {
+            Module module = gameEngine.getModuleHandler().getCurrentModule();
+            if (menu != null && (!module.hasRoles() || module.isRoleDistributionPerTeam())) {
                 BukkitAPI.getMenuHandler().openMenu(player, new ChangeSlotsMenu(gameEngine, menu));
             }
         }

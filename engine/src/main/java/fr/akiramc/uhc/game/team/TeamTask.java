@@ -2,6 +2,7 @@ package fr.akiramc.uhc.game.team;
 
 import com.lunarclient.apollo.Apollo;
 import com.lunarclient.apollo.common.location.ApolloLocation;
+import com.lunarclient.apollo.module.team.TeamMember;
 import com.lunarclient.apollo.module.team.TeamModule;
 import fr.akiramc.uhc.actionbar.ActionBarHandler;
 import fr.akiramc.uhc.actionbar.ActionBarValue;
@@ -9,6 +10,7 @@ import fr.akiramc.uhc.game.configuration.list.ConfigurationTeams;
 import fr.akiramc.uhc.profile.GameProfileHandler;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import net.kyori.adventure.text.Component;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -35,25 +37,22 @@ public class TeamTask extends BukkitRunnable {
         ConfigurationTeams teams = teamHandler.getGameHandler().getGameConfiguration().getTeams();
         ConfigurationTeams.TeamView teamView = teams.getTeamView();
 
-        GameProfileHandler profileHandler = teamHandler.getGameEngine().getProfileHandler();
         ActionBarHandler actionBarHandler = teamHandler.getGameEngine().getActionBarHandler();
 
         for (Team team : teamHandler.getTeams()) {
-            if (!team.isInvisible()) {
+            if (team.isInvisible()) {
                 continue;
             }
 
-            for (TeamMember member : team.getMembers()) {
-                GameProfile profile = profileHandler.getProfile(member.getUniqueId());
-                Player player = profile.getPlayer();
+            for (GameProfile member : team.getMembers()) {
+                Player player = member.getPlayer();
 
-                if (!profile.isAlive() || player == null) {
+                if (!member.isAlive() || player == null) {
                     continue;
                 }
 
                 List<GameProfile> members = team.getMembers().stream()
                         .filter(otherMember -> !otherMember.getUniqueId().equals(member.getUniqueId()))
-                        .map(otherMember -> profileHandler.getProfile(otherMember.getUniqueId()))
                         .filter(gameProfile -> gameProfile.getPlayer() != null && gameProfile.isAlive())
                         .toList();
 
@@ -62,16 +61,16 @@ public class TeamTask extends BukkitRunnable {
                     for (GameProfile otherMember : members) {
                         Player memberPlayer = otherMember.getPlayer();
                         actionBarHandler.addActionBarValue(player, new ActionBarValue("TRACKER_" + memberPlayer.getName(),
-                                team.getPrefix() + memberPlayer.getName() + " §f" + profile.getArrowString(memberPlayer.getLocation())));
+                                team.getPrefix() + memberPlayer.getName() + " §f" + member.getArrowString(memberPlayer.getLocation())));
                     }
                 }
 
                 if (teamView == ConfigurationTeams.TeamView.LUNAR_CLIENT || teamView == ConfigurationTeams.TeamView.BOTH) {
-                    List<com.lunarclient.apollo.module.team.TeamMember> lunarMembers = members.stream().map(otherMember -> {
+                    List<TeamMember> lunarMembers = members.stream().map(otherMember -> {
                         org.bukkit.Color bukkitColor = team.getDyeColor().getColor();
                         Location location = otherMember.getPlayer().getLocation();
 
-                        return com.lunarclient.apollo.module.team.TeamMember.builder()
+                        return TeamMember.builder()
                                 .playerUuid(otherMember.getUniqueId())
                                 .displayName(Component.text(team.getPrefix() + otherMember.getName()))
                                 .markerColor(new Color(bukkitColor.getRed(), bukkitColor.getGreen(), bukkitColor.getBlue()))

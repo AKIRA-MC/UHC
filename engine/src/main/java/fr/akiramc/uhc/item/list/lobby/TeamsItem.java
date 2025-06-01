@@ -1,6 +1,7 @@
 package fr.akiramc.uhc.item.list.lobby;
 
 import fr.akiramc.bukkit.BukkitAPI;
+import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.configuration.list.ConfigurationTeams;
 import fr.akiramc.uhc.item.Item;
@@ -8,6 +9,7 @@ import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.game.team.Team;
 import fr.akiramc.uhc.game.team.menu.TeamSelectorMenu;
 import org.bukkit.ChatColor;
+import org.bukkit.DyeColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -36,6 +38,10 @@ public class TeamsItem extends Item {
         Team team = gameProfile.getTeam();
 
         String name = (team == null ? "§f§l" : team.getPrefix() + "§l") + "Équipe";
-        return format(team == null ? new ItemStack(Material.BANNER, 1, (byte) 15) : team.getBanner(), name, ChatColor.WHITE, false);
+
+        ItemBuilder builder = new ItemBuilder(Material.BANNER);
+        builder.setBannerColor(team == null ? DyeColor.WHITE : team.getDyeColor());
+
+        return format(builder.toItemStack(), name, ChatColor.WHITE, false);
     }
 }

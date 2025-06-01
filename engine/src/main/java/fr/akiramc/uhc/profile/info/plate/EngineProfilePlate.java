@@ -1,5 +1,6 @@
 package fr.akiramc.uhc.profile.info.plate;
 
+import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.util.Cuboid;
 import fr.akiramc.bukkit.util.block.BlockLocation;
 import fr.akiramc.bukkit.util.block.BlockLocationSet;
@@ -8,6 +9,7 @@ import net.minecraft.server.v1_8_R3.BlockPosition;
 import net.minecraft.server.v1_8_R3.PacketPlayOutWorldEvent;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
 import org.bukkit.entity.Player;
@@ -31,14 +33,19 @@ public class EngineProfilePlate implements ProfilePlate {
 
     @Override
     public void remove(Player player) {
+
+        if (player != null) {
+            player.playSound(player.getLocation(), Sound.GLASS, 1.0f, 1.0f);
+        }
+
         this.blockLocations.forEach(blockLocation -> {
             Block block = blockLocation.getBlock();
 
-            if (player != null) {
+            /*if (player != null) {
                 PacketPlayOutWorldEvent packet = new PacketPlayOutWorldEvent(2001, new BlockPosition(blockLocation.getX(), blockLocation.getY(),
                         blockLocation.getZ()), block.getTypeId(), false);
                 ((CraftPlayer) player).getHandle().playerConnection.sendPacket(packet);
-            }
+            }*/
             block.setType(Material.AIR);
         });
     }

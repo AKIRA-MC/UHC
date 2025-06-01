@@ -6,10 +6,10 @@ import fr.akiramc.bukkit.scoreboard.sidebar.entries.KeyValueSidebarEntry;
 import fr.akiramc.bukkit.scoreboard.sidebar.entries.SidebarEntry;
 import fr.akiramc.bukkit.scoreboard.sidebar.entries.SimpleSidebarEntry;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.team.Team;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.game.team.EngineTeamHandler;
-import fr.akiramc.uhc.game.team.TeamMember;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 
@@ -77,14 +77,14 @@ public class ClassicLayoutAddon extends SidebarAddon {
                         }
 
                         int teamKills = -1;
-                        if (profile.getTeam() != null) {
+                        Team team = profile.getTeam();
+                        if (team != null) {
                             teamKills = 0;
-                            for (TeamMember member : profile.getTeam().getMembers()) {
-                                GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(member.getUniqueId());
-                                teamKills += gameProfile.getKills();
+                            for (GameProfile memberProfile : team.getMembers()) {
+                                teamKills += memberProfile.getKills();
                             }
                         }
-                        String addon = teamKills == -1 ? "" : " §7(Team: " + teamKills + ")" + module.getScoreboardLightColor();
+                        String addon = teamKills == -1 ? "" : " §7(Équipe: " + teamKills + ")" + module.getScoreboardLightColor();
                         return module.getScoreboardLightColor().toString() + profile.getKills() + addon;
                     }
                 },

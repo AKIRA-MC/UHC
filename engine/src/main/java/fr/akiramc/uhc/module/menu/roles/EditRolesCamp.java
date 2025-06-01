@@ -75,7 +75,7 @@ public class EditRolesCamp extends PaginatedMenu {
         public ItemStack getItem(Player player) {
             int count = gameEngine.getGameHandler().getGameConfiguration().getEnabledRolesCount(role);
             DyeColor color = ColorUtils.getDyeByColor(role.getCamp().getColor());
-            return new ItemBuilder(Material.INK_SACK).setDurability(count > 0 ? color.getDyeData() : 8).hideItemFlags()
+            return new ItemBuilder(Material.INK_SACK, count).setDurability(count > 0 ? color.getDyeData() : 8).hideItemFlags()
                     .setName((count > 0 ? role.getCamp().getColor().toString() : "§7") + "§l" + role.getName()).setLore(
                             "§7Permet d'activer ou de désactiver",
                             "§7ce rôle de la composition.",
@@ -88,10 +88,10 @@ public class EditRolesCamp extends PaginatedMenu {
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
             GameConfiguration gameConfiguration = gameEngine.getGameHandler().getGameConfiguration();
 
-            if (role.getMaxAmount() > 1) {
+            if (role.getMaxAmount() > 1 || role.getMaxAmount() == -1) {
                 int count = gameConfiguration.getEnabledRolesCount(role);
 
-                if (clickType == ClickType.LEFT && count < role.getMaxAmount()) {
+                if (clickType == ClickType.LEFT && (count < role.getMaxAmount() || role.getMaxAmount() == -1)) {
                     gameConfiguration.addEnabledRole(role);
                 } else if (clickType == ClickType.RIGHT && count > 0) {
                     gameConfiguration.removeEnabledRole(role);

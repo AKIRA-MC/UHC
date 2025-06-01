@@ -3,14 +3,16 @@ package fr.akiramc.uhc.game.team.command;
 import fr.akiramc.bukkit.command.annotations.Command;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.configuration.list.ConfigurationTeams;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.game.team.Team;
-import fr.akiramc.uhc.game.team.TeamMember;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
+
+import java.util.UUID;
 
 @RequiredArgsConstructor
 public class TeamCommands {
@@ -19,7 +21,15 @@ public class TeamCommands {
     @Command(names = {"teamcoords", "tc", "teamcoordinates"})
     public void teamCoord(Player player) {
         GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
-        if (gameProfile.getTeam() == null) {
+
+        GameHandler gameHandler = gameEngine.getGameHandler();
+        if (!gameHandler.getTeamHandler().hasTeams()) {
+            player.sendMessage(CC.prefix("§cLes équipes ne sont pas activées.", CC.UHC_PREFIX));
+            return;
+        }
+
+        Team team = gameProfile.getTeam();
+        if (team == null) {
             player.sendMessage(CC.prefix("§cVous n'êtes pas dans une équipe.", CC.UHC_PREFIX));
             return;
         }
@@ -28,12 +38,11 @@ public class TeamCommands {
             player.sendMessage(CC.prefix("§cVous ne pouvez pas utiliser cette commande en dehors de la partie.", CC.UHC_PREFIX));
             return;
         }
-
-        Team team = gameProfile.getTeam();
         Location location = player.getLocation();
         String message = CC.prefix("§6Coordonnées§f de " + team.getPrefix() + player.getName() + " §8» §a" + location.getBlockX() + "§8, §a" + location.getBlockY()
                 + "§8, §a" + location.getBlockZ(), CC.UHC_PREFIX);
-        for (TeamMember member : team.getMembers()) {
+
+        for (GameProfile member : team.getMembers()) {
             Player target = gameEngine.getServer().getPlayer(member.getUniqueId());
             if (target == null) {
                 continue;
@@ -53,8 +62,16 @@ public class TeamCommands {
     @Command(names = {"teaminv", "ti", "teaminventory"})
     public void teamInventory(Player player) {
         GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
-        ConfigurationTeams configurationTeams = gameEngine.getGameHandler().getGameConfiguration().getTeams();
-        if (gameProfile.getTeam() == null) {
+
+        GameHandler gameHandler = gameEngine.getGameHandler();
+        if (!gameHandler.getTeamHandler().hasTeams()) {
+            player.sendMessage(CC.prefix("§cLes équipes ne sont pas activées.", CC.UHC_PREFIX));
+            return;
+        }
+
+        ConfigurationTeams configurationTeams = gameHandler.getGameConfiguration().getTeams();
+        Team team = gameProfile.getTeam();
+        if (team == null) {
             player.sendMessage(CC.prefix("§cVous n'êtes pas dans une équipe.", CC.UHC_PREFIX));
             return;
         }
@@ -69,7 +86,6 @@ public class TeamCommands {
             return;
         }
 
-        Team team = gameProfile.getTeam();
         player.openInventory(team.getInventory());
     }
 }

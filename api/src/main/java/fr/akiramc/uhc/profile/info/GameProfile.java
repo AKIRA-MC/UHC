@@ -3,6 +3,7 @@ package fr.akiramc.uhc.profile.info;
 import fr.akiramc.shared.match.profile.defaults.MatchUHCProfile;
 import fr.akiramc.shared.statistics.StatisticData;
 import fr.akiramc.shared.statistics.defaults.RoleStatisticData;
+import fr.akiramc.uhc.game.team.Team;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.module.role.Role;
@@ -10,7 +11,6 @@ import fr.akiramc.uhc.profile.info.alert.ProfileAlert;
 import fr.akiramc.uhc.profile.info.color.ProfileColor;
 import fr.akiramc.uhc.profile.info.death.ProfileDeath;
 import fr.akiramc.uhc.profile.info.plate.ProfilePlate;
-import fr.akiramc.uhc.game.team.Team;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -126,17 +126,17 @@ public interface GameProfile {
 
     void handleDeath(Player killer);
 
-    Team getTeam();
-
-    void setTeam(@Nullable Team team);
-
     Camp getCamp();
-
-    void setCamp(@Nullable Camp camp);
 
     Camp getOriginalCamp();
 
-    void setOriginalCamp(Camp camp);
+    Team getOriginalTeam();
+
+    void setOriginalTeam(Team originalTeam);
+
+    Team getTeam();
+
+    void setTeam(Team team);
 
     <T extends Role> T getRole();
 

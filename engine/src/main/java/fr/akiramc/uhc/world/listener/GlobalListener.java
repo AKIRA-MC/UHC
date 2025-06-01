@@ -6,7 +6,6 @@ import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.game.team.Team;
-import fr.akiramc.uhc.game.team.TeamMember;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -14,6 +13,8 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
+
+import java.util.UUID;
 
 @RequiredArgsConstructor
 public class GlobalListener implements Listener {
@@ -55,8 +56,9 @@ public class GlobalListener implements Listener {
         }
 
         if (gameEngine.getModuleHandler().getCurrentModule().hasTeam()) {
-            Team teamPrefix = profile.getTeam();
-            if (teamPrefix == null) {
+            GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
+            Team team = gameProfile.getTeam();
+            if (team == null) {
                 return;
             }
 
@@ -67,15 +69,18 @@ public class GlobalListener implements Listener {
             }
             if (teamChat) {
                 event.setCancelled(true);
-                for (TeamMember member : profile.getTeam().getMembers()) {
-                    Player target = Bukkit.getPlayer(member.getUniqueId());
-                    if (target != null) {
-                        target.sendMessage(teamPrefix.getPrefix() + player.getName() + " §8» §7" + message);
+
+                for (GameProfile member : team.getMembers()) {
+                    if (member.isAlive()) {
+                        Player target = Bukkit.getPlayer(member.getUniqueId());
+                        if (target != null) {
+                            target.sendMessage(team.getPrefix() + player.getName() + " §8» §7" + message);
+                        }
                     }
                 }
             } else {
                 boolean hasGlobalPrefix = gameEngine.getGameHandler().getGameState() != GameState.WAITING;
-                String prefix = profile.getTeam().getPrefix();
+                String prefix = team.getPrefix();
                 event.setCancelled(true);
                 Bukkit.broadcastMessage((hasGlobalPrefix ? "§f(Global) " : "") + prefix + player.getName() + " §8» §f" + message);
             }

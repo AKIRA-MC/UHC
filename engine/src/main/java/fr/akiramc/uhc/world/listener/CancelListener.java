@@ -1,5 +1,7 @@
 package fr.akiramc.uhc.world.listener;
 
+import fr.akiramc.shared.API;
+import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.state.GameState;
@@ -24,7 +26,12 @@ public class CancelListener implements Listener {
 
     @EventHandler
     public void onBreak(BlockBreakEvent event) {
-        if (gameHandler.getGameState() == GameState.WAITING || !gameHandler.getPlayers().contains(event.getPlayer().getUniqueId())) {
+        Player player = event.getPlayer();
+        Profile profile = API.getProfileHandler().getProfile(player.getUniqueId());
+
+        boolean cancelled = !profile.getStaff().isStaff() && !gameHandler.getPlayers().contains(player.getUniqueId());
+
+        if (gameHandler.getGameState() == GameState.WAITING || cancelled) {
             event.setCancelled(true);
         }
     }
@@ -65,6 +72,13 @@ public class CancelListener implements Listener {
     }
 
     @EventHandler
+    public void onSpawn(CreatureSpawnEvent event) {
+        if (gameHandler.getGameState() == GameState.WAITING) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
     public void onGrow(BlockGrowEvent event) {
         if (gameHandler.getGameState() == GameState.WAITING) {
             event.setCancelled(true);
@@ -73,7 +87,11 @@ public class CancelListener implements Listener {
 
     @EventHandler
     public void onPlace(BlockPlaceEvent event) {
-        if (gameHandler.getGameState() == GameState.WAITING || !gameHandler.getPlayers().contains(event.getPlayer().getUniqueId())) {
+        Player player = event.getPlayer();
+        Profile profile = API.getProfileHandler().getProfile(player.getUniqueId());
+
+        boolean cancelled = !profile.getStaff().isStaff() && !gameHandler.getPlayers().contains(player.getUniqueId());
+        if (gameHandler.getGameState() == GameState.WAITING || cancelled) {
             event.setCancelled(true);
         }
     }
@@ -82,15 +100,21 @@ public class CancelListener implements Listener {
     public void onTarget(EntityTargetEvent event) {
         Entity target = event.getTarget();
 
-        if (target instanceof Player && !gameHandler.getPlayers().contains(target.getUniqueId())) {
-            event.setCancelled(true);
+        if (target instanceof Player player ) {
+            Profile profile = API.getProfileHandler().getProfile(player.getUniqueId());
+
+            boolean cancelled = !profile.getStaff().isStaff() && !gameHandler.getPlayers().contains(player.getUniqueId());
+
+            if (cancelled) {
+                event.setCancelled(true);
+            }
         }
     }
 
     @EventHandler
     public void onDamage(EntityDamageEvent event) {
         if (gameHandler.getGameState() == GameState.WAITING || (event.getEntity() instanceof Player player &&
-                !gameEngine.getProfileHandler().getProfile(player).isAlive())) {
+                (!gameEngine.getProfileHandler().getProfile(player).isAlive() && !API.getProfileHandler().getProfile(player.getUniqueId()).getStaff().isStaff()))) {
             event.setCancelled(true);
         }
     }
@@ -98,14 +122,17 @@ public class CancelListener implements Listener {
     @EventHandler
     public void onDamageByEntity(EntityDamageByEntityEvent event) {
         if (gameHandler.getGameState() == GameState.WAITING || (event.getDamager() instanceof Player damager &&
-                !gameEngine.getProfileHandler().getProfile(damager).isAlive())) {
+                (!gameEngine.getProfileHandler().getProfile(damager).isAlive() && !API.getProfileHandler().getProfile(damager.getUniqueId()).getStaff().isStaff()))) {
             event.setCancelled(true);
         }
     }
 
     @EventHandler
     public void onClick(InventoryClickEvent event) {
-        if (!gameHandler.getPlayers().contains(event.getWhoClicked().getUniqueId())) {
+        Profile profile = API.getProfileHandler().getProfile(event.getWhoClicked().getUniqueId());
+
+        boolean cancelled = !profile.getStaff().isStaff() && !gameHandler.getPlayers().contains(event.getWhoClicked().getUniqueId());
+        if (cancelled) {
             event.setCancelled(true);
             return;
         }
@@ -124,21 +151,33 @@ public class CancelListener implements Listener {
 
     @EventHandler
     public void onInteract(PlayerInteractEvent event) {
-        if (gameHandler.getGameState() == GameState.WAITING || !gameHandler.getPlayers().contains(event.getPlayer().getUniqueId())) {
+        Player player = event.getPlayer();
+        Profile profile = API.getProfileHandler().getProfile(player.getUniqueId());
+
+        boolean cancelled = !profile.getStaff().isStaff() && !gameHandler.getPlayers().contains(player.getUniqueId());
+        if (gameHandler.getGameState() == GameState.WAITING || cancelled) {
             event.setCancelled(true);
         }
     }
 
     @EventHandler
     public void onDrop(PlayerDropItemEvent event) {
-        if (gameHandler.getGameState() == GameState.WAITING || !gameHandler.getPlayers().contains(event.getPlayer().getUniqueId())) {
+        Player player = event.getPlayer();
+        Profile profile = API.getProfileHandler().getProfile(player.getUniqueId());
+
+        boolean cancelled = !profile.getStaff().isStaff() && !gameHandler.getPlayers().contains(player.getUniqueId());
+        if (gameHandler.getGameState() == GameState.WAITING || cancelled) {
             event.setCancelled(true);
         }
     }
 
     @EventHandler
     public void onDrop(PlayerPickupItemEvent event) {
-        if (gameHandler.getGameState() == GameState.WAITING || !gameHandler.getPlayers().contains(event.getPlayer().getUniqueId())) {
+        Player player = event.getPlayer();
+        Profile profile = API.getProfileHandler().getProfile(player.getUniqueId());
+
+        boolean cancelled = !profile.getStaff().isStaff() && !gameHandler.getPlayers().contains(player.getUniqueId());
+        if (gameHandler.getGameState() == GameState.WAITING || cancelled) {
             event.setCancelled(true);
         }
     }

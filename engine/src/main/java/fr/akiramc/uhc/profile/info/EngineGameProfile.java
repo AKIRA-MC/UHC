@@ -80,11 +80,9 @@ public class EngineGameProfile implements GameProfile {
 
     private final MatchUHCProfile matchProfile;
 
-    private Team team;
-
     private Role role;
-    private Camp camp;
-    private Camp originalCamp;
+    private Team originalTeam;
+    private Team team;
 
     private int stunTask = -1;
     private Map<GameProfile, Integer> recentlyDamagedTask = new HashMap<>();
@@ -396,11 +394,29 @@ public class EngineGameProfile implements GameProfile {
     }
 
     @Override
+    public Camp getCamp() {
+        if (this.team != null) {
+            return this.team.getCamp();
+        }
+        return null;
+    }
+
+    @Override
+    public Camp getOriginalCamp() {
+        if (this.originalTeam != null) {
+            return this.originalTeam.getCamp();
+        }
+        return null;
+    }
+
+    @Override
     public void sendDeathMessage(boolean disconnect) {
         String disconnectDeath = disconnect ? " §c§ode déconnexion..." : "";
         List<String> messages = new ArrayList<>();
 
-        String campDisplay = this.originalCamp == null ? "§6" : this.originalCamp.getColor().toString();
+        Camp originalCamp = this.originalTeam == null ? null : this.originalTeam.getCamp();
+
+        String campDisplay = originalCamp == null ? "§6" : originalCamp.getColor().toString();
         messages.add("§8§m+----------------------------------------+");
         messages.add(" §8» §f§l" + this.name + " §7est mort." + disconnectDeath);
         if (this.role != null) {
@@ -821,11 +837,15 @@ public class EngineGameProfile implements GameProfile {
             matchProfile.addKillData(killData.getKey().getUniqueId(), killData.getValue());
         }
 
-        if (matchProfile instanceof MatchRoleProfile roleProfile && role != null && camp != null) {
-            ChatColor campColor = camp.getColor();
+        if (matchProfile instanceof MatchRoleProfile roleProfile) {
 
-            roleProfile.setRoleName(campColor + role.getName());
-            matchProfile.setTeamName(campColor + camp.getName());
+            if (role != null) {
+                roleProfile.setRoleName(role.getCamp().getColor() + role.getName());
+            }
+
+            if (team != null) {
+                matchProfile.setTeamName(team.getPrefix() + team.getName());
+            }
         }
     }
 
@@ -834,7 +854,7 @@ public class EngineGameProfile implements GameProfile {
         this.incrementDefaultStatistics(data);
 
         if (this.role != null) {
-            data.addRole(new RoleStatisticData.RoleInfo(this.camp.getColor() + this.camp.getName(), this.role.getName()));
+            data.addRole(new RoleStatisticData.RoleInfo(this.role.getCamp().getColor() + this.role.getCamp().getName(), this.role.getName()));
         }
     }
 

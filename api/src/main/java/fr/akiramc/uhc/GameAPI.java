@@ -3,6 +3,7 @@ package fr.akiramc.uhc;
 import fr.akiramc.uhc.actionbar.ActionBarHandler;
 import fr.akiramc.uhc.configuration.ConfigurationHandler;
 import fr.akiramc.uhc.game.GameHandler;
+import fr.akiramc.uhc.game.team.TeamHandler;
 import fr.akiramc.uhc.help.HelpHandler;
 import fr.akiramc.uhc.item.ItemHandler;
 import fr.akiramc.uhc.module.ModuleHandler;
@@ -68,10 +69,6 @@ public class GameAPI {
         return implementation.getPollHandler();
     }
 
-//    public static TeamHandler getTeamHandler() {
-//        return implementation.getTeamHandler();
-//    }
-
     public interface Implementation {
         JavaPlugin getPlugin();
 
@@ -96,7 +93,5 @@ public class GameAPI {
         EffectNameTagHandler getEffectNameTagHandler();
 
         PollHandler getPollHandler();
-
-//        TeamHandler getTeamHandler();
     }
 }

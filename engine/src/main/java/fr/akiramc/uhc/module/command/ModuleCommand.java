@@ -68,8 +68,8 @@ public class ModuleCommand {
                 continue;
             }
 
-            if (alivePlayer.getRole() != null && alivePlayer.getOriginalCamp() != null) {
-                Camp camp = alivePlayer.getOriginalCamp().isDisplayAsSolo() ? module.getSoloCamp() : alivePlayer.getOriginalCamp();
+            if (alivePlayer.getRole() != null && alivePlayer.getOriginalTeam() != null && alivePlayer.getOriginalTeam().getCamp() != null) {
+                Camp camp = alivePlayer.getOriginalTeam().getCamp().isDisplayAsSolo() ? module.getSoloCamp() : alivePlayer.getOriginalTeam().getCamp();
 
                 List<EngineGameProfile> profiles = campProfiles.get(camp);
                 profiles.add(alivePlayer);
@@ -183,7 +183,7 @@ public class ModuleCommand {
 
         player.sendMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
         player.sendMessage(" ");
-        player.sendMessage(" §8» §6§lVos Effets §7▪ " + profile.getCamp().getColor() + "§l" + profile.getRole().getName());
+        player.sendMessage(" §8» §6§lVos Effets §7▪ " + profile.getTeam().getBaseColor() + "§l" + profile.getRole().getName());
         player.sendMessage(" ");
         player.sendMessage("  §7■ §fForce: §c" + decimalFormat.format(strengthPercent) + "% §c§l⚔");
         player.sendMessage("  §7■ §fRésistance:§a " + decimalFormat.format(resistancePercent) + "% §a§l☘");
@@ -250,8 +250,8 @@ public class ModuleCommand {
         Bukkit.getServer().getPluginManager().registerEvents(role, gameEngine);
 
         profile.setRole(role);
-        profile.setCamp(quickRoleInfo.getCamp());
-        profile.setOriginalCamp(quickRoleInfo.getCamp());
+        profile.setTeam(quickRoleInfo.getCamp().getTeam());
+        profile.setOriginalTeam(quickRoleInfo.getCamp().getTeam());
 
         role.onDistribute(profile, target);
         role.giveItemsToPlayer();
