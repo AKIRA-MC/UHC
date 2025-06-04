@@ -181,14 +181,16 @@ public class GameListener implements Listener {
             }
         }
 
+        long timeAlive = System.currentTimeMillis() - gameHandler.getStartTime();
+
         if (killer == null) {
+            profile.setKillerPair(Pair.of(null, timeAlive));
             profile.getAlert().handleAlert(PlayerPVEAlert.class, false);
             return;
         }
 
         EngineGameProfile killerProfile = gameEngine.getProfileHandler().getProfile(killer);
         killerProfile.setKills(killerProfile.getKills() + 1);
-        long timeAlive = System.currentTimeMillis() - gameHandler.getStartTime();
 
         killerProfile.getKilledPlayers().put(profile, timeAlive);
 
@@ -200,7 +202,7 @@ public class GameListener implements Listener {
 
             Team profileTeam = profile.getTeam();
             Team killerTeam = killerProfile.getTeam();
-            if (profileTeam != null && killerTeam != null && profileTeam.equals(killerTeam)) {
+            if (profileTeam != null && profileTeam.equals(killerTeam)) {
                 killerProfile.getAlert().handleAlert(FreeKillAlert.class, false, profile);
             }
 
