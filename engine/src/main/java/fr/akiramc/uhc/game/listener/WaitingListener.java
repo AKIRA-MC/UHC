@@ -11,6 +11,7 @@ import fr.akiramc.shared.profile.modules.staff.ProfileStaff;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.state.GameState;
+import fr.akiramc.uhc.game.team.Team;
 import fr.akiramc.uhc.game.whitelist.EngineWhitelistAutoInfo;
 import fr.akiramc.uhc.game.whitelist.EngineWhitelistHandler;
 import fr.akiramc.uhc.game.whitelist.WhitelistHandler;
@@ -240,9 +241,10 @@ public class WaitingListener implements Listener {
         }
 
         GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
-        if (gameProfile.getTeam() != null) {
-            gameProfile.getTeam().removeMember(player.getUniqueId());
+        Team team = gameProfile.getTeam();
+        if (team != null) {
             gameProfile.setTeam(null);
+            gameProfile.setOriginalTeam(null);
         }
     }
 }

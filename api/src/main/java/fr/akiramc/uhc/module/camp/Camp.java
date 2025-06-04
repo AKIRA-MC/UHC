@@ -1,5 +1,6 @@
 package fr.akiramc.uhc.module.camp;
 
+import fr.akiramc.uhc.game.team.Team;
 import org.bukkit.ChatColor;
 import org.bukkit.inventory.ItemStack;
 
@@ -15,4 +16,6 @@ public interface Camp {
     boolean isSolo();
 
     boolean isDisplayAsSolo();
+
+    Team getTeam();
 }

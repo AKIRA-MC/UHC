@@ -43,9 +43,6 @@ public class EngineTeamHandler implements TeamHandler {
     private final GameEngine gameEngine;
     private final EngineGameHandler gameHandler;
     private final Map<String, Team> teams = new HashMap<>();
-    private final List<Team> orderedTeams = new ArrayList<>();
-
-    private int aliveTeams = 0;
 
     public EngineTeamHandler(GameEngine gameEngine, EngineGameHandler gameHandler) {
         this.gameEngine = gameEngine;
@@ -53,23 +50,11 @@ public class EngineTeamHandler implements TeamHandler {
 
         CommandHandler commandHandler = BukkitAPI.getCommandHandler();
         commandHandler.registerCommands(new TeamCommands(gameEngine));
-
-        new Scheduler.Builder().asTimerTask(20).asTask(() -> {
-            int tempAliveTeams = 0;
-            for (Team value : teams.values()) {
-                boolean match = value.getMembers().stream().anyMatch(member -> gameHandler.getPlayers().contains(member.getUniqueId()));
-                if (match) {
-                    tempAliveTeams++;
-                }
-            }
-
-            aliveTeams = tempAliveTeams;
-        }).run();
     }
 
     @Override
-    public Team getTeam(UUID uuid) {
-        return teams.get(uuid);
+    public Team getTeam(String id) {
+        return teams.get(id);
     }
 
     @Override
@@ -79,7 +64,6 @@ public class EngineTeamHandler implements TeamHandler {
 
     public void addTeam(Team team) {
         teams.put(team.getId(), team);
-        orderedTeams.add(team);
     }
 
     @Override
@@ -97,13 +81,12 @@ public class EngineTeamHandler implements TeamHandler {
     @Override
     public void clearTeams() {
         for (Team team : teams.values()) {
-            for (TeamMember member : team.getMembers()) {
-                GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(member.getUniqueId());
-                gameProfile.setTeam(null);
+            for (GameProfile member : team.getMembers()) {
+                member.setTeam(null);
+                member.setOriginalTeam(null);
             }
         }
         teams.clear();
-        orderedTeams.clear();
 
         if (gameHandler.getGameState() != GameState.WAITING) {
             return;
@@ -115,19 +98,24 @@ public class EngineTeamHandler implements TeamHandler {
         }
     }
 
+    @Override
+    public int getAliveTeams() {
+        return (int) teams.values().stream()
+                .filter(Team::isAlive)
+                .count();
+    }
+
     public void refreshTeams() {
         for (Team team : teams.values()) {
             if (team.isInvisible()) {
                 continue;
             }
 
-            for (TeamMember member : team.getMembers()) {
-                GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(member.getUniqueId());
-                gameProfile.setTeam(null);
+            for (GameProfile member : team.getMembers()) {
+                member.setTeam(null);
             }
         }
         teams.clear();
-        orderedTeams.clear();
 
         for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
             GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(onlinePlayer);
@@ -150,7 +138,6 @@ public class EngineTeamHandler implements TeamHandler {
             String symbolChar = SYMBOLS.get(symbol);
             Team team = new Team(color, false, symbolChar);
             teams.put(team.getId(), team);
-            orderedTeams.add(team);
 
             if (j == VALID_COLORS.size() - 1) {
                 j = 0;
@@ -180,7 +167,6 @@ public class EngineTeamHandler implements TeamHandler {
                 String symbolChar = SYMBOLS.get(symbol);
                 Team team = new Team(color, false, symbolChar);
                 teams.put(team.getId(), team);
-                orderedTeams.add(team);
 
                 if (j == VALID_COLORS.size() - 1) {
                     j = 0;
@@ -197,13 +183,13 @@ public class EngineTeamHandler implements TeamHandler {
                     .limit(teams.size() - teamCount)
                     .toList();
             for (Team team : toRemove) {
-                for (TeamMember member : team.getMembers()) {
+                for (GameProfile member : team.getMembers()) {
                     GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(member.getUniqueId());
                     gameProfile.setTeam(null);
+                    gameProfile.setOriginalTeam(null);
                     gameProfile.refreshHotbar();
                 }
                 teams.remove(team.getId());
-                orderedTeams.remove(team);
             }
         }
     }

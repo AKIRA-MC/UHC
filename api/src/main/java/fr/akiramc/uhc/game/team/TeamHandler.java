@@ -4,7 +4,7 @@ import java.util.Collection;
 import java.util.UUID;
 
 public interface TeamHandler {
-    Team getTeam(UUID uuid);
+    Team getTeam(String id);
 
     Collection<Team> getTeams();
 
@@ -13,4 +13,6 @@ public interface TeamHandler {
     boolean hasTeams();
 
     void clearTeams();
+
+    int getAliveTeams();
 }

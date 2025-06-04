@@ -4,7 +4,6 @@ import fr.akiramc.uhc.events.game.list.player.GamePlayerEvent;
 import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import org.bukkit.entity.Player;
-import org.bukkit.event.Cancellable;
 import org.bukkit.event.HandlerList;
 
 public class GamePowerUsePlayerEvent extends GamePlayerEvent {

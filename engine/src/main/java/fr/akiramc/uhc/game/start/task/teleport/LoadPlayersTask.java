@@ -19,7 +19,7 @@ public class LoadPlayersTask extends BukkitRunnable {
     private final boolean instantStart;
     private final int initialSize;
     private final List<UUID> remaining;
-    private int done = 1;
+    private int done = 0;
 
     public LoadPlayersTask(GameEngine gameEngine, boolean instantStart) {
         this.runTaskTimer(gameEngine, 0, 1);
@@ -43,7 +43,7 @@ public class LoadPlayersTask extends BukkitRunnable {
             this.cancel();
             return;
         }
-        UUID uuid = this.remaining.remove(0);
+        UUID uuid = this.remaining.removeFirst();
         GameProfile profile = gameEngine.getProfileHandler().getProfile(uuid);
         if (profile == null) {
             return;

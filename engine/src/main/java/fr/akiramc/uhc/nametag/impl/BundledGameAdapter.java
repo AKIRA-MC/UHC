@@ -6,6 +6,7 @@ import fr.akiramc.bukkit.nametag.NametagAdapter;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.module.role.health.HealthType;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
@@ -13,6 +14,7 @@ import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.profile.info.color.WrappedColor;
 import fr.akiramc.uhc.game.team.Team;
 import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffectType;
 
@@ -32,47 +34,24 @@ public class BundledGameAdapter implements NametagAdapter {
     public List<BufferedNametag> getPlate(Player player) {
         List<BufferedNametag> nametags = new ArrayList<>();
 
-        if (!gameEngine.getModuleHandler().getCurrentModule().hasRoles()) {
-            for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
-                GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(onlinePlayer);
-                Profile profile = API.getProfileHandler().getProfile(onlinePlayer.getUniqueId());
-                if (profile == null) {
-                    continue;
-                }
-
-                if (!gameProfile.isAlive()) {
-                    String realName = gameProfile.getName();
-                    String prefix = gameProfile.getDeathLocation() == null ? "§7§o" : "§7☠ ";
-                    nametags.add(new BufferedNametag(gameProfile.getName(), prefix, "", true, true, realName));
-                    continue;
-                }
-
-                Team team = gameProfile.getTeam();
-                boolean showNameTag = !onlinePlayer.hasPotionEffect(PotionEffectType.INVISIBILITY);
-                if (team == null) {
-                    nametags.add(new BufferedNametag(profile.getDisplayName(), "", "", false, showNameTag, onlinePlayer.getDisplayName()));
-                    continue;
-                }
-
-                nametags.add(new BufferedNametag(team.getGroupName(), team.getPrefix(), "", false, showNameTag, onlinePlayer.getDisplayName()));
-            }
-            return nametags;
-        }
-
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         Profile apiProfile = API.getProfileHandler().getProfile(player.getUniqueId());
         Role role = profile.getRole();
 
         Map<GameProfile, String> suffixes = role == null ? new HashMap<>() : role.getSuffixes();
         Map<GameProfile, String> prefixes = role == null ? new HashMap<>() : role.getPrefixes();
+
+        boolean teamsEnabled = gameEngine.getGameHandler().getTeamHandler().hasTeams();
+
         for (EngineGameProfile otherGameProfile : gameEngine.getProfileHandler().getProfiles()) {
             Profile otherApiProfile = API.getProfileHandler().getProfile(otherGameProfile.getUniqueId());
             Role onlineRole = otherGameProfile.getRole();
+            Team otherTeam = otherGameProfile.getTeam();
             String forcedName = onlineRole == null || onlineRole.getCustomPlayerName() == null ? otherGameProfile.getName() : onlineRole.getCustomPlayerName();
 
             if (apiProfile.getStaff().isStaff() || (!profile.isAlive() && profile.hasHostAccess())) {
                 if (otherGameProfile.isAlive()) {
-                    String roleName = onlineRole == null ? null : otherGameProfile.getCamp().getColor() + onlineRole.getName();
+                    String roleName = onlineRole == null ? null : otherTeam.getBaseColor() + onlineRole.getName();
                     String suffix = onlineRole == null ? "" : " §8» " + roleName;
                     if (suffix.length() > 16) {
                         suffix = suffix.substring(0, 16);
@@ -103,19 +82,25 @@ public class BundledGameAdapter implements NametagAdapter {
 
             String suffix = suffixes.getOrDefault(otherGameProfile, "");
             String prefix = prefixes.getOrDefault(otherGameProfile, "");
-            WrappedColor color = profile.getColor().getColor(otherGameProfile);
 
-            if (color == null) {
-                nametags.add(new BufferedNametag(otherGameProfile.getName(), prefix, suffix, false, visibility, forcedName));
-                continue;
+            if (teamsEnabled && otherTeam != null && otherTeam.getPrefix() != null && (prefix != null && !prefix.isEmpty())) {
+                prefix = otherTeam.getPrefix() + prefix;
             }
 
-            nametags.add(new BufferedNametag(otherGameProfile.getName(), prefix + color.getChatColor(), suffix, false, visibility, forcedName));
+            WrappedColor color = profile.getColor().getColor(otherGameProfile);
+            if (color != null) {
+                prefix = color.getChatColor() + prefix;
+            }
+
+            if (prefix != null && prefix.length() > 16) {
+                prefix = prefix.substring(0, 16);
+            }
+
+            nametags.add(new BufferedNametag(otherGameProfile.getName(), prefix, suffix, false, visibility, forcedName));
         }
         
         return nametags;
     }
-
     @Override
     public HealthView showHealthBelowName(Player player) {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);

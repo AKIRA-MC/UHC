@@ -3,8 +3,11 @@ package fr.akiramc.uhc.game.timer.impl;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.GameHandler;
+import fr.akiramc.uhc.game.configuration.list.ConfigurationTeams;
+import fr.akiramc.uhc.game.team.Team;
 import fr.akiramc.uhc.game.timer.CustomTimer;
 import fr.akiramc.uhc.module.Module;
+import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.profile.GameProfileHandler;
@@ -14,10 +17,8 @@ import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @Getter
 public class RoleTimer extends CustomTimer {
@@ -50,11 +51,13 @@ public class RoleTimer extends CustomTimer {
 
         module.onRoles();
         gameHandler.setChat(false);
+        gameHandler.getGameConfiguration().getTeams().setTeamView(ConfigurationTeams.TeamView.NONE);
         List<QuickRoleInfo> roles = new ArrayList<>(gameHandler.getGameConfiguration().getEnabledRoles());
         Collections.shuffle(roles);
         Collections.shuffle(gameHandler.getPlayers());
 
         List<UUID> affectedPlayers = new ArrayList<>();
+
         for (UUID uuid : gameHandler.getPlayers()) {
             if (roles.isEmpty()) {
                 break;
@@ -80,25 +83,18 @@ public class RoleTimer extends CustomTimer {
             affectedPlayers.add(uuid);
         }
 
+        if (module.isRoleDistributionPerTeam()) {
+            distributeRolesByTeam(roles, affectedPlayers, profileHandler);
+        } else {
+            distributeRolesByPlayer(roles, affectedPlayers, profileHandler);
+        }
+
         List<UUID> toKill = new ArrayList<>();
         for (UUID uuid : gameHandler.getPlayers()) {
-            if (roles.isEmpty()) {
-                break;
-            }
-
             Player player = Bukkit.getPlayer(uuid);
             if (player == null) {
                 toKill.add(uuid);
-                continue;
             }
-            GameProfile profile = profileHandler.getProfile(player);
-            if (profile.getRole() != null) {
-                continue;
-            }
-
-            QuickRoleInfo roleInfo = roles.remove(0);
-            attributeRole(profile, roleInfo);
-            affectedPlayers.add(uuid);
         }
 
         Bukkit.getOnlinePlayers().forEach(player -> player.playSound(player.getLocation(), Sound.ENDERDRAGON_GROWL, 1, 1));
@@ -126,6 +122,75 @@ public class RoleTimer extends CustomTimer {
         }
     }
 
+    private void distributeRolesByTeam(List<QuickRoleInfo> roles, List<UUID> affectedPlayers, GameProfileHandler profileHandler) {
+        List<QuickRoleInfo> completeRolesList = new ArrayList<>(roles);
+
+        Map<Team, List<GameProfile>> playersByTeam = new HashMap<>();
+
+        for (UUID uuid : gameHandler.getPlayers()) {
+            Player player = Bukkit.getPlayer(uuid);
+            if (player == null) {
+                continue;
+            }
+
+            GameProfile profile = profileHandler.getProfile(player);
+            if (profile.getRole() != null) {
+                continue;
+            }
+
+            Team team = profile.getTeam();
+            if (team != null) {
+                playersByTeam.computeIfAbsent(team, k -> new ArrayList<>()).add(profile);
+            }
+        }
+
+        List<Team> teams = new ArrayList<>(playersByTeam.keySet());
+        Collections.shuffle(teams);
+
+        for (Team team : teams) {
+            List<GameProfile> teamMembers = playersByTeam.get(team);
+            if (teamMembers.isEmpty()) {
+                continue;
+            }
+
+            List<QuickRoleInfo> teamRoles = new ArrayList<>(completeRolesList);
+            Collections.shuffle(teamRoles);
+            Collections.shuffle(teamMembers);
+
+            for (GameProfile profile : teamMembers) {
+                if (teamRoles.isEmpty()) {
+                    break;
+                }
+
+                QuickRoleInfo roleInfo = teamRoles.removeFirst();
+                attributeRole(profile, roleInfo);
+                affectedPlayers.add(profile.getUniqueId());
+            }
+        }
+    }
+
+    private void distributeRolesByPlayer(List<QuickRoleInfo> roles, List<UUID> affectedPlayers, GameProfileHandler profileHandler) {
+        for (UUID uuid : gameHandler.getPlayers()) {
+            if (roles.isEmpty()) {
+                break;
+            }
+
+            Player player = Bukkit.getPlayer(uuid);
+            if (player == null) {
+                continue;
+            }
+
+            GameProfile profile = profileHandler.getProfile(player);
+            if (profile.getRole() != null) {
+                continue;
+            }
+
+            QuickRoleInfo roleInfo = roles.removeFirst();
+            attributeRole(profile, roleInfo);
+            affectedPlayers.add(uuid);
+        }
+    }
+
     private void attributeRole(GameProfile profile, QuickRoleInfo roleInfo) {
         Module module = gameEngine.getModuleHandler().getCurrentModule();
         try {
@@ -139,8 +204,14 @@ public class RoleTimer extends CustomTimer {
     private void handleDistribution(GameProfile profile, Role role) {
         Bukkit.getServer().getPluginManager().registerEvents(role, gameEngine);
 
-        profile.setCamp(role.getCamp());
-        profile.setOriginalCamp(role.getCamp());
+        Camp camp = role.getCamp();
+        Team team = camp.getTeam();
+
+        if (team != null && profile.getTeam() == null) {
+            profile.setTeam(team);
+            profile.setOriginalTeam(team);
+        }
+
         profile.setRole(role);
     }
 }

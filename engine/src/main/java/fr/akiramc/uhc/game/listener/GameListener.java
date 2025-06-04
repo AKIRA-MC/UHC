@@ -182,14 +182,16 @@ public class GameListener implements Listener {
             }
         }
 
+        long timeAlive = System.currentTimeMillis() - gameHandler.getStartTime();
+
         if (killer == null) {
+            profile.setKillerPair(Pair.of(null, timeAlive));
             profile.getAlert().handleAlert(PlayerPVEAlert.class, false);
             return;
         }
 
         EngineGameProfile killerProfile = gameEngine.getProfileHandler().getProfile(killer);
         killerProfile.setKills(killerProfile.getKills() + 1);
-        long timeAlive = System.currentTimeMillis() - gameHandler.getStartTime();
 
         killerProfile.getKilledPlayers().put(profile, timeAlive);
 
@@ -199,7 +201,9 @@ public class GameListener implements Listener {
                 killerProfile.getAlert().handleAlert(WildboarAlert.class, false, profile);
             }
 
-            if (profile.getCamp() != null && killerProfile.getCamp() != null && profile.getCamp().equals(killerProfile.getCamp())) {
+            Team profileTeam = profile.getTeam();
+            Team killerTeam = killerProfile.getTeam();
+            if (profileTeam != null && profileTeam.equals(killerTeam)) {
                 killerProfile.getAlert().handleAlert(FreeKillAlert.class, false, profile);
             }
 
@@ -297,13 +301,13 @@ public class GameListener implements Listener {
                     }
 
                     Role role = targetProfile.getRole();
-                    Camp camp = targetProfile.getCamp();
+                    Team team = targetProfile.getTeam();
                     return new ItemBuilder(Material.NETHER_STAR).setName("§6§lInformations").setLore(
                             " ",
                             "§8┃ Informations:",
                             " §8» §7Joueur: §c" + target.getName(),
                             " §8» §7Rôle: " + (role == null ? "§cAucun" : role.getCamp().getColor() + role.getName()),
-                            " §8» §7Camp: " + (role == null ? "§cAucun" : camp.getColor() + camp.getName()),
+                            " §8» §7Équipe: " + (team == null ? "§cAucun" : team.getBaseColor() + team.getName()),
                             " ",
                             "§8┃ Statistiques:",
                             " §8» §7Kills: §c" + targetProfile.getKills(),
@@ -370,6 +374,11 @@ public class GameListener implements Listener {
 
     @EventHandler
     public void onPlace(BlockPlaceEvent event) {
+        if (event.getBlock().getType() == Material.BEDROCK) {
+            event.setCancelled(true);
+            return;
+        }
+
         if (gameEngine.getProfileHandler().getProfile(event.getPlayer()).getDeathProcess() != null) {
             event.setCancelled(true);
         }
@@ -876,7 +885,7 @@ public class GameListener implements Listener {
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         Role role = profile.getRole();
 
-        if (role == null || profile.isIgnoreResistance()) {
+        if (profile.isIgnoreResistance()) {
             profile.setIgnoreResistance(false);
             return;
         }
@@ -926,12 +935,19 @@ public class GameListener implements Listener {
 
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         GameProfile damagerProfile = gameEngine.getProfileHandler().getProfile(damager);
-        if (profile.getTeam() == null || damagerProfile.getTeam() == null) {
+        
+        Team playerTeam = profile.getTeam();
+        Team damagerTeam = damagerProfile.getTeam();
+        
+        if (playerTeam == null || damagerTeam == null) {
             return;
         }
 
         if (!gameEngine.getGameHandler().getGameConfiguration().getTeams().isFriendlyFire()) {
-            if (profile.getTeam().equals(damagerProfile.getTeam())) {
+            if (playerTeam.equals(damagerTeam)) {
+                if (playerTeam.getCamp() != null || damagerTeam.getCamp() != null) {
+                    return;
+                }
                 event.setCancelled(true);
             }
         }
@@ -982,7 +998,7 @@ public class GameListener implements Listener {
     public void onPortal(PortalCreateEvent event) {
         GameConfiguration gameConfiguration = gameEngine.getGameHandler().getGameConfiguration();
 
-        if (gameConfiguration.getNether().hasNether()) {
+        if (!gameConfiguration.getNether().hasNether()) {
             event.setCancelled(true);
         }
     }
@@ -993,7 +1009,7 @@ public class GameListener implements Listener {
         GameConfiguration gameConfiguration = gameEngine.getGameHandler().getGameConfiguration();
         ConfigurationNether nether = gameConfiguration.getNether();
 
-        if (nether.hasNether() && event.getCause() == PlayerTeleportEvent.TeleportCause.NETHER_PORTAL) {
+        if (!nether.hasNether() && event.getCause() == PlayerTeleportEvent.TeleportCause.NETHER_PORTAL) {
             event.setCancelled(true);
             player.sendMessage(CC.prefix("§cLe Nether est désactivé.", CC.UHC_PREFIX));
             return;

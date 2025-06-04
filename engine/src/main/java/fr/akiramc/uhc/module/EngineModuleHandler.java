@@ -10,6 +10,7 @@ import fr.akiramc.shared.protocol.ProtocolHandler;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.configuration.mongo.adapters.RoleTypeAdapter;
 import fr.akiramc.uhc.game.configuration.GameConfiguration;
+import fr.akiramc.uhc.game.team.Team;
 import fr.akiramc.uhc.item.list.lobby.PackItem;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.command.ModuleCommand;
@@ -161,7 +162,7 @@ public class EngineModuleHandler implements ModuleHandler {
         String mainColor = currentModule.getMainColor().toString();
         String secondaryColor = currentModule.getSecondaryColor().toString();
 
-        Camp camp = profile.getCamp();
+        Camp camp = profile.getTeam() != null && profile.getTeam().getCamp() != null ? profile.getTeam().getCamp() : role.getCamp();
 
         player.sendMessage("§f§m+-------" + secondaryColor + "§m-------" + mainColor + "§m--------------" + secondaryColor + "§m-------§f§m-------+");
         player.sendMessage();

@@ -15,7 +15,7 @@ public class EngineConfigurationNether
         implements ConfigurationNether,
         Cloneable {
     private boolean nether = false;
-    private Map<PotionType, Integer> levelPotions = new HashMap<PotionType, Integer>(){
+    private Map<PotionType, Integer> levelPotions = new HashMap<>() {
         {
             this.put(PotionType.SPEED, 1);
             this.put(PotionType.FIRE_RESISTANCE, 1);
@@ -24,7 +24,7 @@ public class EngineConfigurationNether
             this.put(PotionType.REGEN, 1);
         }
     };
-    private Map<PotionType, Boolean> splashPotions = new HashMap<PotionType, Boolean>(){
+    private Map<PotionType, Boolean> splashPotions = new HashMap<>() {
         {
             this.put(PotionType.SPEED, true);
             this.put(PotionType.FIRE_RESISTANCE, false);

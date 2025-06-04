@@ -37,8 +37,6 @@ public abstract class Module {
         return API.getModeHandler().getMode(modeId).getDisplayName();
     }
 
-    public abstract boolean hasRoles();
-
     public abstract String getCommandPrefix();
 
     public abstract List<Camp> getCamps();
@@ -171,7 +169,7 @@ public abstract class Module {
         return modeId;
     }
 
-    public boolean isCancelVictory(@Nullable Camp winnersCamp, @Nullable Team winnersTeam) {
+    public boolean isCancelVictory(Object winner) {
         return false;
     }
 
@@ -200,6 +198,14 @@ public abstract class Module {
     }
 
     public boolean shouldStart(Player player) {
+        return false;
+    }
+
+    public boolean hasRoles() {
+        return getRoles() != null && !getRoles().isEmpty();
+    }
+
+    public boolean isRoleDistributionPerTeam() {
         return false;
     }
 }

@@ -2,6 +2,7 @@ package fr.akiramc.uhc.game.team;
 
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.module.camp.Camp;
+import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.profile.info.plate.ProfilePlate;
 import fr.akiramc.uhc.utils.ColorUtils;
 import lombok.Getter;
@@ -16,7 +17,7 @@ import java.util.List;
 
 @Getter
 @Setter
-public class Team implements Camp {
+public class Team {
     private final String id;
     private final String name;
 
@@ -29,8 +30,14 @@ public class Team implements Camp {
     private final boolean invisible;
 
     private final Inventory inventory;
-    private final Map<UUID, TeamMember> members = new HashMap<>();
     private ProfilePlate plate = null;
+
+    private Camp camp = null;
+
+    public Team(Camp camp) {
+        this(camp.getName(), camp.getColor(), true);
+        this.camp = camp;
+    }
 
     public Team(String name, ChatColor baseColor, boolean invisible, ChatColor... chatColor) {
         this(name, baseColor, invisible, null, chatColor);
@@ -82,19 +89,8 @@ public class Team implements Camp {
         this.id = (this.hasSymbol() ? symbol + "_" : "") + this.name.replace(" ", "_");
     }
 
-    private boolean hasSymbol() {
+    public boolean hasSymbol() {
         return symbol != null && !symbol.isEmpty() && !symbol.isBlank();
-    }
-
-    public final void addMember(UUID uuid) {
-        if (members.containsKey(uuid)) {
-            return;
-        }
-        this.members.put(uuid, new TeamMember(this, uuid));
-    }
-
-    public final void removeMember(UUID uuid) {
-        members.remove(uuid);
     }
 
     public String getGroupName() {
@@ -105,44 +101,33 @@ public class Team implements Camp {
         return groupName;
     }
 
-    public ItemStack getBanner() {
-        ItemStack banner = new ItemStack(Material.BANNER);
-        BannerMeta meta = (BannerMeta) banner.getItemMeta();
-        meta.setBaseColor(dyeColor);
-        banner.setItemMeta(meta);
-        return banner;
-    }
-
-    public List<TeamMember> getMembers() {
-        return List.copyOf(members.values());
-    }
-
     public boolean isAlive() {
-        return members.keySet().stream().anyMatch(uuid -> GameAPI.getGameHandler().getPlayers().contains(uuid));
+        return getMembers().stream().
+                anyMatch(GameProfile::isAlive);
     }
 
     @Override
-    public ChatColor getColor() {
-        return baseColor;
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Team team = (Team) obj;
+        return Objects.equals(id, team.id);
     }
 
     @Override
-    public ChatColor getDarkColor() {
-        return baseColor;
+    public int hashCode() {
+        return Objects.hash(id);
     }
 
-    @Override
-    public ItemStack getDisplay() {
-        return this.getBanner();
-    }
+    public List<GameProfile> getMembers() {
+        List<GameProfile> members = new ArrayList<>();
 
-    @Override
-    public boolean isSolo() {
-        return false;
-    }
+        for(GameProfile profile : GameAPI.getProfileHandler().getProfiles()) {
+            if (profile.getTeam() != null && profile.getTeam().equals(this)) {
+                members.add(profile);
+            }
+        }
 
-    @Override
-    public boolean isDisplayAsSolo() {
-        return false;
+        return members;
     }
 }

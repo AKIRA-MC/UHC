@@ -6,6 +6,7 @@ import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.team.Team;
 import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
@@ -24,11 +25,19 @@ public class SpectatorViewMenu extends PaginatedMenu {
     private final GameEngine gameEngine;
 
     private boolean onlyAlivePlayers;
-    private Camp onlyCamp = null;
+    private Team onlyTeam = null;
+
+    private final List<Team> teams = new ArrayList<>();
 
     public SpectatorViewMenu(GameEngine gameEngine, boolean onlyAlivePlayers) {
         this.gameEngine = gameEngine;
         this.onlyAlivePlayers = onlyAlivePlayers;
+
+        for (GameProfile profile : gameEngine.getProfileHandler().getProfiles()) {
+            if (profile.getTeam() != null && !teams.contains(profile.getTeam())) {
+                teams.add(profile.getTeam());
+            }
+        }
     }
 
     @Override
@@ -48,39 +57,37 @@ public class SpectatorViewMenu extends PaginatedMenu {
                         "§7menu spectateur.",
                         " "
                 ));
-                lore.add(" §8» " + (onlyCamp == null ? "§c" : "§7") + "Tous les joueurs");
-                for (Camp camp : gameEngine.getModuleHandler().getCurrentModule().getCamps()) {
-                    if (camp.equals(onlyCamp)) {
-                        lore.add(" §8» " + camp.getColor() + camp.getName());
+                lore.add(" §8» " + (onlyTeam == null ? "§c" : "§7") + "Tous les joueurs");
+                for (Team team : teams) {
+                    if (team.equals(onlyTeam)) {
+                        lore.add(" §8» " + team.getPrefix() + team.getName());
                     } else {
-                        lore.add(" §8» §7" + camp.getName());
+                        lore.add(" §8» §7" + team.getName());
                     }
                 }
                 lore.add(" ");
                 lore.add("§f§l» §eCliquez-ici pour changer");
 
-                return new ItemBuilder(Heads.INFO.createItemStack(player)).setName("§a§lCamp").setLore(lore).toItemStack();
+                return new ItemBuilder(Heads.INFO.createItemStack(player)).setName("§a§lÉquipe").setLore(lore).toItemStack();
             }
 
             @Override
             public void clicked(Player player, ClickType clickType) {
-                List<Camp> possibleCamps = new ArrayList<>(gameEngine.getModuleHandler().getCurrentModule().getCamps());
-
-                if (onlyCamp == null) {
+                if (onlyTeam == null) {
                     player.playSound(player.getLocation(), Sound.WOOD_CLICK, 1f, 1f);
-                    onlyCamp = possibleCamps.get(0);
+                    onlyTeam = teams.getFirst();
                     return;
                 }
 
-                int index = possibleCamps.indexOf(onlyCamp) + 1;
-                if (index >= possibleCamps.size()) {
+                int index = teams.indexOf(onlyTeam) + 1;
+                if (index >= teams.size()) {
                     player.playSound(player.getLocation(), Sound.WOOD_CLICK, 1f, 1f);
-                    onlyCamp = null;
+                    onlyTeam = null;
                     return;
                 }
 
                 player.playSound(player.getLocation(), Sound.WOOD_CLICK, 1f, 1f);
-                onlyCamp = possibleCamps.get(index);
+                onlyTeam = teams.get(index);
             }
 
             @Override
@@ -130,15 +137,15 @@ public class SpectatorViewMenu extends PaginatedMenu {
 
         List<GameProfile> validProfiles = new ArrayList<>();
         for (GameProfile profile : gameEngine.getProfileHandler().getProfiles()) {
-            if (onlyCamp != null && profile.getCamp() == null) {
+            if (onlyTeam != null && profile.getTeam() == null) {
                 continue;
             }
 
-            if (onlyCamp != null && profile.getCamp() != onlyCamp) {
+            if (onlyTeam != null && profile.getTeam() != onlyTeam) {
                 continue;
             }
 
-            if ((onlyAlivePlayers && !profile.isAlive()) || (!profile.isAlive() && profile.getRole() == null)) {
+            if ((onlyAlivePlayers && !profile.isAlive())) {
                 continue;
             }
 
@@ -176,7 +183,7 @@ public class SpectatorViewMenu extends PaginatedMenu {
             List<String> lore = new ArrayList<>();
 
             String roleFormat = (profile.getRole() == null ? "§cAucun" :
-                    (profile.getCamp() == null ? "§a" : profile.getCamp().getColor()) + profile.getRole().getName());
+                    (profile.getTeam() == null ? "§a" : profile.getTeam().getBaseColor()) + profile.getRole().getName());
             boolean fullAccess = gameEngine.getGameHandler().isPrivateServer() || gameEngine.getProfileHandler().getProfile(player).hasHostAccess();
 
             lore.add(" ");
@@ -187,9 +194,12 @@ public class SpectatorViewMenu extends PaginatedMenu {
             lore.add(" §8» §7Diamants miné: §b" + profile.getMinedDiamonds());
             lore.add(" ");
             if (fullAccess) {
+
+                Team team = profile.getTeam() == null ? null : profile.getTeam();
+
                 lore.add("§8┃ Rôle:");
                 lore.add(" §8» §7Rôle: " + roleFormat);
-                lore.add(" §8» §7Camp: " + (profile.getCamp() == null ? "§cAucun" : profile.getCamp().getColor() + profile.getCamp().getName()));
+                lore.add(" §8» §7Équipe: " + (team == null ? "§cAucun" : team.getPrefix() + team.getName()));
                 gameEngine.getModuleHandler().getCurrentModule().getAdditionalInformation(profile).forEach((key, value) -> {
                     lore.add(" §8» §7" + key + ": §e" + value);
                 });
