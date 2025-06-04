@@ -33,4 +33,5 @@ dependencies {
 
     compileOnly "net.kyori:adventure-platform-bukkit:4.3.0"
     compileOnly "fr.akiramc:spigot:1.8.8"
+    compileOnly "fr.akiramc:spigot-api:1.8.8"
 }

@@ -16,6 +16,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.potion.PotionEffectType;
 
@@ -189,5 +190,23 @@ public class EngineEffectNameTagHandler implements EffectNameTagHandler, Listene
                 }
             }
         }
+    }
+
+    @EventHandler
+    public void onWorldChange(PlayerChangedWorldEvent event) {
+        Player player = event.getPlayer();
+        Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
+            synchronized (fakeEntitiesLock) {
+                EffectNameTagData data = this.nameTagData.get(player.getUniqueId());
+                if (data != null) {
+                    Iterator<EntityArmorStand> iterator = data.getPlayers().values().iterator();
+                    while (iterator.hasNext()) {
+                        EntityArmorStand value = iterator.next();
+                        HologramUtils.deleteHologram(value, player);
+                        iterator.remove();
+                    }
+                }
+            }
+        }, 1);
     }
 }
