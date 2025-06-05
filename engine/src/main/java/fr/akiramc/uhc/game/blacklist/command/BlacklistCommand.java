@@ -26,7 +26,7 @@ import java.util.List;
 import java.util.UUID;
 
 @RequiredArgsConstructor
-@MainCommand(displayName = "Liste noire", names = {"blacklist"}, description = "Permet de gérer la liste noire", helpCommand = "help")
+@MainCommand(displayName = "Liste noire", names = {"blacklist"}, helpCommand = "help")
 public class BlacklistCommand {
     private final GameEngine gameEngine;
 

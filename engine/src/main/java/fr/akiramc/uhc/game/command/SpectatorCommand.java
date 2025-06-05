@@ -15,7 +15,7 @@ import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
 
 @RequiredArgsConstructor
-@MainCommand(displayName = "Spectateur", names = "spec", helpCommand = "help", description = "Commandes de spectateurs")
+@MainCommand(displayName = "Spectateur", names = "spec", helpCommand = "help")
 public class SpectatorCommand {
     private final GameEngine gameEngine;
 

@@ -49,7 +49,7 @@ import java.util.List;
 import java.util.UUID;
 
 @RequiredArgsConstructor
-@MainCommand(displayName = "Host", names = {"h", "host"}, description = "Commandes de host", helpCommand = "help")
+@MainCommand(displayName = "Host", names = {"h", "host"}, helpCommand = "help")
 public class HostCommand {
     private final GameEngine gameEngine;
 

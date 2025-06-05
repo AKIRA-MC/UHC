@@ -23,8 +23,7 @@ import java.util.Collection;
 import java.util.UUID;
 
 @RequiredArgsConstructor
-@MainCommand(displayName = "Groupes", names = {"group", "groupe", "groupes", "groups"},
-        description = "Permet de gérer les groupes", helpCommand = "help")
+@MainCommand(displayName = "Groupes", names = {"group", "groupe", "groupes", "groups"},  helpCommand = "help")
 public class GroupCommand {
     private final GameEngine gameEngine;
 

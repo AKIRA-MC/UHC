@@ -37,7 +37,7 @@ import java.text.DecimalFormat;
 import java.util.*;
 
 @RequiredArgsConstructor
-@MainCommand(displayName = "Module", names = "module", description = "Commandes du mode de jeu", helpCommand = "help")
+@MainCommand(displayName = "Module", names = "module", helpCommand = "help")
 public class ModuleCommand {
     private final GameEngine gameEngine;
 

@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.UUID;
 
 @RequiredArgsConstructor
-@MainCommand(displayName = "Whitelist", names = {"whitelist", "wl"}, helpCommand = "help", description = "Commandes de whitelist")
+@MainCommand(displayName = "Whitelist", names = {"whitelist", "wl"}, helpCommand = "help")
 public class WhitelistCommand {
     private final GameEngine gameEngine;
 
