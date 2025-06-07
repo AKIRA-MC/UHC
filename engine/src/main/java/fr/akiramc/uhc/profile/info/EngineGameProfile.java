@@ -18,9 +18,7 @@ import fr.akiramc.shared.rank.RankWeight;
 import fr.akiramc.shared.statistics.StatisticData;
 import fr.akiramc.shared.statistics.defaults.RoleStatisticData;
 import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.events.game.list.player.list.GameAddHealthPlayerEvent;
-import fr.akiramc.uhc.events.game.list.player.list.GameFireTicksPlayerEvent;
-import fr.akiramc.uhc.events.game.list.player.list.GameStunPlayerEvent;
+import fr.akiramc.uhc.events.game.list.player.list.*;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.configuration.list.ConfigurationInventories;
 import fr.akiramc.uhc.item.Item;
@@ -629,6 +627,12 @@ public class EngineGameProfile implements GameProfile {
             return;
         }
 
+        GameRemoveMaxHealthPlayerEvent event = new GameRemoveMaxHealthPlayerEvent(player, this, health);
+        Bukkit.getPluginManager().callEvent(event);
+        if (event.isCancelled()) {
+            return;
+        }
+
         if (player.getMaxHealth() - health <= 0) {
             player.setMaxHealth(1);
         } else {
@@ -640,6 +644,12 @@ public class EngineGameProfile implements GameProfile {
     public void addMaxHealth(float health) {
         Player player = this.getPlayer();
         if (player == null) {
+            return;
+        }
+
+        GameAddMaxHealthPlayerEvent event = new GameAddMaxHealthPlayerEvent(player, this, health);
+        Bukkit.getPluginManager().callEvent(event);
+        if (event.isCancelled()) {
             return;
         }
 
