@@ -27,6 +27,7 @@ import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.team.Team;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.camp.Camp;
+import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.module.win.WinHandler;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
@@ -251,9 +252,11 @@ public class EngineWinHandler implements WinHandler {
         for (GameProfile profile : validProfiles) {
             Team team = profile.getTeam();
             if (team != null) {
+                Role role = profile.getRole();
+
                 String text = teamText.get(team);
                 text += "\n" + "  " + team.getBaseColor() + "▪ §f" + team.getPrefix() + (profile.isAlive() ? "" : "§m") + profile.getName() +
-                        "§r §7(§c" + profile.getKills() + "§7)";
+                        "§r §7(§c" + profile.getKills() + "§7)" + (role != null ? " §8» " + team.getBaseColor() + role.getName() : "");
                 teamText.put(team, text);
             } else {
                 ffaPlayers.append("\n").append("  §f▪ §f").append(profile.isAlive() ? "" : "§m").append(profile.getName())
