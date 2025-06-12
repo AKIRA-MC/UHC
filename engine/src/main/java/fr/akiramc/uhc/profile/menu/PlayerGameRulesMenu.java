@@ -109,7 +109,7 @@ public class PlayerGameRulesMenu extends GlassMenu {
         }
 
         scenarios.add(" ");
-        scenarios.add("§f§l» §eCliquez-ici pour y accéder");
+        scenarios.add("§6§l» §eCliquez-ici pour y accéder");
 
         buttons.put(16, new Button() {
             @Override

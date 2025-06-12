@@ -58,7 +58,7 @@ public class ColorChangeMenu extends ReducedPaginatedMenu {
                                 " §8» " + (playerProfile.isShowWoolsInColor() ? "§7" : "§a") + "Afficher des colorants",
                                 " §8» " + (playerProfile.isShowWoolsInColor() ? "§a" : "§7") + "Afficher des laines",
                                 " ",
-                                "§f§l» §eCliquez-ici pour changer"
+                                "§6§l» §eCliquez-ici pour changer"
                         ).addEnchant(Enchantment.DURABILITY, 1).hideItemFlags().toItemStack();
                     }
 
@@ -98,7 +98,7 @@ public class ColorChangeMenu extends ReducedPaginatedMenu {
             ItemStack itemStack = new ItemStack(playerProfile.isShowWoolsInColor() ? Material.WOOL : Material.INK_SACK);
             itemStack.setDurability(playerProfile.isShowWoolsInColor() ? color.getDyeColor().getWoolData() : color.getDyeColor().getDyeData());
 
-            ItemBuilder builder = new ItemBuilder(itemStack).setLore(alreadySelected ? "§4§l» §c§mDéjà sélectionné" : "§f§l» §eCliquez-ici pour attribuer")
+            ItemBuilder builder = new ItemBuilder(itemStack).setLore(alreadySelected ? "§4§l» §c§mDéjà sélectionné" : "§6§l» §eCliquez-ici pour attribuer")
                     .setName(color.getChatColor() + "§l" + color.getName()).hideItemFlags();
             if (alreadySelected) {
                 builder.addEnchant(Enchantment.DURABILITY, 1);

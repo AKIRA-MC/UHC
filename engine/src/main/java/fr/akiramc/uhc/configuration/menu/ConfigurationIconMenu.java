@@ -81,7 +81,7 @@ public class ConfigurationIconMenu extends PaginatedMenu {
 
             ItemBuilder builder = new ItemBuilder(Heads.CHEST_MINECART.createItemStack(player));
             builder.setName("§eIcône par défaut");
-            builder.setLore("§f§l» §eCliquez pour choisir cette icône.");
+            builder.setLore("§6§l» §eCliquez pour choisir cette icône.");
 
             return builder.toItemStack();
         }
@@ -110,7 +110,7 @@ public class ConfigurationIconMenu extends PaginatedMenu {
             ItemBuilder builder = new ItemBuilder(material);
 
             builder.setName("§6§l" + MaterialType.getItemInternalName(material));
-            builder.setLore("§f§l» §eCliquez pour choisir cette icône.");
+            builder.setLore("§6§l» §eCliquez pour choisir cette icône.");
 
             return builder.toItemStack();
         }

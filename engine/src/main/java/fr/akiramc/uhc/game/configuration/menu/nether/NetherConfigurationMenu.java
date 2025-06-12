@@ -166,7 +166,7 @@ public class NetherConfigurationMenu extends GlassMenu {
                     " ",
                     " §8» §7Nether : " + (nether.hasNether() ? "§aActivé" : "§cDésactivé"),
                     " ",
-                    "§f§l» §eCliquez-ici pour changer"
+                    "§6§l» §eCliquez-ici pour changer"
             );
 
             builder.setLore(lore);

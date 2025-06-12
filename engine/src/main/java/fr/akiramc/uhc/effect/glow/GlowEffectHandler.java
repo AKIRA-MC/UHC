@@ -76,7 +76,7 @@ public class GlowEffectHandler implements Listener {
             ItemPower holdingPower = profile.getRole().getPowers().stream()
                     .filter(power -> power instanceof ItemPower)
                     .map(power -> (ItemPower) power)
-                    .filter(power -> power instanceof ClickPlayerPower || power.getPlayerGlowingDistance() != -1)
+                    .filter(power -> power instanceof ClickPlayerPower clickPlayerPower && clickPlayerPower.isAimingGlowEffect() || power.getPlayerGlowingDistance() != -1)
                     .filter(clickPlayerPower -> clickPlayerPower.isSimilar(player.getItemInHand()))
                     .findFirst().orElse(null);
             if (holdingPower == null) {

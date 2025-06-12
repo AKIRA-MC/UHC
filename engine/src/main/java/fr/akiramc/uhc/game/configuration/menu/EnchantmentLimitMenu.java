@@ -59,7 +59,7 @@ public class EnchantmentLimitMenu extends GlassMenu {
                             "",
                             " §8» §7Limite: §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getPowerLimit(),
                             "",
-                            "§f§l» §eCliquez-ici pour modifier"
+                            "§6§l» §eCliquez-ici pour modifier"
                     ).toItemStack();
         }
 
@@ -86,7 +86,7 @@ public class EnchantmentLimitMenu extends GlassMenu {
                             "",
                             " §8» §7Limite: §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getIronProtectionLimit(),
                             "",
-                            "§f§l» §eCliquez-ici pour modifier"
+                            "§6§l» §eCliquez-ici pour modifier"
                     ).toItemStack();
         }
 
@@ -113,7 +113,7 @@ public class EnchantmentLimitMenu extends GlassMenu {
                             "",
                             " §8» §7Limite: §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getDiamondProtectionLimit(),
                             "",
-                            "§f§l» §eCliquez-ici pour modifier"
+                            "§6§l» §eCliquez-ici pour modifier"
                     ).toItemStack();
         }
 
@@ -141,7 +141,7 @@ public class EnchantmentLimitMenu extends GlassMenu {
                             "",
                             " §8» §7Limite: §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getIronSharpnessLimit(),
                             "",
-                            "§f§l» §eCliquez-ici pour modifier"
+                            "§6§l» §eCliquez-ici pour modifier"
                     ).toItemStack();
         }
 
@@ -168,7 +168,7 @@ public class EnchantmentLimitMenu extends GlassMenu {
                             "",
                             " §8» §7Limite: §a" + gameEngine.getGameHandler().getGameConfiguration().getEnchantments().getDiamondSharpnessLimit(),
                             "",
-                            "§f§l» §eCliquez-ici pour modifier"
+                            "§6§l» §eCliquez-ici pour modifier"
                     ).toItemStack();
         }
 

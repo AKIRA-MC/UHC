@@ -43,6 +43,7 @@ import lombok.SneakyThrows;
 import net.minecraft.server.v1_8_R3.EntityPlayer;
 import org.apache.commons.lang3.tuple.Pair;
 import org.bukkit.*;
+import org.bukkit.block.Biome;
 import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageEvent;

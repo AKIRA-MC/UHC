@@ -68,7 +68,7 @@ public class EditConfigurationMenu extends GlassMenu {
                     " ",
                     " §8» §7Status: " + (configuration.isPublicConfiguration() ? "§aPublic" : "§cPrivée"),
                     " ",
-                    "§f§l» §eCliquez-ici pour changer le status"
+                    "§6§l» §eCliquez-ici pour changer le status"
             );
 
             return builder.toItemStack();
@@ -93,7 +93,7 @@ public class EditConfigurationMenu extends GlassMenu {
                             " ",
                             " §8» §7Nom: §e" + configuration.getName(),
                             " ",
-                            "§f§l» §eCliquez-ici pour changer le nom"
+                            "§6§l» §eCliquez-ici pour changer le nom"
                     ).toItemStack(),
                     "Changer le nom",
                     configuration.getName(),
@@ -119,7 +119,7 @@ public class EditConfigurationMenu extends GlassMenu {
                     " ",
                     " §8» §7Status: §e" + (isDefault ? "Icône par défaut" : MaterialType.getItemInternalName(configuration.getIcon())),
                     " ",
-                    "§f§l» §eCliquez pour changer l'icône");
+                    "§6§l» §eCliquez pour changer l'icône");
 
             return builder.toItemStack();
         }
@@ -143,7 +143,7 @@ public class EditConfigurationMenu extends GlassMenu {
                     "§7configuration avec les",
                     "§7modifications apportées",
                     " ",
-                    "§f§l» §eCliquez-ici pour sauvegarder"
+                    "§6§l» §eCliquez-ici pour sauvegarder"
             ).toItemStack();
         }
 

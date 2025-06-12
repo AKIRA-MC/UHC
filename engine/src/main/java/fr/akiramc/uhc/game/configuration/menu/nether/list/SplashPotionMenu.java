@@ -79,7 +79,7 @@ public class SplashPotionMenu extends ReducedPaginatedMenu {
                     " ",
                     " §8» §7Splash: " + (splash ? "§aActivé" : "§cDésactivé"),
                     " ",
-                    "§f§l» §eCliquez-ici pour changer"
+                    "§6§l» §eCliquez-ici pour changer"
             );
 
             builder.setLore(lore);

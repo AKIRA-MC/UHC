@@ -27,7 +27,7 @@ public interface ScenarioConfiguration {
         lore.add(" ");
         lore.add(" §8» §7Valeur actuelle: §e" + this.getColor() + this);
         lore.add(" ");
-        lore.add("§f§l» §eCliquez-ici pour changer");
+        lore.add("§6§l» §eCliquez-ici pour changer");
 
         return new ItemBuilder(this.getItem().clone()).setName("§6§l" + this.getName()).setLore(lore).toItemStack();
     }

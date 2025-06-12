@@ -80,7 +80,7 @@ public class EditRolesCamp extends PaginatedMenu {
                             "§7Permet d'activer ou de désactiver",
                             "§7ce rôle de la composition.",
                             " ",
-                            "§f§l» §eCliquez-ici pour " + (count > 0 ? "désactiver" : "activer")
+                            "§6§l» §eCliquez-ici pour " + (count > 0 ? "désactiver" : "activer")
                     ).toItemStack();
         }
 

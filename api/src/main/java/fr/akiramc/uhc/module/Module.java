@@ -10,6 +10,7 @@ import fr.akiramc.shared.mode.impl.uhc.UHCMode;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.module.camp.Camp;
+import fr.akiramc.uhc.module.event.ModuleEvent;
 import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.game.team.Team;

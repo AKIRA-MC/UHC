@@ -19,6 +19,7 @@ import fr.akiramc.uhc.game.task.GameTask;
 import fr.akiramc.uhc.game.task.TickTask;
 import fr.akiramc.uhc.game.timer.Timers;
 import fr.akiramc.uhc.module.Module;
+import fr.akiramc.uhc.module.event.ModuleEvent;
 import fr.akiramc.uhc.nametag.impl.BundledGameAdapter;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.profile.task.DisconnectTask;
@@ -30,6 +31,7 @@ import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
+import java.util.List;
 import java.util.UUID;
 
 @Getter
@@ -116,6 +118,15 @@ public class EngineStartHandler implements StartHandler {
 
         gameEngine.getModuleHandler().getCurrentModule().onStart();
         gameHandler.getGameEngine().getGameSidebarHandler().registerGameSidebar();
+
+        List<ModuleEvent> moduleEvents = gameEngine.getModuleHandler().getEvents();
+        for (ModuleEvent moduleEvent : moduleEvents) {
+            int percentage = moduleEvent.getPercentage();
+            double randomValue = Math.random() * 100;
+            if (moduleEvent.isActive() && randomValue <= percentage) {
+                moduleEvent.onEnable(moduleEvent);
+            }
+        }
 
         // Call the event
         Bukkit.getPluginManager().callEvent(new GameStartEvent());

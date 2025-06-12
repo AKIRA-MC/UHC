@@ -88,10 +88,10 @@ public class EditScenariosMenu extends PaginatedMenu {
             }
 
             lore.add(" ");
-            lore.add("§f§l» §eCliquez-ici pour " + (scenarioHandler.getEnabledScenarios().contains(scenario) ?
+            lore.add("§6§l» §eCliquez-ici pour " + (scenarioHandler.getEnabledScenarios().contains(scenario) ?
                     "le désactiver" : "l'activer"));
             if (!scenario.getConfigurations().isEmpty()) {
-                lore.add("§f§l» §eClique-droit pour le configurer");
+                lore.add("§6§l» §eClique-droit pour le configurer");
             }
 
             ItemBuilder builder = new ItemBuilder(scenario.getIcon())

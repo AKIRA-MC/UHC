@@ -80,7 +80,7 @@ public class LevelNetherMenu extends ReducedPaginatedMenu {
                     " ",
                     " §8» §7Niveau: §a" + (level <= 0 ? "§cDésactivé" : "§a" + level + " §8(§a" + potionType.getMaxLevel() + "§8)"),
                     " ",
-                    "§f§l» §eCliquez-ici pour changer"
+                    "§6§l» §eCliquez-ici pour changer"
             );
 
             builder.setLore(lore);

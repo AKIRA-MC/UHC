@@ -165,14 +165,14 @@ public class Connect4Menu extends Menu {
                         "§fC'est au tour de §e" + skullOwner + " §fde",
                         "§fjouer.",
                         " ",
-                        "§f§l» §eCliquez sur une colonne pour jouer."
+                        "§6§l» §eCliquez sur une colonne pour jouer."
                 );
             } else {
                 builder.setName("§e§lColonne");
                 builder.setLore(
                         "§fCliquez sur une colonne pour §ajouer§f.",
                         " ",
-                        "§f§l» §eCliquez sur cette colonne pour jouer"
+                        "§6§l» §eCliquez sur cette colonne pour jouer"
                 );
             }
 

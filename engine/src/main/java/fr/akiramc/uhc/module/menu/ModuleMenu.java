@@ -84,6 +84,23 @@ public class ModuleMenu extends GlassMenu {
 
         buttons.putAll(module.getCustomButtons(this));
 
+        buttons.put(28, new Button() {
+            @Override
+            public ItemStack getItem(Player player) {
+                return new ItemBuilder(Material.ENCHANTED_BOOK).setName("§6§lÉvènement aléatoires").setLore(
+                        "§7Permet de configurer les",
+                        "§7évènements aléatoires.",
+                        "",
+                        "§6§l» §eClic pour ouvrir le menu"
+                ).toItemStack();
+            }
+
+            @Override
+            public void clicked(Player player, ClickType clickType) {
+                BukkitAPI.getMenuHandler().openMenu(player, new ModuleEventsMenu(gameEngine, ModuleMenu.this));
+            }
+        });
+
         if (oldMenu != null) {
             buttons.put(40, new BackButton(oldMenu));
         }

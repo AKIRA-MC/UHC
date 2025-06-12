@@ -116,11 +116,11 @@ public class ShowConfigurationsMenu extends PaginatedMenu {
                             gameEngine.getModuleHandler().getCurrentModule().getRoles().size(),
                     " §8» §7Composition: §a" + (gameConfiguration.isHiddenComposition() ? "§cCachée" : "§aVisible"),
                     "",
-                    "§f§l» §eClic-gauche: §fCharger"
+                    "§6§l» §eClic-gauche: §fCharger"
             ));
             if (canEdit) {
-                lore.add("§f§l» §eClic-droit: §fMettre à jour");
-                lore.add("§f§l» §eTouche-drop: §cSupprimer");
+                lore.add("§6§l» §eClic-droit: §fMettre à jour");
+                lore.add("§6§l» §eTouche-drop: §cSupprimer");
             }
 
             return new ItemBuilder(configuration.getIcon() == Material.AIR ? Heads.CHEST_MINECART.createItemStack(player) :

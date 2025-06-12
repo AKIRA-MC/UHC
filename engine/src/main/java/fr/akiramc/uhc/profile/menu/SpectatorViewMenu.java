@@ -66,7 +66,7 @@ public class SpectatorViewMenu extends PaginatedMenu {
                     }
                 }
                 lore.add(" ");
-                lore.add("§f§l» §eCliquez-ici pour changer");
+                lore.add("§6§l» §eCliquez-ici pour changer");
 
                 return new ItemBuilder(Heads.INFO.createItemStack(player)).setName("§a§lÉquipe").setLore(lore).toItemStack();
             }
@@ -106,7 +106,7 @@ public class SpectatorViewMenu extends PaginatedMenu {
                         " §8» §7Uniquement les joueurs en vie",
                         " §8» §7Tous les joueurs depuis le début",
                         " ",
-                        "§f§l» §eCliquez-ici pour changer"
+                        "§6§l» §eCliquez-ici pour changer"
                 ));
                 if (onlyAlivePlayers) {
                     lore.set(3, " §8» §aUniquement les joueurs en vie");
@@ -209,7 +209,7 @@ public class SpectatorViewMenu extends PaginatedMenu {
                 if (profile.getPlayer() == null) {
                     lore.add("§4§l» §cCe joueur est hors-ligne");
                 } else {
-                    lore.add("§f§l» §eCliquez-ici pour vous téléporter");
+                    lore.add("§6§l» §eCliquez-ici pour vous téléporter");
                 }
             } else {
                 lore.add("§4§l» §cCe joueur est mort");

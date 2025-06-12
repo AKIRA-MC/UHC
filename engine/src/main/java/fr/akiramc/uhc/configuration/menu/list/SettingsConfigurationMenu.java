@@ -58,7 +58,7 @@ public class SettingsConfigurationMenu extends GlassMenu {
                     "§7configuration actuelle pour",
                     "§7pouvoir la §acharger§7 plus tard.",
                     "",
-                    "§f§l» §eCliquez-ici pour sauvegarder"
+                    "§6§l» §eCliquez-ici pour sauvegarder"
             )).toItemStack();
         }
 

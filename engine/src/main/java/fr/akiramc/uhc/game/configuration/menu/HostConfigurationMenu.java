@@ -197,7 +197,7 @@ public class HostConfigurationMenu extends GlassMenu {
                 lore.add(" §8» §7Délai: §c" + TimeUtil.niceTime(engineGameHandler.getAnnounceCooldown()));
                 lore.add(" ");
             }
-            lore.add("§f§l» §eCliquez-ici pour annoncer");
+            lore.add("§6§l» §eCliquez-ici pour annoncer");
             return new ItemBuilder(Material.INK_SACK).setDurability(10).setName("§6§lAnnoncer ma partie").setLore(lore).toItemStack();
         }
 

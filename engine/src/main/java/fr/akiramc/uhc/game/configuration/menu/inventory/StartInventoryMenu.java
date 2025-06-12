@@ -79,7 +79,7 @@ public class StartInventoryMenu extends Menu {
                     "§7Permet de modifier l'inventaire",
                     "§7de départ des joueurs.",
                     "",
-                    "§f§l» §eCliquez-ici pour modifier"
+                    "§6§l» §eCliquez-ici pour modifier"
             ).toItemStack();
         }
 

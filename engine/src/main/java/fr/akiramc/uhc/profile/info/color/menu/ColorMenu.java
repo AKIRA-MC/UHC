@@ -76,8 +76,8 @@ public class ColorMenu extends PaginatedMenu {
             lore.add("§7Permet d'attribuer une couleure");
             lore.add("§7à ce joueur.");
             lore.add(" ");
-            lore.add("§f§l» §eClic-droit: §fChanger");
-            lore.add("§f§l» §eTouche-drop: §cRéinitialiser");
+            lore.add("§6§l» §eClic-droit: §fChanger");
+            lore.add("§6§l» §eTouche-drop: §cRéinitialiser");
 
             return new ItemBuilder(Material.SKULL_ITEM).setDurability(SkullType.PLAYER.ordinal()).setSkullOwner(profile.getName()).setLore(lore)
                     .setName((color == null ? ChatColor.WHITE : color.getChatColor()) + "§l" + profile.getName()).toItemStack();

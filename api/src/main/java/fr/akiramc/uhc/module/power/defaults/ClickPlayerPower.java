@@ -20,6 +20,10 @@ public abstract class ClickPlayerPower extends ItemPower {
 
     public abstract int getDistance();
 
+    public boolean isAimingGlowEffect() {
+        return true;
+    }
+
     public Player getTarget() {
         return target;
     }
