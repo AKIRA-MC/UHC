@@ -520,6 +520,7 @@ public class GameListener implements Listener {
                 }
                 if (event.getEnchantsToAdd().get(Enchantment.ARROW_DAMAGE) > enchantments.getPowerLimit()) {
                     event.setCancelled(true);
+                    event.setExpLevelCost(0);
                     player.sendMessage(CC.prefix("§cTu as atteint la limite d'enchantement pour cet item.", CC.UHC_PREFIX));
                 }
             }
@@ -529,6 +530,7 @@ public class GameListener implements Listener {
                 }
                 if (event.getEnchantsToAdd().get(Enchantment.PROTECTION_ENVIRONMENTAL) > enchantments.getIronProtectionLimit()) {
                     event.setCancelled(true);
+                    event.setExpLevelCost(0);
                     player.sendMessage(CC.prefix("§cTu as atteint la limite d'enchantement pour cet item.", CC.UHC_PREFIX));
                 }
             }
@@ -538,6 +540,7 @@ public class GameListener implements Listener {
                 }
                 if (event.getEnchantsToAdd().get(Enchantment.PROTECTION_ENVIRONMENTAL) > enchantments.getDiamondProtectionLimit()) {
                     event.setCancelled(true);
+                    event.setExpLevelCost(0);
                     player.sendMessage(CC.prefix("§cTu as atteint la limite d'enchantement pour cet item.", CC.UHC_PREFIX));
                 }
             }
@@ -547,6 +550,7 @@ public class GameListener implements Listener {
                 }
                 if (event.getEnchantsToAdd().get(Enchantment.DAMAGE_ALL) > enchantments.getIronSharpnessLimit()) {
                     event.setCancelled(true);
+                    event.setExpLevelCost(0);
                     player.sendMessage(CC.prefix("§cTu as atteint la limite d'enchantement pour cet item.", CC.UHC_PREFIX));
                 }
             }
@@ -556,6 +560,7 @@ public class GameListener implements Listener {
                 }
                 if (event.getEnchantsToAdd().get(Enchantment.DAMAGE_ALL) > enchantments.getDiamondSharpnessLimit()) {
                     event.setCancelled(true);
+                    event.setExpLevelCost(0);
                     player.sendMessage(CC.prefix("§cTu as atteint la limite d'enchantement pour cet item.", CC.UHC_PREFIX));
                 }
             }
@@ -564,11 +569,13 @@ public class GameListener implements Listener {
         ConfigurationRules rules = gameHandler.getGameConfiguration().getRules();
         if (item.getEnchantments().containsKey(Enchantment.KNOCKBACK) && !rules.isKnockback()) {
             event.setCancelled(true);
+            event.setExpLevelCost(0);
             player.sendMessage(CC.prefix("§cTu ne peux pas utiliser cet enchantement.", CC.UHC_PREFIX));
         }
 
         if (item.getEnchantments().containsKey(Enchantment.ARROW_KNOCKBACK) && !rules.isPunch()) {
             event.setCancelled(true);
+            event.setExpLevelCost(0);
             player.sendMessage(CC.prefix("§cTu ne peux pas utiliser cet enchantement.", CC.UHC_PREFIX));
         }
 
