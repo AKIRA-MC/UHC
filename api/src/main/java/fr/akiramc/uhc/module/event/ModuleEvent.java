@@ -9,6 +9,8 @@ public abstract class ModuleEvent {
     private boolean active = true;
     private int percentage = getDefaultPercentage();
 
+    private boolean wasEnabled = false;
+
     public ModuleEvent(String name) {
         this.name = name;
     }
@@ -31,6 +33,14 @@ public abstract class ModuleEvent {
 
     public void setActive(boolean active) {
         this.active = active;
+    }
+
+    public boolean isWasEnabled() {
+        return wasEnabled;
+    }
+
+    public void setWasEnabled(boolean wasEnabled) {
+        this.wasEnabled = wasEnabled;
     }
 
     protected abstract int getDefaultPercentage();

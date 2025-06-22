@@ -124,6 +124,7 @@ public class EngineStartHandler implements StartHandler {
             int percentage = moduleEvent.getPercentage();
             double randomValue = Math.random() * 100;
             if (moduleEvent.isActive() && randomValue <= percentage) {
+                moduleEvent.setWasEnabled(true);
                 moduleEvent.onEnable(moduleEvent);
             }
         }
