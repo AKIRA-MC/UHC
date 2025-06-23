@@ -119,6 +119,7 @@ public class RoleTimer extends CustomTimer {
 
         for (UUID uuid : toKill) {
             profileHandler.getProfile(uuid).handleDeath(null, true);
+            gameEngine.getGameHandler().getPlayingPlayers().remove(uuid);
         }
     }
 
