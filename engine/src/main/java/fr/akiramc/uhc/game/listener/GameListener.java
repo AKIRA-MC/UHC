@@ -9,7 +9,6 @@ import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.profile.modules.staff.ProfileStaff;
 import fr.akiramc.shared.util.TimeUtil;
-import fr.akiramc.spigot.api.event.block.BrewStartEvent;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.actionbar.ActionBarValue;
@@ -20,9 +19,9 @@ import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.configuration.GameConfiguration;
 import fr.akiramc.uhc.game.configuration.list.*;
 import fr.akiramc.uhc.game.state.GameState;
+import fr.akiramc.uhc.game.team.Team;
 import fr.akiramc.uhc.game.timer.Timers;
 import fr.akiramc.uhc.module.Module;
-import fr.akiramc.uhc.module.camp.Camp;
 import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.module.power.defaults.BlockPlacePower;
 import fr.akiramc.uhc.module.power.defaults.ItemPower;
@@ -35,7 +34,6 @@ import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.profile.info.alert.ProfileAlert;
 import fr.akiramc.uhc.profile.info.alert.impl.*;
 import fr.akiramc.uhc.profile.info.death.EngineProfileDeath;
-import fr.akiramc.uhc.game.team.Team;
 import fr.akiramc.uhc.utils.Random;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.tuple.Pair;
@@ -43,7 +41,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
-import org.bukkit.block.BrewingStand;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
@@ -52,11 +49,12 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.*;
 import org.bukkit.event.enchantment.EnchantItemEvent;
 import org.bukkit.event.entity.*;
-import org.bukkit.event.inventory.*;
+import org.bukkit.event.inventory.CraftItemEvent;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.event.player.*;
 import org.bukkit.event.vehicle.VehicleEnterEvent;
 import org.bukkit.event.world.PortalCreateEvent;
-import org.bukkit.inventory.BrewerInventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.metadata.FixedMetadataValue;
 import org.bukkit.potion.Potion;
@@ -1032,7 +1030,7 @@ public class GameListener implements Listener {
     }
 
     @EventHandler
-    public void onBrew(BrewStartEvent event) {
+    public void onBrew(org.bukkit.event.inventory.BrewStartEvent event) {
         EngineConfigurationNether nether = this.gameHandler.getGameConfiguration().getNether();
         for (Potion potion : event.getBrewedItems()) {
             if (potion.getType() == null) continue;
