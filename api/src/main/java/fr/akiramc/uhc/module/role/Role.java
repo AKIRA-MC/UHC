@@ -439,4 +439,8 @@ public abstract class Role implements Listener {
     public String getPassives() {
         return null;
     }
+
+    public String getForcedSuffix() {
+        return null;
+    }
 }

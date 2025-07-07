@@ -82,13 +82,16 @@ public class BundledGameAdapter implements NametagAdapter {
 
             String suffix = suffixes.getOrDefault(otherGameProfile, "");
             String prefix = prefixes.getOrDefault(otherGameProfile, "");
+            if (onlineRole != null && onlineRole.getForcedSuffix() != null) {
+                suffix = onlineRole.getForcedSuffix();
+            }
 
             if (teamsEnabled && otherTeam != null && otherTeam.getPrefix() != null && (prefix != null && !prefix.isEmpty())) {
                 prefix = otherTeam.getPrefix() + prefix;
             }
 
             WrappedColor color = profile.getColor().getColor(otherGameProfile);
-            if (color != null) {
+            if (color != null && (prefix == null || !prefix.equals("§k"))) {
                 prefix = color.getChatColor() + prefix;
             }
 
