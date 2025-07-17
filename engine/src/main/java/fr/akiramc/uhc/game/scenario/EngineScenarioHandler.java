@@ -61,6 +61,7 @@ public class EngineScenarioHandler implements ScenarioHandler {
         this.registerScenario(new MasterLevelScenario(gameEngine));
         this.registerScenario(new NoSwordScenario(gameEngine));
         this.registerScenario(new BloodDiamondScenario(gameEngine));
+        this.registerScenario(new AssignsScenario(gameEngine));
     }
 
     @Override

@@ -6,15 +6,13 @@ import fr.akiramc.bukkit.nametag.NametagAdapter;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.uhc.GameEngine;
-import fr.akiramc.uhc.module.Module;
+import fr.akiramc.uhc.game.scenario.list.AssignsScenario;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.module.role.health.HealthType;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.profile.info.color.WrappedColor;
 import fr.akiramc.uhc.game.team.Team;
-import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffectType;
 
@@ -75,6 +73,14 @@ public class BundledGameAdapter implements NametagAdapter {
                 continue;
             }
 
+            if (teamsEnabled && otherPlayer != null) {
+                Team team = otherGameProfile.getTeam();
+                if (team != null) {
+                    nametags.add(new BufferedNametag(team.getGroupName(), team.getPrefix(), "", false, true, otherPlayer.getDisplayName()));
+                    continue;
+                }
+            }
+
             boolean visibility = otherPlayer == null || !otherPlayer.hasPotionEffect(PotionEffectType.INVISIBILITY);
             if (profile.isNametagsHidden(otherGameProfile)) {
                 visibility = false;
@@ -90,13 +96,22 @@ public class BundledGameAdapter implements NametagAdapter {
                 prefix = otherTeam.getPrefix() + prefix;
             }
 
-            WrappedColor color = profile.getColor().getColor(otherGameProfile);
-            if (color != null && (prefix == null || !prefix.equals("§k"))) {
-                prefix = color.getChatColor() + prefix;
+            if (!teamsEnabled) {
+                WrappedColor color = profile.getColor().getColor(otherGameProfile);
+                if (color != null && (prefix == null || !prefix.equals("§k"))) {
+                    prefix = color.getChatColor() + prefix;
+                }
             }
 
             if (prefix != null && prefix.length() > 16) {
                 prefix = prefix.substring(0, 16);
+            }
+
+            AssignsScenario assignsScenario = gameEngine.getGameHandler().getScenarioHandler().getEnabledScenario(AssignsScenario.class);
+            if (assignsScenario != null) {
+                if (assignsScenario.isCorrectAssign(profile, otherGameProfile)) {
+                    prefix = "§4[⚔] §c";
+                }
             }
 
             nametags.add(new BufferedNametag(otherGameProfile.getName(), prefix, suffix, false, visibility, forcedName));
