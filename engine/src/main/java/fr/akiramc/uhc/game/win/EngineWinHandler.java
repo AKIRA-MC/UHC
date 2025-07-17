@@ -1,6 +1,8 @@
 package fr.akiramc.uhc.game.win;
 
 import fr.akiramc.bukkit.BukkitAPI;
+import fr.akiramc.bukkit.player.BukkitPlayer;
+import fr.akiramc.bukkit.protocol.MessageSendPacket;
 import fr.akiramc.bukkit.server.command.StopCommand;
 import fr.akiramc.bukkit.util.SpigotLogFetcher;
 import fr.akiramc.bukkit.util.chat.CC;
@@ -23,7 +25,6 @@ import fr.akiramc.shared.statistics.defaults.RoleStatisticData;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
-import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.team.Team;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.camp.Camp;
@@ -31,6 +32,7 @@ import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.module.win.WinHandler;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
+import fr.akiramc.uhc.profile.info.color.WrappedColor;
 import fr.akiramc.uhc.utils.Random;
 import lombok.Getter;
 import lombok.Setter;
@@ -41,7 +43,6 @@ import org.bukkit.*;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Firework;
 import org.bukkit.entity.Player;
-import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.inventory.meta.FireworkMeta;
 import org.bukkit.util.Vector;
 
@@ -181,10 +182,14 @@ public class EngineWinHandler implements WinHandler {
             Bukkit.spigot().broadcast(textComponent);
         }
 
+        for (EngineGameProfile profile : gameEngine.getProfileHandler().getProfiles()) {
+            handleExperience(profile, module);
+        }
+
         ServerHandler serverHandler = API.getServerHandler();
         ServerData serverData = serverHandler.getServer(Bukkit.getIp(), Bukkit.getPort());
         if (!ClientAPI.DEV && !serverData.getId().contains("-Dev") && !gameHandler.isCancelledShutdown()) {
-            Bukkit.broadcastMessage(CC.prefix("§cLa partie est terminée, le serveur va s'arrêter dans §c§lquelques minutes§c.", CC.UHC_PREFIX));
+            Bukkit.broadcastMessage(CC.prefix("§7Vous serez renvoyé au Lobby dans 1 minute...", CC.UHC_PREFIX));
 
             BukkitAPI.getExecutorService().execute(() -> {
                 long discordCurrentTime = System.currentTimeMillis();
@@ -231,6 +236,41 @@ public class EngineWinHandler implements WinHandler {
         }
     }
 
+    private void handleExperience(EngineGameProfile profile, Module module) {
+        boolean alive = profile.isAlive();
+
+        int participationExperience = 10;
+        int deathsBeforePlayerExperience = 0;
+
+        int assistsExperience = profile.getAssists() * 25;
+        int killExperience = profile.getKills() * 40;
+        int victoryExperience = alive ? 250 : 0;
+
+        int correctColorExperience = 0;
+
+        for (EngineGameProfile engineGameProfile : gameEngine.getProfileHandler().getProfiles()) {
+            if (engineGameProfile.hasPlayed() && !engineGameProfile.isAlive()) {
+                if (alive || engineGameProfile.getDeathTime() < profile.getDeathTime()) {
+                    deathsBeforePlayerExperience += 5;
+                }
+
+                if (module.hasRoles()) {
+                    WrappedColor color = engineGameProfile.getColor().getColor(engineGameProfile);
+                    if (color != null && profile.getTeam() != null && color.getChatColor() == profile.getTeam().getBaseColor()) {
+                        correctColorExperience += 10;
+                    }
+                }
+            }
+        }
+
+        int totalExperience = participationExperience + deathsBeforePlayerExperience + assistsExperience + killExperience + victoryExperience + correctColorExperience;
+        if (totalExperience <= 0) {
+            return;
+        }
+
+        BukkitAPI.getPlayerHandler().addExperience(profile.getUniqueId(), totalExperience, "experience_uhc_game");
+    }
+
     private void announceVictory(Object winner, Module module) {
         Collection<EngineGameProfile> validProfiles = gameEngine.getProfileHandler().getProfiles()
                 .stream()
@@ -275,6 +315,11 @@ public class EngineWinHandler implements WinHandler {
             Bukkit.broadcastMessage(" §8» §6§lVictoire §7▪ §c§lIndéterminée");
         }
 
+        teamText = teamText.entrySet().stream()
+                .sorted((e1, e2) -> Integer.compare(e2.getKey().getMembers().size(), e1.getKey().getMembers().size()))
+                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue,
+                        (e1, _) -> e1, LinkedHashMap::new));
+
         for (Map.Entry<Team, String> entry : teamText.entrySet()) {
             String text = entry.getValue();
             if (text != null && !text.trim().isEmpty()) {
@@ -289,20 +334,29 @@ public class EngineWinHandler implements WinHandler {
         Bukkit.broadcastMessage(" ");
         Bukkit.broadcastMessage("§f§m+-------§e§m-------§6§m--------------§e§m-------§f§m-------+");
         Bukkit.broadcastMessage(" ");
-        Bukkit.broadcastMessage(" §8» §6§lRésumé §7▪ §e§l" + module.getName());
+        if (module.hasRoles()) {
+            Bukkit.broadcastMessage(" §8» §6§lRésumé §7▪ §e§l" + module.getName());
+        } else {
+            for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
+                boolean won = gameHandler.getPlayers().contains(onlinePlayer.getUniqueId());
+
+                String msg = won ? "§4§l» §c§lDEFAITE §4§l«" : "§2§l» §a§lVICTOIRE §2§l«";
+                onlinePlayer.sendMessage("               " + msg);
+            }
+        }
         Bukkit.broadcastMessage(" ");
-        Bukkit.broadcastMessage("  §7■ §eDurée: §6§l" + TimeUtil.niceTimeOM(gameHandler.getDuration()) + " §8- §eJoueurs: §6§l" +
-                gameHandler.getPlayers().size() + "§7/§6" + validProfiles.size());
+        Bukkit.broadcastMessage("  §7■ §eDurée: §b§l" + TimeUtil.niceTimeOM(gameHandler.getDuration()) + " §8- §eJoueurs: §b§l" +
+                gameHandler.getPlayers().size() + "§7/§b" + validProfiles.size());
 
         Pair<GameProfile, Integer> topKiller = module.getTopKiller();
         Pair<GameProfile, Integer> topDamager = module.getTopDamager();
 
         if (topKiller != null) {
-            Bukkit.broadcastMessage("  §7■ §eTop killer: §6§l" + topKiller.getLeft().getName() + " §8- §eKills: §c§l" + topKiller.getRight());
+            Bukkit.broadcastMessage("  §7■ §eTop killer: §b§l" + topKiller.getLeft().getName() + " §8- §eKills: §a§l" + topKiller.getRight());
         }
 
         if (topDamager != null) {
-            Bukkit.broadcastMessage("  §7■ §eTop dégâts: §6§l" + topDamager.getLeft().getName() + " §8- §eDégâts: §c§l" + topDamager.getRight() + "§4❤");
+            Bukkit.broadcastMessage("  §7■ §eTop dégâts: §b§l" + topDamager.getLeft().getName() + " §8- §eDégâts: §a§l" + topDamager.getRight());
         }
 
         Bukkit.broadcastMessage(" ");
@@ -323,8 +377,8 @@ public class EngineWinHandler implements WinHandler {
 
             String victoryMessage;
             if (winner instanceof GameProfile winnerProfile) {
-                victoryMessage = "§fVictoire de §e§l" + winnerProfile.getName() + 
-                    " §7(§a§l" + gameHandler.getPlayers().size() + "§7/§a" + validProfiles.size() + "§7)";
+                victoryMessage = "§bLe joueur §e§l" + winnerProfile.getName() +
+                    " §bremporte la victoire !";
             } else if (winner instanceof Team winnerTeam) {
                 String name = winnerTeam.getCamp() != null ? "du camp des" : "de l'équipe";
                 victoryMessage = "§fVictoire " + name + " §7" + winnerTeam.getPrefix() + "§l" + winnerTeam.getName() +
@@ -333,7 +387,7 @@ public class EngineWinHandler implements WinHandler {
                 victoryMessage = "§fVictoire indéterminée §7(§a§l" + gameHandler.getPlayers().size() + "§7/§a" + validProfiles.size() + "§7)";
             }
             
-            Title.sendTitle(player, 10, 100, 10, "§6§lFIN DE PARTIE", victoryMessage);
+            Title.sendTitle(player, 10, 100, 10, "§a§lFIN DE PARTIE", victoryMessage);
         }
     }
 
