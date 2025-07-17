@@ -22,7 +22,6 @@ import org.bukkit.entity.ExperienceOrb;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
-import org.bukkit.potion.PotionEffect;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import javax.annotation.Nullable;
@@ -79,7 +78,7 @@ public class EngineProfileDeath implements ProfileDeath {
             location.getWorld().dropItemNaturally(location, content);
         }
         if (experience > 0) {
-            location.getWorld().spawn(location, ExperienceOrb.class).setExperience(experience / 6);
+            location.getWorld().spawn(location, ExperienceOrb.class).setExperience(experience / 60);
         }
 
         location.getWorld().dropItemNaturally(location, new ItemStack(Material.GOLDEN_APPLE));
@@ -170,6 +169,12 @@ public class EngineProfileDeath implements ProfileDeath {
             if (player != null) {
                 player.spigot().respawn();
                 profile.setSpectator();
+
+                Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
+                    player.sendMessage(CC.prefix("§7Retour au lobby dans 10 secondes !", CC.GAME_PREFIX));
+
+                    Bukkit.getScheduler().runTaskLater(gameEngine, () -> player.kickPlayer("§7Retour au lobby..."), 10 * 20L);
+                }, 1);
             }
             if (player != null) {
                 PlayerInventory playerInventory = player.getInventory();

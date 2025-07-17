@@ -58,43 +58,46 @@ public class CutCleanScenario extends WrappedScenario {
         Block block = event.getBlock();
         Location loc = new Location(block.getWorld(), block.getLocation().getBlockX() + 0.5D, block.getLocation().getBlockY() + 0.5D,
                 block.getLocation().getBlockZ() + 0.5D);
+        boolean classic = gameEngine.getModuleHandler().getCurrentModule().isClassicLayout();
 
         if (block.getType() == Material.IRON_ORE) {
             block.setType(Material.AIR);
-            this.drop(player, loc, Material.IRON_INGOT, 5);
+            this.drop(player, loc, Material.IRON_INGOT, classic ? 1 : 5);
         }
 
         if (block.getType() == Material.COAL_ORE) {
             block.setType(Material.AIR);
-            this.drop(player, loc, Material.COAL, 2);
+            if (!classic || Math.random() >= 0.4) {
+                this.drop(player, loc, Material.COAL, classic ? 1 : 2);
+            }
         }
 
         if (block.getType() == Material.GOLD_ORE) {
             block.setType(Material.AIR);
-            this.drop(player, loc, Material.GOLD_INGOT, 9);
+            this.drop(player, loc, Material.GOLD_INGOT, classic ? 2 : 9);
         }
 
         if (block.getType() == Material.REDSTONE_ORE) {
             block.setType(Material.AIR);
-            this.drop(player, loc, Material.REDSTONE, 4, true);
-            this.drop(player, loc, Material.REDSTONE, 3, true);
-            this.drop(player, loc, Material.REDSTONE, 3, true);
-            this.drop(player, loc, Material.REDSTONE, 3, true);
+            this.drop(player, loc, Material.REDSTONE, classic ? 1 : 4, true);
+            this.drop(player, loc, Material.REDSTONE, classic ? 1 : 3, true);
+            this.drop(player, loc, Material.REDSTONE, classic ? 1 : 3, true);
+            this.drop(player, loc, Material.REDSTONE, classic ? 0 : 3, true);
         }
 
         if (block.getType() == Material.DIAMOND_ORE) {
             block.setType(Material.AIR);
-            this.drop(player, loc, Material.DIAMOND, 13);
+            this.drop(player, loc, Material.DIAMOND, classic ? 3 : 13);
         }
 
         if (block.getType() == Material.QUARTZ_ORE) {
             block.setType(Material.AIR);
-            this.drop(player, loc, Material.QUARTZ, 12);
+            this.drop(player, loc, Material.QUARTZ, classic ? 4 : 12);
         }
 
         if (block.getType() == Material.EMERALD_ORE) {
             block.setType(Material.AIR);
-            this.drop(player, loc, Material.EMERALD, 15);
+            this.drop(player, loc, Material.EMERALD, classic ? 7 : 15);
         }
     }
 
@@ -102,44 +105,44 @@ public class CutCleanScenario extends WrappedScenario {
     public void onKill(EntityDeathEvent event) {
         if (event.getEntityType() == EntityType.PIG) {
             event.getDrops().clear();
-            event.getDrops().add(new ItemStack(Material.GRILLED_PORK, 2));
-            event.getDrops().add(new ItemStack(Material.LEATHER, 2));
+            event.getDrops().add(new ItemStack(Material.GRILLED_PORK, 1));
+            event.getDrops().add(new ItemStack(Material.LEATHER, 1));
         }
 
         if (event.getEntityType() == EntityType.COW) {
             event.getDrops().clear();
-            event.getDrops().add(new ItemStack(Material.COOKED_BEEF, 2));
-            event.getDrops().add(new ItemStack(Material.LEATHER, 2));
+            event.getDrops().add(new ItemStack(Material.COOKED_BEEF, 1));
+            event.getDrops().add(new ItemStack(Material.LEATHER, 1));
         }
 
         if (event.getEntityType() == EntityType.CHICKEN) {
             event.getDrops().clear();
-            event.getDrops().add(new ItemStack(Material.COOKED_CHICKEN, 2));
-            event.getDrops().add(new ItemStack(Material.FEATHER, 2));
+            event.getDrops().add(new ItemStack(Material.COOKED_CHICKEN, 1));
+            event.getDrops().add(new ItemStack(Material.FEATHER, 1));
         }
 
         if (event.getEntityType() == EntityType.SHEEP) {
             event.getDrops().clear();
-            event.getDrops().add(new ItemStack(Material.COOKED_MUTTON, 2));
-            event.getDrops().add(new ItemStack(Material.LEATHER, 2));
+            event.getDrops().add(new ItemStack(Material.COOKED_MUTTON, 1));
+            event.getDrops().add(new ItemStack(Material.LEATHER, 1));
         }
 
         if (event.getEntityType() == EntityType.RABBIT) {
             event.getDrops().clear();
             event.getDrops().add(new ItemStack(Material.COOKED_RABBIT, 1));
-            event.getDrops().add(new ItemStack(Material.LEATHER, 2));
+            event.getDrops().add(new ItemStack(Material.LEATHER, 1));
         }
 
         if (event.getEntityType() == EntityType.SPIDER) {
             event.getDrops().clear();
             event.getDrops().add(new ItemStack(Material.SPIDER_EYE, 1));
-            event.getDrops().add(new ItemStack(Material.STRING, 2));
+            event.getDrops().add(new ItemStack(Material.STRING, 1));
         }
 
         if (event.getEntityType() == EntityType.SKELETON) {
             event.getDrops().clear();
-            event.getDrops().add(new ItemStack(Material.BONE, 2));
-            event.getDrops().add(new ItemStack(Material.ARROW, 3));
+            event.getDrops().add(new ItemStack(Material.BONE, 1));
+            event.getDrops().add(new ItemStack(Material.ARROW, 1));
         }
     }
 
