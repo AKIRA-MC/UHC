@@ -6,6 +6,8 @@ import fr.akiramc.bukkit.scoreboard.sidebar.entries.KeyValueSidebarEntry;
 import fr.akiramc.bukkit.scoreboard.sidebar.entries.SidebarEntry;
 import fr.akiramc.bukkit.scoreboard.sidebar.entries.SimpleSidebarEntry;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.team.Team;
+import fr.akiramc.uhc.game.team.TeamHandler;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.game.team.EngineTeamHandler;
@@ -26,17 +28,30 @@ public class GameInfoAddon extends SidebarAddon {
     @Override
     public Iterable<? extends SidebarEntry> registerEntries(Sidebar sidebar, List<SidebarEntry> list) {
         return Arrays.asList(
-                new SimpleSidebarEntry(sidebar, "Informations") {
+                new KeyValueSidebarEntry(sidebar) {
                     @Override
                     public String getLine(Player player, List<String> slots, int position, int remainingSize) {
+                        Module module = gameEngine.getModuleHandler().getCurrentModule();
+                        if (module.isClassicLayout()) {
+                            return "§3┃ §f§lInformations    ";
+                        }
+
                         ChatColor color = gameEngine.getModuleHandler().getCurrentModule().getScoreboardDarkColor();
                         return color + "┃ §f§lInformations    ";
                     }
                 },
-                new KeyValueSidebarEntry(sidebar, "Groupes") {
+                new KeyValueSidebarEntry(sidebar) {
                     @Override
                     public String getKey() {
                         Module module = gameEngine.getModuleHandler().getCurrentModule();
+                        if (module.isClassicLayout()) {
+                            if (module.hasTeam() && gameEngine.getGameHandler().getGameConfiguration().getTeams().getTeamSize() > 1) {
+                                return "Teams";
+                            }
+
+                            return "Joueurs";
+                        }
+
                         if (module.hasTeam()) {
                             return "Épisode";
                         }
@@ -47,6 +62,16 @@ public class GameInfoAddon extends SidebarAddon {
                     @Override
                     public String getValue() {
                         Module module = gameEngine.getModuleHandler().getCurrentModule();
+                        TeamHandler teamHandler = gameEngine.getGameHandler().getTeamHandler();
+                        if (module.isClassicLayout()) {
+                            if (module.hasTeam() && gameEngine.getGameHandler().getGameConfiguration().getTeams().getTeamSize() > 1) {
+                                int normalAmount = gameEngine.getGameHandler().getPlayers().size();
+                                return "§b" + teamHandler.getAliveTeams() + " §7(" + normalAmount + ")" + "§b";
+                            } else {
+                                return "§b" + gameEngine.getGameHandler().getPlayers().size() + "/" + gameEngine.getGameHandler().getTotalPlayers();
+                            }
+                        }
+
                         if (module.hasTeam()) {
                             return module.getScoreboardLightColor().toString() + gameEngine.getGameHandler().getEpisodeHandler().getEpisode();
                         }
@@ -54,15 +79,48 @@ public class GameInfoAddon extends SidebarAddon {
                         return module.getScoreboardLightColor().toString() + gameEngine.getGameHandler().getGroupHandler().getGroupSize();
                     }
                 },
-                new KeyValueSidebarEntry(sidebar, "Timer") {
+                new KeyValueSidebarEntry(sidebar) {
+                    @Override
+                    public String getKey() {
+                        Module module = gameEngine.getModuleHandler().getCurrentModule();
+                        if (module.isClassicLayout()) {
+                            return "Kills";
+                        }
+
+                        return "Timer";
+                    }
+
                     @Override
                     public String getValueFor(Player player) {
+                        GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
                         Module module = gameEngine.getModuleHandler().getCurrentModule();
+                        if (module.isClassicLayout()) {
+                            int teamKills = -1;
+                            Team team = profile.getTeam();
+                            if (team != null) {
+                                teamKills = 0;
+                                for (GameProfile memberProfile : team.getMembers()) {
+                                    teamKills += memberProfile.getKills();
+                                }
+                            }
+                            String addon = teamKills == -1 ? "" : " §7(Équipe: " + teamKills + ")" + "§b";
+                            return "§b" + profile.getKills() + addon;
+                        }
+
                         if (module.isShowTimers()) {
                             return null;
                         }
 
-                        return module.getScoreboardLightColor().toString() + formatTime(gameEngine.getGameHandler().getDuration());
+                        int teamKills = -1;
+                        Team team = profile.getTeam();
+                        if (team != null) {
+                            teamKills = 0;
+                            for (GameProfile memberProfile : team.getMembers()) {
+                                teamKills += memberProfile.getKills();
+                            }
+                        }
+                        String addon = teamKills == -1 ? "" : " §7(Équipe: " + teamKills + ")" + module.getScoreboardLightColor();
+                        return module.getScoreboardLightColor().toString() + profile.getKills() + addon;
                     }
 
                     public String formatTime(int seconds) {

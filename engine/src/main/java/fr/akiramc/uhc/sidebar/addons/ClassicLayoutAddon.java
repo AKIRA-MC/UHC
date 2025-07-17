@@ -36,6 +36,10 @@ public class ClassicLayoutAddon extends SidebarAddon {
                             return null;
                         }
 
+                        if (module.isShowTimers()) {
+                            return null;
+                        }
+
                         return color + "┃ §f§lPartie";
                     }
                 },
@@ -58,6 +62,10 @@ public class ClassicLayoutAddon extends SidebarAddon {
                             return null;
                         }
 
+                        if (module.isShowTimers()) {
+                            return null;
+                        }
+
                         if (teamHandler.hasTeams()) {
                             ChatColor lightColor = module.getScoreboardLightColor();
                             return lightColor.toString() + teamHandler.getAliveTeams() + " §7(" + normalAmount + ")" + lightColor;
@@ -73,6 +81,10 @@ public class ClassicLayoutAddon extends SidebarAddon {
                         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
                         Module module = gameEngine.getModuleHandler().getCurrentModule();
                         if (!module.isClassicLayout()) {
+                            return null;
+                        }
+
+                        if (module.isShowTimers()) {
                             return null;
                         }
 
@@ -93,6 +105,10 @@ public class ClassicLayoutAddon extends SidebarAddon {
                     public String getLine(Player player, List<String> list, int i, int i1) {
                         Module module = gameEngine.getModuleHandler().getCurrentModule();
                         if (!module.isClassicLayout()) {
+                            return null;
+                        }
+
+                        if (module.isShowTimers()) {
                             return null;
                         }
 

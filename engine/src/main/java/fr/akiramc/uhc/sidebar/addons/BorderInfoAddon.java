@@ -34,6 +34,11 @@ public class BorderInfoAddon extends SidebarAddon {
                     @Override
                     public String getLine(Player player, List<String> slots, int position, int remainingSize) {
                         ChatColor color = gameEngine.getModuleHandler().getCurrentModule().getScoreboardDarkColor();
+                        Module module = gameEngine.getModuleHandler().getCurrentModule();
+                        if (module.isClassicLayout()) {
+                            color = ChatColor.DARK_GREEN;
+                        }
+
                         return color + "┃ §f§lBordure";
                     }
                 },
@@ -44,15 +49,25 @@ public class BorderInfoAddon extends SidebarAddon {
                         if (!border.contains(".")) {
                             border += ".0";
                         }
+                        ChatColor color = gameEngine.getModuleHandler().getCurrentModule().getScoreboardLightColor();
                         Module module = gameEngine.getModuleHandler().getCurrentModule();
-                        return module.getScoreboardLightColor() + ChatColor.BOLD.toString() + "± " + module.getScoreboardLightColor() + border;
+                        if (module.isClassicLayout()) {
+                            color = ChatColor.GREEN;
+                        }
+
+                        return color + ChatColor.BOLD.toString() + "± " + color + border;
                     }
                 },
                 new KeyValueSidebarEntry(sidebar, "Centre") {
                     @Override
                     public String getValueFor(Player player) {
                         Module module = gameEngine.getModuleHandler().getCurrentModule();
-                        return module.getScoreboardLightColor() + gameEngine.getProfileHandler().getProfile(player).getArrowString(
+                        ChatColor color = gameEngine.getModuleHandler().getCurrentModule().getScoreboardLightColor();
+                        if (module.isClassicLayout()) {
+                            color = ChatColor.GREEN;
+                        }
+
+                        return color + gameEngine.getProfileHandler().getProfile(player).getArrowString(
                                 new Location(gameEngine.getWorldHandler().getGameWorld(), 0, 100, 0));
                     }
                 }

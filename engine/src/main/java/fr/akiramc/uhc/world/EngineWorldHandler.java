@@ -103,10 +103,6 @@ public class EngineWorldHandler implements WorldHandler {
 
         this.loadWorld();
         this.loadRecipes();
-
-        FancyIp.MAIN_COLOR = ChatColor.YELLOW;
-        FancyIp.CENTER_COLOR = ChatColor.WHITE;
-        FancyIp.INTERMEDIATE_COLOR = ChatColor.GOLD;
     }
 
     private void loadRecipes() {
