@@ -64,7 +64,7 @@ public class GlobalListener implements Listener {
 
             String message = event.getMessage();
             boolean teamChat = gameEngine.getGameHandler().getGameState() != GameState.WAITING && !message.startsWith("!");
-            if (teamChat && message.startsWith("!")) {
+            if (!teamChat && message.startsWith("!")) {
                 message = message.substring(1);
             }
             if (teamChat) {
