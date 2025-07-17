@@ -26,17 +26,12 @@ public class GlobalListener implements Listener {
         Player player = event.getPlayer();
         GameProfile profile = gameEngine.getProfileHandler().getProfile(player);
         GameState gameState = gameEngine.getGameHandler().getGameState();
-        if (!profile.isAlive()) {
+        if (!profile.isAlive() && gameState == GameState.PLAYING) {
             event.setCancelled(true);
-            String spectatorMessage = "§7[Spectateur] " + player.getName() + " §8» §f" + event.getMessage();
+            String spectatorMessage = "§7§lSPEC.§7 " + player.getName() + " §8» §f" + event.getMessage();
 
             for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
                 GameProfile onlineProfile = gameEngine.getProfileHandler().getProfile(onlinePlayer);
-
-                if (gameState != GameState.PLAYING || gameHandler.getWinHandler().isWon()) {
-                    onlinePlayer.sendMessage(spectatorMessage);
-                    continue;
-                }
 
                 if (!onlineProfile.isAlive()) {
                     onlinePlayer.sendMessage(spectatorMessage);

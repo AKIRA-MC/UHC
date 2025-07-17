@@ -361,7 +361,7 @@ public class EngineGameProfile implements GameProfile {
                 if (killer == null || module.isHideKiller()) {
                     Bukkit.broadcastMessage(CC.prefix(prefix + name + " §fest mort.", CC.UHC_PREFIX));
                 } else {
-                    Bukkit.broadcastMessage(CC.prefix(prefix + name + " §fa été tué par " + killerPrefix + killer.getName(), CC.UHC_PREFIX));
+                    Bukkit.broadcastMessage(CC.prefix(prefix + name + " §ea été tué(e) par " + killerPrefix + killer.getName(), CC.UHC_PREFIX));
                 }
                 deathLocation.getWorld().playSound(deathLocation, Sound.IRONGOLEM_DEATH, 1f, 1f);
                 deathLocation.getWorld().spigot().strikeLightningEffect(deathLocation, true);
@@ -779,7 +779,7 @@ public class EngineGameProfile implements GameProfile {
             arrow = GlobalUtils.getArrow(player.getLocation().clone(), location);
         }
         if (showDistance) {
-            return arrow + " (" + distance + "m)";
+            return distance + " " + arrow;
         }
 
         return arrow;

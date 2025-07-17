@@ -64,7 +64,7 @@ public class GameSidebarHandler {
         if (module.hasRoles()) {
             lobbySidebar.updateTitle(module.getMainColor() + ChatColor.BOLD.toString() + module.getDisplayName());
         } else {
-            lobbySidebar.updateTitle(module.getMainColor() + ChatColor.BOLD.toString() + gameEngine.getGameHandler().getGameConfiguration().getName());
+            lobbySidebar.updateTitle("§6§l☰ " + module.getMainColor() + ChatColor.BOLD + gameEngine.getGameHandler().getGameConfiguration().getName() + " §6§l☰");
         }
     }
 }

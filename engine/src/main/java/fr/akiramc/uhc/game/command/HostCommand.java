@@ -77,7 +77,7 @@ public class HostCommand {
             return;
         }
 
-        Bukkit.broadcastMessage("§f §f\n§7┃ §e§lHOTE " + player.getName() + " §8» §f" + message + "\n§f §f");
+        Bukkit.broadcastMessage("§f §f\n§7┃ §e§lHOTE §e" + player.getName() + " §f§l» §f" + message + "\n§f §f");
     }
 
     @SubCommand(names = {"op", "add"}, description = "Ajouter un hôte", priority = 2)
