@@ -102,8 +102,8 @@ public class EngineModuleHandler implements ModuleHandler {
             gameConfiguration.getNether().setNether(mode.getWorldTypes().contains(WorldType.NETHER));
         }
 
-        FancyIp.MAIN_COLOR = module.getMainColor();
-        FancyIp.INTERMEDIATE_COLOR = module.getSecondaryColor() == module.getMainColor() ? ChatColor.GRAY : module.getSecondaryColor();
+        FancyIp.MAIN_COLOR = module.getMainColor() == module.getSecondaryColor() ? ChatColor.GOLD : module.getMainColor();
+        FancyIp.INTERMEDIATE_COLOR = module.getSecondaryColor() == module.getMainColor() ? ChatColor.YELLOW : module.getSecondaryColor();
     }
 
     @Override

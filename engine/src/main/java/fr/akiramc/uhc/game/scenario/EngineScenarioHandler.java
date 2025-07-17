@@ -127,4 +127,10 @@ public class EngineScenarioHandler implements ScenarioHandler {
     public Collection<Scenario> getScenarios() {
         return Collections.unmodifiableCollection(scenarios);
     }
+
+    @Override
+    public <T extends Scenario> T getEnabledScenario(Class<T> scenarioClass) {
+        return getEnabledScenarios().stream().filter(scenarioClass::isInstance)
+                .map(scenarioClass::cast).findFirst().orElse(null);
+    }
 }

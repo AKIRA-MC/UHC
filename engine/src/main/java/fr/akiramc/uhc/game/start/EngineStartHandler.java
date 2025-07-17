@@ -107,12 +107,15 @@ public class EngineStartHandler implements StartHandler {
         // Handles all the different start methods of the game
         Timers.handleStart(gameEngine, gameHandler);
 
+        Module module = gameEngine.getModuleHandler().getCurrentModule();
         gameHandler.getPlayingPlayers().clear();
         gameHandler.getPlayingPlayers().addAll(gameHandler.getPlayers());
 
         gameHandler.getEpisodeHandler().startEpisodeTask();
-        gameHandler.getCycleHandler().startCycleTask();
-        gameHandler.getGroupHandler().startGroupTask();
+        if (module.hasRoles()) {
+            gameHandler.getCycleHandler().startCycleTask();
+            gameHandler.getGroupHandler().startGroupTask();
+        }
         gameEngine.getActionBarHandler().startActionBarTask();
         gameHandler.getTeamHandler().startTeamTask();
 
@@ -138,7 +141,6 @@ public class EngineStartHandler implements StartHandler {
                 return;
             }
 
-            Module module = gameEngine.getModuleHandler().getCurrentModule();
             UHCMode mode = API.getModeHandler().getMode(module.getModeId());
             ModePrice modePrice = mode.getPrice();
             if (modePrice.isEnable()) {
@@ -152,6 +154,7 @@ public class EngineStartHandler implements StartHandler {
 
         this.setStarting(false);
         gameHandler.setGameState(GameState.PLAYING);
+        gameHandler.setTotalPlayers(gameHandler.getPlayers().size());
 
         // give the starter inventory to everyone
         for (UUID uuid : gameHandler.getPlayers()) {
@@ -169,8 +172,6 @@ public class EngineStartHandler implements StartHandler {
         gameHandler.getScenarioHandler().handleStart();
 
         new DisconnectTask(gameHandler.getGameEngine());
-
-        Module module = gameEngine.getModuleHandler().getCurrentModule();
 
         TextComponent rulesComponent = new TextComponent(CC.prefix("§eRègles et détails de la partie. §6[§e§lClique§e - ➲§6]", CC.UHC_PREFIX));
         rulesComponent.setHoverEvent(CC.hover("§eCliquez pour voir les règles et détails de la partie."));
