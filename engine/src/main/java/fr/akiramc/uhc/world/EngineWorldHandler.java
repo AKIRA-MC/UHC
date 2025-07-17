@@ -98,6 +98,9 @@ public class EngineWorldHandler implements WorldHandler {
         BukkitEngine.getInstance().getFootballHandler().setFootballWrapper(new GameFootballWrapper(gameEngine, this));
 
         this.loadWorld();
+        FancyIp.MAIN_COLOR = ChatColor.YELLOW;
+        FancyIp.CENTER_COLOR = ChatColor.WHITE;
+        FancyIp.INTERMEDIATE_COLOR = ChatColor.GOLD;
     }
 
     public void loadHologram(String hostName) {
