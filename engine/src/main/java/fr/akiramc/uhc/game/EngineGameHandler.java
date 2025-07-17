@@ -86,6 +86,8 @@ public class EngineGameHandler implements GameHandler {
     private boolean privateServer;
     private boolean cancelledShutdown = false;
 
+    private int totalPlayers = 0;
+
     public EngineGameHandler(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
 
