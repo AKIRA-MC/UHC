@@ -56,6 +56,7 @@ public class GoneFishingScenario extends WrappedScenario {
     public void onGameStart() {
         ItemBuilder builder = new ItemBuilder(Material.FISHING_ROD);
         builder.addEnchant(Enchantment.LUCK, 255);
+        builder.setInfinityDurability();
 
         int lureValue = this.getConfiguration(LureConfiguration.class).getValue();
         if (lureValue > 0) {
