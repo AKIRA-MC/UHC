@@ -94,7 +94,8 @@ public class Team {
     }
 
     public String getGroupName() {
-        String groupName = (invisible ? "-" : "") + "z" + baseColor.getChar() + name;
+        int symbol = hasSymbol() ? this.symbol.charAt(0) : ' ';
+        String groupName = (invisible ? "-" : "") + "z" + baseColor.getChar() + name + symbol;
         if (groupName.length() > 16) {
             groupName = groupName.substring(0, 16);
         }

@@ -29,7 +29,7 @@ public class TeamTask extends BukkitRunnable {
     public TeamTask(EngineTeamHandler teamHandler) {
         this.teamHandler = teamHandler;
 
-        this.runTaskTimer(teamHandler.getGameEngine(), 0, 5);
+        this.runTaskTimer(teamHandler.getGameEngine(), 0, 2);
     }
 
     @Override

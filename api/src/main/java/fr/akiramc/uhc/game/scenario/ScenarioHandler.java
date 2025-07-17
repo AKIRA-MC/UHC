@@ -25,4 +25,6 @@ public interface ScenarioHandler {
     <T extends ScenarioConfiguration> void registerAdapter(Class<T> configurationClass, ScenarioAdapter<T> adapter);
 
     ScenarioAdapter<ScenarioConfiguration> getAdapter(Class<? extends ScenarioConfiguration> configurationClass);
+
+    <T extends Scenario> T getEnabledScenario(Class<T> scenarioClass);
 }
