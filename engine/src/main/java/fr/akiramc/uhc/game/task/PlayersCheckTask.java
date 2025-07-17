@@ -3,10 +3,7 @@ package fr.akiramc.uhc.game.task;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.profile.info.GameProfile;
-import org.bukkit.Bukkit;
-import org.bukkit.GameMode;
-import org.bukkit.World;
-import org.bukkit.WorldBorder;
+import org.bukkit.*;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
@@ -56,7 +53,27 @@ public class PlayersCheckTask extends BukkitRunnable {
                         || player.getLocation().getZ() < -border.getSize() / 2
                         || player.getLocation().getY() < 0)) {
                     if (alive) {
-                        
+                        Location playerLoc = player.getLocation();
+                        double borderRadius = border.getSize() / 2;
+
+                        double clampedX = Math.max(-borderRadius, Math.min(borderRadius, playerLoc.getX()));
+                        double clampedZ = Math.max(-borderRadius, Math.min(borderRadius, playerLoc.getZ()));
+
+                        if (Math.abs(playerLoc.getX()) > borderRadius) {
+                            clampedX = playerLoc.getX() > 0 ? borderRadius : -borderRadius;
+                        }
+                        if (Math.abs(playerLoc.getZ()) > borderRadius) {
+                            clampedZ = playerLoc.getZ() > 0 ? borderRadius : -borderRadius;
+                        }
+
+                        int highestY = world.getHighestBlockYAt((int) clampedX, (int) clampedZ);
+                        int safeY = Math.max(1, Math.min(highestY + 1, world.getMaxHeight() - 2));
+
+                        Location teleportLocation = new Location(world, clampedX, safeY, clampedZ);
+                        teleportLocation.setYaw(playerLoc.getYaw());
+                        teleportLocation.setPitch(playerLoc.getPitch());
+
+                        player.teleport(teleportLocation);
                     } else {
                         player.teleport(world.getSpawnLocation());
                     }
