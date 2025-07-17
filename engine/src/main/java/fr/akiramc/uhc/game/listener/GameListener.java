@@ -213,7 +213,8 @@ public class GameListener implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onSuffocationDamage(EntityDamageEvent event) {
-        if (event.getEntity() instanceof Player && event.getCause() == EntityDamageEvent.DamageCause.SUFFOCATION) {
+        boolean roles = gameEngine.getModuleHandler().getCurrentModule().hasRoles();
+        if (event.getEntity() instanceof Player && event.getCause() == EntityDamageEvent.DamageCause.SUFFOCATION && roles) {
             event.setCancelled(true);
         }
     }
@@ -1112,6 +1113,25 @@ public class GameListener implements Listener {
         if (splashPotion.getLevel() > level) {
             event.setCancelled(true);
             player.sendMessage(CC.error("§cLes potions de §4" + potionName + " §cdu niveau §4" + splashPotion.getLevel() + " §csont désactivées."));
+        }
+    }
+
+    @EventHandler
+    public void onItemBurn(EntityCombustEvent event) {
+        if (event.getEntity() instanceof Item) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onItemBurn(EntityDamageEvent event) {
+        if (event.getEntity() instanceof Item) {
+            EntityDamageEvent.DamageCause cause = event.getCause();
+            if (cause == EntityDamageEvent.DamageCause.FIRE ||
+                    cause == EntityDamageEvent.DamageCause.FIRE_TICK ||
+                    cause == EntityDamageEvent.DamageCause.LAVA) {
+                event.setCancelled(true);
+            }
         }
     }
 }
