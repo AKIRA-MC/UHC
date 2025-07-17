@@ -11,6 +11,7 @@ import fr.akiramc.bukkit.hologram.HologramBuilder;
 import fr.akiramc.bukkit.hologram.line.SpacerLine;
 import fr.akiramc.bukkit.hologram.line.TextLine;
 import fr.akiramc.bukkit.nametag.NametagHandler;
+import fr.akiramc.bukkit.scoreboard.animation.FancyIp;
 import fr.akiramc.bukkit.util.Cuboid;
 import fr.akiramc.bukkit.util.block.BlockLocation;
 import fr.akiramc.bukkit.util.block.BlockUtils;
@@ -39,6 +40,9 @@ import org.bukkit.block.Block;
 import org.bukkit.craftbukkit.v1_8_R3.CraftChunk;
 import org.bukkit.craftbukkit.v1_8_R3.CraftWorld;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.Recipe;
+import org.bukkit.inventory.ShapelessRecipe;
 import org.bukkit.plugin.PluginManager;
 
 import java.io.File;
@@ -98,9 +102,20 @@ public class EngineWorldHandler implements WorldHandler {
         BukkitEngine.getInstance().getFootballHandler().setFootballWrapper(new GameFootballWrapper(gameEngine, this));
 
         this.loadWorld();
+        this.loadRecipes();
+
         FancyIp.MAIN_COLOR = ChatColor.YELLOW;
         FancyIp.CENTER_COLOR = ChatColor.WHITE;
         FancyIp.INTERMEDIATE_COLOR = ChatColor.GOLD;
+    }
+
+    private void loadRecipes() {
+        Recipe recipe = new ShapelessRecipe(new ItemStack(Material.STRING))
+                .addIngredient(Material.WOOL)
+                .addIngredient(Material.WOOL)
+                .addIngredient(Material.WOOL)
+                .addIngredient(Material.WOOL);
+        Bukkit.addRecipe(recipe);
     }
 
     public void loadHologram(String hostName) {
