@@ -31,7 +31,7 @@ public class DropRateMenu extends GlassMenu {
                 "§7Permet de changer le taux",
                 "§7de drop des pommes.",
                 "",
-                " §8» §7Taux actuel: §a" + rate + "%",
+                " §a▪ §fTaux actuel: §a" + rate + "%",
                 "",
                 CC.CLICK_ME
         ).setAmount(rate);
@@ -43,7 +43,7 @@ public class DropRateMenu extends GlassMenu {
                 "§7Permet de changer le taux",
                 "§7de drop de flint.",
                 "",
-                " §8» §7Taux actuel: §a" + rate + "%",
+                " §a▪ §fTaux actuel: §a" + rate + "%",
                 "",
                 CC.CLICK_ME
         ).setAmount(rate);
@@ -55,7 +55,7 @@ public class DropRateMenu extends GlassMenu {
                 "§7Permet de changer le taux",
                 "§7de drop d'ender pearl.",
                 "",
-                " §8» §7Taux actuel: §a" + rate + "%",
+                " §a▪ §fTaux actuel: §a" + rate + "%",
                 "",
                 CC.CLICK_ME
         ).setAmount(rate);

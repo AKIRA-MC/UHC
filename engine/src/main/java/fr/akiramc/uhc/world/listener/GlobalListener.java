@@ -28,7 +28,7 @@ public class GlobalListener implements Listener {
         GameState gameState = gameEngine.getGameHandler().getGameState();
         if (!profile.isAlive() && gameState == GameState.PLAYING) {
             event.setCancelled(true);
-            String spectatorMessage = "§7§lSPEC.§7 " + player.getName() + " §8» §f" + event.getMessage();
+            String spectatorMessage = "§7§lSPEC.§7 " + player.getName() + " §8§l» §f" + event.getMessage();
 
             for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
                 GameProfile onlineProfile = gameEngine.getProfileHandler().getProfile(onlinePlayer);
@@ -69,7 +69,7 @@ public class GlobalListener implements Listener {
                     if (member.isAlive()) {
                         Player target = Bukkit.getPlayer(member.getUniqueId());
                         if (target != null) {
-                            target.sendMessage(team.getPrefix() + player.getName() + " §8» §7" + message);
+                            target.sendMessage(team.getPrefix() + player.getName() + " §8§l» §7" + message);
                         }
                     }
                 }
@@ -77,7 +77,7 @@ public class GlobalListener implements Listener {
                 boolean hasGlobalPrefix = gameEngine.getGameHandler().getGameState() != GameState.WAITING;
                 String prefix = team.getPrefix();
                 event.setCancelled(true);
-                Bukkit.broadcastMessage((hasGlobalPrefix ? "§f(Global) " : "") + prefix + player.getName() + " §8» §f" + message);
+                Bukkit.broadcastMessage((hasGlobalPrefix ? "§f(Global) " : "") + prefix + player.getName() + " §8§l» §f" + message);
             }
         }
     }

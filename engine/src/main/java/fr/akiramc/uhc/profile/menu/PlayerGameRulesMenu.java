@@ -44,22 +44,22 @@ public class PlayerGameRulesMenu extends GlassMenu {
         ConfigurationRules rules = configuration.getRules();
 
         buttons.put(10, new DisplayButton(new ItemBuilder(Material.ITEM_FRAME).setName("§6§lRègles").setLore(
-                " §8» §7End: §e" + format(false),
-                " §8» §7Nether: §e" + format(false),
+                " §e▪ §fEnd: §e" + format(false),
+                " §e▪ §fNether: §e" + format(false),
                 " ",
-                " §8» §7Diamond Limit: §e" + configuration.getLimits().getDiamondLimit(),
-                " §8» §7Absorption: §e" + (true),
-                " §8» §7Cycle Jour/Nuit: §e" + TimeUtil.getReallyNiceTime2(configuration.getTimers().getCycleTimer() * 1000L),
+                " §e▪ §fDiamond Limit: §e" + configuration.getLimits().getDiamondLimit(),
+                " §e▪ §fAbsorption: §e" + (true),
+                " §e▪ §fCycle Jour/Nuit: §e" + TimeUtil.getReallyNiceTime2(configuration.getTimers().getCycleTimer() * 1000L),
                 " ",
-                " §8» §7Bordure Initiale: §e±" + configuration.getBorder().getInitialBorder(),
-                " §8» §7Bordure Finale: §e±" + configuration.getBorder().getFinalBorder(),
-                " §8» §7Vitesse: §e" + configuration.getBorder().getBorderBlockPerSecond() + " b/s"
+                " §8▪ §fBordure Initiale: §e±" + configuration.getBorder().getInitialBorder(),
+                " §8▪ §fBordure Finale: §e±" + configuration.getBorder().getFinalBorder(),
+                " §e▪ §fVitesse: §e" + configuration.getBorder().getBorderBlockPerSecond() + " b/s"
         ).toItemStack()));
 
         buttons.put(11, new DisplayButton(new ItemBuilder(Material.WATCH).setName("§6§lTimers").setLore(
-                " §8» §7PvP: §e" + TimeUtil.getReallyNiceTime2(configuration.getTimers().getPvPTimer() * 1000L),
-                " §8» §7Bordure: §e" + TimeUtil.getReallyNiceTime2(configuration.getTimers().getBorderTimer() * 1000L),
-                " §8» §7Invulnérabilité: §e00:30"
+                " §e▪ §fPvP: §e" + TimeUtil.getReallyNiceTime2(configuration.getTimers().getPvPTimer() * 1000L),
+                " §e▪ §fBordure: §e" + TimeUtil.getReallyNiceTime2(configuration.getTimers().getBorderTimer() * 1000L),
+                " §e▪ §fInvulnérabilité: §e00:30"
         ).toItemStack()));
 
         String host;
@@ -74,38 +74,38 @@ public class PlayerGameRulesMenu extends GlassMenu {
             }
         }
         buttons.put(22, new DisplayButton(new ItemBuilder(Material.INK_SACK).setDurability(6).setName("§6§lGame").setLore(
-                " §8» §7Slots: §e" + configuration.getSlots(),
-                " §8» §7Whitelist: §e" + format(gameHandler.getWhitelistHandler().isWhitelist()),
-                " §8» §7Spectateurs: §e" + format(configuration.isSpectator()),
-                " §8» §7Nom du Serveur: §e" + (configuration.getName()),
-                " §8» §7Host: §e" + host,
-                " §8» §7Mode de Jeu: §e" + gameEngine.getModuleHandler().getCurrentModule().getName()
+                " §e▪ §fSlots: §e" + configuration.getSlots(),
+                " §e▪ §fWhitelist: §e" + format(gameHandler.getWhitelistHandler().isWhitelist()),
+                " §e▪ §fSpectateurs: §e" + format(configuration.isSpectator()),
+                " §e▪ §fNom du Serveur: §e" + (configuration.getName()),
+                " §e▪ §fHost: §e" + host,
+                " §e▪ §fMode de Jeu: §e" + gameEngine.getModuleHandler().getCurrentModule().getName()
         ).toItemStack()));
 
         buttons.put(15, new DisplayButton(new ItemBuilder(Material.DIAMOND_SWORD).setName("§6§lRègles").setLore(
-                " §8» §7Casque en Diamant: §e" + format(rules.isDiamondHelmet()),
-                " §8» §7Plastron en Diamant: §e" + format(rules.isDiamondChestplate()),
-                " §8» §7Pantalon en Diamant: §e" + format(rules.isDiamondLeggings()),
-                " §8» §7Bottes en Diamant: §e" + format(rules.isDiamondBoots()),
-                " §8» §7Knockback: §e" + format(rules.isKnockback()),
+                " §e▪ §fCasque en Diamant: §e" + format(rules.isDiamondHelmet()),
+                " §e▪ §fPlastron en Diamant: §e" + format(rules.isDiamondChestplate()),
+                " §e▪ §fPantalon en Diamant: §e" + format(rules.isDiamondLeggings()),
+                " §e▪ §fBottes en Diamant: §e" + format(rules.isDiamondBoots()),
+                " §e▪ §fKnockback: §e" + format(rules.isKnockback()),
                 " ",
-                " §8» §7Punch: §e" + format(rules.isPunch()),
-                " §8» §7Rod: §e" + format(rules.isFishingRod()),
-                " §8» §7Lave: §e" + format(rules.isLavaBucket()),
-                " §8» §7Dig Down: §e" + format(rules.isDigDown()),
-                " §8» §7Tower: §e" + format(rules.isTowers()),
+                " §e▪ §fPunch: §e" + format(rules.isPunch()),
+                " §e▪ §fRod: §e" + format(rules.isFishingRod()),
+                " §e▪ §fLave: §e" + format(rules.isLavaBucket()),
+                " §e▪ §fDig Down: §e" + format(rules.isDigDown()),
+                " §e▪ §fTower: §e" + format(rules.isTowers()),
                 " ",
-                " §8» §7Ender Pearl: §e" + format(rules.isEnderPearl()),
-                " §8» §7Horse: §e" + format(rules.isHorses()),
-                " §8» §7Briquets: §e" + format(rules.isFlintAndSteel())
+                " §e▪ §fEnder Pearl: §e" + format(rules.isEnderPearl()),
+                " §e▪ §fHorse: §e" + format(rules.isHorses()),
+                " §e▪ §fBriquets: §e" + format(rules.isFlintAndSteel())
         ).toItemStack()));
 
         List<String> scenarios = new ArrayList<>();
         for (Scenario scenario : gameEngine.getGameHandler().getScenarioHandler().getEnabledScenarios()) {
-            scenarios.add(" §8» §7" + scenario.getName());
+            scenarios.add(" §8▪ §7" + scenario.getName());
         }
         if (scenarios.isEmpty()) {
-            scenarios.add(" §8» §cAucun scénario");
+            scenarios.add(" §4▪ §cAucun scénario");
         }
 
         scenarios.add(" ");
@@ -128,26 +128,26 @@ public class PlayerGameRulesMenu extends GlassMenu {
         });
 
         buttons.put(28, new DisplayButton(new ItemBuilder(Material.APPLE).setName("§6§lDrop Rates").setLore(
-                " §8» §7Apple Rate: §e" + configuration.getRates().getAppleRate() + "%",
-                " §8» §7Flint Rate: §e" + configuration.getRates().getFlintRate() + "%",
-                " §8» §7Pearl Rate: §e" + configuration.getRates().getEnderPearlRate() + "%",
-                " §8» §7XP Rate: §e" + configuration.getRates().getExperienceRate() + "%"
+                " §e▪ §fApple Rate: §e" + configuration.getRates().getAppleRate() + "%",
+                " §e▪ §fFlint Rate: §e" + configuration.getRates().getFlintRate() + "%",
+                " §e▪ §fPearl Rate: §e" + configuration.getRates().getEnderPearlRate() + "%",
+                " §e▪ §fXP Rate: §e" + configuration.getRates().getExperienceRate() + "%"
         ).toItemStack()));
 
         buttons.put(29, new DisplayButton(new ItemBuilder(Material.POTION).setName("§6§lPotions").setLore(
-                " §8» §7Potions: §e" + format(configuration.getRules().isPotions())
+                " §e▪ §fPotions: §e" + format(configuration.getRules().isPotions())
         ).toItemStack()));
 
         buttons.put(33, new DisplayButton(new ItemBuilder(Material.ENCHANTED_BOOK).setName("§6§lEnchantements").setLore(
-                " §8» §7Protection Fer: §e" + configuration.getEnchantments().getIronProtectionLimit() + " Maximum",
-                " §8» §7Protection Diamant: §e" + configuration.getEnchantments().getDiamondProtectionLimit() + " Maximum",
+                " §e▪ §fProtection Fer: §e" + configuration.getEnchantments().getIronProtectionLimit() + " Maximum",
+                " §e▪ §fProtection Diamant: §e" + configuration.getEnchantments().getDiamondProtectionLimit() + " Maximum",
                 " ",
-                " §8» §7Sharpness Fer: §e" + configuration.getEnchantments().getIronSharpnessLimit() + " Maximum",
-                " §8» §7Sharpness Diamant: §e" + configuration.getEnchantments().getDiamondSharpnessLimit() + " Maximum",
+                " §e▪ §fSharpness Fer: §e" + configuration.getEnchantments().getIronSharpnessLimit() + " Maximum",
+                " §e▪ §fSharpness Diamant: §e" + configuration.getEnchantments().getDiamondSharpnessLimit() + " Maximum",
                 " ",
-                " §8» §7Power: §e" + configuration.getEnchantments().getPowerLimit() + " Maximum",
-                " §8» §7Fire Aspect: §e" + format(false),
-                " §8» §7Flame: §e" + format(false)
+                " §e▪ §fPower: §e" + configuration.getEnchantments().getPowerLimit() + " Maximum",
+                " §e▪ §fFire Aspect: §e" + format(false),
+                " §e▪ §fFlame: §e" + format(false)
         ).toItemStack()));
 
         buttons.put(34, new Button() {

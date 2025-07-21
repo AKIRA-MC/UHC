@@ -61,15 +61,15 @@ public class EditScenariosMenu extends PaginatedMenu {
             lore.add("§7fait partie de la configuration");
             lore.add("§e" + scenario.getCategory().getName() + "§7.");
             lore.add(" ");
-            lore.add("§8┃ Description:");
+            lore.add("§6┃ §f§lDescription:");
             for (String s : scenario.getDescription()) {
-                lore.add(" §8» §7" + s);
+                lore.add(" §8▪ §7" + s);
             }
             if (!scenario.getConfigurations().isEmpty()) {
                 lore.add(" ");
-                lore.add("§8┃ Configuration:");
+                lore.add("§6┃ §f§lConfiguration:");
                 for (ScenarioConfiguration configuration : scenario.getConfigurations()) {
-                    lore.add(" §8» §7" + configuration.getName() + ": " + configuration.getColor() + configuration);
+                    lore.add(" §6▪ §f" + configuration.getName() + ": " + configuration.getColor() + configuration);
                 }
             }
 
@@ -81,9 +81,9 @@ public class EditScenariosMenu extends PaginatedMenu {
 
             if (!incompatibleScenarios.isEmpty()) {
                 lore.add(" ");
-                lore.add("§8┃ Incompatibilités:");
+                lore.add("§6┃ §f§lIncompatibilités:");
                 for (Scenario s : incompatibleScenarios) {
-                    lore.add(" §8» §c" + s.getName());
+                    lore.add(" §8▪ §c" + s.getName());
                 }
             }
 

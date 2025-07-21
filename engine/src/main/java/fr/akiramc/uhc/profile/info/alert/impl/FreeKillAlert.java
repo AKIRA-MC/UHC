@@ -13,7 +13,7 @@ public class FreeKillAlert extends EngineAlert {
 
     public FreeKillAlert(GameEngine gameEngine, EngineGameProfile targetProfile) {
         super(gameEngine, "FreeKill", new ItemStack(Material.DIAMOND_SWORD), gameEngine.getGameHandler().getDuration());
-        this.message = "§8[§cS§8] (§4FreeKill§8) §4%s §8» §c" + targetProfile.getName();
+        this.message = "§8[§c§lS§8] (§4FreeKill§8) §4%s §8» §c" + targetProfile.getName();
 
         this.variables.put("target", targetProfile.getName());
     }

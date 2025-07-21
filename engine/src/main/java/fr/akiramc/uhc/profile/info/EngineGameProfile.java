@@ -421,7 +421,7 @@ public class EngineGameProfile implements GameProfile {
         if (this.role != null) {
             String roleDeathInformation = role.getDeathInformation();
             String additionalDisplay = roleDeathInformation != null ? " §8(§f" + roleDeathInformation + "§8)" : "";
-            messages.add(" §8» §7Son rôle était: " + campDisplay + this.role.getName() + "§7." + additionalDisplay);
+            messages.add(" §6» §7Son rôle était: " + campDisplay + this.role.getName() + "§7." + additionalDisplay);
         }
         messages.add("§8§m+----------------------------------------+");
 

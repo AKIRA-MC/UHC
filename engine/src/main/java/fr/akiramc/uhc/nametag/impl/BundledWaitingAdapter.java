@@ -58,14 +58,14 @@ public class BundledWaitingAdapter implements NametagAdapter {
 
             if (!teamHandler.hasTeams()) {
                 nametags.add(new BufferedNametag(groupName,
-                        "§" + alphabetRank.get(rank) + prefixFormatted, profile.getStaff().isStaff() ? " §8[§cS§8]" : "",
+                        "§" + alphabetRank.get(rank) + prefixFormatted, profile.getStaff().isStaff() ? " §8[§c§lS§8]" : "",
                         false, true, profile.getDisplayName()));
             } else {
                 Team team = gameProfile.getTeam();
 
                 if (team == null) {
                     nametags.add(new BufferedNametag(groupName,
-                            "§" + alphabetRank.get(rank) + prefixFormatted, profile.getStaff().isStaff() ? " §8[§cS§8]" : "",
+                            "§" + alphabetRank.get(rank) + prefixFormatted, profile.getStaff().isStaff() ? " §8[§c§lS§8]" : "",
                             false, true, profile.getDisplayName()));
                     continue;
                 }

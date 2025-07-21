@@ -57,12 +57,12 @@ public class SpectatorViewMenu extends PaginatedMenu {
                         "§7menu spectateur.",
                         " "
                 ));
-                lore.add(" §8» " + (onlyTeam == null ? "§c" : "§7") + "Tous les joueurs");
+                lore.add(" §8▪ " + (onlyTeam == null ? "§c" : "§7") + "Tous les joueurs");
                 for (Team team : teams) {
                     if (team.equals(onlyTeam)) {
-                        lore.add(" §8» " + team.getPrefix() + team.getName());
+                        lore.add(" §8▪ " + team.getPrefix() + team.getName());
                     } else {
-                        lore.add(" §8» §7" + team.getName());
+                        lore.add(" §8▪ §7" + team.getName());
                     }
                 }
                 lore.add(" ");
@@ -103,15 +103,15 @@ public class SpectatorViewMenu extends PaginatedMenu {
                         "§7Permet de §achanger §7le filtrage",
                         "§7du menu §espectateur§7.",
                         " ",
-                        " §8» §7Uniquement les joueurs en vie",
-                        " §8» §7Tous les joueurs depuis le début",
+                        " §8▪ §7Uniquement les joueurs en vie",
+                        " §8▪ §7Tous les joueurs depuis le début",
                         " ",
                         "§6§l» §eCliquez-ici pour changer"
                 ));
                 if (onlyAlivePlayers) {
-                    lore.set(3, " §8» §aUniquement les joueurs en vie");
+                    lore.set(3, " §8▪ §aUniquement les joueurs en vie");
                 } else {
-                    lore.set(4, " §8» §aTous les joueurs depuis le début");
+                    lore.set(4, " §8▪ §aTous les joueurs depuis le début");
                 }
 
                 return new ItemBuilder(Heads.VALIDATE.createItemStack(player)).setName("§a§lFiltrage").setLore(lore).toItemStack();
@@ -187,21 +187,21 @@ public class SpectatorViewMenu extends PaginatedMenu {
             boolean fullAccess = gameEngine.getGameHandler().isPrivateServer() || gameEngine.getProfileHandler().getProfile(player).hasHostAccess();
 
             lore.add(" ");
-            lore.add("§8┃ Statistiques:");
-            lore.add(" §8» §7Kills: §4" + profile.getKills());
-            lore.add(" §8» §7Assists: §c" + profile.getAssists());
-            lore.add(" §8» §7Or miné: §e" + profile.getMinedGold());
-            lore.add(" §8» §7Diamants miné: §b" + profile.getMinedDiamonds());
+            lore.add("§6┃ §f§lStatistiques:");
+            lore.add(" §4▪ §7Kills: §4" + profile.getKills());
+            lore.add(" §c▪ §fAssists: §c" + profile.getAssists());
+            lore.add(" §e▪ §fOr miné: §e" + profile.getMinedGold());
+            lore.add(" §b▪ §fDiamants miné: §b" + profile.getMinedDiamonds());
             lore.add(" ");
             if (fullAccess) {
 
                 Team team = profile.getTeam() == null ? null : profile.getTeam();
 
-                lore.add("§8┃ Rôle:");
-                lore.add(" §8» §7Rôle: " + roleFormat);
-                lore.add(" §8» §7Équipe: " + (team == null ? "§cAucun" : team.getPrefix() + team.getName()));
+                lore.add("§6┃ §f§lRôle:");
+                lore.add(" §6▪ §fRôle: " + roleFormat);
+                lore.add(" §6▪ §fÉquipe: " + (team == null ? "§cAucun" : team.getPrefix() + team.getName()));
                 gameEngine.getModuleHandler().getCurrentModule().getAdditionalInformation(profile).forEach((key, value) -> {
-                    lore.add(" §8» §7" + key + ": §e" + value);
+                    lore.add(" §e▪ §f" + key + ": §e" + value);
                 });
                 lore.add(" ");
             }

@@ -11,7 +11,7 @@ public class PlayerPVEAlert extends EngineAlert {
 
     public PlayerPVEAlert(GameEngine gameEngine) {
         super(gameEngine, "Mort", new ItemStack(Material.IRON_BARDING), gameEngine.getGameHandler().getDuration());
-        this.message = "§8[§cS§8] (§4Mort§8) §4%s §8» §cPVE";
+        this.message = "§8[§c§lS§8] (§4Mort§8) §4%s §8» §cPVE";
         variables.put("Tueur", "PVE");
     }
 

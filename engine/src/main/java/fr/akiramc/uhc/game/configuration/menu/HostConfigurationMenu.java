@@ -87,7 +87,7 @@ public class HostConfigurationMenu extends GlassMenu {
                     "§7Permet de changer le nombre",
                     "§7de slots de la partie.",
                     "",
-                    " §8» §7Slots: §b" + gameEngine.getGameHandler().getGameConfiguration().getSlots(),
+                    " §b▪ §fSlots: §b" + gameEngine.getGameHandler().getGameConfiguration().getSlots(),
                     ""
             ));
             if (module.hasRoles() && !module.isRoleDistributionPerTeam()) {
@@ -163,7 +163,7 @@ public class HostConfigurationMenu extends GlassMenu {
                     "§7Permet de §bconfigurer§7 l'accès",
                     "§7à la partie.",
                     "",
-                    " §8» §7État: " + (whitelistHandler.isWhitelist() ? "§c§lFermé" : "§a§lOuvert"),
+                    " §6▪ §fÉtat: " + (whitelistHandler.isWhitelist() ? "§c§lFermé" : "§a§lOuvert"),
                     "",
                     CC.CLICK_ME
             ).toItemStack();
@@ -194,7 +194,7 @@ public class HostConfigurationMenu extends GlassMenu {
                     " "
             ));
             if (engineGameHandler.getAnnounceCooldown() > 0) {
-                lore.add(" §8» §7Délai: §c" + TimeUtil.niceTime(engineGameHandler.getAnnounceCooldown()));
+                lore.add(" §c▪ §fDélai: §c" + TimeUtil.niceTime(engineGameHandler.getAnnounceCooldown()));
                 lore.add(" ");
             }
             lore.add("§6§l» §eCliquez-ici pour annoncer");
@@ -209,14 +209,21 @@ public class HostConfigurationMenu extends GlassMenu {
                 return;
             }
 
+            if (gameEngine.getGameHandler().getWhitelistHandler().isWhitelist()) {
+                player.sendMessage(CC.prefix("§cTu dois ouvrir ta partie avant de l'annoncer.", CC.UHC_PREFIX));
+                Button.playFail(player);
+                return;
+            }
+
             if (gameEngine.getGameHandler().getAnnounceCooldown() > 0) {
                 Button.playFail(player);
                 return;
             }
 
-            player.playSound(player.getLocation(), Sound.ORB_PICKUP, 1f, 1f);
+            player.playSound(player.getLocation(), Sound.LEVEL_UP, 1f, 1f);
             player.sendMessage(CC.prefix("§fTa partie a été annoncée sur tous les §alobbies§f.", CC.UHC_PREFIX));
             gameEngine.getGameHandler().announceHost();
+            player.closeInventory();
         }
     }
 
@@ -251,7 +258,7 @@ public class HostConfigurationMenu extends GlassMenu {
                     "§7Permet de changer le nom",
                     "§7du serveur.",
                     "",
-                    " §8» §7Nom actuel: §6" + gameEngine.getGameHandler().getGameConfiguration().getName(),
+                    " §6▪ §fNom actuel: §6" + gameEngine.getGameHandler().getGameConfiguration().getName(),
                     "",
                     CC.CLICK_ME
             ).toItemStack(), "Renommer la partie", gameEngine.getGameHandler().getGameConfiguration().getName(), (player, s) -> {

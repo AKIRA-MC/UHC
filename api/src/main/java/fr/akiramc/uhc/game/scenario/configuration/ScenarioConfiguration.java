@@ -25,7 +25,7 @@ public interface ScenarioConfiguration {
     default ItemStack toItemStack() {
         List<String> lore = new ArrayList<>(this.getDescription());
         lore.add(" ");
-        lore.add(" §8» §7Valeur actuelle: §e" + this.getColor() + this);
+        lore.add(" §a▪ §fValeur actuelle: §e" + this.getColor() + this);
         lore.add(" ");
         lore.add("§6§l» §eCliquez-ici pour changer");
 

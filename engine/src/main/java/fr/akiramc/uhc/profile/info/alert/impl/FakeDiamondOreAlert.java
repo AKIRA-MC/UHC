@@ -21,7 +21,7 @@ public class FakeDiamondOreAlert extends ScheduledAlert {
 
     @Override
     public String getMessage(GameProfile gameProfile) {
-        return "§8[§cS§8] (§bFake Diamond§8) §b" + gameProfile.getName() + " §8» §b" + minedDiamonds;
+        return "§8[§c§lS§8] (§bFake Diamond§8) §b" + gameProfile.getName() + " §8» §b" + minedDiamonds;
     }
 
     @Override

@@ -78,20 +78,20 @@ public class PlayerAlertsMenu extends PaginatedMenu {
 
             List<String> lore = new ArrayList<>(List.of(
                     " ",
-                    "§8┃ Informations:",
-                    " §8» §7Durée: §e" + TimeUtil.niceTimeOM(alert.getTime()),
-                    " §8» §7Active: §e" + (alert.isActive() ? "§aOui" : "§cNon"),
+                    "§6┃ §f§lInformations:",
+                    " §e▪ §fDurée: §e" + TimeUtil.niceTimeOM(alert.getTime()),
+                    " §e▪ §fActive: §e" + (alert.isActive() ? "§aOui" : "§cNon"),
                     " "
             ));
 
             Map<String, String> placeholders = alert.getVariables();
 
             if (placeholders != null && !placeholders.isEmpty()) {
-                lore.add("§8┃ Variables:");
+                lore.add("§6┃ §f§lVariables:");
                 for (Map.Entry<String, String> entry : placeholders.entrySet()) {
                     String key = entry.getKey();
                     String value = entry.getValue();
-                    lore.add(" §8» §7" + key + ": §e" + value);
+                    lore.add(" §e▪ §f" + key + ": §e" + value);
                 }
                 lore.add(" ");
             }

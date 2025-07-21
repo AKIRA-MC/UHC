@@ -12,7 +12,7 @@ public class GroupSizeAlert extends EngineAlert {
 
     public GroupSizeAlert(GameEngine gameEngine, EngineGroup group) {
         super(gameEngine, "Group", new ItemStack(Material.LEASH), gameEngine.getGameHandler().getDuration());
-        this.message = "§8[§cS§8] (§dGroup§8) §d%s §8» §d" + group.getPlayersList().size();
+        this.message = "§8[§c§lS§8] (§dGroup§8) §d%s §8» §d" + group.getPlayersList().size();
 
         this.variables.put("group", group.getPlayersList().size() + "");
     }

@@ -53,8 +53,8 @@ public class ModuleEventsMenu extends PaginatedMenu {
             List<String> lore = new ArrayList<>(event.getDescription());
             lore.addAll(List.of(
                     "",
-                    " §8» §7Status: §a" + (event.isActive() ? "§aActivé" : "§cDésactivé"),
-                    " §8» §7Pourcentage: §e" + event.getPercentage() + "%",
+                    " §a▪ §fStatus: §a" + (event.isActive() ? "§aActivé" : "§cDésactivé"),
+                    " §e▪ §fPourcentage: §e" + event.getPercentage() + "%",
                     "",
                     "§6§l» §eClic-gauche: §fToggle l'évènement",
                     "§6§l» §eClic-droit: §fConfigurer les pourcentages"

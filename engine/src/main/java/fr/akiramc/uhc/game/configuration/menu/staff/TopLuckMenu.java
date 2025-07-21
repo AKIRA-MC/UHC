@@ -47,8 +47,8 @@ public class TopLuckMenu extends PaginatedMenu {
                 lore.add("§7Permet de changer le filtre du");
                 lore.add("§btop luck§7");
                 lore.add(" ");
-                lore.add(" §8» " + (diamond ? "§b" : "§7") + "Diamants");
-                lore.add(" §8» " + (diamond ? "§7" : "§e") + "Ors");
+                lore.add(" §8▪ " + (diamond ? "§b" : "§7") + "Diamants");
+                lore.add(" §8▪ " + (diamond ? "§7" : "§e") + "Ors");
                 lore.add(" ");
                 lore.add("§6§l» §eCliquez-ici pour changer le filtre");
 
@@ -101,8 +101,8 @@ public class TopLuckMenu extends PaginatedMenu {
                     "§bdiamants§7 et d'§eor §7miné par",
                     "§7ce joueur.",
                     " ",
-                    " §8» §7Diamants minés: §b" + gameProfile.getMinedDiamonds(),
-                    " §8» §7Ors minés: §e" + gameProfile.getMinedGold(),
+                    " §b▪ §fDiamants minés: §b" + gameProfile.getMinedDiamonds(),
+                    " §e▪ §fOrs minés: §e" + gameProfile.getMinedGold(),
                     " ",
                     "§6§l» §eCliquez-ici pour vous téléporter à ce joueur"
             ).setName("§6§l" + gameProfile.getName()).toItemStack();

@@ -97,24 +97,24 @@ public class ShowConfigurationsMenu extends PaginatedMenu {
 
             List<String> lore = new ArrayList<>(Arrays.asList(
                     "",
-                    "§8┃ Informations:",
-                    " §8» §7Auteur: §e" + ClientAPI.getInstance().getProfileHandler().getUsername(configuration.getAuthorId()),
-                    " §8» §7Création: §e" + TimeUtil.formatDate(configuration.getCreatedAt()),
-                    " §8» §7Modification: §e" + TimeUtil.formatDate(configuration.getLastUpdate()),
-                    " §8» §7Public: §e" + (configuration.isPublicConfiguration() ? "Oui" : "Non"),
+                    "§6┃ §f§lInformations:",
+                    " §e▪ §fAuteur: §e" + ClientAPI.getInstance().getProfileHandler().getUsername(configuration.getAuthorId()),
+                    " §e▪ §fCréation: §e" + TimeUtil.formatDate(configuration.getCreatedAt()),
+                    " §e▪ §fModification: §e" + TimeUtil.formatDate(configuration.getLastUpdate()),
+                    " §e▪ §fPublic: §e" + (configuration.isPublicConfiguration() ? "Oui" : "Non"),
                     "",
-                    "§8┃ Configuration:",
-                    " §8» §7Slots: §e" + gameConfiguration.getSlots(),
-                    " §8» §7Bordure: §e" + TimeUtil.niceTimeOM(gameConfiguration.getTimers().getBorderTimer()) +
+                    "§6┃ §f§lConfiguration:",
+                    " §e▪ §fSlots: §e" + gameConfiguration.getSlots(),
+                    " §e▪ §fBordure: §e" + TimeUtil.niceTimeOM(gameConfiguration.getTimers().getBorderTimer()) +
                             " §8(§f±" + gameConfiguration.getBorder().getInitialBorder() + " §8)",
-                    " §8» §7PvP: §e" + TimeUtil.niceTimeOM(gameConfiguration.getTimers().getPvPTimer()),
-                    " §8» §7Cycle: §e" + TimeUtil.niceTimeOM(gameConfiguration.getTimers().getCycleTimer()),
+                    " §e▪ §fPvP: §e" + TimeUtil.niceTimeOM(gameConfiguration.getTimers().getPvPTimer()),
+                    " §e▪ §fCycle: §e" + TimeUtil.niceTimeOM(gameConfiguration.getTimers().getCycleTimer()),
                     " ",
-                    "§8┃ Mode de jeu:",
-                    " §8» §7Annonce des rôles: §a" + TimeUtil.niceTimeOM(gameConfiguration.getTimers().getRolesTimer()),
-                    " §8» §7Rôles activés: §a" + gameConfiguration.getEnabledRoles().size() + "§8/§a" +
+                    "§6┃ §f§lMode de jeu:",
+                    " §a▪ §fAnnonce des rôles: §a" + TimeUtil.niceTimeOM(gameConfiguration.getTimers().getRolesTimer()),
+                    " §a▪ §fRôles activés: §a" + gameConfiguration.getEnabledRoles().size() + "§8/§a" +
                             gameEngine.getModuleHandler().getCurrentModule().getRoles().size(),
-                    " §8» §7Composition: §a" + (gameConfiguration.isHiddenComposition() ? "§cCachée" : "§aVisible"),
+                    " §a▪ §fComposition: §a" + (gameConfiguration.isHiddenComposition() ? "§cCachée" : "§aVisible"),
                     "",
                     "§6§l» §eClic-gauche: §fCharger"
             ));

@@ -223,7 +223,7 @@ public class TicTacToeMenu extends Menu {
                 return new ItemBuilder(itemStack).setName("§e" + matchPlayer.getProfile().getName()).toItemStack();
             }
 
-            return new ItemBuilder(itemStack).setName("§e§lCase").setLore(
+            return new ItemBuilder(itemStack).setName("§6§lCase").setLore(
                     "§fCliquez sur une case pour §ajouer§f.",
                     " ",
                     "§6§l» §eCliquez sur cette case pour jouer"

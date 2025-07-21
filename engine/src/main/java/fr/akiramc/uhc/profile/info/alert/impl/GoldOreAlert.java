@@ -27,7 +27,7 @@ public class GoldOreAlert extends ScheduledAlert {
 
     @Override
     public String getMessage(GameProfile gameProfile) {
-        return "§8[§cS§8] (§6Gold§8) §6" + gameProfile.getName() + " §8» §6" + minedGold;
+        return "§8[§c§lS§8] (§6Gold§8) §6" + gameProfile.getName() + " §8» §6" + minedGold;
     }
 
     @Override

@@ -13,7 +13,7 @@ public class WildboarAlert extends EngineAlert {
     public WildboarAlert(GameEngine gameEngine, EngineGameProfile targetProfile) {
         super(gameEngine, "Sanglier", new ItemStack(Material.GOLD_SWORD), gameEngine.getGameHandler().getDuration());
         this.variables.put("Cible", targetProfile.getName());
-        this.message = "§8[§cS§8] (§6Sanglier§8) §6%s §8» §6" + targetProfile.getName();
+        this.message = "§8[§c§lS§8] (§6Sanglier§8) §6%s §8» §6" + targetProfile.getName();
     }
 
     @Override

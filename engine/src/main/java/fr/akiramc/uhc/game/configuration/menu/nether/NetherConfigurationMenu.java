@@ -82,7 +82,7 @@ public class NetherConfigurationMenu extends GlassMenu {
 
 
                 String potionName = EffectUtils.TYPE_TO_NAME.get(potionType.getEffectType());
-                lore.add(" §8» §7" + potionName + ": " + (level == 0 ? "§cDésactivé" : "§aNiveau " + level));
+                lore.add(" §6▪ §f" + potionName + ": " + (level == 0 ? "§cDésactivé" : "§aNiveau " + level));
             }
 
 
@@ -130,7 +130,7 @@ public class NetherConfigurationMenu extends GlassMenu {
 
                 String potionName = EffectUtils.TYPE_TO_NAME.get(potionType.getEffectType());
 
-                lore.add(" §8» §7" + potionName + ": " + (level == 0 ? "§cDésactivé" : splash ? "§aActivé" : "§cDésactivé"));
+                lore.add(" §6▪ §f" + potionName + ": " + (level == 0 ? "§cDésactivé" : splash ? "§aActivé" : "§cDésactivé"));
             }
 
             lore.add(" ");
@@ -164,7 +164,7 @@ public class NetherConfigurationMenu extends GlassMenu {
                     "§7Permet d'§aactiver §7ou",
                     "§7de §cdésactiver §7le Nether.",
                     " ",
-                    " §8» §7Nether : " + (nether.hasNether() ? "§aActivé" : "§cDésactivé"),
+                    " §6▪ §fNether : " + (nether.hasNether() ? "§aActivé" : "§cDésactivé"),
                     " ",
                     "§6§l» §eCliquez-ici pour changer"
             );

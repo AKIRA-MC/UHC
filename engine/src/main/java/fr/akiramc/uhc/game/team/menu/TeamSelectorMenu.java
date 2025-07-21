@@ -98,10 +98,10 @@ public class TeamSelectorMenu extends PaginatedMenu {
             for (int i = 0; i < maxSize; i++) {
                 UUID teamMember = team.getMembers().size() > i ? team.getMembers().get(i).getUniqueId() : null;
                 if (teamMember == null) {
-                    lore.add(" §8» §7§oPlace disponible");
+                    lore.add(" §8▪ §7§oPlace disponible");
                 } else {
                     GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(teamMember);
-                    lore.add(" §8» " + team.getPrefix() + gameProfile.getName());
+                    lore.add(" §8▪ " + team.getPrefix() + gameProfile.getName());
                 }
             }
 

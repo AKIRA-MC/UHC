@@ -55,8 +55,8 @@ public class ColorChangeMenu extends ReducedPaginatedMenu {
                                 "§7Permet de changer les paramètres",
                                 "§7de ce menu.",
                                 " ",
-                                " §8» " + (playerProfile.isShowWoolsInColor() ? "§7" : "§a") + "Afficher des colorants",
-                                " §8» " + (playerProfile.isShowWoolsInColor() ? "§a" : "§7") + "Afficher des laines",
+                                " §8▪ " + (playerProfile.isShowWoolsInColor() ? "§7" : "§a") + "Afficher des colorants",
+                                " §8▪ " + (playerProfile.isShowWoolsInColor() ? "§a" : "§7") + "Afficher des laines",
                                 " ",
                                 "§6§l» §eCliquez-ici pour changer"
                         ).addEnchant(Enchantment.DURABILITY, 1).hideItemFlags().toItemStack();

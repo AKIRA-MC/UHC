@@ -101,7 +101,7 @@ public class GameRulesMenu extends GlassMenu {
                     "§7Permet d'activer l'§baccès§7 aux",
                     "§7spectateurs.",
                     "",
-                    " §8» §7Spectateurs: " + (spectators ? "§aActivés" : "§cDésactivés"),
+                    " §6▪ §fSpectateurs: " + (spectators ? "§aActivés" : "§cDésactivés"),
                     "",
                     CC.CLICK_ME
             ).setAmount(spectators ? 1 : 0).hideItemFlags().toItemStack();
@@ -266,7 +266,7 @@ public class GameRulesMenu extends GlassMenu {
                 "§7Permet de définir le §atimer§7",
                 "§7d'activation du §cPvP§7.",
                 "",
-                " §8» §7PvP: §b" + TimeUtil.niceTime(pvpTimer),
+                " §b▪ §fPvP: §b" + TimeUtil.niceTime(pvpTimer),
                 "",
                 CC.CLICK_ME
         ).setAmount(pvpTimer / 60).hideItemFlags();
@@ -278,7 +278,7 @@ public class GameRulesMenu extends GlassMenu {
                 "§7Permet de définir le §atimer§7",
                 "§7du §ccycle§7.",
                 "",
-                " §8» §7Cycle: §b" + TimeUtil.niceTime(cycleTime),
+                " §b▪ §fCycle: §b" + TimeUtil.niceTime(cycleTime),
                 "",
                 CC.CLICK_ME
         ).setAmount(cycleTime / 60).hideItemFlags();
@@ -290,7 +290,7 @@ public class GameRulesMenu extends GlassMenu {
                 "§7Permet de définir la §blimite§7",
                 "§7de §cdéconnexion§7.",
                 "",
-                " §8» §7Limite: §b" + TimeUtil.niceTime(disconnectTime),
+                " §b▪ §fLimite: §b" + TimeUtil.niceTime(disconnectTime),
                 "",
                 CC.CLICK_ME
         ).setAmount(disconnectTime / 60).hideItemFlags();

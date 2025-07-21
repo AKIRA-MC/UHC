@@ -78,10 +78,10 @@ public class TeamManageMenu extends GlassMenu {
                     "§7Permet de §echanger",
                     "§7l'affichage des §béquipes§7.",
                     " ",
-                    " §8» " + (configuration.getTeamView() == ConfigurationTeams.TeamView.NONE ? "§a" : "§7") + ConfigurationTeams.TeamView.NONE.getName(),
-                    " §8» " + (configuration.getTeamView() == ConfigurationTeams.TeamView.ACTION_BAR ? "§a" : "§7") + ConfigurationTeams.TeamView.ACTION_BAR.getName(),
-                    " §8» " + (configuration.getTeamView() == ConfigurationTeams.TeamView.LUNAR_CLIENT ? "§a" : "§7") + ConfigurationTeams.TeamView.LUNAR_CLIENT.getName(),
-                    " §8» " + (configuration.getTeamView() == ConfigurationTeams.TeamView.BOTH ? "§a" : "§7") + ConfigurationTeams.TeamView.BOTH.getName(),
+                    " §8▪ " + (configuration.getTeamView() == ConfigurationTeams.TeamView.NONE ? "§a" : "§7") + ConfigurationTeams.TeamView.NONE.getName(),
+                    " §8▪ " + (configuration.getTeamView() == ConfigurationTeams.TeamView.ACTION_BAR ? "§a" : "§7") + ConfigurationTeams.TeamView.ACTION_BAR.getName(),
+                    " §8▪ " + (configuration.getTeamView() == ConfigurationTeams.TeamView.LUNAR_CLIENT ? "§a" : "§7") + ConfigurationTeams.TeamView.LUNAR_CLIENT.getName(),
+                    " §8▪ " + (configuration.getTeamView() == ConfigurationTeams.TeamView.BOTH ? "§a" : "§7") + ConfigurationTeams.TeamView.BOTH.getName(),
                     " ",
                     CC.CLICK_ME
             );
@@ -112,7 +112,7 @@ public class TeamManageMenu extends GlassMenu {
                     "§7Permet de §echanger §7la",
                     "§7taille des §béquipes§7.",
                     " ",
-                    " §8» §7Taille: §e" + (configuration.getTeamSize() <= 1 ? "FFA" : "To" + configuration.getTeamSize()),
+                    " §e▪ §fTaille: §e" + (configuration.getTeamSize() <= 1 ? "FFA" : "To" + configuration.getTeamSize()),
                     " ",
                     CC.CLICK_ME
             );
@@ -155,7 +155,7 @@ public class TeamManageMenu extends GlassMenu {
                     "§7Permet de §echanger §7le",
                     "§7friendly fire des §béquipes§7.",
                     " ",
-                    " §8» §7Statut: " + (configuration.isFriendlyFire() ? "§aActivé" : "§cDésactivé"),
+                    " §6▪ §fStatut: " + (configuration.isFriendlyFire() ? "§aActivé" : "§cDésactivé"),
                     " ",
                     CC.CLICK_ME
             );
@@ -188,7 +188,7 @@ public class TeamManageMenu extends GlassMenu {
                     "§7Permet de §echanger §7si les",
                     "§7teams ont un §binventaire§7.",
                     " ",
-                    " §8» §7Statut: " + (configuration.isInventory() ? "§aActivé" : "§cDésactivé"),
+                    " §6▪ §fStatut: " + (configuration.isInventory() ? "§aActivé" : "§cDésactivé"),
                     " ",
                     CC.CLICK_ME
             );
@@ -223,7 +223,7 @@ public class TeamManageMenu extends GlassMenu {
                     "§7teams sont §baléatoires§7 ou",
                     "§7non.",
                     " ",
-                    " §8» §7Statut: " + (configuration.isRandomTeams() ? "§cRandom" : "§aChosen"),
+                    " §6▪ §fStatut: " + (configuration.isRandomTeams() ? "§cRandom" : "§aChosen"),
                     " ",
                     CC.CLICK_ME
             );

@@ -108,7 +108,7 @@ public class BorderConfigurationMenu extends GlassMenu {
                 "§7Permet de définir le §atimer§7 de",
                 "§7réduction de la §cbordure§7.",
                 "",
-                " §8» §7Bordure: §b" + TimeUtil.niceTime(gameEngine.getGameHandler().getGameConfiguration().getTimers().getBorderTimer()),
+                " §b▪ §fBordure: §b" + TimeUtil.niceTime(gameEngine.getGameHandler().getGameConfiguration().getTimers().getBorderTimer()),
                 "",
                 CC.CLICK_ME
         );
@@ -119,7 +119,7 @@ public class BorderConfigurationMenu extends GlassMenu {
                 "§7Permet de §aconfigurer §7la taille",
                 "§7initiale de la bordure.",
                 "",
-                " §8» §7Bordure: §a" + "±" + gameEngine.getGameHandler().getGameConfiguration().getBorder().getInitialBorder(),
+                " §a▪ §fBordure: §a" + "±" + gameEngine.getGameHandler().getGameConfiguration().getBorder().getInitialBorder(),
                 "",
                 CC.CLICK_ME
         );
@@ -130,7 +130,7 @@ public class BorderConfigurationMenu extends GlassMenu {
                 "§7Permet de §aconfigurer §7la taille",
                 "§7finale de la bordure.",
                 "",
-                " §8» §7Bordure: §a" + "±" + gameEngine.getGameHandler().getGameConfiguration().getBorder().getFinalBorder(),
+                " §a▪ §fBordure: §a" + "±" + gameEngine.getGameHandler().getGameConfiguration().getBorder().getFinalBorder(),
                 "",
                 CC.CLICK_ME
         );
@@ -141,7 +141,7 @@ public class BorderConfigurationMenu extends GlassMenu {
                 "§7Permet de §aconfigurer §7la vitesse",
                 "§7de réduction de la bordure.",
                 "",
-                " §8» §7Vitesse: §a" + gameEngine.getGameHandler().getGameConfiguration().getBorder().getBorderBlockPerSecond() + " b/s",
+                " §a▪ §fVitesse: §a" + gameEngine.getGameHandler().getGameConfiguration().getBorder().getBorderBlockPerSecond() + " b/s",
                 "",
                 CC.CLICK_ME
         );

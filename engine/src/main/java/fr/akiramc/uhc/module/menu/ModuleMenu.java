@@ -34,7 +34,7 @@ public class ModuleMenu extends GlassMenu {
                 "§7Permet de configurer le timer",
                 "§7d'annonce des rôles.",
                 "",
-                " §8» §7Rôles: §a" + TimeUtil.niceTime(gameEngine.getGameHandler().getGameConfiguration().getTimers().getRolesTimer()),
+                " §a▪ §fRôles: §a" + TimeUtil.niceTime(gameEngine.getGameHandler().getGameConfiguration().getTimers().getRolesTimer()),
                 "",
                 CC.CLICK_ME
         );
@@ -118,7 +118,7 @@ public class ModuleMenu extends GlassMenu {
                     "§7Permet de changer l'état des",
                     "§7groupes automatiquement.",
                     "",
-                    " §8» §7Groupes: " + (!engineGroupHandler.isAutomaticGroup() ? "§cManuels" : "§aAutomatiques"),
+                    " §6▪ §fGroupes: " + (!engineGroupHandler.isAutomaticGroup() ? "§cManuels" : "§aAutomatiques"),
                     ""
             ));
 
@@ -172,7 +172,7 @@ public class ModuleMenu extends GlassMenu {
                     "§7Permet de cacher la composition",
                     "§7des rôles.",
                     "",
-                    " §8» §7Composition: " + (gameEngine.getGameHandler().getGameConfiguration().isHiddenComposition() ? "§cCachée" : "§aVisible"),
+                    " §6▪ §fComposition: " + (gameEngine.getGameHandler().getGameConfiguration().isHiddenComposition() ? "§cCachée" : "§aVisible"),
                     "",
                     CC.CLICK_ME
             ).toItemStack();

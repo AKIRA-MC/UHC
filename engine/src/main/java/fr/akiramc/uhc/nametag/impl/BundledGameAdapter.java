@@ -59,7 +59,7 @@ public class BundledGameAdapter implements NametagAdapter {
                 }
 
                 if (otherApiProfile != null && otherApiProfile.getStaff().isStaff()) {
-                    nametags.add(new BufferedNametag(otherGameProfile.getName(), "§8[§cS§8] §7§o", "", true, true, forcedName));
+                    nametags.add(new BufferedNametag(otherGameProfile.getName(), "§8[§c§lS§8] §7§o", "", true, true, forcedName));
                     continue;
                 }
             }

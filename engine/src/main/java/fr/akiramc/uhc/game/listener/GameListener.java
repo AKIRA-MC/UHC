@@ -303,16 +303,16 @@ public class GameListener implements Listener {
                     Team team = targetProfile.getTeam();
                     return new ItemBuilder(Material.NETHER_STAR).setName("§6§lInformations").setLore(
                             " ",
-                            "§8┃ Informations:",
-                            " §8» §7Joueur: §c" + target.getName(),
-                            " §8» §7Rôle: " + (role == null ? "§cAucun" : role.getCamp().getColor() + role.getName()),
-                            " §8» §7Équipe: " + (team == null ? "§cAucun" : team.getBaseColor() + team.getName()),
+                            "§c┃ §f§lInformations:",
+                            " §c▪ §fJoueur: §c" + target.getName(),
+                            " §6▪ §fRôle: " + (role == null ? "§cAucun" : role.getCamp().getColor() + role.getName()),
+                            " §6▪ §fÉquipe: " + (team == null ? "§cAucun" : team.getBaseColor() + team.getName()),
                             " ",
-                            "§8┃ Statistiques:",
-                            " §8» §7Kills: §c" + targetProfile.getKills(),
-                            " §8» §7Assists: §c" + targetProfile.getAssists(),
-                            " §8» §7Diamants minés: §c" + targetProfile.getMinedDiamonds(),
-                            " §8» §7Or miné: §c" + targetProfile.getMinedGold(),
+                            "§c┃ §f§lStatistiques:",
+                            " §c▪ §fKills: §c" + targetProfile.getKills(),
+                            " §c▪ §fAssists: §c" + targetProfile.getAssists(),
+                            " §c▪ §fDiamants minés: §c" + targetProfile.getMinedDiamonds(),
+                            " §c▪ §fOr miné: §c" + targetProfile.getMinedGold(),
                             " "
                     ).toItemStack();
                 }

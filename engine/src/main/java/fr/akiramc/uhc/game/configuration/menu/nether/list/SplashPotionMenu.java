@@ -77,7 +77,7 @@ public class SplashPotionMenu extends ReducedPaginatedMenu {
                     "§7Permet d'§aactiver §7ou",
                     "§7de §cdesactiver §7les splash",
                     " ",
-                    " §8» §7Splash: " + (splash ? "§aActivé" : "§cDésactivé"),
+                    " §6▪ §fSplash: " + (splash ? "§aActivé" : "§cDésactivé"),
                     " ",
                     "§6§l» §eCliquez-ici pour changer"
             );

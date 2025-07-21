@@ -78,7 +78,7 @@ public class LevelNetherMenu extends ReducedPaginatedMenu {
                     "§7Permet de §achanger§7 le",
                     "§bniveau§7 de cette potion.",
                     " ",
-                    " §8» §7Niveau: §a" + (level <= 0 ? "§cDésactivé" : "§a" + level + " §8(§a" + potionType.getMaxLevel() + "§8)"),
+                    " §a▪ §fNiveau: §a" + (level <= 0 ? "§cDésactivé" : "§a" + level + " §8(§a" + potionType.getMaxLevel() + "§8)"),
                     " ",
                     "§6§l» §eCliquez-ici pour changer"
             );

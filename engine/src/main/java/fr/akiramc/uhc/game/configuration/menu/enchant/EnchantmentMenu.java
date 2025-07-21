@@ -60,7 +60,7 @@ public class EnchantmentMenu extends PaginatedMenu {
             List<String> lore = new ArrayList<>();
             if (player.getItemInHand().containsEnchantment(enchantment)) {
                 lore.add(" ");
-                lore.add(" §8» §7Level: §a" + player.getItemInHand().getEnchantmentLevel(enchantment));
+                lore.add(" §a▪ §fLevel: §a" + player.getItemInHand().getEnchantmentLevel(enchantment));
             }
             lore.add(" ");
             lore.add("§6§l» §eClic-gauche: §fAugmenter");
@@ -126,7 +126,7 @@ public class EnchantmentMenu extends PaginatedMenu {
                     "§7Permet de mettre l'item",
                     "§7unbreakable (incassable)",
                     "",
-                    " §8» §7Unbreakable: " + (unbreakable ? "§aActivé" : "§cDésactivé"),
+                    " §6▪ §fUnbreakable: " + (unbreakable ? "§aActivé" : "§cDésactivé"),
                     "",
                     CC.CLICK_ME
             ).toItemStack();
