@@ -7,6 +7,9 @@ import fr.akiramc.bukkit.menu.button.BackButton;
 import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
+import fr.akiramc.shared.API;
+import fr.akiramc.shared.profile.Profile;
+import fr.akiramc.shared.rank.RankWeight;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.configuration.EngineConfiguration;
 import fr.akiramc.uhc.configuration.menu.ConfigurationFilter;
@@ -64,18 +67,24 @@ public class SettingsConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            int playerConfigs = (int) gameEngine.getConfigurationHandler().getSavedConfigurations().stream()
+            Profile profile = API.getProfileHandler().getProfile(player.getUniqueId());
+            int maxConfigurations = profile.getRanks().hasPermission(RankWeight.CUSTOM) ? 1000 : profile.getRanks().hasPermission(RankWeight.VIP_PLUS) ? 10 : 3;
+            int configurationsCount = (int) gameEngine.getConfigurationHandler().getSavedConfigurations().stream()
                     .filter(savedConfiguration -> savedConfiguration.getAuthorId().equals(player.getUniqueId()))
-                    .filter(savedConfiguration -> !savedConfiguration.isPublicConfiguration())
                     .count();
-            if (playerConfigs >= 5) {
-                player.sendMessage(CC.prefix("§cTu as atteint la limite de cinq configurations.", CC.UHC_PREFIX));
-                return;
-            }
 
             GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(player);
             if (!gameProfile.isMainHost()) {
                 player.sendMessage(CC.prefix("§cTu dois être l'hôte de la partie pour sauvegarder une configuration.", CC.UHC_PREFIX));
+                return;
+            }
+
+            if (configurationsCount >= maxConfigurations) {
+                player.sendMessage();
+                player.sendMessage("  §6§lConfigurations §f▎ Tu as atteint la limite de §b§l" + maxConfigurations + " configurations§f.");
+                player.sendMessage("  §f[§e⭐§f] §eAméliore ton grade pour augmenter la limite");
+                player.sendMessage();
+                player.closeInventory();
                 return;
             }
 

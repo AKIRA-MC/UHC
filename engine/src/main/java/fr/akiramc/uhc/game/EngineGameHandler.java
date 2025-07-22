@@ -153,7 +153,6 @@ public class EngineGameHandler implements GameHandler {
 
     public void loadGame(UUID hostId) {
         String hostName = API.getProfileHandler().getUsername(hostId);
-        blacklistHandler.initializeBlacklist(hostId);
         gameEngine.getWorldHandler().loadHologram(hostName);
         Module module = gameEngine.getModuleHandler().getCurrentModule();
 

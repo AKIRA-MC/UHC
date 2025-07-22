@@ -10,6 +10,9 @@ import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.Heads;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
+import fr.akiramc.shared.API;
+import fr.akiramc.shared.profile.Profile;
+import fr.akiramc.shared.rank.RankWeight;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.configuration.Configuration;
 import lombok.Getter;
@@ -149,6 +152,21 @@ public class EditConfigurationMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, ClickType clickType) {
+            Profile profile = API.getProfileHandler().getProfile(player.getUniqueId());
+            int maxConfigurations = profile.getRanks().hasPermission(RankWeight.CUSTOM) ? 1000 : profile.getRanks().hasPermission(RankWeight.VIP_PLUS) ? 10 : 3;
+            int configurationsCount = (int) gameEngine.getConfigurationHandler().getSavedConfigurations().stream()
+                    .filter(savedConfiguration -> savedConfiguration.getAuthorId().equals(player.getUniqueId()))
+                    .count();
+
+            if (configurationsCount >= maxConfigurations) {
+                player.sendMessage();
+                player.sendMessage("  §6§lConfigurations §f▎ Tu as atteint la limite de §b§l" + maxConfigurations + " configurations§f.");
+                player.sendMessage("  §f[§e⭐§f] §eAméliore ton grade pour augmenter la limite");
+                player.sendMessage();
+                player.closeInventory();
+                return;
+            }
+
             gameEngine.getConfigurationHandler().saveConfiguration(configuration);
             if (oldMenu.equals(EditConfigurationMenu.this)) {
                 player.closeInventory();

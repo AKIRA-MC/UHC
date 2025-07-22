@@ -6,9 +6,9 @@ import java.util.Map;
 import java.util.UUID;
 
 public interface BlacklistHandler {
-    void initializeBlacklist(UUID uniqueId);
-
     Map<UUID, UHCBlacklist> getBlacklist();
+
+    UHCBlacklist getBlacklist(UUID uniqueId);
 
     void addBlacklist(UHCBlacklist blacklist);
 

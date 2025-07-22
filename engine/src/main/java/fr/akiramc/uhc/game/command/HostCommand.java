@@ -8,6 +8,8 @@ import fr.akiramc.bukkit.command.annotations.SubCommand;
 import fr.akiramc.bukkit.server.command.StopCommand;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.shared.API;
+import fr.akiramc.shared.ip.alt.Alt;
+import fr.akiramc.shared.ip.profile.AltProfile;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.rank.RankWeight;
 import fr.akiramc.shared.server.ServerHandler;
@@ -44,6 +46,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.awt.*;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
@@ -79,6 +82,28 @@ public class HostCommand {
 
         Bukkit.broadcastMessage("§f §f\n§7┃ §e§lHOTE §e" + player.getName() + " §f§l» §f" + message + "\n§f §f");
     }
+
+    @Command(names = "alts", description = "Alts", privateUnlock = true, weight = RankWeight.ADMIN, async = true) // TODO READD
+    public void alts(Player sender, @Param(name = "joueur") Player target) {
+        Profile targetProfile = API.getProfileHandler().getProfile(target.getUniqueId());
+        AltProfile altProfile = API.getIpHandler().loadAltProfile(targetProfile.getUniqueId());
+
+        List<String> names = new ArrayList<>();
+        for (Alt alt : altProfile.getAlts()) {
+            String name = API.getProfileHandler().getUsername(alt.getTargetId());
+            names.add(name);
+        }
+
+        sender.sendMessage();
+        sender.sendMessage("  §6§lALTS §f§l▎ Alts de §e§l" + target.getName() + "§f:");
+        if (names.isEmpty()) {
+            sender.sendMessage("  §cAucun alt trouvé.");
+        } else {
+            sender.sendMessage("§e  " + String.join("§7, §e"));
+        }
+        sender.sendMessage();
+    }
+
 
     @SubCommand(names = {"op", "add"}, description = "Ajouter un hôte", priority = 2)
     public void addCoHost(CommandSender sender, @Param(name = "joueur") Player target) {

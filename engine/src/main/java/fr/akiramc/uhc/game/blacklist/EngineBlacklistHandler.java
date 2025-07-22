@@ -32,19 +32,11 @@ public class EngineBlacklistHandler implements BlacklistHandler {
     }
 
     @Override
-    public void initializeBlacklist(UUID uniqueId) {
-        ProfileHandler profileHandler = API.getProfileHandler();
-        profileHandler.loadProfile(uniqueId, profile -> {
-            if (profile == null) {
-                return;
-            }
-
-            this.blacklists.clear();
-            profile.getBlacklists().getBlacklistedPlayers().forEach(blacklist -> {
-                ClientUHCBlacklist uhcBlacklist = new ClientUHCBlacklist(blacklist.getUniqueId(), blacklist.getReason(), blacklist.getExecutedAt());
-                this.blacklists.put(blacklist.getUniqueId(), uhcBlacklist);
-            });
-        });
+    public UHCBlacklist getBlacklist(UUID uniqueId) {
+        if (uniqueId == null) {
+            return null;
+        }
+        return blacklists.get(uniqueId);
     }
 
     @Override
