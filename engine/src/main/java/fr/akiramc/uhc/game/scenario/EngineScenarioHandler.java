@@ -7,9 +7,11 @@ import fr.akiramc.uhc.configuration.mongo.adapters.ScenarioTypeAdapter;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.scenario.configuration.ScenarioConfiguration;
 import fr.akiramc.uhc.game.scenario.configuration.adapter.ScenarioAdapter;
+import fr.akiramc.uhc.game.scenario.configuration.adapter.bool.BooleanScenarioAdapter;
 import fr.akiramc.uhc.game.scenario.configuration.adapter.floatant.FloatScenarioAdapter;
 import fr.akiramc.uhc.game.scenario.configuration.adapter.number.NumberScenarioAdapter;
 import fr.akiramc.uhc.game.scenario.configuration.adapter.timer.TimerScenarioAdapter;
+import fr.akiramc.uhc.game.scenario.configuration.list.bool.BooleanConfiguration;
 import fr.akiramc.uhc.game.scenario.configuration.list.floatant.FloatConfiguration;
 import fr.akiramc.uhc.game.scenario.configuration.list.number.NumberConfiguration;
 import fr.akiramc.uhc.game.scenario.configuration.list.timer.TimerConfiguration;
@@ -43,6 +45,7 @@ public class EngineScenarioHandler implements ScenarioHandler {
         this.registerAdapter(TimerConfiguration.class, new TimerScenarioAdapter(gameEngine));
         this.registerAdapter(NumberConfiguration.class, new NumberScenarioAdapter(gameEngine));
         this.registerAdapter(FloatConfiguration.class, new FloatScenarioAdapter(gameEngine));
+        this.registerAdapter(BooleanConfiguration.class, new BooleanScenarioAdapter(gameEngine));
     }
 
     private void registerScenarios() {
@@ -62,6 +65,7 @@ public class EngineScenarioHandler implements ScenarioHandler {
         this.registerScenario(new NoSwordScenario(gameEngine));
         this.registerScenario(new BloodDiamondScenario(gameEngine));
         this.registerScenario(new AssignsScenario(gameEngine));
+        this.registerScenario(new TimeBombScenario(gameEngine));
     }
 
     @Override

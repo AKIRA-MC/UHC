@@ -4,6 +4,7 @@ import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.scenario.EngineScenarioType;
 import fr.akiramc.uhc.game.scenario.ScenarioType;
 import fr.akiramc.uhc.game.scenario.WrappedScenario;
+import fr.akiramc.uhc.utils.Random;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -62,12 +63,16 @@ public class CutCleanScenario extends WrappedScenario {
 
         if (block.getType() == Material.IRON_ORE) {
             block.setType(Material.AIR);
+            int experience = classic ? 1 : 3;
+            if (classic && Random.random() >= 0.7) {
+                experience = 0;
+            }
             this.drop(player, loc, Material.IRON_INGOT, classic ? 1 : 5);
         }
 
         if (block.getType() == Material.COAL_ORE) {
             block.setType(Material.AIR);
-            if (!classic || Math.random() >= 0.4) {
+            if (!classic || Math.random() >= 0.5) {
                 this.drop(player, loc, Material.COAL, classic ? 1 : 2);
             }
         }
@@ -81,13 +86,13 @@ public class CutCleanScenario extends WrappedScenario {
             block.setType(Material.AIR);
             this.drop(player, loc, Material.REDSTONE, classic ? 1 : 4, true);
             this.drop(player, loc, Material.REDSTONE, classic ? 1 : 3, true);
-            this.drop(player, loc, Material.REDSTONE, classic ? 1 : 3, true);
+            this.drop(player, loc, Material.REDSTONE, classic ? 0 : 3, true);
             this.drop(player, loc, Material.REDSTONE, classic ? 0 : 3, true);
         }
 
         if (block.getType() == Material.DIAMOND_ORE) {
             block.setType(Material.AIR);
-            this.drop(player, loc, Material.DIAMOND, classic ? 3 : 13);
+            this.drop(player, loc, Material.DIAMOND, classic ? 2 : 13);
         }
 
         if (block.getType() == Material.QUARTZ_ORE) {
@@ -97,7 +102,7 @@ public class CutCleanScenario extends WrappedScenario {
 
         if (block.getType() == Material.EMERALD_ORE) {
             block.setType(Material.AIR);
-            this.drop(player, loc, Material.EMERALD, classic ? 7 : 15);
+            this.drop(player, loc, Material.EMERALD, classic ? 5 : 15);
         }
     }
 
@@ -106,7 +111,6 @@ public class CutCleanScenario extends WrappedScenario {
         if (event.getEntityType() == EntityType.PIG) {
             event.getDrops().clear();
             event.getDrops().add(new ItemStack(Material.GRILLED_PORK, 1));
-            event.getDrops().add(new ItemStack(Material.LEATHER, 1));
         }
 
         if (event.getEntityType() == EntityType.COW) {
@@ -124,25 +128,22 @@ public class CutCleanScenario extends WrappedScenario {
         if (event.getEntityType() == EntityType.SHEEP) {
             event.getDrops().clear();
             event.getDrops().add(new ItemStack(Material.COOKED_MUTTON, 1));
-            event.getDrops().add(new ItemStack(Material.LEATHER, 1));
+            event.getDrops().add(new ItemStack(Material.WOOL, 1));
         }
 
         if (event.getEntityType() == EntityType.RABBIT) {
             event.getDrops().clear();
             event.getDrops().add(new ItemStack(Material.COOKED_RABBIT, 1));
-            event.getDrops().add(new ItemStack(Material.LEATHER, 1));
         }
 
         if (event.getEntityType() == EntityType.SPIDER) {
             event.getDrops().clear();
             event.getDrops().add(new ItemStack(Material.SPIDER_EYE, 1));
-            event.getDrops().add(new ItemStack(Material.STRING, 1));
         }
 
         if (event.getEntityType() == EntityType.SKELETON) {
             event.getDrops().clear();
             event.getDrops().add(new ItemStack(Material.BONE, 1));
-            event.getDrops().add(new ItemStack(Material.ARROW, 1));
         }
     }
 

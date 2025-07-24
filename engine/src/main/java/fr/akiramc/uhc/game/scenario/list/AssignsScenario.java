@@ -248,13 +248,12 @@ public class AssignsScenario extends WrappedScenario {
             if (assignedPlayer != null) {
                 Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
                     assignedPlayer.sendMessage(CC.prefix("§fTu es en §cno-clean§f pendant §l1 minute§f.", CC.GAME_PREFIX));
-                    assignedPlayer.sendMessage(CC.prefix("§eVotre partenaire est mort, recherche d'un nouveau partenaire...", CC.GAME_PREFIX));
                 }, 1);
             }
 
             // Essayer de réassigner le partenaire survivant après le no-clean
             Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
-                tryReassignPlayer(assignedPartner);
+                //tryReassignPlayer(assignedPartner);
             }, 20 * 5); // 5 secondes après la mort
         }
     }
@@ -295,5 +294,20 @@ public class AssignsScenario extends WrappedScenario {
 
         addAssign(profile1, profile2);
         Bukkit.broadcastMessage(CC.prefix("§eLes joueurs §c" + profile1.getName() + " §eet §c" + profile2.getName() + " §esont maintenant assignés (force).", CC.GAME_PREFIX));
+    }
+
+    @Command(names = "cancelassigns")
+    public void cancelAssign(Player sender) {
+        GameProfile senderProfile = gameEngine.getProfileHandler().getProfile(sender);
+        if (!senderProfile.hasHostAccess()) {
+            sender.sendMessage(CC.prefix("§cVous n'avez pas la permission d'utiliser cette commande.", CC.GAME_PREFIX));
+            return;
+        }
+
+        assigns.clear();
+        waitingForReassign.clear();
+        noClean.clear();
+
+        Bukkit.broadcastMessage(CC.prefix("§eToutes les assignations ont été annulées.", CC.GAME_PREFIX));
     }
 }
