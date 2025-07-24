@@ -106,9 +106,9 @@ public class ChangeSlotsMenu extends GlassMenu {
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
             GameConfiguration gameConfiguration = gameEngine.getGameHandler().getGameConfiguration();
-            if (gameConfiguration.getSlots() + value > 150) {
+            if (gameConfiguration.getSlots() + value > 500) {
                 playFail(player);
-                gameConfiguration.setSlots(150);
+                gameConfiguration.setSlots(500);
 
                 gameEngine.getGameHandler().getTeamHandler().updateTeams();
                 return;

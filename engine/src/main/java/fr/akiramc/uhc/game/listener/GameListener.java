@@ -512,6 +512,10 @@ public class GameListener implements Listener {
             event.getEnchantsToAdd().remove(Enchantment.KNOCKBACK);
         }
 
+        if (event.getEnchantsToAdd().containsKey(Enchantment.FIRE_ASPECT)) {
+            event.getEnchantsToAdd().remove(Enchantment.FIRE_ASPECT);
+        }
+
         switch (item.getType()) {
             case BOW -> {
                 if (!event.getEnchantsToAdd().containsKey(Enchantment.ARROW_DAMAGE)) {
