@@ -50,7 +50,7 @@ public abstract class EngineAlert implements Alert {
                 continue;
             }
 
-            if ((alertedProfile.hasHostAccess() || profileStaff.isStaff()) && privateServer && alertedProfile.getAlert().isAlerted()) {
+            if ((alertedProfile.hasHostAccess() || profileStaff.isStaff()) && alertedProfile.getAlert().isAlerted()) {
                 player.spigot().sendMessage(component);
                 continue;
             }
