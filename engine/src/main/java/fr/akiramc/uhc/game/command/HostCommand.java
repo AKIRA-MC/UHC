@@ -27,6 +27,7 @@ import fr.akiramc.uhc.game.timer.Timers;
 import fr.akiramc.uhc.module.power.Power;
 import fr.akiramc.uhc.module.power.defaults.ItemPower;
 import fr.akiramc.uhc.module.role.Role;
+import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import lombok.RequiredArgsConstructor;
 import net.md_5.bungee.api.chat.BaseComponent;
@@ -46,10 +47,8 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.awt.*;
-import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.*;
 import java.util.List;
-import java.util.UUID;
 
 @RequiredArgsConstructor
 @MainCommand(displayName = "Host", names = {"h", "host"}, helpCommand = "help")
@@ -95,12 +94,53 @@ public class HostCommand {
         }
 
         sender.sendMessage();
-        sender.sendMessage("  §6§lALTS §f§l▎ Alts de §e§l" + target.getName() + "§f:");
+        sender.sendMessage("  §6§lALTS §f§l▎ §fAlts de §e§l" + target.getName() + "§f:");
         if (names.isEmpty()) {
             sender.sendMessage("  §cAucun alt trouvé.");
         } else {
-            sender.sendMessage("§e  " + String.join("§7, §e"));
+            sender.sendMessage("§e  " + String.join("§7, §e", names));
         }
+        sender.sendMessage();
+    }
+
+    @Command(names = "kt")
+    public void topKills(Player sender) {
+        if (gameEngine.getModuleHandler().getCurrentModule().hasRoles()) {
+            sender.sendMessage(CC.prefix("§cCette commande n'est pas disponible dans ce mode.", CC.UHC_PREFIX));
+            return;
+        }
+
+        sender.sendMessage();
+        sender.sendMessage("  §6§lUHC §f§l▎ §fTop kills:");
+
+        Map<String, Integer> linkedLeaderboard = new LinkedHashMap<>();
+        for (EngineGameProfile profile : gameEngine.getProfileHandler().getProfiles()) {
+            if (profile.getKills() <= 0) {
+                continue;
+            }
+
+            String name = profile.getName();
+            linkedLeaderboard.put(name, profile.getKills());
+        }
+
+        // sort linkedLeaderboard by value in descending order (top kill = first)
+        linkedLeaderboard = linkedLeaderboard.entrySet().stream()
+                .sorted(Map.Entry.<String, Integer>comparingByValue().reversed())
+                .collect(LinkedHashMap::new,
+                        (m, e) -> m.put(e.getKey(), e.getValue()),
+                        LinkedHashMap::putAll);
+        if (linkedLeaderboard.isEmpty()) {
+            sender.sendMessage("  §cAucun joueur n'a de kills.");
+        } else {
+            int rank = 1;
+            for (Map.Entry<String, Integer> entry : linkedLeaderboard.entrySet()) {
+                String name = entry.getKey();
+                int kills = entry.getValue();
+                sender.sendMessage("  §e" + rank + "§f. §a" + name + " §7(§e" + kills + "§7)");
+                rank++;
+            }
+        }
+
         sender.sendMessage();
     }
 
