@@ -28,6 +28,11 @@ public class GlobalListener implements Listener {
         GameState gameState = gameEngine.getGameHandler().getGameState();
         if (!profile.isAlive() && gameState == GameState.PLAYING) {
             event.setCancelled(true);
+            if (!gameEngine.getGameHandler().getGameConfiguration().isSpectator()) {
+                player.sendMessage(CC.prefix("§cLe chat des spectateurs est désactivé", CC.UHC_PREFIX));
+                return;
+            }
+
             String spectatorMessage = "§7§lSPEC.§7 " + player.getName() + " §8§l» §f" + event.getMessage();
 
             for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {

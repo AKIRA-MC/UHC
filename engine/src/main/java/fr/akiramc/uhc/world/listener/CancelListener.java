@@ -174,9 +174,8 @@ public class CancelListener implements Listener {
     @EventHandler
     public void onDrop(PlayerPickupItemEvent event) {
         Player player = event.getPlayer();
-        Profile profile = API.getProfileHandler().getProfile(player.getUniqueId());
 
-        boolean cancelled = !profile.getStaff().isStaff() && !gameHandler.getPlayers().contains(player.getUniqueId());
+        boolean cancelled = !gameHandler.getPlayers().contains(player.getUniqueId());
         if (gameHandler.getGameState() == GameState.WAITING || cancelled) {
             event.setCancelled(true);
         }
