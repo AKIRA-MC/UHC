@@ -378,8 +378,12 @@ public class EngineGameProfile implements GameProfile {
                     List<ItemStack> handledArmor = EngineProfileDeath.removePowers(this.role,
                             new ArrayList<>(Arrays.asList(deathArmor)));
 
-                    EngineProfileDeath.dropStuff(handledInventory.toArray(new ItemStack[0]),
-                            handledArmor.toArray(new ItemStack[0]), deathLocation, totalExperience);
+                    EngineProfileDeath.dropStuff(gameEngine, handledInventory.toArray(new ItemStack[0]),
+                            handledArmor.toArray(new ItemStack[0]), deathLocation);
+
+                    if (killer != null) {
+                        killer.setLevel(killer.getLevel() + 8);
+                    }
                 }
             }
         }

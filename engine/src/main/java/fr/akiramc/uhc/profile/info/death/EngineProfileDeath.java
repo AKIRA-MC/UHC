@@ -1,9 +1,11 @@
 package fr.akiramc.uhc.profile.info.death;
 
 import fr.akiramc.bukkit.util.chat.CC;
+import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.events.game.list.player.list.GameDeathPlayerEvent;
 import fr.akiramc.uhc.events.game.list.player.list.GameRespawnPlayerEvent;
+import fr.akiramc.uhc.game.scenario.list.TimeBombScenario;
 import fr.akiramc.uhc.game.timer.Timers;
 import fr.akiramc.uhc.module.Module;
 import fr.akiramc.uhc.module.power.Power;
@@ -66,7 +68,27 @@ public class EngineProfileDeath implements ProfileDeath {
         return stack;
     }
 
-    public static void dropStuff(ItemStack[] inventory, ItemStack[] armor, Location location, int experience) {
+    public static void dropStuff(GameEngine gameEngine, ItemStack[] inventory, ItemStack[] armor, Location location) {
+        TimeBombScenario timeBombScenario = gameEngine.getGameHandler().getScenarioHandler().getEnabledScenario(TimeBombScenario.class);
+        if (timeBombScenario != null) {
+            boolean foundGoldenApple = false;
+            for (ItemStack itemStack : inventory) {
+                if (itemStack != null && itemStack.getType() == Material.GOLDEN_APPLE && itemStack.getAmount() < 64) {
+                    itemStack.setAmount(itemStack.getAmount() + 1);
+                    foundGoldenApple = true;
+                    break;
+                }
+            }
+
+            List<ItemStack> inventoryList = new ArrayList<>(Arrays.asList(inventory));
+            if (!foundGoldenApple) {
+                inventoryList.add(new ItemStack(Material.GOLDEN_APPLE));
+            }
+
+            timeBombScenario.handleDeath(inventoryList, new ArrayList<>(Arrays.asList(armor)), location);
+            return;
+        }
+
         for (ItemStack content : inventory) {
             if (content == null || content.getType() == Material.AIR)
                 continue;
@@ -76,9 +98,6 @@ public class EngineProfileDeath implements ProfileDeath {
             if (content == null || content.getType() == Material.AIR)
                 continue;
             location.getWorld().dropItemNaturally(location, content);
-        }
-        if (experience > 0) {
-            location.getWorld().spawn(location, ExperienceOrb.class).setExperience(experience / 60);
         }
 
         location.getWorld().dropItemNaturally(location, new ItemStack(Material.GOLDEN_APPLE));
@@ -159,7 +178,11 @@ public class EngineProfileDeath implements ProfileDeath {
 
         inventory = removePowers(profile.getRole(), new ArrayList<>(Arrays.asList(this.inventory))).toArray(new ItemStack[0]);
         if (module.isDropStuff()) {
-            dropStuff(inventory, armor, deathLocation, profile.getTotalExperience());
+            dropStuff(gameEngine, inventory, armor, deathLocation);
+
+            if (killer != null) {
+                killer.setLevel(killer.getLevel() + 8);
+            }
         }
 
         this.profile.clearInventory();
@@ -170,11 +193,13 @@ public class EngineProfileDeath implements ProfileDeath {
                 player.spigot().respawn();
                 profile.setSpectator();
 
-                Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
-                    player.sendMessage(CC.prefix("§7Retour au lobby dans 10 secondes !", CC.GAME_PREFIX));
+                if (!gameEngine.getGameHandler().getGameConfiguration().isSpectator()) {
+                    Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
+                        player.sendMessage(CC.prefix("§7Retour au lobby dans 10 secondes !", CC.GAME_PREFIX));
 
-                    Bukkit.getScheduler().runTaskLater(gameEngine, () -> player.kickPlayer("§7Retour au lobby..."), 10 * 20L);
-                }, 1);
+                        Bukkit.getScheduler().runTaskLater(gameEngine, () -> player.kickPlayer("§7Retour au lobby..."), 10 * 20L);
+                    }, 1);
+                }
             }
             if (player != null) {
                 PlayerInventory playerInventory = player.getInventory();
