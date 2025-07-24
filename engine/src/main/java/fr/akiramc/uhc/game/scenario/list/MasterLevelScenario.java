@@ -7,6 +7,7 @@ import fr.akiramc.uhc.game.scenario.WrappedScenario;
 import fr.akiramc.uhc.game.scenario.configuration.list.number.NumberConfiguration;
 import lombok.Getter;
 import lombok.Setter;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
@@ -44,6 +45,15 @@ public class MasterLevelScenario extends WrappedScenario {
     @Override
     public boolean isEnabledAfterPvP() {
         return true;
+    }
+
+    @Override
+    public void onGameStart() {
+        Bukkit.getOnlinePlayers().forEach(
+                player -> gameEngine.getProfileHandler().getProfile(player).setLevel(
+                        this.getConfiguration(LevelConfiguration.class).getValue()
+                )
+        );
     }
 
     @Getter

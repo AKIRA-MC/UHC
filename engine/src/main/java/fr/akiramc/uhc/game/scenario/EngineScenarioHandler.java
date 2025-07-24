@@ -57,15 +57,20 @@ public class EngineScenarioHandler implements ScenarioHandler {
         this.registerScenario(new QuiverScenario(gameEngine));
         this.registerScenario(new SafeMinersScenario(gameEngine));
         this.registerScenario(new TimberScenario(gameEngine));
+        this.registerScenario(new BareBonesScenario(gameEngine));
         this.registerScenario(new GoneFishingScenario(gameEngine));
         this.registerScenario(new SkyHighScenario(gameEngine));
         this.registerScenario(new NoFallScenario(gameEngine));
         this.registerScenario(new XenophobiaScenario(gameEngine));
         this.registerScenario(new MasterLevelScenario(gameEngine));
         this.registerScenario(new NoSwordScenario(gameEngine));
+        this.registerScenario(new BowlessScenario(gameEngine));
         this.registerScenario(new BloodDiamondScenario(gameEngine));
+        this.registerScenario(new BloodEnchantsScenario(gameEngine));
         this.registerScenario(new AssignsScenario(gameEngine));
         this.registerScenario(new TimeBombScenario(gameEngine));
+        this.registerScenario(new ArmorEnchantsScenario(gameEngine));
+        this.registerScenario(new BookDisenchantScenario(gameEngine));
     }
 
     @Override

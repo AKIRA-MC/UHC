@@ -46,7 +46,7 @@ public class BloodDiamondScenario extends WrappedScenario {
 
     @Override
     public boolean isEnabledAfterPvP() {
-        return false;
+        return true;
     }
 
     @EventHandler
