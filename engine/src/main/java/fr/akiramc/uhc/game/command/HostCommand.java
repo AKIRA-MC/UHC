@@ -126,6 +126,7 @@ public class HostCommand {
         // sort linkedLeaderboard by value in descending order (top kill = first)
         linkedLeaderboard = linkedLeaderboard.entrySet().stream()
                 .sorted(Map.Entry.<String, Integer>comparingByValue().reversed())
+                .limit(25)
                 .collect(LinkedHashMap::new,
                         (m, e) -> m.put(e.getKey(), e.getValue()),
                         LinkedHashMap::putAll);
