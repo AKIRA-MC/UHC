@@ -188,7 +188,7 @@ public class SpectatorViewMenu extends PaginatedMenu {
 
             lore.add(" ");
             lore.add("§6┃ §f§lStatistiques:");
-            lore.add(" §4▪ §7Kills: §4" + profile.getKills());
+            lore.add(" §4▪ §fKills: §4" + profile.getKills());
             lore.add(" §c▪ §fAssists: §c" + profile.getAssists());
             lore.add(" §e▪ §fOr miné: §e" + profile.getMinedGold());
             lore.add(" §b▪ §fDiamants miné: §b" + profile.getMinedDiamonds());
