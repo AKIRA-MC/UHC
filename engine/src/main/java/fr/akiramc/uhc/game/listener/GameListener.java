@@ -455,11 +455,11 @@ public class GameListener implements Listener {
 
                 if (block.hasMetadata("fake_ore")) {
                     block.setType(Material.AIR);
-                    alert.handleAlert(FakeDiamondOreAlert.class, false);
+                    if (false) alert.handleAlert(FakeDiamondOreAlert.class, false);
                     return;
                 }
 
-                alert.handleAlert(DiamondOreAlert.class, false);
+                if (false) alert.handleAlert(DiamondOreAlert.class, false);
 
                 profile.setMinedDiamonds(profile.getMinedDiamonds() + 1);
                 if (limits.getDiamondLimit() > 0) {
@@ -478,7 +478,7 @@ public class GameListener implements Listener {
                     return;
                 }
 
-                alert.handleAlert(GoldOreAlert.class, false);
+                if (false) alert.handleAlert(GoldOreAlert.class, false);
 
                 profile.setMinedGold(profile.getMinedGold() + 1);
                 if (limits.getGoldLimit() > 0) {
