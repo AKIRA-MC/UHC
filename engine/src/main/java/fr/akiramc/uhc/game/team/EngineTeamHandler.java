@@ -2,7 +2,6 @@ package fr.akiramc.uhc.game.team;
 
 import fr.akiramc.bukkit.BukkitAPI;
 import fr.akiramc.bukkit.command.CommandHandler;
-import fr.akiramc.bukkit.scheduler.Scheduler;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.configuration.EngineGameConfiguration;
@@ -15,6 +14,9 @@ import lombok.Getter;
 import lombok.Setter;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
+import org.bukkit.DyeColor;
+import org.bukkit.block.banner.Pattern;
+import org.bukkit.block.banner.PatternType;
 import org.bukkit.entity.Player;
 
 import java.util.*;
@@ -38,6 +40,61 @@ public class EngineTeamHandler implements TeamHandler {
         put(6, "✸");
         put(7, "❂");
         put(8, "✥");
+    }};
+
+    public static final Map<String, List<Pattern>> BANNER_PATTERNS = new HashMap<>() {{
+        put("", new ArrayList<>());
+
+        put("❤", Arrays.asList(
+                new Pattern(DyeColor.WHITE, PatternType.CIRCLE_MIDDLE)
+        ));
+
+        put("✪", Arrays.asList(
+                new Pattern(DyeColor.WHITE, PatternType.FLOWER)
+        ));
+
+        put("✱", Arrays.asList(
+                new Pattern(DyeColor.BLUE, PatternType.SQUARE_BOTTOM_LEFT),
+                new Pattern(DyeColor.BLUE, PatternType.SQUARE_BOTTOM_RIGHT),
+                new Pattern(DyeColor.BLUE, PatternType.SQUARE_TOP_LEFT),
+                new Pattern(DyeColor.BLUE, PatternType.SQUARE_TOP_RIGHT),
+                new Pattern(DyeColor.WHITE, PatternType.CROSS),
+                new Pattern(DyeColor.WHITE, PatternType.STRAIGHT_CROSS)
+        ));
+
+        put("✿", Arrays.asList(
+                new Pattern(DyeColor.MAGENTA, PatternType.FLOWER),
+                new Pattern(DyeColor.PINK, PatternType.RHOMBUS_MIDDLE),
+                new Pattern(DyeColor.GREEN, PatternType.STRIPE_BOTTOM)
+        ));
+
+        put("✦", Arrays.asList(
+                new Pattern(DyeColor.CYAN, PatternType.CROSS),
+                new Pattern(DyeColor.LIGHT_BLUE, PatternType.RHOMBUS_MIDDLE),
+                new Pattern(DyeColor.WHITE, PatternType.BORDER)
+        ));
+
+        put("✸", Arrays.asList(
+                new Pattern(DyeColor.ORANGE, PatternType.STRAIGHT_CROSS),
+                new Pattern(DyeColor.YELLOW, PatternType.CROSS),
+                new Pattern(DyeColor.RED, PatternType.RHOMBUS_MIDDLE),
+                new Pattern(DyeColor.WHITE, PatternType.CIRCLE_MIDDLE)
+        ));
+
+        put("❂", Arrays.asList(
+                new Pattern(DyeColor.PURPLE, PatternType.FLOWER),
+                new Pattern(DyeColor.MAGENTA, PatternType.RHOMBUS_MIDDLE),
+                new Pattern(DyeColor.PINK, PatternType.CIRCLE_MIDDLE),
+                new Pattern(DyeColor.WHITE, PatternType.CURLY_BORDER)
+        ));
+
+        put("✥", Arrays.asList(
+                new Pattern(DyeColor.GRAY, PatternType.RHOMBUS_MIDDLE),
+                new Pattern(DyeColor.GRAY, PatternType.TRIANGLE_TOP),
+                new Pattern(DyeColor.GRAY, PatternType.TRIANGLE_BOTTOM),
+                new Pattern(DyeColor.WHITE, PatternType.TRIANGLES_TOP),
+                new Pattern(DyeColor.BLACK, PatternType.BORDER)
+        ));
     }};
 
     private final GameEngine gameEngine;
@@ -192,6 +249,10 @@ public class EngineTeamHandler implements TeamHandler {
                 teams.remove(team.getId());
             }
         }
+    }
+
+    public List<Pattern> getPatterns(Team team) {
+        return BANNER_PATTERNS.getOrDefault(team.getSymbol(), new ArrayList<>());
     }
 
     public void startTeamTask() {

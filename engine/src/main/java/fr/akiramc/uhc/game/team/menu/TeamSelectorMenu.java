@@ -12,6 +12,7 @@ import fr.akiramc.uhc.game.team.Team;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.block.banner.Pattern;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
@@ -113,10 +114,13 @@ public class TeamSelectorMenu extends PaginatedMenu {
                 lore.add("§6§l» §eClique pour rejoindre");
             }
 
-            return new ItemBuilder(Material.BANNER).setBannerColor(team.getDyeColor())
+            ItemBuilder builder = new ItemBuilder(Material.BANNER).setBannerColor(team.getDyeColor())
                     .setName(team.getBaseColor() + "Équipe " + team.getPrefix() + team.getName() + " " + size)
-                    .setLore(lore)
-                    .toItemStack();
+                    .setLore(lore);
+            for (Pattern pattern : gameEngine.getGameHandler().getTeamHandler().getPatterns(team)) {
+                builder.addBannerPattern(pattern);
+            }
+            return builder.toItemStack();
         }
 
         @Override
