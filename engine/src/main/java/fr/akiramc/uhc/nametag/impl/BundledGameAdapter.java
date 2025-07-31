@@ -7,6 +7,7 @@ import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.scenario.list.AssignsScenario;
+import fr.akiramc.uhc.game.scenario.list.MysteryTeamsScenario;
 import fr.akiramc.uhc.module.role.Role;
 import fr.akiramc.uhc.module.role.health.HealthType;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
@@ -40,6 +41,7 @@ public class BundledGameAdapter implements NametagAdapter {
         Map<GameProfile, String> prefixes = role == null ? new HashMap<>() : role.getPrefixes();
 
         boolean teamsEnabled = gameEngine.getGameHandler().getTeamHandler().hasTeams();
+        MysteryTeamsScenario mysteryTeams = gameEngine.getGameHandler().getScenarioHandler().getEnabledScenario(MysteryTeamsScenario.class);
 
         for (EngineGameProfile otherGameProfile : gameEngine.getProfileHandler().getProfiles()) {
             Profile otherApiProfile = API.getProfileHandler().getProfile(otherGameProfile.getUniqueId());
@@ -75,7 +77,8 @@ public class BundledGameAdapter implements NametagAdapter {
 
             if (teamsEnabled && otherPlayer != null) {
                 Team team = otherGameProfile.getTeam();
-                if (team != null) {
+
+                if (mysteryTeams == null && team != null) {
                     nametags.add(new BufferedNametag(team.getGroupName(), team.getPrefix(), "", false, true, otherPlayer.getDisplayName()));
                     continue;
                 }

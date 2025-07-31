@@ -340,7 +340,7 @@ public class EngineWinHandler implements WinHandler {
             for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
                 boolean won = gameHandler.getPlayers().contains(onlinePlayer.getUniqueId());
 
-                String msg = won ? "§4§l» §c§lDEFAITE §4§l«" : "§2§l» §a§lVICTOIRE §2§l«";
+                String msg = !won ? "§4§l» §c§lDEFAITE §4§l«" : "§2§l» §a§lVICTOIRE §2§l«";
                 onlinePlayer.sendMessage("               " + msg);
             }
         }
