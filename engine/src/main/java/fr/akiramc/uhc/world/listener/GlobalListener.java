@@ -3,6 +3,7 @@ package fr.akiramc.uhc.world.listener;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.GameHandler;
+import fr.akiramc.uhc.game.scenario.list.MysteryTeamsScenario;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.game.team.Team;
@@ -64,6 +65,11 @@ public class GlobalListener implements Listener {
 
             String message = event.getMessage();
             boolean teamChat = gameEngine.getGameHandler().getGameState() != GameState.WAITING && !message.startsWith("!");
+            MysteryTeamsScenario mysteryTeamsScenario = gameEngine.getGameHandler().getScenarioHandler().getEnabledScenario(MysteryTeamsScenario.class);
+            if (mysteryTeamsScenario != null) {
+                return;
+            }
+
             if (!teamChat && message.startsWith("!")) {
                 message = message.substring(1);
             }
