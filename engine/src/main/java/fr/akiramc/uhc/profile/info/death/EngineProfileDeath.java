@@ -5,6 +5,7 @@ import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.events.game.list.player.list.GameDeathPlayerEvent;
 import fr.akiramc.uhc.events.game.list.player.list.GameRespawnPlayerEvent;
+import fr.akiramc.uhc.game.scenario.list.MysteryTeamsScenario;
 import fr.akiramc.uhc.game.scenario.list.TimeBombScenario;
 import fr.akiramc.uhc.game.timer.Timers;
 import fr.akiramc.uhc.module.Module;
@@ -89,9 +90,16 @@ public class EngineProfileDeath implements ProfileDeath {
             return;
         }
 
+        MysteryTeamsScenario mysteryTeamsScenario = gameEngine.getGameHandler().getScenarioHandler().getEnabledScenario(MysteryTeamsScenario.class);
+
         for (ItemStack content : inventory) {
             if (content == null || content.getType() == Material.AIR)
                 continue;
+
+            if (mysteryTeamsScenario != null && content.getType() == Material.BANNER) {
+                continue;
+            }
+
             location.getWorld().dropItemNaturally(location, content);
         }
         for (ItemStack content : armor) {

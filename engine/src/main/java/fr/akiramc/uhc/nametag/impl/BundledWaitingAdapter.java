@@ -7,6 +7,7 @@ import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.rank.Rank;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.scenario.list.MysteryTeamsScenario;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.game.team.Team;
 import fr.akiramc.uhc.game.team.TeamHandler;
@@ -38,6 +39,7 @@ public class BundledWaitingAdapter implements NametagAdapter {
         List<BufferedNametag> nametags = new ArrayList<>();
 
         TeamHandler teamHandler = gameEngine.getGameHandler().getTeamHandler();
+        MysteryTeamsScenario mysteryTeams = gameEngine.getGameHandler().getScenarioHandler().getEnabledScenario(MysteryTeamsScenario.class);
 
         for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
             GameProfile gameProfile = gameEngine.getProfileHandler().getProfile(onlinePlayer);
@@ -56,7 +58,7 @@ public class BundledWaitingAdapter implements NametagAdapter {
                 groupName = groupName.substring(0, 16);
             }
 
-            if (!teamHandler.hasTeams()) {
+            if (!teamHandler.hasTeams() && mysteryTeams == null) {
                 nametags.add(new BufferedNametag(groupName,
                         prefixFormatted, profile.getStaff().isStaff() ? " §8[§c§lS§8]" : "",
                         false, true, profile.getDisplayName()));
