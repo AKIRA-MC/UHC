@@ -21,6 +21,7 @@ import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.events.game.list.player.list.*;
 import fr.akiramc.uhc.game.EngineGameHandler;
 import fr.akiramc.uhc.game.configuration.list.ConfigurationInventories;
+import fr.akiramc.uhc.game.scenario.list.MysteryTeamsScenario;
 import fr.akiramc.uhc.item.Item;
 import fr.akiramc.uhc.minigame.DuelRequest;
 import fr.akiramc.uhc.module.Module;
@@ -358,25 +359,56 @@ public class EngineGameProfile implements GameProfile {
 
                 String prefix = team == null ? "§a" : team.getPrefix();
                 String killerPrefix = killerTeam == null ? "§c" : killerTeam.getPrefix();
+
+                MysteryTeamsScenario mysteryTeamsScenario = gameEngine.getGameHandler().getScenarioHandler().getEnabledScenario(MysteryTeamsScenario.class);
+                if (mysteryTeamsScenario != null) {
+                    prefix = "§a";
+                    killerPrefix = "§c";
+                }
+
                 if (killer == null || module.isHideKiller()) {
                     Bukkit.broadcastMessage(CC.prefix(prefix + name + " §fest mort.", CC.UHC_PREFIX));
                 } else {
                     Bukkit.broadcastMessage(CC.prefix(prefix + name + " §ea été tué(e) par " + killerPrefix + killer.getName(), CC.UHC_PREFIX));
                 }
+
+                Bukkit.getScheduler().runTaskLater(gameEngine, () -> {
+                    if (mysteryTeamsScenario != null && team != null) {
+                        int remainingMembers = Math.toIntExact(team.getMembers().stream()
+                                .filter(GameProfile::isAlive)
+                                .count());
+
+                        if (remainingMembers == 0) {
+                            Bukkit.broadcastMessage(CC.prefix("§fTous les membres de l'équipe §c" + team.getPrefix() + team.getName() + "§f sont morts.", CC.UHC_PREFIX));
+                        } else {
+                            Bukkit.broadcastMessage(CC.prefix("Il reste un total de §a" + remainingMembers + " joueurs§f dans cette équipe.", CC.UHC_PREFIX));
+                        }
+
+                    }
+                }, 1);
+
                 deathLocation.getWorld().playSound(deathLocation, Sound.IRONGOLEM_DEATH, 1f, 1f);
                 deathLocation.getWorld().spigot().strikeLightningEffect(deathLocation, true);
             }
 
-            if (disconnect && role != null) {
+            if (disconnect) {
                 ItemStack[] deathInventory = this.getDeathInventory();
                 ItemStack[] deathArmor = this.getDeathArmor();
                 Location deathLocation = this.getDeathLocation();
 
                 if (deathInventory != null && deathArmor != null && deathLocation != null) {
-                    List<ItemStack> handledInventory = EngineProfileDeath.removePowers(this.role,
-                            new ArrayList<>(Arrays.asList(deathInventory)));
-                    List<ItemStack> handledArmor = EngineProfileDeath.removePowers(this.role,
-                            new ArrayList<>(Arrays.asList(deathArmor)));
+                    List<ItemStack> handledInventory;
+                    List<ItemStack> handledArmor;
+
+                    if (role != null) {
+                        handledInventory = EngineProfileDeath.removePowers(this.role,
+                                new ArrayList<>(Arrays.asList(deathInventory)));
+                         handledArmor = EngineProfileDeath.removePowers(this.role,
+                                new ArrayList<>(Arrays.asList(deathArmor)));
+                    } else {
+                        handledInventory = new ArrayList<>(Arrays.asList(deathInventory));
+                        handledArmor = new ArrayList<>(Arrays.asList(deathArmor));
+                    }
 
                     EngineProfileDeath.dropStuff(gameEngine, handledInventory.toArray(new ItemStack[0]),
                             handledArmor.toArray(new ItemStack[0]), deathLocation);
