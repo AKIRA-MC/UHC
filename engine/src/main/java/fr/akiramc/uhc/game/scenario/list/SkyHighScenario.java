@@ -44,7 +44,7 @@ public class SkyHighScenario extends WrappedScenario {
 
     @Override
     public ItemStack getIcon() {
-        return new ItemStack(Material.DIRT);
+        return new ItemStack(Material.DIRT, 4);
     }
 
     @Override
@@ -62,7 +62,7 @@ public class SkyHighScenario extends WrappedScenario {
         if (event.getBlock().getType() == Material.DIRT) {
             ItemStack itemStack = event.getItemInHand();
             if (itemStack == null) {
-                event.getPlayer().setItemInHand(new ItemStack(Material.DIRT));
+                event.getPlayer().setItemInHand(new ItemStack(Material.DIRT, 4));
             } else {
                 itemStack.setAmount(1);
                 event.getPlayer().setItemInHand(itemStack);
@@ -80,7 +80,7 @@ public class SkyHighScenario extends WrappedScenario {
             Player player = Bukkit.getPlayer(uuid);
 
             if (player != null) {
-                ItemStack itemStack = new ItemStack(Material.DIRT);
+                ItemStack itemStack = new ItemStack(Material.DIRT, 4);
                 ItemMetadata.setMetadata(itemStack, "sky_high", true);
                 player.getInventory().addItem(itemStack);
             }
@@ -188,7 +188,7 @@ public class SkyHighScenario extends WrappedScenario {
 
         @Override
         public int maxValue() {
-            return 30 * 60;
+            return 50 * 60;
         }
 
         @Override

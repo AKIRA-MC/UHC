@@ -67,6 +67,7 @@ public class EngineScenarioHandler implements ScenarioHandler {
         this.registerScenario(new BowlessScenario(gameEngine));
         this.registerScenario(new BloodDiamondScenario(gameEngine));
         this.registerScenario(new BloodEnchantsScenario(gameEngine));
+        this.registerScenario(new MysteryTeamsScenario(gameEngine));
         this.registerScenario(new AssignsScenario(gameEngine));
         this.registerScenario(new TimeBombScenario(gameEngine));
         this.registerScenario(new ArmorEnchantsScenario(gameEngine));

@@ -50,7 +50,7 @@ public class MasterLevelScenario extends WrappedScenario {
     @Override
     public void onGameStart() {
         Bukkit.getOnlinePlayers().forEach(
-                player -> gameEngine.getProfileHandler().getProfile(player).setLevel(
+                player -> player.setLevel(
                         this.getConfiguration(LevelConfiguration.class).getValue()
                 )
         );
