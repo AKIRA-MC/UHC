@@ -5,6 +5,7 @@ import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.GameHandler;
 import fr.akiramc.uhc.game.configuration.list.ConfigurationTeams;
+import fr.akiramc.uhc.game.scenario.list.MysteryTeamsScenario;
 import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.game.team.Team;
@@ -31,6 +32,11 @@ public class TeamCommands {
         Team team = gameProfile.getTeam();
         if (team == null) {
             player.sendMessage(CC.prefix("§cVous n'êtes pas dans une équipe.", CC.UHC_PREFIX));
+            return;
+        }
+
+        MysteryTeamsScenario mysteryTeamsScenario = gameEngine.getGameHandler().getScenarioHandler().getEnabledScenario(MysteryTeamsScenario.class);
+        if (mysteryTeamsScenario != null) {
             return;
         }
 
@@ -66,6 +72,11 @@ public class TeamCommands {
         GameHandler gameHandler = gameEngine.getGameHandler();
         if (!gameHandler.getTeamHandler().hasTeams()) {
             player.sendMessage(CC.prefix("§cLes équipes ne sont pas activées.", CC.UHC_PREFIX));
+            return;
+        }
+
+        MysteryTeamsScenario mysteryTeamsScenario = gameEngine.getGameHandler().getScenarioHandler().getEnabledScenario(MysteryTeamsScenario.class);
+        if (mysteryTeamsScenario != null) {
             return;
         }
 

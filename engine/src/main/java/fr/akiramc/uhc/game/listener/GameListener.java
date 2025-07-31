@@ -287,7 +287,7 @@ public class GameListener implements Listener {
                         return true;
                     }
 
-                    if (!itemStack.hasItemMeta() || !itemStack.getItemMeta().hasDisplayName()) {
+                    if (itemStack == null || !itemStack.hasItemMeta() || !itemStack.getItemMeta().hasDisplayName()) {
                         return true;
                     }
                     return !ItemPower.isPowerName(itemStack.getItemMeta().getDisplayName());

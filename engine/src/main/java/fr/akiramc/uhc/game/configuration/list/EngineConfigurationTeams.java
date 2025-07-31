@@ -1,5 +1,7 @@
 package fr.akiramc.uhc.game.configuration.list;
 
+import fr.akiramc.uhc.GameAPI;
+import fr.akiramc.uhc.game.scenario.list.MysteryTeamsScenario;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;

@@ -2,6 +2,7 @@ package fr.akiramc.uhc.game.start.task.teleport;
 
 import fr.akiramc.bukkit.util.nms.Title;
 import fr.akiramc.uhc.GameEngine;
+import fr.akiramc.uhc.game.scenario.list.MysteryTeamsScenario;
 import fr.akiramc.uhc.profile.info.GameProfile;
 import fr.akiramc.uhc.profile.info.plate.EngineProfilePlate;
 import fr.akiramc.uhc.game.team.Team;
@@ -27,7 +28,9 @@ public class LoadPlayersTask extends BukkitRunnable {
         this.gameEngine = gameEngine;
         this.instantStart = instantStart;
 
-        if (gameEngine.getGameHandler().getTeamHandler().hasTeams()) {
+        MysteryTeamsScenario mysteryTeamsScenario = gameEngine.getGameHandler().getScenarioHandler().getEnabledScenario(MysteryTeamsScenario.class);
+
+        if (gameEngine.getGameHandler().getTeamHandler().hasTeams() && mysteryTeamsScenario == null) {
             this.initialSize = (int) gameEngine.getGameHandler().getTeamHandler().getTeams()
                     .stream().filter(Team::isAlive).count();
         } else {
@@ -56,7 +59,8 @@ public class LoadPlayersTask extends BukkitRunnable {
         Location location = new Location(gameEngine.getWorldHandler().getGameWorld(), x, 175, z);
 
         Team team = profile.getTeam();
-        if (team == null || team.getPlate() == null) {
+        MysteryTeamsScenario mysteryTeamsScenario = gameEngine.getGameHandler().getScenarioHandler().getEnabledScenario(MysteryTeamsScenario.class);
+        if (team == null || team.getPlate() == null || mysteryTeamsScenario != null) {
             EngineProfilePlate plate = new EngineProfilePlate(location);
             profile.setPlate(plate);
             plate.create();
