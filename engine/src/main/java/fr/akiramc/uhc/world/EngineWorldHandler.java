@@ -99,7 +99,7 @@ public class EngineWorldHandler implements WorldHandler {
             block.setBiome(Biome.PLAINS);
         }
 
-        BukkitEngine.getInstance().getFootballHandler().setFootballWrapper(new GameFootballWrapper(gameEngine, this));
+        //BukkitEngine.getInstance().getFootballHandler().setFootballWrapper(new GameFootballWrapper(gameEngine, this));
 
         this.loadWorld();
         this.loadRecipes();
@@ -116,7 +116,9 @@ public class EngineWorldHandler implements WorldHandler {
 
     public void loadHologram(String hostName) {
         String serverType = gameEngine.getGameHandler().isPrivateServer() ? "§c§lServeur Privé" : "§6§lServeur Public";
-        this.waitingHologram = new HologramBuilder(gameEngine.getGameHandler().getLobbyLocation().clone().add(-15, 0, 0))
+        Location location = gameEngine.getGameHandler().getLobbyLocation().clone().add(-12, 0, 0);
+        location.clone().add(0, -1, 0).getBlock().setType(Material.AIR);
+        this.waitingHologram = new HologramBuilder(location)
                 .line(new TextLine("§f§m+----§e§m----§6§m-----------§e§m----§f§m----+"))
                 .line(new TextLine(" §8» " + serverType + " §7▪ §e§l" + hostName + "    "))
                 .line(SpacerLine.createSmall())
@@ -181,7 +183,7 @@ public class EngineWorldHandler implements WorldHandler {
     @Override
     public void pasteLobby() {
         Schematic schematic = new Schematic(new File(gameEngine.getDataFolder() + "/lobby.schematic"), false);
-        schematic.paste(new Location(Bukkit.getWorld("world"), -76, 111, -57), true, new Schematic.SchematicEvent() {
+        schematic.paste(new Location(Bukkit.getWorld("world"), -73, 105, -53), true, new Schematic.SchematicEvent() {
             @Override
             public Schematic.BlockInfo onPaste(Location loc, Schematic.BlockInfo info) {
                 pastedLocations.add(loc);

@@ -103,7 +103,7 @@ public class EngineGameHandler implements GameHandler {
         this.whitelistHandler = new EngineWhitelistHandler(gameEngine);
 
         this.lobbyWorld = Bukkit.getWorld("world");
-        this.lobbyLocation = new Location(lobbyWorld, 0.5, 180, 0.5, 90, 0);
+        this.lobbyLocation = new Location(lobbyWorld, 0.5, 190, 0.5, 90, 0);
 
         this.privateServer = System.getProperty("fr.akiramc.shared.private-server", "false").equalsIgnoreCase("true");
         this.host = API.getServerHandler().getCreator();
