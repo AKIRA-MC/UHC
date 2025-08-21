@@ -240,4 +240,8 @@ public interface GameProfile {
     boolean isObfuscatedDeath();
 
     void setObfuscatedDeath(boolean obfuscatedDeath);
+
+    int getPackPanelState();
+
+    void setPackPanelState(int packPanelState);
 }

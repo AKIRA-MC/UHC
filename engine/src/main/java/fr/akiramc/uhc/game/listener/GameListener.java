@@ -328,6 +328,7 @@ public class GameListener implements Listener {
 
         String name = profile.getDisplayName();
         gameProfile.setName(name);
+        gameProfile.setPackPanelState(1);
 
         if (gameHandler.getGameState() == GameState.WAITING) {
             return;

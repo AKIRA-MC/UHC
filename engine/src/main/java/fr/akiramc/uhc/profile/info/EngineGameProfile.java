@@ -129,6 +129,8 @@ public class EngineGameProfile implements GameProfile {
 
     private boolean obfuscatedDeath = false;
 
+    private int packPanelState = 1;
+
     public EngineGameProfile(GameEngine gameEngine, Module module, String name, UUID uniqueId) {
         this.gameEngine = gameEngine;
         this.name = name;
