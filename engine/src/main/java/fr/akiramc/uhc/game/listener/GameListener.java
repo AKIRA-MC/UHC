@@ -8,6 +8,7 @@ import fr.akiramc.bukkit.util.item.ItemBuilder;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.profile.modules.staff.ProfileStaff;
+import fr.akiramc.shared.rank.role.LootBoxRole;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameAPI;
 import fr.akiramc.uhc.GameEngine;
@@ -62,6 +63,8 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.potion.PotionType;
 import org.github.paperspigot.PaperSpigotConfig;
+
+import java.util.Arrays;
 
 @RequiredArgsConstructor
 public class GameListener implements Listener {
@@ -329,6 +332,17 @@ public class GameListener implements Listener {
         String name = profile.getDisplayName();
         gameProfile.setName(name);
         gameProfile.setPackPanelState(1);
+
+        if (gameProfile.isMainHost()) {
+            gameEngine.getGameHandler().getGameConfiguration().getEnabledRoles().removeIf(enabledRole -> {
+                LootBoxRole role = Arrays.stream(LootBoxRole.values()).filter(lootBoxRole -> lootBoxRole.getName().equals(enabledRole.getName())).findFirst().orElse(null);
+                if (profile.getRanks().hasPermission(17)) {
+                    return false;
+                }
+
+                return role != null && !role.isDefaultUnlocked() && !profile.getUnlockedRoles().contains(enabledRole.getName());
+            });
+        }
 
         if (gameHandler.getGameState() == GameState.WAITING) {
             return;

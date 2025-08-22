@@ -7,6 +7,7 @@ import fr.akiramc.bukkit.menu.button.BackButton;
 import fr.akiramc.bukkit.menu.defaults.GlassMenu;
 import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
+import fr.akiramc.shared.API;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.EngineGameHandler;
@@ -205,7 +206,9 @@ public class ModuleMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            BukkitAPI.getMenuHandler().openMenu(player, new EditRolesCamp(gameEngine, camp, ModuleMenu.this));
+            API.getProfileHandler().loadProfile(gameEngine.getGameHandler().getHost(), profile -> {
+                BukkitAPI.getMenuHandler().openMenu(player, new EditRolesCamp(gameEngine, camp, ModuleMenu.this, profile));
+            });
         }
     }
 
@@ -243,7 +246,9 @@ public class ModuleMenu extends GlassMenu {
 
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
-            BukkitAPI.getMenuHandler().openMenu(player, new EditRolesCamp(gameEngine, otherCamps, ModuleMenu.this));
+            API.getProfileHandler().loadProfile(gameEngine.getGameHandler().getHost(), profile -> {
+                BukkitAPI.getMenuHandler().openMenu(player, new EditRolesCamp(gameEngine, otherCamps, ModuleMenu.this, profile));
+            });
         }
     }
 }

@@ -4,6 +4,9 @@ import fr.akiramc.bukkit.menu.Button;
 import fr.akiramc.bukkit.menu.Menu;
 import fr.akiramc.bukkit.menu.pagination.normal.PaginatedMenu;
 import fr.akiramc.bukkit.util.item.ItemBuilder;
+import fr.akiramc.shared.API;
+import fr.akiramc.shared.profile.Profile;
+import fr.akiramc.shared.rank.role.LootBoxRole;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.configuration.GameConfiguration;
 import fr.akiramc.uhc.module.camp.Camp;
@@ -26,10 +29,13 @@ public class EditRolesCamp extends PaginatedMenu {
     private final List<Camp> camps;
     private final Menu oldMenu;
 
-    public EditRolesCamp(GameEngine gameEngine, Camp camps, Menu oldMenu) {
+    private final Profile profile;
+
+    public EditRolesCamp(GameEngine gameEngine, Camp camps, Menu oldMenu, Profile profile) {
         this.gameEngine = gameEngine;
         this.camps = Collections.singletonList(camps);
         this.oldMenu = oldMenu;
+        this.profile = profile;
     }
 
     @Override
@@ -52,10 +58,16 @@ public class EditRolesCamp extends PaginatedMenu {
 
         List<QuickRoleInfo> roles = gameEngine.getModuleHandler().getCurrentModule().getRoles()
                 .stream().sorted(Comparator.comparing(QuickRoleInfo::getName)).toList();
-
         for (QuickRoleInfo role : roles) {
-            if (camps.contains(role.getCamp()) && role.isEnabled()) {
-                buttons.put(buttons.size(), new EditRoleButton(role));
+            LootBoxRole lootBoxRole = Arrays.stream(LootBoxRole.values()).filter(lootBoxRole1 -> lootBoxRole1.getName().equals(role.getName())).findFirst().orElse(null);
+            boolean unlockedRole = lootBoxRole == null || profile.getUnlockedRoles().contains(lootBoxRole.getName()) || lootBoxRole.isDefaultUnlocked();
+            Profile profile = API.getProfileHandler().getProfile(player.getUniqueId());
+            if (profile.getRanks().hasPermission(17)) {
+                unlockedRole = true;
+            }
+
+            if (camps.contains(role.getCamp())) {
+                buttons.put(buttons.size(), new EditRoleButton(role, unlockedRole));
             }
         }
 
@@ -70,9 +82,21 @@ public class EditRolesCamp extends PaginatedMenu {
     @RequiredArgsConstructor
     private class EditRoleButton extends Button {
         private final QuickRoleInfo role;
+        private final boolean unlockedRole;
 
         @Override
         public ItemStack getItem(Player player) {
+            if (!unlockedRole) {
+                // mettre que le role est pas débloqué
+                return new ItemBuilder(Material.BARRIER).setName("§7§l" + role.getName()).setLore(
+                        "§7Vous n'avez pas encore débloqué",
+                        "§7ce rôle. Vous pouvez le débloquer",
+                        "§7en achetant des lootboxes.",
+                        " ",
+                        "§6§l» §eUtilisez la commande /shop"
+                ).toItemStack();
+            }
+
             int count = gameEngine.getGameHandler().getGameConfiguration().getEnabledRolesCount(role);
             DyeColor color = ColorUtils.getDyeByColor(role.getCamp().getColor());
             return new ItemBuilder(Material.INK_SACK, count).setDurability(count > 0 ? color.getDyeData() : 8).hideItemFlags()
@@ -87,6 +111,11 @@ public class EditRolesCamp extends PaginatedMenu {
         @Override
         public void clicked(Player player, int slot, ClickType clickType, int hotbarButton) {
             GameConfiguration gameConfiguration = gameEngine.getGameHandler().getGameConfiguration();
+
+            if (!unlockedRole) {
+                player.playSound(player.getLocation(), Sound.VILLAGER_NO, 1f, 1f);
+                return;
+            }
 
             if (role.getMaxAmount() > 1 || role.getMaxAmount() == -1) {
                 int count = gameConfiguration.getEnabledRolesCount(role);

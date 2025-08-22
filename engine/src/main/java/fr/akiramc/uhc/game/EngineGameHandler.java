@@ -7,6 +7,8 @@ import fr.akiramc.bukkit.command.CommandHandler;
 import fr.akiramc.bukkit.protocol.HostAnnouncePacket;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.ClientAPI;
+import fr.akiramc.shared.profile.Profile;
+import fr.akiramc.shared.rank.role.LootBoxRole;
 import fr.akiramc.shared.server.protocol.queue.CreateQueuePacket;
 import fr.akiramc.uhc.GameEngine;
 import fr.akiramc.uhc.game.blacklist.EngineBlacklistHandler;
@@ -30,6 +32,7 @@ import fr.akiramc.uhc.game.state.GameState;
 import fr.akiramc.uhc.game.whitelist.EngineWhitelistHandler;
 import fr.akiramc.uhc.game.win.EngineWinHandler;
 import fr.akiramc.uhc.module.Module;
+import fr.akiramc.uhc.module.role.QuickRoleInfo;
 import fr.akiramc.uhc.profile.EngineProfileHandler;
 import fr.akiramc.uhc.profile.info.EngineGameProfile;
 import fr.akiramc.uhc.profile.info.GameProfile;
@@ -41,9 +44,7 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.plugin.PluginManager;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 @Setter
 @Getter
@@ -134,6 +135,15 @@ public class EngineGameHandler implements GameHandler {
     @Override
     public void setGameConfiguration(GameConfiguration gameConfiguration) {
         this.gameConfiguration = (EngineGameConfiguration) gameConfiguration;
+
+        API.getProfileHandler().loadProfile(this.host,profile -> gameConfiguration.getEnabledRoles().removeIf(enabledRole -> {
+            LootBoxRole role = Arrays.stream(LootBoxRole.values()).filter(lootBoxRole -> lootBoxRole.getName().equals(enabledRole.getName())).findFirst().orElse(null);
+            if (profile.getRanks().hasPermission(17)) {
+                return false;
+            }
+            return role != null && !role.isDefaultUnlocked() && !profile.getUnlockedRoles().contains(enabledRole.getName());
+        }));
+
     }
 
     @Override
