@@ -116,11 +116,11 @@ public class XenophobiaScenario extends WrappedScenario {
                 label:
                 if (packet instanceof PacketPlayOutSpawnEntityLiving) {
                     PacketPlayOutSpawnEntityLiving spawnPacket = (PacketPlayOutSpawnEntityLiving) packet;
-                    if (spawnPacket.getA() == player.getEntityId()) {
+                    int entityId = (int) getField(spawnPacket, "a");
+                    if (entityId == player.getEntityId()) {
                         break label;
                     }
 
-                    int entityId = (int) getField(spawnPacket, "a");
                     int entityTypeId = (int) getField(spawnPacket, "b");
                     EntityType entityType = getEntityTypeById(entityTypeId);
                     Entity entity = getEntityById(player.getWorld(), entityId);
@@ -154,11 +154,11 @@ public class XenophobiaScenario extends WrappedScenario {
                 label:
                 if (packet instanceof PacketPlayOutNamedEntitySpawn) {
                     PacketPlayOutNamedEntitySpawn spawnPacket = (PacketPlayOutNamedEntitySpawn) packet;
-                    if (spawnPacket.getA() == player.getEntityId()) {
+                    int entityId = (int) getField(spawnPacket, "a");
+                    if (entityId == player.getEntityId()) {
                         break label;
                     }
 
-                    int entityId = (int) getField(spawnPacket, "a");
                     int x = (int) getField(spawnPacket, "c");
                     int y = (int) getField(spawnPacket, "d");
                     int z = (int) getField(spawnPacket, "e");
@@ -187,11 +187,11 @@ public class XenophobiaScenario extends WrappedScenario {
                 label:
                 if (packet instanceof PacketPlayOutEntityMetadata) {
                     PacketPlayOutEntityMetadata metadataPacket = (PacketPlayOutEntityMetadata) packet;
-                    if (metadataPacket.getA() == player.getEntityId()) {
+                    int entityId = (int) getField(metadataPacket, "a");
+                    if (entityId == player.getEntityId()) {
                         break label;
                     }
 
-                    int entityId = (int) getField(metadataPacket, "a");
                     Entity entity = getEntityById(player.getWorld(), entityId);
                     if (entity instanceof Player player1 && player1.getGameMode() == GameMode.SPECTATOR) {
                         break label;

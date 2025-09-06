@@ -27,6 +27,8 @@ import fr.akiramc.bukkit.util.chat.CC;
 import fr.akiramc.bukkit.util.nms.Reflection;
 import fr.akiramc.bukkit.util.particle.ParticleEffect;
 import fr.akiramc.bukkit.util.schematics.Schematic;
+import fr.akiramc.bukkit.util.schematics.event.BlockInfo;
+import fr.akiramc.bukkit.util.schematics.event.SchematicEvent;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.modules.lootbox.LootBox;
 import fr.akiramc.uhc.GameEngine;
@@ -278,9 +280,9 @@ public class EngineWorldHandler implements WorldHandler {
     @Override
     public void pasteLobby() {
         Schematic schematic = new Schematic(new File(gameEngine.getDataFolder() + "/lobby.schematic"), false);
-        schematic.paste(new Location(Bukkit.getWorld("world"), -73, 105, -53), true, new Schematic.SchematicEvent() {
+        schematic.paste(new Location(Bukkit.getWorld("world"), -73, 105, -53), true, new SchematicEvent() {
             @Override
-            public Schematic.BlockInfo onPaste(Location loc, Schematic.BlockInfo info) {
+            public BlockInfo onPaste(Location loc, BlockInfo info) {
                 pastedLocations.add(loc);
                 return info;
             }
@@ -341,6 +343,7 @@ public class EngineWorldHandler implements WorldHandler {
                     chunks.add(chunk);
                 }
             }
+            pastedLocations.clear();
 
             for (Map.Entry<Vector3i, List<EncodedBlock>> entry : encodedBlocks.entrySet()) {
                 Vector3i chunkPosition = entry.getKey();
