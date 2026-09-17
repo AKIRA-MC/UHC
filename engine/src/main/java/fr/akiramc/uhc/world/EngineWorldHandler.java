@@ -76,6 +76,9 @@ public class EngineWorldHandler implements WorldHandler {
 
     private final GameEngine gameEngine;
     private final World gameWorld;
+    private static final int FALLBACK_BOX_RADIUS = 10;
+    private static final int FALLBACK_BOX_HEIGHT = 5;
+
     private final List<Location> pastedLocations = new ArrayList<>();
     private Hologram waitingHologram;
 
@@ -286,7 +289,43 @@ public class EngineWorldHandler implements WorldHandler {
                 pastedLocations.add(loc);
                 return info;
             }
+
+            @Override
+            public void onFileNotFound() {
+                pasteFallbackBox();
+            }
         });
+    }
+
+    /**
+     * Le monde est généré en void: sans schematic de lobby les joueurs tomberaient
+     * à l'infini. On pose une boîte de barrières (invisibles) autour du spawn.
+     */
+    private void pasteFallbackBox() {
+        Location spawn = gameWorld.getSpawnLocation();
+        int minX = spawn.getBlockX() - FALLBACK_BOX_RADIUS;
+        int maxX = spawn.getBlockX() + FALLBACK_BOX_RADIUS;
+        int minZ = spawn.getBlockZ() - FALLBACK_BOX_RADIUS;
+        int maxZ = spawn.getBlockZ() + FALLBACK_BOX_RADIUS;
+        int minY = spawn.getBlockY() - 1;
+        int maxY = spawn.getBlockY() + FALLBACK_BOX_HEIGHT;
+
+        for (int x = minX; x <= maxX; x++) {
+            for (int y = minY; y <= maxY; y++) {
+                for (int z = minZ; z <= maxZ; z++) {
+                    boolean shell = x == minX || x == maxX || y == minY || y == maxY || z == minZ || z == maxZ;
+                    if (!shell) {
+                        continue;
+                    }
+
+                    Location location = new Location(gameWorld, x, y, z);
+                    location.getBlock().setType(Material.BARRIER);
+                    pastedLocations.add(location);
+                }
+            }
+        }
+
+        gameEngine.getLogger().warning("lobby.schematic introuvable, boîte de secours posée au spawn.");
     }
 
     @Override
